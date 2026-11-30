@@ -59,6 +59,11 @@
    "channel": "paintings",
    "handed_out": "2026-11-30",
    "at": "2026-11-30T00:53+08:00"
+  },
+  "cafe-terrace": {
+   "channel": "paintings",
+   "handed_out": "2026-12-01",
+   "at": "2026-12-01T05:16+08:00"
   }
  },
  "philosophy": {
@@ -121,6 +126,11 @@
    "channel": "philosophy",
    "handed_out": "2026-11-30",
    "at": "2026-11-30T00:53+08:00"
+  },
+  "achilles-tortoise": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-01",
+   "at": "2026-12-01T05:16+08:00"
   }
  }
 }
