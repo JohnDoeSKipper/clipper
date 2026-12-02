@@ -64,6 +64,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-01",
    "at": "2026-12-01T05:16+08:00"
+  },
+  "creation-of-adam": {
+   "channel": "paintings",
+   "handed_out": "2026-12-03",
+   "at": "2026-12-03T05:34+08:00"
   }
  },
  "philosophy": {
@@ -131,6 +136,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-01",
    "at": "2026-12-01T05:16+08:00"
+  },
+  "asch-conformity": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-03",
+   "at": "2026-12-03T05:34+08:00"
   }
  }
 }
