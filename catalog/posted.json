@@ -69,6 +69,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-03",
    "at": "2026-12-03T05:34+08:00"
+  },
+  "death-of-marat": {
+   "channel": "paintings",
+   "handed_out": "2026-12-04",
+   "at": "2026-12-04T08:57+08:00"
   }
  },
  "philosophy": {
@@ -141,6 +146,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-03",
    "at": "2026-12-03T05:34+08:00"
+  },
+  "buridans-donkey": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-04",
+   "at": "2026-12-04T08:57+08:00"
   }
  }
 }
