@@ -74,6 +74,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-04",
    "at": "2026-12-04T08:57+08:00"
+  },
+  "earthly-delights": {
+   "channel": "paintings",
+   "handed_out": "2026-12-05",
+   "at": "2026-12-05T15:30+08:00"
   }
  },
  "philosophy": {
@@ -151,6 +156,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-04",
    "at": "2026-12-04T08:57+08:00"
+  },
+  "bystander-effect": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-05",
+   "at": "2026-12-05T15:30+08:00"
   }
  }
 }
