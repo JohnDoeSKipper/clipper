@@ -79,6 +79,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-05",
    "at": "2026-12-05T15:30+08:00"
+  },
+  "fighting-temeraire": {
+   "channel": "paintings",
+   "handed_out": "2026-12-06",
+   "at": "2026-12-06T01:05+08:00"
   }
  },
  "philosophy": {
@@ -161,6 +166,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-05",
    "at": "2026-12-05T15:30+08:00"
+  },
+  "grandfather-paradox": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-06",
+   "at": "2026-12-06T01:05+08:00"
   }
  }
 }
