@@ -84,6 +84,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-06",
    "at": "2026-12-06T01:05+08:00"
+  },
+  "folies-bergere": {
+   "channel": "paintings",
+   "handed_out": "2026-12-07",
+   "at": "2026-12-07T00:59+08:00"
   }
  },
  "philosophy": {
@@ -171,6 +176,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-06",
    "at": "2026-12-06T01:05+08:00"
+  },
+  "invisible-gorilla": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-07",
+   "at": "2026-12-07T00:59+08:00"
   }
  }
 }
