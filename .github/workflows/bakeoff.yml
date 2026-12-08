@@ -1,0 +1,70 @@
+name: Bake-off
+
+# The tool test: the same lines and shots through several voice, image and video models.
+# Results (with the cost of each sample): https://johndoeskipper.github.io/clipper/bakeoff/
+# Uses whichever keys exist: FAL_KEY, ELEVENLABS_API_KEY, FISH_API_KEY, INWORLD_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "What to test"
+        type: choice
+        options: [voices, looks, motion, all]
+        default: voices
+      channels:
+        description: "Channels: all, or a list like davinci,daedalus"
+        default: all
+      frames:
+        description: "Motion only: the look ids to animate, like L3,L7 (empty = shot 1 of each style)"
+        default: ""
+      max_usd:
+        description: "Stop paid image and video generation at this many US dollars"
+        default: "12"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: bakeoff
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Make the samples
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY }}
+        run: >
+          python bakeoff/run.py --what "${{ inputs.what }}" --channels "${{ inputs.channels }}"
+          --frames "${{ inputs.frames }}" --max-usd "${{ inputs.max_usd }}"
+      - name: Put the samples on a release and on the results page
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shopt -s nullglob
+          [ -f out/bakeoff/results.json ] || { echo "nothing to publish"; exit 0; }
+          tag="bakeoff-$(TZ=Asia/Kuala_Lumpur date +%Y%m%d-%H%M)"
+          files=(out/bakeoff/*.mp3 out/bakeoff/*.jpg out/bakeoff/*.mp4)
+          if [ ${#files[@]} -gt 0 ]; then
+            gh release create "$tag" "${files[@]}" --prerelease --title "Bake-off ${{ inputs.what }} $(TZ=Asia/Kuala_Lumpur date '+%d %b %H:%M')" \
+              --notes "Tool test samples. Listen and look here: https://johndoeskipper.github.io/clipper/bakeoff/"
+          fi
+          python bakeoff/run.py --finalize "$tag"
+          git config user.name "clipper-bot"
+          git config user.email "clipper-bot@users.noreply.github.com"
+          git add catalog/bakeoff
+          git commit -q -m "Bake-off $tag" && for i in 1 2 3; do git pull -q --rebase && git push -q && break || sleep 5; done
+          gh workflow run kit.yml --ref main

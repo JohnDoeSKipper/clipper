@@ -1,0 +1,91 @@
+{
+ "about": "The bake-off: the same lines, scenes and shots run through each voice, image and video model, so Jared can pick by ear and eye, with the cost of each. Run it from Actions > Bake-off. Results: https://johndoeskipper.github.io/clipper/bakeoff/",
+ "max_usd_default": 12,
+ "prices_note": "USD, from each provider's price page, December 2026. Used to show the cost of each sample and to stop at the budget; the provider's own bill is the real number.",
+ "tts": {
+  "elevenlabs": {"usd_per_1k_chars": 0.08, "models_preferred": ["eleven_v4", "eleven_v3", "eleven_multilingual_v2"]},
+  "fish": {"usd_per_1m_bytes": 15, "models_preferred": ["s2.1-pro", "s2-pro", "s2", "s1"]},
+  "inworld": {"usd_per_1m_chars": 25, "models_preferred": ["inworld-tts-2", "inworld-tts-1.5-max", "inworld-tts-1-max"]}
+ },
+ "image_models": [
+  {"id": "bytedance/seedream/v5/flash/text-to-image", "label": "Seedream 5 Flash", "usd_per_image": 0.027},
+  {"id": "google/nano-banana-2.1", "label": "Nano Banana 2.1", "usd_per_image": 0.04},
+  {"id": "fal-ai/nano-banana-pro", "label": "Nano Banana Pro (quality reference)", "usd_per_image": 0.15}
+ ],
+ "video_models": [
+  {"id": "minimax/h3-max-turbo/image-to-video", "label": "MiniMax H3 Max Turbo 768p", "usd_per_second": 0.04, "seconds": 5},
+  {"id": "fal-ai/veo3.1/lite/image-to-video", "label": "Veo 3.1 Lite 720p", "usd_per_second": 0.05, "seconds": 4},
+  {"id": "fal-ai/kling-video/v3/standard/image-to-video", "label": "Kling 3.0 Standard", "usd_per_second": 0.084, "seconds": 5}
+ ],
+ "negative": "text, letters, captions, watermark, logo, signature, frame border, blurry, deformed hands, extra fingers, extra limbs, distorted face",
+ "channels": {
+  "davinci": {
+   "name": "davinci decode",
+   "voice_text": "This pearl has no hook. No wire, no loop, nothing holds it to her ear. Up close, it is just two strokes of paint: a soft grey smudge... and one bright white dot. The man who painted it died in debt, with eleven children at home. Yet he ground a stone worth more than gold, lapis lazuli, into the blue of her turban. In 1881, a collector bought her at auction for two guilders and thirty cents. Nobody knew who she was. Nobody still does. And that pearl, the most famous pearl in the world... was never really there.",
+   "voices": {"elevenlabs": ["George", "Daniel", "Brian"], "fish": ["british male narrator", "calm storyteller"], "inworld": ["Craig", "Edward"]},
+   "styles": {
+    "A": {"name": "Living Canvas: the story painted in the artist's own hand",
+     "shots": [
+      "A 17th-century painter's studio in Delft: soft daylight through a leaded window falls on a young woman in a blue and yellow turban glancing over her shoulder, a large pearl at her ear; the painter, seen from behind at his easel, lifts a fine brush. Painted entirely in Johannes Vermeer's own oil technique: luminous ultramarine and lead-tin yellow, soft diffused light from the left, glazes, fine craquelure, visible brushstrokes, museum masterpiece quality. Vertical 9:16 composition.",
+      "Extreme close-up of a painter's hand holding a fine sable brush, touching a single bright white highlight onto a painted pearl on a canvas; the wet oil paint glistens; soft window light; rendered in Johannes Vermeer's own oil-painting style with visible brush texture and fine craquelure. Vertical 9:16 composition."],
+     "motion": "Slow push-in. The young woman's eyes turn toward us and her lips part slightly; dust motes drift through the window light; the whole image keeps its oil-paint brushstroke texture. Calm, painterly, no camera shake."},
+    "B": {"name": "Restorer's Lens: the painting decoded in a conservation lab",
+     "shots": [
+      "Night in a museum conservation lab: a 17th-century portrait of a girl in a blue and yellow turban with a pearl earring stands on an easel under a raking lamp; a conservator's brass magnifying loupe glows gold over the pearl; scientific scanners in a dark teal room; cinematic photograph, shallow depth of field, warm gold and deep teal palette. Vertical 9:16 composition.",
+      "Macro photograph through a gold-rimmed magnifying loupe: the cracked varnish of an old oil painting, and a faint infrared under-drawing glowing beneath the paint like a hidden sketch; cinematic, gold and teal. Vertical 9:16 composition."],
+     "motion": "Slow dolly toward the painting; the loupe's gold rim glints; the lamp light sweeps across the cracked varnish; a faint glowing under-drawing fades in beneath the paint."}
+   }
+  },
+  "diogenes": {
+   "name": "diogenes decode",
+   "voice_text": "You're in a lifeboat built for ten. There are eleven of you. The sea is rising, and the boat is filling with water. If nobody leaves... everybody drowns. And every face in the boat is turning toward you. In 1884, something like this really happened. Four sailors, almost three weeks adrift, starving. Then two of them killed the weakest: a seventeen-year-old cabin boy named Richard Parker. They were rescued four days later. In court, the judges ruled that necessity is no defence to murder. So here is the question nobody wants to answer. If you were drowning... would you be one of the two?",
+   "voices": {"elevenlabs": ["Bill", "Brian", "Roger"], "fish": ["old storyteller", "wise narrator"], "inworld": ["Dennis", "Theodore"]},
+   "styles": {
+    "A": {"name": "Lantern Shadow Theatre: cut-paper silhouettes lit by Diogenes' lantern",
+     "shots": [
+      "Shadow puppet theatre: intricate hand-cut black paper silhouettes of eleven people crammed into a small lifeboat on huge cut-paper waves, one more swimmer reaching up from the water, projected on a glowing amber paper screen lit from behind by an oil lantern; lace-like cut-out details in the style of Lotte Reiniger; visible paper fibre texture; rich black and molten orange; cinematic. Vertical 9:16 composition.",
+      "Close-up shadow puppet silhouette of a hand reaching up out of cut-paper waves toward the edge of a boat, the lantern flame visible at the corner of the frame, amber glow, delicate cut-paper detail, paper texture. Vertical 9:16 composition."],
+     "motion": "The cut-paper waves rise and fall in small stop-motion steps; the swimmer's hand reaches up; the lantern flame flickers and the shadows tremble slightly."},
+    "B": {"name": "Red-Figure Vase: ancient Greek pottery painting come alive",
+     "shots": [
+      "An ancient Greek red-figure vase painting come to life: terracotta-orange figures on glossy black ceramic showing eleven people crowded in a small boat on stylised waves while one swimmer reaches up, fine black line detail, a Greek meander border, the subtle curvature and sheen of the pottery. Vertical 9:16 composition.",
+      "Close-up red-figure Greek vase painting of a worried man's face in profile looking down at a hand reaching up from the waves, terracotta on black glaze, fine line work, pottery texture and sheen. Vertical 9:16 composition."],
+     "motion": "The painted figures move in flat, stylised two-dimensional animation like a living vase; the waves roll in meander patterns; the pottery sheen stays on the surface."}
+   }
+  },
+  "dionysus": {
+   "name": "dionysus decode",
+   "voice_text": "This is Mansa Musa. In 1324, he left Mali for Mecca with a caravan so long, people said it went out of sight. Thousands of men. Camels loaded with gold. When he reached Cairo, he gave it away. To officials, to merchants, to anyone who asked. And then something strange happened... the price of gold in Cairo collapsed. Twelve years later, a visitor wrote that it still had not recovered. The man often called the richest who ever lived had broken an economy... by being generous. So on the way home, he did something no one expected. He borrowed.",
+   "voices": {"elevenlabs": ["Brian", "Callum", "Daniel"], "fish": ["epic narrator", "documentary narrator"], "inworld": ["Ronald", "Edward"]},
+   "styles": {
+    "A": {"name": "Theatre of History: carved marionettes on a stage (Dionysus, god of theatre)",
+     "shots": [
+      "A miniature wooden theatre stage with red velvet curtains just opening; on stage a hand-carved wooden marionette of Mansa Musa, the 14th-century emperor of Mali, in a gold-embroidered robe and turban holding a golden staff, in front of a painted backdrop of a desert caravan with camels; visible marionette strings, painted wood grain, warm spotlight from above, gold dust in the air, shallow depth of field, cinematic. Vertical 9:16 composition.",
+      "Close-up of the carved and painted wooden face of a marionette emperor of Mali with a gold crown, warm theatre spotlight, gold dust falling, the edge of a red velvet curtain in the foreground, visible strings and wood texture. Vertical 9:16 composition."],
+     "motion": "The red curtains glide open; the marionette lifts its head on its strings and spreads its arms; gold dust drifts down through the spotlight."},
+    "B": {"name": "Living Tapestry: history stitched in wool and gold thread",
+     "shots": [
+      "A medieval embroidered tapestry come alive, in the style of the Bayeux Tapestry: Mansa Musa's great caravan of camels and attendants carrying gold across the Sahara, stitched in wool thread on linen, visible stitches and couching, natural dyes of madder red, woad blue and weld yellow with real gold thread. Vertical 9:16 composition.",
+      "Close-up of the embroidered face of the emperor Mansa Musa under a gold-thread crown on a medieval tapestry, every stitch visible, linen weave background, warm light raking across the threads. Vertical 9:16 composition."],
+     "motion": "The embroidered camels walk forward in small stitched stop-motion steps; the threads catch the light; the gold thread glints."}
+   }
+  },
+  "daedalus": {
+   "name": "daedalus decode",
+   "voice_text": "Every time you switch on a ceiling fan, you start a tiny war between magnets. Look inside the motor. No engine, no fuel, nothing burning. Just copper wire, wound thousands of times around iron. Send electricity through it, and the iron becomes a magnet. But here is the trick. That magnet keeps flipping, fifty or sixty times every second, as fast as the power in your wall. Each flip drags the outer shell a little further round, chasing a magnet it can never catch. That is all spinning is. And the strangest part? A fan does not cool the air at all. It cools you.",
+   "voices": {"elevenlabs": ["Chris", "Eric", "Liam"], "fish": ["energetic male narrator", "documentary male"], "inworld": ["Mark", "Timothy"]},
+   "styles": {
+    "A": {"name": "Blueprint to Life: drawn as a blueprint, built for real, seen by X-ray",
+     "shots": [
+      "A ceiling fan drawn as a glowing white technical blueprint on deep navy grid paper, an exploded view of motor and blades with dimension lines, the left half already turning into a photoreal brushed-metal and wooden fan, cinematic lighting, high detail. Vertical 9:16 composition.",
+      "X-ray cutaway of the electric motor inside a ceiling fan: glowing copper windings, a laminated iron core, blue magnetic field lines swirling around it, dark background, photoreal macro, cinematic. Vertical 9:16 composition."],
+     "motion": "Blueprint lines draw themselves across the grid, then the fan solidifies into metal and wood and its blades begin to turn."},
+    "B": {"name": "Paper Engineering: everything is a pop-up paper model that opens up",
+     "shots": [
+      "A ceiling fan built as a layered papercraft pop-up diorama: cut paper in cream, teal and coral, the motor housing opening like a pop-up book page to reveal paper gears and paper copper coils, soft shadows between the paper layers, studio lighting, tactile and handmade. Vertical 9:16 composition.",
+      "Macro of a pop-up paper electric motor: rolled copper-coloured paper coils around a layered card core, tiny paper arrows showing the current, soft shadows, cream and teal paper. Vertical 9:16 composition."],
+     "motion": "The paper layers fold open like a pop-up book; the paper blades begin to turn in small stop-motion steps."}
+   }
+  }
+ }
+}

@@ -269,6 +269,60 @@ def tonight_page(cards, now):
 
 # ---------- build ----------
 
+BAKEOFF_CSS = """
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid img,.grid video{width:100%;border-radius:8px;display:block;background:#000}
+.tag{display:inline-block;background:#0a84ff;color:#fff;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;font-size:14px}
+.item{margin:0 0 12px}.item p{margin:4px 0 0;font-size:13px;color:#aaa}.err{color:#ff6961;font-size:13px}
+audio{width:100%;margin:6px 0 2px}h3{font-size:16px;margin:16px 0 8px;color:#ddd}
+"""
+
+
+def bakeoff_page():
+    """site/bakeoff/: every bake-off run (bakeoff/run.py), newest first, with players, prices and ids."""
+    runs = [json.loads(f.read_text()) for f in sorted((ROOT / "catalog" / "bakeoff").glob("bakeoff-*.json"), reverse=True)]
+    if not runs:
+        return
+    names = {k: v["name"] for k, v in json.loads((ROOT / "bakeoff" / "plan.json").read_text())["channels"].items()}
+
+    def item(r):
+        head = f'<span class=tag>{e(r["id"])}</span><b>{e(r.get("label", ""))}</b>'
+        cost = f' · about ${r["usd"]:.3f}' if r.get("usd") else ""
+        if r.get("error") or not r.get("url"):
+            return f'<div class=item>{head}<p class=err>{e(str(r.get("error", "no file"))[:220])}</p></div>'
+        if r["section"] == "voices":
+            per = f' · about ${r["usd"]:.3f} for these ~45 s' if r.get("usd") else ""
+            return (f'<div class=item>{head}<audio controls preload=none src="{e(r["url"])}"></audio>'
+                    f'<p>{e(r.get("provider", ""))} · {e(r.get("model", ""))}{per}</p></div>')
+        tagname = "img" if r["section"] == "looks" else "video"
+        el = (f'<img loading=lazy src="{e(r["url"])}">' if tagname == "img"
+              else f'<video controls playsinline preload=none src="{e(r["url"])}"></video>')
+        return f'<div class=item>{el}<p>{head}{cost}</p></div>'
+
+    body = ["<h1>Bake-off</h1><p class=sub>Same lines, same scenes, different tools. Pick by ear and eye, "
+            "then tell Claude your picks by their ids (for example <i>davinci: V2, L5, M3</i>). "
+            "Costs are estimates per sample.</p>"]
+    for run in runs:
+        items = run["items"]
+        body.append(f'<section><h2>{e(run["tag"])}</h2><p class=note>Made {e(run["made"])} · about ${run.get("spent_usd", 0):.2f} on images and video</p>')
+        for ch in dict.fromkeys(r["channel"] for r in items):
+            mine = [r for r in items if r["channel"] == ch]
+            body.append(f'<h3>{e(names.get(ch, ch))}</h3>')
+            voices = [r for r in mine if r["section"] == "voices"]
+            if voices:
+                body.append("".join(item(r) for r in voices))
+            for sec in ("looks", "motion"):
+                rs = [r for r in mine if r["section"] == sec]
+                for style in dict.fromkeys(r.get("style") for r in rs):
+                    group = [r for r in rs if r.get("style") == style]
+                    title = group[0].get("style_name") or f"style {style}"
+                    body.append(f'<p class=note>{"Looks" if sec == "looks" else "Motion"} · style {e(str(style))}: {e(title)}</p>'
+                                f'<div class=grid>{"".join(item(r) for r in group)}</div>')
+        body.append("</section>")
+    d = SITE / "bakeoff"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(page("Bake-off", "\n".join(body), "../").replace("</style>", BAKEOFF_CSS + "</style>"))
+
+
 def main():
     cfg = json.loads(CONFIG.read_text())
     ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else {}
@@ -339,6 +393,7 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(video_page(v, infos[vid], hosted, handed.get(vid)))
     (SITE / "v" / "index.html").write_text(index_page(videos, infos, now))
+    bakeoff_page()
 
     # 5. check: one page per video on the Releases page, and the site fits on Pages
     pages = sorted(p.parent.name for p in (SITE / "v").glob("*/index.html"))
