@@ -67,7 +67,14 @@ jobs:
           IDS: ${{ steps.kit.outputs.ids }}
           URL: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
         run: |
-          TITLE="Post tonight at 8 pm ($(TZ=Asia/Kuala_Lumpur date '+%a %d %b'))"
+          MODE=$(python3 -c "import json; print(json.load(open('catalog/posting.json')).get('mode', 'manual'))")
+          if [ "$MODE" = "auto" ]; then
+            TITLE="Tonight's videos post themselves at 8 pm ($(TZ=Asia/Kuala_Lumpur date '+%a %d %b'))"
+            HOW="Nothing to do: they go to TikTok, Instagram, Facebook and YouTube automatically. If a post fails, an 'Auto-posting needs attention' issue opens."
+          else
+            TITLE="Post tonight at 8 pm ($(TZ=Asia/Kuala_Lumpur date '+%a %d %b'))"
+            HOW="Steps: Guide → section 5."
+          fi
           PAGES=""
           for id in $IDS; do PAGES="$PAGES- ${URL}v/$id/"$'\n'; done
           [ -n "$PAGES" ] || PAGES="- (nothing new tonight)"$'\n'
@@ -79,7 +86,7 @@ jobs:
           ${PAGES}
           All videos: ${URL}v/
 
-          Steps: Guide → section 5.
+          $HOW
 
           Watched them? Reply here with anything to improve (one comment per point is fine). The writer turns it into rules for the next videos the following morning."
           gh label create posting --color 0a84ff --force >/dev/null

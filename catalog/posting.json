@@ -1,6 +1,16 @@
 {
  "time": "20:00",
- "note": "Manual posting (Jared, 2026-11-22): every evening kit.yml builds a phone page with one video per account; Jared posts it at 8 pm. post.py (automatic Instagram/Facebook posting) is kept for later; it needs a Page token secret per account.",
+ "mode": "manual",
+ "note": "Posting (Jared, 2026-12-08): automatic through Upload-Post once \"mode\" is \"auto\" and the UPLOAD_POST_API_KEY secret is set (engine/autopost.py, workflow Auto-post). Until then the evening kit hands out one video per account for posting by hand. post.py (direct Meta posting) is kept as a fallback.",
+ "upload_post": {
+  "platforms": [
+   "instagram",
+   "facebook",
+   "tiktok",
+   "youtube"
+  ],
+  "youtube_category": "27"
+ },
  "accounts": [
   {
    "name": "paintings",
@@ -11,7 +21,15 @@
    "platforms": [
     "instagram",
     "facebook"
-   ]
+   ],
+   "upload_post_user": "davinci-decode",
+   "facebook_page_id": "",
+   "ai_label": {
+    "tiktok": true,
+    "instagram": false,
+    "facebook": false,
+    "youtube": false
+   }
   },
   {
    "name": "philosophy",
@@ -22,7 +40,15 @@
    "platforms": [
     "instagram",
     "facebook"
-   ]
+   ],
+   "upload_post_user": "diogenes-decode",
+   "facebook_page_id": "",
+   "ai_label": {
+    "tiktok": true,
+    "instagram": false,
+    "facebook": false,
+    "youtube": false
+   }
   }
  ],
  "tonight": {

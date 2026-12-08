@@ -1,0 +1,83 @@
+name: Auto-post
+
+# Posts tonight's videos to TikTok, Instagram, Facebook and YouTube through Upload-Post.
+# Off until catalog/posting.json says "mode": "auto" and the UPLOAD_POST_API_KEY secret exists.
+# - after every run of the posting kit (which chooses tonight's videos): sends them to Upload-Post,
+#   scheduled for 8 pm Malaysia time (a repeated run never posts twice)
+# - 7:35 pm Malaysia time: backup run; if the kit has not run today it starts the kit first
+# - 9:35 am Malaysia time: checks how the last posts went; any failure opens an issue
+on:
+  workflow_run:
+    workflows: ["Tonight's posting kit"]
+    types: [completed]
+  schedule:
+    - cron: "35 11 * * *"
+    - cron: "35 1 * * *"
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "Only check how the last posts went"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Send tonight's videos (or check the last ones)
+        id: run
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+        run: |
+          git pull -q --rebase || true
+          if [ "${{ github.event.schedule }}" = "35 1 * * *" ] || [ "${{ inputs.check }}" = "true" ]; then
+            python engine/autopost.py --check
+          else
+            python engine/autopost.py
+          fi
+      - name: Start the kit if it has not run today
+        if: always() && github.event.schedule == '35 11 * * *' && contains(steps.run.outputs.report, 'has not handed out')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run kit.yml --ref main
+      - name: Save the record
+        if: always()
+        run: |
+          git config user.name "clipper-bot"
+          git config user.email "clipper-bot@users.noreply.github.com"
+          git add catalog/autoposted.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Auto-post $(TZ=Asia/Kuala_Lumpur date '+%F %H:%M')"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break || sleep 5; done
+      - name: Tell Jared if something went wrong
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT: ${{ steps.run.outputs.report }}
+        run: |
+          TITLE="Auto-posting needs attention ($(TZ=Asia/Kuala_Lumpur date '+%a %d %b'))"
+          BODY="$REPORT
+
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          What to do: guide, section 'If something breaks'."
+          gh label create autopost --color d73a4a --force >/dev/null
+          open=$(gh issue list --label autopost --state open --json number,title -q ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$BODY"; else gh issue create --label autopost --title "$TITLE" --body "$BODY"; fi
