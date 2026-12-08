@@ -110,12 +110,35 @@ def upload(key, acc, up_cfg, vid, video_path, txt, when):
         code = int(code) if code.isdigit() else 0
         if code in (200, 202):
             return json.loads(body), platforms
+        page = facebook_page_from(body, acc)
+        if page and ("facebook_page_id", page) not in f:
+            # one Facebook login manages several Pages: take the one named like this channel and retry
+            log(f"   Facebook Page chosen by name: {page} (put it in catalog/posting.json as facebook_page_id)")
+            acc["facebook_page_id"] = page
+            cmd += ["--form-string", f"facebook_page_id={page}"]
+            f.append(("facebook_page_id", page))
+            continue
         if code >= 500 or code == 0:
             log(f"   attempt {attempt + 1}: HTTP {code} {body[:200]} {out.stderr[:200]}; retrying")
             time.sleep(30 * (attempt + 1))
             continue
         raise RuntimeError(f"Upload-Post refused the upload (HTTP {code}): {body[:600]}")
     raise RuntimeError(f"Upload-Post kept failing (last HTTP {code}): {body[:300]} {out.stderr[:300]}")
+
+
+def facebook_page_from(body, acc):
+    """When several Facebook Pages are connected, Upload-Post answers with "available_pages";
+    pick the one whose name contains this account's page_hint (for example "davinci")."""
+    try:
+        pages = json.loads(body).get("available_pages") or []
+    except Exception:
+        return None
+    hint = (acc.get("facebook_page_hint") or acc["upload_post_user"].split("-")[0]).lower()
+    for pg in pages:
+        name = str(pg.get("name") or pg.get("page_name") or "").lower().replace(" ", "")
+        if hint and hint in name:
+            return str(pg.get("id") or pg.get("page_id"))
+    return None
 
 
 def schedule_tonight(cfg, key):
@@ -161,6 +184,7 @@ def schedule_tonight(cfg, key):
                 failed = True
                 continue
             rec = {"channel": ch, "sent": now.isoformat(timespec="minutes"), "platforms": platforms,
+                   "facebook_page_id": acc.get("facebook_page_id") or None,
                    "scheduled": when.isoformat(timespec="minutes") if when else "now"}
             for k in ("job_id", "request_id"):
                 if res.get(k):
