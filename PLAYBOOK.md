@@ -34,11 +34,31 @@ Output per day: up to **1 Paintings video + 1 Philosophy video**, plus picture r
 
 ## Writing the script (the part that matters most)
 
-Jared's verdicts so far: the first videos were *not informative, interesting or complex enough*; the next ones were *educational but jumpy, cutting abruptly from point to point*. The standard below fixes both: deep research, one thread, a fixed spine, and every sentence linked to the one before.
+Jared's verdicts so far: the first videos were *not informative, interesting or complex enough*; the next ones were *educational but jumpy, cutting abruptly from point to point*; then (2026-12-08) *the storytelling is still lacking*. The standard below fixes all three: deep research, one thread, a fixed spine, every sentence linked to the one before, and (new) a real story told by a storyteller (see "The story engine").
 
 **Length: 75-88 seconds for both channels** (decided 2026-11-21). Reach on TikTok and Instagram grows past 60 s when people keep watching, and Facebook's posting API refuses Reels over 90 s, so 88 s is the ceiling. Longer is only worth it if every extra sentence is a new surprise; never pad.
 
 **Surprise is the product.** Jared wants surprising, little-known facts. Build each script on facts that make a smart friend say *"wait, really?"*: a hidden detail, a number nobody expects, a myth the evidence overturns, a cause that is not the obvious one, a strange afterlife of the work or idea. Facts everyone already knows (Van Gogh cut off his ear, the Mona Lisa is small) may appear only as the setup for something they don't know.
+
+### The story engine (Jared, 2026-12-08: "the storytelling is still lacking")
+The best short-form storytellers (Clayrified: 500K followers, 200M views with 75-88 s clay parables; Zack D. Films; Kallaway) don't explain a subject: they tell **one story about one person in one moment**, and the facts ride inside it. Our research, surprise and spine stay; every video must now also work as a story.
+1. **A story, not a topic.** Before researching, name the **protagonist** (a real person who wants something: the painter, the model, the thief, the buyer, the philosopher, the test subject, or YOU dropped into the dilemma), **the moment** (one day, decision or crisis you can picture) and **the stakes**. Score the angle 1-5 on: protagonist with a want · a scene you can see · stakes · a twist or irony · a lesson that lands today. Write it only at 18/25 or more; otherwise find another angle on the same subject.
+2. **Open inside the moment.** Sentence 1 drops us into the most intriguing instant, in the present tense, with a concrete image the screen can show ("A hand slips into the pot of rice." · "A handyman walks out of the Louvre with the Mona Lisa under his coat."). Never open with a date, a definition, or a name followed by "is a...". The channel's signature opener (below) shapes the first words.
+3. **Tell it like a storyteller.** Present tense for the story, past tense only for background. Mostly 6-12 words per sentence, with a 2-5 word punch every few lines ("He snaps."). One picture per sentence: concrete nouns, strong verbs, one sensory detail per scene. No textbook phrasing ("it is considered", "renowned", "widely regarded").
+4. **Let people speak.** At least one real quotation per video (a letter, diary, court record, interview, the philosopher's own words) said as a line of speech. Quotes carry the emotion; never invent one.
+5. **One motif.** Choose one word or image that carries the meaning (the pearl, the blue, the lantern, the empty wall) and bring it back two or three times; the last line returns to it.
+6. **Promise, then pay.** Besides the question by 12 s, plant one specific promise mid-video ("Three weeks later, a letter explains everything.") and keep it.
+7. **The turn is one line.** State the twist in one short sentence, ideally a quote or a reversal. The generator pauses before it; never bury it in a paragraph.
+8. **The mirror** (optional beat `mirror`, 0-3 sentences, between the turn and the payoff): turn the story toward the viewer's life today, concretely ("You see, ..." · "Next time you ..."), with one to three everyday examples (a triplet works: "A sharp remark at dinner. A cold look. A text that ends with a full stop."). One sentence of lesson at most; never preach. Philosophy: most videos. Paintings: when the story carries a human lesson (envy, obsession, love, loss); otherwise skip it.
+9. **Land it.** The payoff answers the question, and the very last line is the strongest of the video: a callback to the opening image or motif, a reversal, or a harder question. It should make sense if the video loops back to sentence 1.
+10. **Read it aloud** in your head at a storyteller's pace (about 140 words a minute). Wherever it sounds like a lecture, rewrite it as something you would tell a friend.
+
+How the beats map onto a story: hook = the moment · question = what's at stake / what we're about to find out · reveal1-3 = events that escalate (each happens *to* someone; never a free-standing fact) · turn = the twist line · mirror = the viewer's life · payoff = the answer + the callback.
+
+**Signature openers** (Jared, 2026-12-08: every video must be recognisable as its channel). Each channel opens its own way, every time; vary everything after the first words, and the hook rules still apply:
+- davinci decode: sentence 1 points at the detail on screen with "This" or "That" and makes it a story ("This pearl has no hook." · "That tiny boat is about to be crushed.").
+- diogenes decode: sentence 1 puts the viewer inside the scene, second person, present tense ("You're standing next to a lever." · "You wake up wired to a stranger's kidneys.").
+- Planned channels (not live yet): dionysus decode opens "This is <Name>." plus the snap; daedalus decode opens "Every time you <everyday action>, ...".
 
 ### 1. Research first (about 4-6 searches or page reads per video)
 - Read at least **three real sources** and open the pages (search snippets are not enough):
@@ -65,7 +85,8 @@ Every sentence in the spec carries `"beat"` and (from the second sentence on) `"
 | `reveal1` | 2-4 | ~10-28 s | First part of the answer: one surprising fact, then why or how, then the consequence that hands over to the next beat. |
 | `reveal2` | 2-4 | 25-55 % | The mid-video re-hook. Opens with a line that cuts against what we just learned ("But a popular print had a problem: it wore out its own woodblocks."), specific, never a stock phrase like "but that's not all". |
 | `reveal3` | 2-4 | ~45-65 s | The strongest fact of the video, the one that matters most to the answer. |
-| `turn` | 1-2 | ~65-75 s | The fact that changes how you see everything before it. |
+| `turn` | 1-2 | ~65-75 s | The fact that changes how you see everything before it: one short line, ideally a quote or a reversal. |
+| `mirror` | 0-3 | after the turn | Optional (story engine, rule 8): the story turned toward the viewer's life today, with concrete everyday examples. |
 | `payoff` | 1-2 | last quarter | Answers the question from the hook in so many words. The last line lands on a picture, or calls back to the hook so a replay feels natural (a loop), or (Philosophy) asks a sharper question than the first one. Never a summary, never "and that's why it's a masterpiece". |
 
 **Links (the flow test).** `"link"` says how a sentence follows the one before it, and the checker refuses anything else:
@@ -90,11 +111,11 @@ Jared (2026-11-23): *add as many reference pictures as needed, source them all, 
 - The draft check enforces this: `sentence N shows only the plain painting`, `nothing on screen changes`, `no real pictures`. Fix every one.
 
 ### 4. Write it in this order
-1. Fact bank with surprise ratings (step 1).
-2. Angle, answer, logline (step 2).
+1. Story pick: protagonist, moment, stakes, scored (story engine, rule 1). Then the fact bank with surprise ratings (step 1).
+2. Angle, answer, logline (step 2), plus the motif and the one real quote you will use.
 3. Beat sheet in your scratch work: one line per beat saying which fact goes there and how it links to the next ("reveal1: the new Prussian blue, so publishers advertised it" → "but: popular prints wore out their blocks").
-4. Write the sentences beat by beat, tagging `beat` and `link`. Spoken English, 6-16 words each, varied length; one idea per sentence.
-5. Write the hook **last**, then `hook_text` and two alternative hooks in `"hooks"`.
+4. Write the sentences beat by beat, tagging `beat` and `link`. Spoken English, 6-16 words each, varied length; one idea per sentence; the story in the present tense.
+5. Write the hook **last**, with the channel's signature opener, then `hook_text` and two alternative hooks in `"hooks"`.
 6. Read the whole script once as one paragraph, aloud in your head, as a viewer. Mark the exact sentence where you would swipe away; fix it. Check: does each sentence come out of the one before? Does the payoff answer the question asked at the start?
 7. Run the draft check. It prints the beat map (`beats: hook 0-4s | question 4-9s | ...`) and a WARNING for anything that breaks the spine; fix every one.
 
@@ -106,7 +127,7 @@ Jared (2026-11-23): *add as many reference pictures as needed, source them all, 
 - No filler. Cut "very", "really", "iconic", "masterpiece", "little did he know", "in this video", "but that's not all".
 
 ### Self-score
-Score 1-5: hook, question clarity, flow (every link real?), surprise (count the 4-5 facts), depth (the why/how), escalation (is reveal3 the strongest?), payoff (does it answer the question?), accuracy. Rewrite anything under 4.
+Score 1-5: hook, question clarity, flow (every link real?), surprise (count the 4-5 facts), depth (the why/how), escalation (is reveal3 the strongest?), payoff (does it answer the question?), accuracy, **story** (a protagonist in a scene, a one-line turn, a callback ending), **told, not read** (would a storyteller say it this way?). Rewrite anything under 4.
 
 ### 6. Mechanics
 - Spoken English. Sentences under about 20 words, one idea each, written to be heard: read it at speaking pace in your head.
@@ -127,7 +148,7 @@ The word must appear in that sentence's `text` exactly (punctuation and case ign
 
 ---
 
-## Paintings channel ("Behind the Painting")
+## Paintings channel (davinci decode)
 
 Look approved by Jared: the framed painting on a blurred backdrop, slow continuous camera, white serif captions, a classical piano piece under a calm British female voice. **75-88 s, 155-185 words, 13-17 sentences.**
 
@@ -181,7 +202,7 @@ Look once at `inbox/<id>/painting_preview.jpg` (to place highlights) and once at
 
 ---
 
-## Philosophy channel ("thought experiments")
+## Philosophy channel (diogenes decode)
 
 Look approved by Jared: a small 3D stage with toy people, shown in one of two styles; plain white serif captions with a soft shadow; sound effects on actions; a calm male voice. **75-88 s, 185-215 words, 18-24 short sentences.** The last sentence is a question to the viewer, harder than the first.
 
@@ -257,13 +278,14 @@ Paintings
 - Do not show only the painting: bring in photos of the place, the view, the people, related works. Use an exact photo when one exists; an illustration or map only as a last resort.
 - Classical music on every video, chosen to suit the painting; quiet, slow, good quality. It sits about 12 dB under the voice. (Engine default; do not raise `under_db`.)
 - Subtitles: plain white, classy serif, no coloured background, soft shadow only.
-- Narration is slow and unhurried (engine default voice and speed; do not change `voice`).
+- Narration is slow and unhurried. Jared wants a warm male storyteller voice with real emotion, like Clayrified's (2026-12-08); it arrives after the voice test. Until then keep the engine default: do not set `voice` in specs.
+- The channel is **davinci decode**: the watermark is the engine default (do not set `brand`).
 
 Philosophy
 - Clay and PS2 styles are both approved; choose per idea.
 - Subtitles: plain white serif with shadow, no background plate.
 - Sound effects on actions (a train gets its whistle).
-- Keep the in-house voice (engine default). Do not use other voice services.
+- Voice: its own warm male storyteller voice with real emotion (2026-12-08); it arrives after the voice test. Until then keep the engine default: do not set `voice` in specs.
 
 General
 - No approval step (2026-11-22): scripts go straight to `specs/queue/` and are made. Jared watches every video and his feedback (in `feedback/inbox.md` or a chat) shapes the next ones.
@@ -273,7 +295,8 @@ General
 - Every finished video also has its own page at `https://johndoeskipper.github.io/clipper/v/<id>/` (preview, save to phone, copy caption, copy YouTube title, channel, date), listed newest first by channel on **All videos** (`/v/`, with a per-phone "Posted" tick). `engine/kit.py` rebuilds them on every kit run, including right after each render; the newest videos (and tonight's) are kept on Pages within ~850 MB, older pages save from the Releases asset.
 - Every script follows the spine: hook (≤12 words, on-screen hook text) → question → three escalating reveals → turn → payoff that answers the question; every sentence linked to the one before with but / so / because / detail / answer; 5-7 facts told properly rather than many facts listed.
 - Show what you say: every person, place, object, document or artwork the script names is shown with a real picture while it is said (as many pictures as needed, usually 5-8, all sourced and credited); every sentence puts something on screen that matches it. Philosophy videos use `photo` overlays for this.
-- Free tools only. No paid services.
+- Prove first (2026-12-08): free tools and free trials while the idea is being proven; a paid tool only once Jared has approved it.
+- Storytelling (2026-12-08): every video is one story about one person in one moment, told by a storyteller (the story engine), opening with the channel's signature opener.
 - Quality first, token use second: spend effort on research and writing; save it everywhere else.
 
 ## Corrections log
@@ -287,3 +310,4 @@ Add dated one-line entries here whenever Jared corrects a video, and fold lastin
 - 2026-11-23: Jared: add as many reference pictures as needed, source them all, and make the video show what the script says. Added "Show what you say", Philosophy `photo` overlays and picture requests, and draft-check warnings for sentences with nothing matching on screen.
 - 2026-11-24: last remakes done (girl-pearl-earring, experience-machine); the 2026-11-23 remake list is finished.
 - 2026-11-24: Jared (chat) asked for 3 extra videos per channel and 4 posts per channel tonight: made mona-lisa, night-watch, las-meninas, chinese-room, platos-cave, drowning-child; `catalog/posting.json` "tonight" {date: n} now sets how many videos per account the kit hands out that night (default 1). One-off, not a new daily rate.
+- 2026-12-08: Jared (chat): the storytelling is still lacking; he wants Clayrified-level story, voice and animation, each channel recognisable. Added the story engine (protagonist, opening inside the moment, present tense, real quotes, a motif, a one-line turn, the optional `mirror` beat, a callback ending) and a signature opener per channel. The Paintings channel is now davinci decode (watermark changed in the engine). Male storyteller voices, one per channel, come after the voice test. Two channels are planned: daedalus decode (engineering) and dionysus decode (history figures).

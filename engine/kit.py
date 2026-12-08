@@ -28,7 +28,7 @@ from post import ROOT, CONFIG, LEDGER, MYT, REPO, gh_api, pick  # noqa: E402
 
 SITE = ROOT / "site"
 DRY = "--dry-run" in sys.argv
-LABEL = {"paintings": "Behind the Painting", "philosophy": "Philosophy"}
+LABEL = {"paintings": "davinci decode", "philosophy": "diogenes decode"}
 FILE_LIMIT = 95_000_000                                        # Pages: 100 MB per file, with margin
 BUDGET = int(os.environ.get("KIT_BUDGET_MB", "850")) * 1_000_000  # Pages: 1 GB per site, with margin
 e = html.escape

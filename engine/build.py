@@ -11,7 +11,7 @@ import fetch
 ROOT = C.ROOT
 CUE_KEYS = {"at", "to", "from", "until", "ring", "zoom", "labelAt", "out", "bars"}
 CUE = re.compile(r"^(\d+|end)(?::([^+#]+?))?(?:#(\d+))?([+-]\d+(?:\.\d+)?)?$")
-BEATS = ["hook", "question", "reveal1", "reveal2", "reveal3", "turn", "payoff"]
+BEATS = ["hook", "question", "reveal1", "reveal2", "reveal3", "turn", "mirror", "payoff"]
 LINKS = {"but", "so", "because", "detail", "answer"}
 PACE = {"paintings": dict(within=0.4, between=0.8, big=1.0), "philosophy": dict(within=0.28, between=0.55, big=0.75)}
 TAIL = 1.6          # seconds held after the last word, so the ending lands and the music resolves
@@ -62,7 +62,7 @@ def check_story(spec, TL, out):
         i = next(i for i in range(1, len(order)) if order[i] < order[i - 1])
         out.append(f'sentence {i}: beat "{s[i]["beat"]}" comes after "{s[i - 1]["beat"]}"; the beats must run in order: ' + " > ".join(BEATS))
     counts = {b: sum(1 for x in s if x["beat"] == b) for b in BEATS}
-    limits = {"hook": (1, 2), "question": (1, 2), "reveal1": (2, 4), "reveal2": (2, 4), "reveal3": (2, 4), "turn": (1, 2), "payoff": (1, 2)}
+    limits = {"hook": (1, 2), "question": (1, 2), "reveal1": (2, 4), "reveal2": (2, 4), "reveal3": (2, 4), "turn": (1, 2), "mirror": (0, 3), "payoff": (1, 2)}
     for b, (lo, hi) in limits.items():
         if not lo <= counts[b] <= hi:
             out.append(f'beat "{b}" has {counts[b]} sentence(s); it needs {lo}-{hi}')

@@ -278,7 +278,7 @@ class Film:
             floor(0.9)
             if layered:
                 c.restore()
-        _brand(c, spec.get("brand", "BEHIND THE PAINTING"))
+        _brand(c, spec.get("brand", "DAVINCI DECODE"))
         hu = spec.get("hook_until", 0)
         _hook(c, spec.get("hook_text", ""), 1.0 if t < hu - 0.35 else max(0.0, (hu - t) / 0.35))
         A.caption(c, self.TL, t, self.capf, y=1490)

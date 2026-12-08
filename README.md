@@ -2,8 +2,8 @@
 
 Makes two short vertical videos a day, automatically and for free:
 
-- **Behind the Painting** – the story hidden in a famous painting.
-- **Thought experiments** – philosophy and psychology in 30 seconds, in a clay-toy or a PS2-game look.
+- **davinci decode** – the story hidden in a famous painting.
+- **diogenes decode** – philosophy and psychology thought experiments, in a clay-toy or a PS2-game look.
 
 ## How it works
 
