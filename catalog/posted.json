@@ -94,6 +94,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-08",
    "at": "2026-12-08T05:46+08:00"
+  },
+  "hunters-in-snow": {
+   "channel": "paintings",
+   "handed_out": "2026-12-09",
+   "at": "2026-12-09T19:05+08:00"
   }
  },
  "philosophy": {
@@ -191,6 +196,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-08",
    "at": "2026-12-08T05:46+08:00"
+  },
+  "lifeboat": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-09",
+   "at": "2026-12-09T19:05+08:00"
   }
  }
 }
