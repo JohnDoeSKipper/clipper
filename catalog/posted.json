@@ -99,6 +99,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-09",
    "at": "2026-12-09T19:05+08:00"
+  },
+  "impression-sunrise": {
+   "channel": "paintings",
+   "handed_out": "2026-12-10",
+   "at": "2026-12-10T22:18+08:00"
   }
  },
  "philosophy": {
@@ -201,6 +206,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-09",
    "at": "2026-12-09T19:05+08:00"
+  },
+  "marshmallow-test": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-10",
+   "at": "2026-12-10T22:18+08:00"
   }
  }
 }
