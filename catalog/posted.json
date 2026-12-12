@@ -104,6 +104,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-10",
    "at": "2026-12-10T22:18+08:00"
+  },
+  "liberty-leading": {
+   "channel": "paintings",
+   "handed_out": "2026-12-12",
+   "at": "2026-12-12T22:41+08:00"
   }
  },
  "philosophy": {
@@ -211,6 +216,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-10",
    "at": "2026-12-10T22:18+08:00"
+  },
+  "milgram": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-12",
+   "at": "2026-12-12T22:41+08:00"
   }
  }
 }
