@@ -109,6 +109,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-12",
    "at": "2026-12-12T22:41+08:00"
+  },
+  "milkmaid": {
+   "channel": "paintings",
+   "handed_out": "2026-12-13",
+   "at": "2026-12-13T21:13+08:00"
   }
  },
  "philosophy": {
@@ -221,6 +226,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-12",
    "at": "2026-12-12T22:41+08:00"
+  },
+  "monty-hall": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-13",
+   "at": "2026-12-13T21:13+08:00"
   }
  }
 }
