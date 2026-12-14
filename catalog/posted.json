@@ -114,6 +114,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-13",
    "at": "2026-12-13T21:13+08:00"
+  },
+  "ophelia": {
+   "channel": "paintings",
+   "handed_out": "2026-12-14",
+   "at": "2026-12-14T21:53+08:00"
   }
  },
  "philosophy": {
@@ -231,6 +236,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-13",
    "at": "2026-12-13T21:13+08:00"
+  },
+  "newcombs-paradox": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-14",
+   "at": "2026-12-14T21:53+08:00"
   }
  }
 }
