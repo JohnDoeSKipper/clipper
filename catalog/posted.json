@@ -119,6 +119,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-14",
    "at": "2026-12-14T21:53+08:00"
+  },
+  "raft-medusa": {
+   "channel": "paintings",
+   "handed_out": "2026-12-16",
+   "at": "2026-12-16T03:27+08:00"
   }
  },
  "philosophy": {
@@ -241,6 +246,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-14",
    "at": "2026-12-14T21:53+08:00"
+  },
+  "pascals-wager": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-16",
+   "at": "2026-12-16T03:27+08:00"
   }
  }
 }
