@@ -124,6 +124,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-16",
    "at": "2026-12-16T03:27+08:00"
+  },
+  "saturn": {
+   "channel": "paintings",
+   "handed_out": "2026-12-17",
+   "at": "2026-12-17T13:40+08:00"
   }
  },
  "philosophy": {
@@ -251,6 +256,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-16",
    "at": "2026-12-16T03:27+08:00"
+  },
+  "sorites": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-17",
+   "at": "2026-12-17T13:40+08:00"
   }
  }
 }
