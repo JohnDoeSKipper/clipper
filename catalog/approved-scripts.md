@@ -1,6 +1,56 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## spotlight-effect (philosophy, 2026-12-20)
+
+Angle: When you feel everyone staring at your embarrassing shirt, how many people actually noticed?
+Logline: You walk in wearing an embarrassing shirt and feel every eye, but at Cornell only one in four noticed, not the half wearers guessed, and it isn't shame, because flattering shirts fooled people just the same, so the spotlight is inside us, as a 1980 study proved when people felt stared at over a scar that had been secretly wiped off, so the one watching is you.
+On-screen hook: EVERYONE NOTICED. RIGHT?
+
+[hook] You walk into a room wearing a Barry Manilow T-shirt.
+[hook / so] Heads turn. Your face burns.
+[question / so] So how many people actually noticed?
+[reveal1 / answer] In 2000, Cornell psychologists made students do exactly that.
+[reveal1 / detail] Afterwards, wearers guessed about half the room had noticed.
+[reveal1 / but] But the real number was about one in four.
+[reveal1 / so] The researchers named it the spotlight effect.
+[reveal2 / but] But it isn't only about shame.
+[reveal2 / detail] Students in flattering shirts overestimated just as much.
+[reveal2 / because] As one researcher put it: we're just not as interesting to other people as we are to ourselves.
+[reveal3 / but] But the strangest proof came in 1980, with a fake scar.
+[reveal3 / detail] Volunteers got a realistic scar on one cheek, and checked it in a mirror.
+[reveal3 / but] But then a dab of moisturiser secretly wiped it off.
+[reveal3 / so] Each then chatted with a stranger, and later said her partner seemed tense, and kept staring.
+[turn / but] But there was no scar.
+[mirror / so] You see, we carry our own mirror into every room.
+[mirror / detail] Video calls make it worse: one researcher compared self-view to someone following you with a mirror.
+[payoff / so] So about three in four never noticed; the one staring at that shirt was you.
+[payoff / so] If almost nobody is watching, who are you really dressing for?
+
+## calling-matthew (paintings, 2026-12-20)
+
+Angle: Which of the men at the table is Matthew, and why can't anyone agree?
+Logline: A hand comes for a tax collector, but nobody agrees which man is Matthew, because Caravaggio, handed a chapel stalled for thirty years while its money earned interest, aimed a beam of light and Adam's borrowed hand at the table, but the light lands on two men, so Matthew may not even have looked up yet, but a pope answered 'that's me', so Matthew is whoever the hand finds.
+On-screen hook: 5 MEN. 1 FUTURE SAINT.
+
+[hook] This hand has come for a tax collector.
+[hook / detail] Five men sit counting money.
+[question / but] But which one is Matthew? Even a pope had an answer.
+[reveal1 / answer] It begins with a Roman chapel stalled for thirty years.
+[reveal1 / detail] The priests claimed the heirs were living off its interest.
+[reveal1 / so] So in 1599, the walls went to Caravaggio, 27, a painter of card cheats.
+[reveal1 / detail] He sets it in a Roman backroom: feathered hats, swords, coins.
+[reveal2 / but] But he aims two things at Matthew: light, and a hand.
+[reveal2 / detail] The light enters from the right, where the chapel's real window is.
+[reveal2 / detail] The hand is Adam's, from Michelangelo's Sistine ceiling.
+[reveal2 / but] Adam's hand waits for life; this one gives it.
+[reveal3 / but] But follow the light: it lands on two men.
+[reveal3 / detail] The bearded one points at himself: me?
+[reveal3 / but] Or at the young man beside him, head down, still counting coins?
+[reveal3 / so] If so, Matthew hasn't even looked up yet.
+[turn / but] But Pope Francis answered: That finger of Jesus, pointing at Matthew. That's me.
+[payoff / so] So Matthew is whoever this hand finds, even the man still counting.
+
 ## grandfather-paradox (philosophy, 2026-11-27)
 
 Angle: If you travelled back and stopped your own grandparents meeting, what would happen?
@@ -228,48 +278,3 @@ On-screen hook: THE MIRROR DOESN'T ADD UP
 [reveal3 / so] Drinks, oranges, the show: all for sale, and contemporaries hinted, the barmaids too.
 [turn / but] But in 2000, a researcher staged it: the mirror works if you stand to one side.
 [payoff / so] So the mirror shows two women: the one at work, and the one no customer reaches.
-
-## achilles-tortoise (philosophy, 2026-11-27)
-
-Angle: Where does Zeno's argument that Achilles can never catch the tortoise go wrong?
-Logline: By Zeno's logic the fastest hero never catches a tortoise, so where's the flaw? Zeno posed it to prove motion is an illusion, but Achilles obviously wins, so the question is what's wrong with the steps, which shrink forever, but infinitely many steps can add to a finite distance, 111 and a ninth metres, made airtight only in the 1800s, but philosophers say that answers how far, not how infinitely many tasks get done, and physicists named an effect after him, so Zeno lost the race and shaped the maths of infinity.
-On-screen hook: HE NEVER CATCHES IT?
-
-[hook] By this logic, the fastest Greek hero never catches a tortoise.
-[hook / because] Each time Achilles reaches where it was, it has crawled a little further.
-[question / so] So where exactly does the argument go wrong?
-[reveal1 / answer] Zeno of Elea posed it around 450 BC.
-[reveal1 / detail] His book is lost; we know it mainly through Aristotle, who tried to refute it.
-[reveal1 / detail] Zeno wasn't joking: he wanted to show that motion itself is an illusion.
-[reveal2 / but] But obviously Achilles wins: legend says one philosopher answered by simply walking away.
-[reveal2 / so] So the real puzzle is what's wrong with the steps.
-[reveal2 / detail] Give the tortoise 100 metres; he's ten times faster.
-[reveal2 / detail] The gaps shrink: 10 metres, then 1, then a tenth, forever.
-[reveal3 / but] But infinitely many steps can add up to a finite distance.
-[reveal3 / detail] They total 111 and one-ninth metres; he passes it right there.
-[reveal3 / detail] Mathematicians only made that airtight in the 1800s, with the idea of a limit.
-[turn / but] But some philosophers say the maths tells you how far, not how anyone finishes infinitely many tasks.
-[turn / detail] And in 1990, physicists named an effect after him: watch an atom often enough, and it freezes.
-[payoff / so] So Zeno lost the race, and still shaped the maths of infinity.
-[payoff / so] If you can never finish an infinite list, how do you ever cross a room?
-
-## cafe-terrace (paintings, 2026-11-27)
-
-Angle: How did Van Gogh paint a night scene without any black?
-Logline: His first starry sky has no black, so how do you paint darkness? He set up on a square in Arles at night and painted by gaslight, so he set blue against yellow, because opposites make each other blaze, but the idea came partly from Anquetin and Maupassant, but the stars were a beginning: the Rhône, then The Starry Night, but a modern theory claims a hidden Last Supper with no evidence, so the darkness is made of colour, and the real café now paints itself to match.
-On-screen hook: NIGHT, WITHOUT BLACK
-
-[hook] Van Gogh's first starry sky has no black in it.
-[hook / detail] A night painting without black, he told his sister: only blue, violet and green.
-[question / so] So how do you paint darkness without dark paint?
-[reveal1 / answer] In September 1888, he set up his easel on a square in Arles, at night.
-[reveal1 / detail] He painted on the spot, by the glow of the café's gas lamp.
-[reveal1 / so] So instead of black, he set a deep blue sky against a blazing yellow awning.
-[reveal2 / but] But the idea wasn't only his.
-[reveal2 / detail] A year earlier, his friend Louis Anquetin painted a Paris street at night in yellow and blue.
-[reveal2 / detail] And Maupassant's novel Bel-Ami, he wrote, has a starry night over lit-up cafés.
-[reveal3 / but] But this sky was only a beginning.
-[reveal3 / detail] Days later he painted stars over the Rhône; nine months later, The Starry Night.
-[turn / but] But some claim this café hides a Last Supper: twelve diners and a figure in white.
-[turn / but] There's no evidence he meant it; the theory is barely ten years old.
-[payoff / so] So the darkness is built from colour, and the real café has painted itself yellow to match.

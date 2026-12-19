@@ -35,5 +35,7 @@ The leads are starting points from memory, not facts: check each one before it g
 - made | hunters-in-snow | The Hunters in the Snow, Bruegel | one small fox; the Little Ice Age; Alps that Belgium doesn't have
 - made | calling-matthew | The Calling of Saint Matthew, Caravaggio | which one is Matthew; light as a pointing finger; a hand borrowed from Michelangelo | made 2026-12-20 (which man is Matthew; Adam's hand; light from the real window; Pope Francis "That's me"). Spares: Zuccari sneered "I see nothing here but the thought of Giorgione"; X-rays (1952) show Christ first stood alone, Peter added later; 400 scudi for the two side canvases; a coin pinned to the bearded man's hat; first Inspiration of St Matthew rejected 1602
 - inbox | judith | Judith Slaying Holofernes, Artemisia Gentileschi | painted by a woman who went through a trial; the blood; compare Caravaggio's version
-- todo | wheatfield-crows | Wheatfield with Crows, Van Gogh | not his last painting, whatever the legend says; three paths going nowhere
+- requested | wheatfield-crows | Wheatfield with Crows, Van Gogh | not his last painting, whatever the legend says; three paths going nowhere
 - todo | tower-of-babel | The Tower of Babel, Bruegel | modelled on the Colosseum; built wrong on purpose; the tiny king
+- todo | the-swing | The Swing, Fragonard | the commission from a nobleman who wanted to see up his mistress's skirt; the hidden husband; the flying shoe
+- todo | american-gothic | American Gothic, Grant Wood | the models were his sister and his dentist; the house still stands; the window that named the style

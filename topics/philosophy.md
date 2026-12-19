@@ -35,4 +35,7 @@ Check what the original experiment or argument actually says (and whether later 
 - made | spotlight-effect | The Spotlight Effect | clay | you think everyone noticed your stain; nobody did | made 2026-12-20 (Manilow shirt: guessed half, really 1 in 4; flattering shirts same; 1980 fake-scar study; Zoom self-view mirror). Spares: pretest rated the shirt 9.5 of 13 for embarrassment; scar group rated partner tenseness 8.0 vs 2.4 (allergy group) on a 14-point scale, judges saw no difference; bad-hair-day semester study; 2002 follow-up: observers do not overestimate; Savitsky: "We think that people notice us much more than they do."
 - made | milgram | The Milgram Experiment | ps2 | a button, a man in a coat saying "please continue"; how far people went
 - inbox | paradox-of-choice | The Paradox of Choice | clay | 6 jams against 24 jams; more options, fewer buyers (and the replication doubts)
-- todo | hedonic-treadmill | The Hedonic Treadmill | clay | cash, crown, house; a year later the same face
+- requested | hedonic-treadmill | The Hedonic Treadmill | clay | cash, crown, house; a year later the same face
+- todo | dunning-kruger | The Dunning-Kruger Effect | clay | a 1999 study of jokes and logic; the least skilled rated themselves highest (and the statistical-artifact critique)
+- todo | stanford-prison | The Stanford Prison Experiment | ps2 | guards and prisoners in a basement; what the recordings later revealed about coaching
+- todo | simulation-argument | The Simulation Argument (Bostrom) | ps2 | three options, one must be true; a screen inside a screen
