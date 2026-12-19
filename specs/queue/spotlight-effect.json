@@ -1,0 +1,964 @@
+{
+ "id": "spotlight-effect",
+ "channel": "philosophy",
+ "style": "clay",
+ "title": "THE SPOTLIGHT EFFECT",
+ "angle": "When you feel everyone staring at your embarrassing shirt, how many people actually noticed?",
+ "answer": "About one in four, not half: we overestimate how much others notice us, good or bad, because the spotlight is our own self-focus, so strong it made people see stares at a scar that wasn't there.",
+ "logline": "You walk in wearing an embarrassing shirt and feel every eye, but at Cornell only one in four noticed, not the half wearers guessed, and it isn't shame, because flattering shirts fooled people just the same, so the spotlight is inside us, as a 1980 study proved when people felt stared at over a scar that had been secretly wiped off, so the one watching is you.",
+ "hook_text": "EVERYONE NOTICED. RIGHT?",
+ "hooks": [
+  "You spill coffee on your shirt, and the whole room sees it.",
+  "You feel every eye on your shirt. Count again."
+ ],
+ "world": {
+  "scenery": "room"
+ },
+ "script": [
+  {
+   "text": "You walk into a room wearing a Barry Manilow T-shirt.",
+   "beat": "hook"
+  },
+  {
+   "text": "Heads turn. Your face burns.",
+   "beat": "hook",
+   "link": "so"
+  },
+  {
+   "text": "So how many people actually noticed?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "In 2000, Cornell psychologists made students do exactly that.",
+   "beat": "reveal1",
+   "link": "answer",
+   "say": "In two thousand, Cornell psychologists made students do exactly that."
+  },
+  {
+   "text": "Afterwards, wearers guessed about half the room had noticed.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "But the real number was about one in four.",
+   "beat": "reveal1",
+   "link": "but"
+  },
+  {
+   "text": "The researchers named it the spotlight effect.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "But it isn't only about shame.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "Students in flattering shirts overestimated just as much.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "As one researcher put it: we're just not as interesting to other people as we are to ourselves.",
+   "beat": "reveal2",
+   "link": "because"
+  },
+  {
+   "text": "But the strangest proof came in 1980, with a fake scar.",
+   "beat": "reveal3",
+   "link": "but",
+   "say": "But the strangest proof came in nineteen eighty, with a fake scar."
+  },
+  {
+   "text": "Volunteers got a realistic scar on one cheek, and checked it in a mirror.",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "But then a dab of moisturiser secretly wiped it off.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "Each then chatted with a stranger, and later said her partner seemed tense, and kept staring.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "But there was no scar.",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "You see, we carry our own mirror into every room.",
+   "beat": "mirror",
+   "link": "so"
+  },
+  {
+   "text": "Video calls make it worse: one researcher compared self-view to someone following you with a mirror.",
+   "beat": "mirror",
+   "link": "detail"
+  },
+  {
+   "text": "So about three in four never noticed; the one staring at that shirt was you.",
+   "beat": "payoff",
+   "link": "so"
+  },
+  {
+   "text": "If almost nobody is watching, who are you really dressing for?",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "objects": [
+  {
+   "id": "door",
+   "kind": "door",
+   "at": [
+    -5.2,
+    0,
+    0.6
+   ],
+   "face": 90
+  },
+  {
+   "id": "you",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    -4.6,
+    0,
+    1.6
+   ],
+   "face": 90
+  },
+  {
+   "id": "table",
+   "kind": "table",
+   "at": [
+    1.6,
+    0,
+    -1.0
+   ]
+  },
+  {
+   "id": "a",
+   "kind": "person",
+   "look": "a",
+   "at": [
+    0.3,
+    0,
+    -0.1
+   ],
+   "face": "table"
+  },
+  {
+   "id": "b",
+   "kind": "person",
+   "look": "b",
+   "at": [
+    2.9,
+    0,
+    -0.1
+   ],
+   "face": "table"
+  },
+  {
+   "id": "c",
+   "kind": "person",
+   "look": "c",
+   "at": [
+    0.5,
+    0,
+    -2.2
+   ],
+   "face": "table"
+  },
+  {
+   "id": "d",
+   "kind": "person",
+   "look": "d",
+   "at": [
+    2.7,
+    0,
+    -2.2
+   ],
+   "face": "table"
+  },
+  {
+   "id": "one",
+   "kind": "person",
+   "look": "one",
+   "at": [
+    -3.4,
+    0,
+    -4.6
+   ],
+   "face": "mirror"
+  },
+  {
+   "id": "mirror",
+   "kind": "mirror",
+   "at": [
+    -1.9,
+    0,
+    -4.6
+   ],
+   "face": "one"
+  },
+  {
+   "id": "stranger",
+   "kind": "person",
+   "look": "stranger",
+   "at": [
+    -0.6,
+    0,
+    -1.6
+   ],
+   "face": "one",
+   "show": false
+  },
+  {
+   "id": "mirror2",
+   "kind": "mirror",
+   "at": [
+    -0.6,
+    0,
+    3.4
+   ],
+   "face": "you",
+   "show": false
+  },
+  {
+   "id": "screen",
+   "kind": "screen",
+   "at": [
+    4.6,
+    0,
+    2.6
+   ],
+   "face": -60
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "door"
+    ]
+   },
+   "focus": [
+    "you",
+    "door"
+   ]
+  },
+  {
+   "at": "1",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "a",
+     "b"
+    ]
+   },
+   "focus": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "at": "1:Your",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "2",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "you",
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "at": "3",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "at": "4",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "a",
+     "c"
+    ]
+   },
+   "focus": [
+    "you",
+    "a",
+    "c"
+   ]
+  },
+  {
+   "at": "5",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "you",
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "at": "6",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "7",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "a",
+     "b"
+    ],
+    "side": 1
+   },
+   "focus": [
+    "you",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "at": "8",
+   "cam": {
+    "preset": "close",
+    "on": "d"
+   },
+   "focus": [
+    "d"
+   ]
+  },
+  {
+   "at": "9",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "at": "9:interesting",
+   "cam": {
+    "preset": "close",
+    "on": "a"
+   },
+   "focus": [
+    "a"
+   ]
+  },
+  {
+   "at": "10",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "one",
+     "mirror"
+    ]
+   }
+  },
+  {
+   "at": "11",
+   "cam": {
+    "pos": [
+     -1.0,
+     1.9,
+     -1.6
+    ],
+    "look": [
+     -2.7,
+     1.3,
+     -4.6
+    ],
+    "fov": 46
+   },
+   "focus": [
+    "one",
+    "mirror"
+   ]
+  },
+  {
+   "at": "12",
+   "cam": {
+    "preset": "tight",
+    "on": "one"
+   },
+   "focus": [
+    "one"
+   ]
+  },
+  {
+   "at": "13",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "one",
+     "stranger"
+    ]
+   },
+   "focus": [
+    "one",
+    "stranger"
+   ]
+  },
+  {
+   "at": "13:tense",
+   "cam": {
+    "preset": "close",
+    "on": "stranger"
+   },
+   "focus": [
+    "stranger"
+   ]
+  },
+  {
+   "at": "14",
+   "cam": {
+    "preset": "tight",
+    "on": "one"
+   },
+   "focus": [
+    "one"
+   ]
+  },
+  {
+   "at": "15",
+   "cam": {
+    "pos": [
+     -4.2,
+     1.9,
+     4.6
+    ],
+    "look": [
+     -1.2,
+     1.3,
+     2.0
+    ],
+    "fov": 46
+   },
+   "focus": [
+    "you",
+    "mirror2"
+   ]
+  },
+  {
+   "at": "16",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "screen"
+    ]
+   },
+   "focus": [
+    "you",
+    "screen"
+   ]
+  },
+  {
+   "at": "16:researcher",
+   "cam": {
+    "preset": "close",
+    "on": "screen"
+   },
+   "focus": [
+    "screen"
+   ]
+  },
+  {
+   "at": "17",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "you",
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "at": "18",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "door",
+   "at": 0,
+   "dur": 0.6,
+   "part": "leaf",
+   "rot": [
+    0,
+    -100,
+    0
+   ]
+  },
+  {
+   "id": "you",
+   "at": "0+0.3",
+   "until": "0:T-shirt",
+   "pos": [
+    -1.6,
+    0,
+    1.4
+   ],
+   "walk": true,
+   "ease": "linear"
+  },
+  {
+   "id": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "at": "1:Heads",
+   "dur": 0.4,
+   "face": "you"
+  },
+  {
+   "id": "you",
+   "at": "1:face",
+   "dur": 0.4,
+   "pose": "shock"
+  },
+  {
+   "id": "you",
+   "at": "2",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "at": "5:one",
+   "dur": 0.5,
+   "face": "table"
+  },
+  {
+   "id": "you",
+   "at": "6",
+   "dur": 0.4,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "7:shame",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": "d",
+   "at": "8",
+   "dur": 0.5,
+   "face": "table"
+  },
+  {
+   "id": "you",
+   "at": "9",
+   "dur": 0.4,
+   "pose": "stand"
+  },
+  {
+   "id": "one",
+   "at": "11:checked",
+   "dur": 0.4,
+   "pose": "reach"
+  },
+  {
+   "id": "one",
+   "at": "12",
+   "dur": 0.4,
+   "pose": "stand"
+  },
+  {
+   "id": "stranger",
+   "at": "13",
+   "dur": 0.4,
+   "show": true
+  },
+  {
+   "id": "stranger",
+   "at": "13+0.1",
+   "until": "13:stranger+0.6",
+   "pos": [
+    -2.8,
+    0,
+    -2.9
+   ],
+   "walk": true
+  },
+  {
+   "id": "one",
+   "at": "13:chatted",
+   "dur": 0.4,
+   "pose": "sad"
+  },
+  {
+   "id": "one",
+   "at": "13:chatted",
+   "dur": 0.5,
+   "face": "stranger"
+  },
+  {
+   "id": "one",
+   "at": "14",
+   "dur": 0.4,
+   "pose": "shock"
+  },
+  {
+   "id": "mirror2",
+   "at": "15",
+   "dur": 0.4,
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "15",
+   "dur": 0.4,
+   "face": "mirror2"
+  },
+  {
+   "id": "you",
+   "at": "15",
+   "dur": 0.4,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "16:Video",
+   "dur": 0.5,
+   "face": "screen"
+  },
+  {
+   "id": "you",
+   "at": "17",
+   "dur": 0.4,
+   "face": "table"
+  },
+  {
+   "id": "you",
+   "at": "17:you",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "you",
+   "at": "18",
+   "dur": 0.4,
+   "pose": "think"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "label",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "you",
+   "from": "0:You",
+   "to": "1"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "on": "a",
+   "up": 2.8,
+   "from": "1:Heads",
+   "to": "2"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "on": "d",
+   "up": 2.8,
+   "from": "1:Heads",
+   "to": "2"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "2",
+   "to": "3"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "cornell",
+    0
+   ],
+   "caption": "Cornell University, where the shirt study ran",
+   "from": "3",
+   "to": "4-0.2"
+  },
+  {
+   "type": "label",
+   "text": "THEY GUESSED: HALF",
+   "pos": [
+    540,
+    1250
+   ],
+   "from": "4:guessed",
+   "to": "5"
+  },
+  {
+   "type": "label",
+   "text": "REALITY: 1 IN 4",
+   "pos": [
+    540,
+    1250
+   ],
+   "from": "5:one",
+   "to": "6"
+  },
+  {
+   "type": "label",
+   "text": "THE SPOTLIGHT EFFECT",
+   "pos": [
+    540,
+    1250
+   ],
+   "from": "6:spotlight",
+   "to": "7"
+  },
+  {
+   "type": "icon",
+   "icon": "star",
+   "on": "you",
+   "up": 2.8,
+   "from": "7:shame",
+   "to": "8"
+  },
+  {
+   "type": "label",
+   "text": "FLATTERING SHIRT: SAME ERROR",
+   "pos": [
+    540,
+    1250
+   ],
+   "from": "8",
+   "to": "9"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "uris",
+    0
+   ],
+   "caption": "Uris Hall, home of Cornell psychology",
+   "from": "9",
+   "to": "10-0.2"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "dartmouth",
+    0
+   ],
+   "caption": "Dartmouth College, home of the scar researchers",
+   "from": "10",
+   "to": "11-0.2"
+  },
+  {
+   "type": "label",
+   "text": "FAKE SCAR",
+   "on": "one",
+   "from": "11",
+   "to": "11:checked"
+  },
+  {
+   "type": "label",
+   "text": "'MOISTURISER'",
+   "pos": [
+    540,
+    1250
+   ],
+   "from": "12:moisturiser",
+   "to": "13"
+  },
+  {
+   "type": "xmark",
+   "on": "one",
+   "from": "12:wiped",
+   "to": "13"
+  },
+  {
+   "type": "question",
+   "on": "one",
+   "from": "13",
+   "to": "13:tense"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "on": "stranger",
+   "up": 2.8,
+   "from": "13:staring",
+   "to": "14"
+  },
+  {
+   "type": "label",
+   "text": "\"TENSE. STARING.\"",
+   "pos": [
+    540,
+    1250
+   ],
+   "from": "13:tense",
+   "to": "14"
+  },
+  {
+   "type": "label",
+   "text": "NO SCAR",
+   "pos": [
+    540,
+    1250
+   ],
+   "from": "14:no",
+   "to": "15"
+  },
+  {
+   "type": "label",
+   "text": "SELF-VIEW, ALL DAY",
+   "pos": [
+    540,
+    1250
+   ],
+   "from": "16:Video",
+   "to": "17"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "on": "screen",
+   "up": 2.4,
+   "from": "16:mirror",
+   "to": "17"
+  },
+  {
+   "type": "label",
+   "text": "3 IN 4 NEVER NOTICED",
+   "pos": [
+    540,
+    1250
+   ],
+   "from": "17",
+   "to": "18"
+  },
+  {
+   "type": "pill",
+   "text": "Who are you dressing for?",
+   "from": "18+0.4"
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "s": "click",
+   "gain": 0.3
+  },
+  {
+   "at": "1:Heads",
+   "s": "whoosh",
+   "gain": 0.25
+  },
+  {
+   "at": "5:one",
+   "s": "whoosh",
+   "gain": 0.2
+  },
+  {
+   "at": "12:wiped",
+   "s": "scratch",
+   "gain": 0.25
+  },
+  {
+   "at": "13",
+   "s": "drop",
+   "gain": 0.2
+  },
+  {
+   "at": "14",
+   "s": "bong",
+   "gain": 0.3
+  }
+ ],
+ "music": {
+  "mood": "warm"
+ },
+ "sources": [
+  "https://atticusli.com/replication-crisis/spotlight-effect/",
+  "https://en.wikipedia.org/wiki/Spotlight_effect",
+  "https://www.psychologytoday.com/us/articles/199809/in-the-spotlight",
+  "https://www.hppr.org/hppr-people-communities/2016-12-29/experiment-shows-that-you-arent-the-center-of-attention-you-might-think-you-are",
+  "https://assets.super.so/0d78a74e-2e3d-45bd-864d-5fbf38a23350/files/fc312b84-bb8a-487a-af3c-d7805d2aaac4/kleckstrenta-1980.pdf",
+  "https://news.stanford.edu/stories/2021/02/four-causes-zoom-fatigue-solutions"
+ ],
+ "post": {
+  "caption": "Students in an embarrassing T-shirt guessed half the room noticed. It was about one in four. And in 1980, people felt stared at over a scar that had been secretly wiped off.\nWho are you really dressing for?",
+  "tags": [
+   "#philosophy",
+   "#psychology",
+   "#spotlighteffect",
+   "#socialanxiety",
+   "#cognitivebias"
+  ],
+  "youtube_title": "Nobody Noticed Your Shirt: The Spotlight Effect"
+ }
+}
