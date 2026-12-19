@@ -12,7 +12,41 @@
   "desc": "The Calling of Saint Matthew, by Caravaggio"
  },
  "inserts": {
-  "chapel": [],
+  "chapel": [
+   {
+    "title": "File:San luigi dei francesi, interno, cappella contarelli 04.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/af/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2816,
+    "height": 2112,
+    "licence": "CC BY-SA 3.0",
+    "artist": "sailko",
+    "credit": "sailko / CC BY-SA 3.0",
+    "desc": "\u041a\u0430\u043f\u043b\u0438\u0446\u044f \u041a\u043e\u043d\u0442\u0430\u0440\u0435\u043b\u043b\u0456, \u0420\u0438\u043c, \u0441\u043a\u043b\u0435\u043f\u0456\u043d\u043d\u044f, \u0444\u0440\u0435\u0441\u043a\u0438 \u0414\u0436\u0443\u0437\u0435\u043f\u043f\u0435 \u0427\u0435\u0437\u0430\u0440\u0456"
+   },
+   {
+    "title": "File:San luigi dei francesi, interno, cappella contarelli 03.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a9/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2816,
+    "height": 2112,
+    "licence": "CC BY-SA 3.0",
+    "artist": "sailko",
+    "credit": "sailko / CC BY-SA 3.0",
+    "desc": "San luigi dei francesi, interno, cappella contarelli"
+   },
+   {
+    "title": "File:San luigi dei francesi, interno, cappella contarelli 01.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/5/5a/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2816,
+    "height": 2112,
+    "licence": "CC BY-SA 3.0",
+    "artist": "sailko",
+    "credit": "sailko / CC BY-SA 3.0",
+    "desc": "San luigi dei francesi, interno, cappella contarelli"
+   }
+  ],
   "adam": [
    {
     "title": "File:Creation of Adam (Michelangelo) Detail.jpg",
@@ -62,17 +96,6 @@
     "desc": ""
    },
    {
-    "title": "File:Caravaggio (Michelangelo Merisi) - The Cardsharps - Google Art Project.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Caravaggio_%28Michelangelo_Merisi%29_-_The_Cardsharps_-_Google_Art_Project.jpg/3840px-Caravaggio_%28Michelangelo_Merisi%29_-_The_Cardsharps_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Caravaggio_%28Michelangelo_Merisi%29_-_The_Cardsharps_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 4501,
-    "height": 3239,
-    "licence": "Public domain",
-    "artist": "Caravaggio",
-    "credit": "",
-    "desc": ""
-   },
-   {
     "title": "File:Caravaggio - The Cardsharps (1596-97) Kimbell Art Museum.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Caravaggio_-_The_Cardsharps_%281596-97%29_Kimbell_Art_Museum.jpg/3840px-Caravaggio_-_The_Cardsharps_%281596-97%29_Kimbell_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Caravaggio_-_The_Cardsharps_%281596-97%29_Kimbell_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -82,9 +105,53 @@
     "artist": "Caravaggio",
     "credit": "",
     "desc": ""
+   },
+   {
+    "title": "File:Caravaggio (Michelangelo Merisi) - The Cardsharps - Google Art Project.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Caravaggio_%28Michelangelo_Merisi%29_-_The_Cardsharps_-_Google_Art_Project.jpg/3840px-Caravaggio_%28Michelangelo_Merisi%29_-_The_Cardsharps_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Caravaggio_%28Michelangelo_Merisi%29_-_The_Cardsharps_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4501,
+    "height": 3239,
+    "licence": "Public domain",
+    "artist": "Caravaggio",
+    "credit": "",
+    "desc": ""
    }
   ],
-  "church": [],
-  "fortune": []
+  "church": [
+   {
+    "title": "File:San Luigi dei Francesi (Rome) - Interior HDR.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/San_Luigi_dei_Francesi_%28Rome%29_-_Interior_HDR.jpg/3840px-San_Luigi_dei_Francesi_%28Rome%29_-_Interior_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/68/San_Luigi_dei_Francesi_%28Rome%29_-_Interior_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5416,
+    "height": 4135,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Livioandronico2013",
+    "credit": "Livioandronico2013 / CC BY-SA 4.0",
+    "desc": "San Luigi dei Francesi (Rome) - Intern HDR"
+   },
+   {
+    "title": "File:San Luigi dei Francesi (Rome) - Ceiling HDR.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/San_Luigi_dei_Francesi_%28Rome%29_-_Ceiling_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/1/1f/San_Luigi_dei_Francesi_%28Rome%29_-_Ceiling_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3755,
+    "height": 5751,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Livioandronico2013",
+    "credit": "Livioandronico2013 / CC BY-SA 4.0",
+    "desc": "San Luigi dei Francesi (Rome) - Ceiling HDR, with the Apotheosis of Saint Louis, painted by Charles-Joseph Natoire (1754-1756)"
+   },
+   {
+    "title": "File:Statue of St. Louis of the French,San Luigi dei Francesi (Rome).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Statue_of_St._Louis_of_the_French%2CSan_Luigi_dei_Francesi_%28Rome%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Statue_of_St._Louis_of_the_French%2CSan_Luigi_dei_Francesi_%28Rome%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3351,
+    "height": 5463,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Livioandronico2013",
+    "credit": "Livioandronico2013 / CC BY-SA 4.0",
+    "desc": "Statue of St. Louis of the French,San Luigi dei Francesi (Rome)"
+   }
+  ]
  }
 }
