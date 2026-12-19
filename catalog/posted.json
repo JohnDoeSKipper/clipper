@@ -139,6 +139,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-19",
    "at": "2026-12-19T12:57+08:00"
+  },
+  "wanderer-fog": {
+   "channel": "paintings",
+   "handed_out": "2026-12-20",
+   "at": "2026-12-20T04:59+08:00"
   }
  },
  "philosophy": {
@@ -281,6 +286,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-19",
    "at": "2026-12-19T12:57+08:00"
+  },
+  "utility-monster": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-20",
+   "at": "2026-12-20T04:59+08:00"
   }
  }
 }
