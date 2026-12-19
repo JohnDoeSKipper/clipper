@@ -2,115 +2,116 @@
  "id": "spotlight-effect",
  "painting": null,
  "inserts": {
-  "manilow": [
+  "cornell": [],
+  "uris": [],
+  "tshirt": [
    {
-    "title": "File:BarryManilow.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/BarryManilow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/2/2b/BarryManilow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1577,
-    "height": 1641,
+    "title": "File:Wet t-shirt Lee0622.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Wet_t-shirt_Lee0622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Wet_t-shirt_Lee0622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1600,
+    "height": 1200,
+    "licence": "CC0",
+    "artist": "nhubby00",
+    "credit": "",
+    "desc": "Wet t-shirt"
+   },
+   {
+    "title": "File:Wiki Loves Bangla T-Shirt White.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Wiki_Loves_Bangla_T-Shirt_White.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Wiki_Loves_Bangla_T-Shirt_White.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2160,
+    "height": 2700,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Moheen Reeyad",
+    "credit": "Moheen Reeyad / CC BY-SA 4.0",
+    "desc": "Wiki Loves Bangla T-Shirt White"
+   },
+   {
+    "title": "File:T-Shirt Logo.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/T-Shirt_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/82/T-Shirt_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1031,
+    "height": 1098,
+    "licence": "CC0",
+    "artist": "Relativity",
+    "credit": "",
+    "desc": "A blank white t-shirt drawing with a question mark on it."
+   }
+  ],
+  "tshirt2": [],
+  "mirror": [],
+  "dartmouth": [
+   {
+    "title": "File:Dartmouth Baker Library Treasure Room.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Dartmouth_Baker_Library_Treasure_Room.jpg/3840px-Dartmouth_Baker_Library_Treasure_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Dartmouth_Baker_Library_Treasure_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3938,
+    "height": 3021,
+    "licence": "CC BY-SA 4.0",
+    "artist": "RyanAl6",
+    "credit": "RyanAl6 / CC BY-SA 4.0",
+    "desc": "The Baker Library Treasure Room, formerly the home of Dartmouth College's special collections, pictured in 2026"
+   },
+   {
+    "title": "File:Theodor Geisel Room Baker-Berry Library Dartmouth College Hanover NH October 2017.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Theodor_Geisel_Room_Baker-Berry_Library_Dartmouth_College_Hanover_NH_October_2017.jpg/1280px-Theodor_Geisel_Room_Baker-Berry_Library_Dartmouth_College_Hanover_NH_October_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Theodor_Geisel_Room_Baker-Berry_Library_Dartmouth_College_Hanover_NH_October_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1536,
+    "height": 2560,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Artaxerxes",
+    "credit": "Artaxerxes / CC BY-SA 4.0",
+    "desc": "Sign for Theodor (\"Dr. Suess\") Geisel Room in Baker-Berry Library building at Dartmouth College, Hanover, New Hampshire."
+   },
+   {
+    "title": "File:Sanborn Library, Dartmouth College (145565525).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Sanborn_Library%2C_Dartmouth_College_%28145565525%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Sanborn_Library%2C_Dartmouth_College_%28145565525%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2048,
+    "height": 1371,
     "licence": "CC BY 3.0",
-    "artist": "PHOTO BY MATTHEW BECKER - www.melodicrockconcerts.com - matt@melodicrockconcerts",
-    "credit": "PHOTO BY MATTHEW BECKER - www.melodicrockconcerts.com - matt@melodicrockconcerts / CC BY 3.0",
-    "desc": "Barry Manilow live at the Xcel Energy Center in St. Paul, MN."
-   },
-   {
-    "title": "File:Mandy by barry manilow Canadian single variant A.png",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Mandy_by_barry_manilow_Canadian_single_variant_A.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/4/47/Mandy_by_barry_manilow_Canadian_single_variant_A.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1418,
-    "height": 1416,
-    "licence": "Public domain",
-    "artist": "Bell Records / Columbia Pictures / Capitol Records\u2013EMI of Canada",
-    "credit": "",
-    "desc": "\"Mandy\" by Barry Manilow. One of side-A labels of the Canadian single release (#BELL 45613X)"
-   },
-   {
-    "title": "File:Mandy by barry manilow US single variant B.png",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Mandy_by_barry_manilow_US_single_variant_B.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Mandy_by_barry_manilow_US_single_variant_B.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1091,
-    "height": 1090,
-    "licence": "Public domain",
-    "artist": "Bell Records / Columbia Pictures Industry",
-    "credit": "",
-    "desc": "\"Mandy\" (#2052) by Barry Manilow. One of side-A label variants of the US single release (#45,613)"
+    "artist": "Peter Alt",
+    "credit": "Peter Alt / CC BY 3.0",
+    "desc": "500px provided description: Sanborn Library Dartmouth College Hanover, NH [#Hanover ,#Library ,#Dartmouth College ,#Baker Berry]"
    }
   ],
-  "manilow2": [],
-  "cornell": [
+  "zoom": [],
+  "makeup": [],
+  "seminar": [
    {
-    "title": "File:Cornell University - North Campus area.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Cornell_University_-_North_Campus_area.jpg/3840px-Cornell_University_-_North_Campus_area.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Cornell_University_-_North_Campus_area.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 4140,
-    "height": 2911,
-    "licence": "Public domain",
-    "artist": "H. K. Barnett",
-    "credit": "",
-    "desc": "Photomechanical print (postcard) : halftone, colored Divided back Printed by Dexter Press High Rise 5 is the tall building in the foreground."
-   },
-   {
-    "title": "File:Cornell University - Campus scene.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Cornell_University_-_Campus_scene.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Cornell_University_-_Campus_scene.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1522,
-    "height": 994,
-    "licence": "Public domain",
-    "artist": "Published for the Student Supply Store, Ithaca by The Albertype Co., Brooklyn",
-    "credit": "",
-    "desc": "Photomechanical print (postcard) ; collotype, hand colored Divided back"
-   },
-   {
-    "title": "File:Cornell University - Campus Scene, Arts Quadrangle.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Cornell_University_-_Campus_Scene%2C_Arts_Quadrangle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Cornell_University_-_Campus_Scene%2C_Arts_Quadrangle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1100,
-    "height": 681,
-    "licence": "Public domain",
-    "artist": "Published for Student Supply Store, Ithaca by The Albertype Co., Brooklyn",
-    "credit": "",
-    "desc": "Photomechanical print (postcard): collotype Divided back"
-   }
-  ],
-  "uris": [
-   {
-    "title": "File:Uris Hall and cyclist.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Uris_Hall_and_cyclist.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Uris_Hall_and_cyclist.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Chemistry Seminar Room For Students , Aligarh Muslim University.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Chemistry_Seminar_Room_For_Students_%2C_Aligarh_Muslim_University.jpg/1920px-Chemistry_Seminar_Room_For_Students_%2C_Aligarh_Muslim_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/43/Chemistry_Seminar_Room_For_Students_%2C_Aligarh_Muslim_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "width": 3000,
-    "height": 2000,
+    "height": 4000,
     "licence": "CC BY-SA 4.0",
-    "artist": "Kenneth C. Zirkel",
-    "credit": "Kenneth C. Zirkel / CC BY-SA 4.0",
-    "desc": "Uris Hall and cyclist, Cornell University, Ithaca, NY"
+    "artist": "Khanahmedsam",
+    "credit": "Khanahmedsam / CC BY-SA 4.0",
+    "desc": "The books surrounding the table are chemical abstracts of different papers and have plenty of knowledge inside them . The seminar has 2 different rooms and a bi"
    },
    {
-    "title": "File:Uris Hall, Cornell University.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Uris_Hall%2C_Cornell_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/4/46/Uris_Hall%2C_Cornell_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3000,
-    "height": 2000,
-    "licence": "CC BY-SA 4.0",
-    "artist": "Kenneth C. Zirkel",
-    "credit": "Kenneth C. Zirkel / CC BY-SA 4.0",
-    "desc": "Uris Hall, Cornell University with statue Herakles in Ithaka."
+    "title": "File:Acting U.S. Consul General Martini responding to students at the University of Education (21539819274).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Acting_U.S._Consul_General_Martini_responding_to_students_at_the_University_of_Education_%2821539819274%29.jpg/3840px-Acting_U.S._Consul_General_Martini_responding_to_students_at_the_University_of_Education_%2821539819274%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/88/Acting_U.S._Consul_General_Martini_responding_to_students_at_the_University_of_Education_%2821539819274%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4288,
+    "height": 2848,
+    "licence": "Public domain",
+    "artist": "USAID Pakistan",
+    "credit": "",
+    "desc": "Acting U.S. Consul General Erik Martini Inaugurates USAID-Funded Faculty of Education Building in Lahore Lahore, October 14, 2015 \u2013 Mr. Erik Martini, Acting U.S"
    },
    {
-    "title": "File:Cornell University - Uris Hall and Statler Hotel.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Cornell_University_-_Uris_Hall_and_Statler_Hotel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/6/62/Cornell_University_-_Uris_Hall_and_Statler_Hotel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3470,
-    "height": 2747,
+    "title": "File:Lyman Hall (Syracuse University) 01.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Lyman_Hall_%28Syracuse_University%29_01.jpg/3840px-Lyman_Hall_%28Syracuse_University%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Lyman_Hall_%28Syracuse_University%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 9068,
+    "height": 6801,
     "licence": "CC BY-SA 4.0",
-    "artist": "P. Hughes",
-    "credit": "P. Hughes / CC BY-SA 4.0",
-    "desc": "Uris Hall and Statler Hotel, Cornell University, Ithaca, New York"
+    "artist": "Kiran891",
+    "credit": "Kiran891 / CC BY-SA 4.0",
+    "desc": "Buildings Plans Announced: January 18, 1905 Construction Began: Summer 1905 Occupied: 1907 Cost: $250,000 Funding: $200,000 bequest from John Lyman in memory of"
    }
-  ],
-  "marley": [],
-  "mlk": [],
-  "seinfeld": [],
-  "tshirt": []
+  ]
  }
 }

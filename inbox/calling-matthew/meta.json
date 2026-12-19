@@ -12,42 +12,7 @@
   "desc": "The Calling of Saint Matthew, by Caravaggio"
  },
  "inserts": {
-  "chapel": [
-   {
-    "title": "File:San luigi dei francesi, interno, cappella contarelli 04.JPG",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/a/af/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2816,
-    "height": 2112,
-    "licence": "CC BY-SA 3.0",
-    "artist": "sailko",
-    "credit": "sailko / CC BY-SA 3.0",
-    "desc": "\u041a\u0430\u043f\u043b\u0438\u0446\u044f \u041a\u043e\u043d\u0442\u0430\u0440\u0435\u043b\u043b\u0456, \u0420\u0438\u043c, \u0441\u043a\u043b\u0435\u043f\u0456\u043d\u043d\u044f, \u0444\u0440\u0435\u0441\u043a\u0438 \u0414\u0436\u0443\u0437\u0435\u043f\u043f\u0435 \u0427\u0435\u0437\u0430\u0440\u0456"
-   },
-   {
-    "title": "File:San luigi dei francesi, interno, cappella contarelli 03.JPG",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a9/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2816,
-    "height": 2112,
-    "licence": "CC BY-SA 3.0",
-    "artist": "sailko",
-    "credit": "sailko / CC BY-SA 3.0",
-    "desc": "San luigi dei francesi, interno, cappella contarelli"
-   },
-   {
-    "title": "File:San luigi dei francesi, interno, cappella contarelli 01.JPG",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/5/5a/San_luigi_dei_francesi%2C_interno%2C_cappella_contarelli_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2816,
-    "height": 2112,
-    "licence": "CC BY-SA 3.0",
-    "artist": "sailko",
-    "credit": "sailko / CC BY-SA 3.0",
-    "desc": "San luigi dei francesi, interno, cappella contarelli"
-   }
-  ],
-  "church": [],
+  "chapel": [],
   "adam": [
    {
     "title": "File:Creation of Adam (Michelangelo) Detail.jpg",
@@ -83,112 +48,43 @@
     "desc": "Detail of Creation of Adam, fresco by Michelangelo in the Sistine Chapel."
    }
   ],
-  "artist": [
+  "artist": [],
+  "cardsharps": [
    {
-    "title": "File:Bild-Ottavio Leoni, Caravaggio.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Bild-Ottavio_Leoni%2C_Caravaggio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/7/73/Bild-Ottavio_Leoni%2C_Caravaggio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1132,
-    "height": 1582,
+    "title": "File:Caravaggio Cardsharps Kimbell detail.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Caravaggio_Cardsharps_Kimbell_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Caravaggio_Cardsharps_Kimbell_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3264,
+    "height": 2448,
     "licence": "Public domain",
-    "artist": "Ottavio Leoni",
+    "artist": "User:FA2010",
     "credit": "",
-    "desc": "A portrait of the Italian painter Michelangelo Merisi da Caravaggio"
+    "desc": ""
    },
    {
-    "title": "File:Ritratto di Caravaggio (Ottavio Leoni).jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Ritratto_di_Caravaggio_%28Ottavio_Leoni%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/7/72/Ritratto_di_Caravaggio_%28Ottavio_Leoni%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1500,
-    "height": 2126,
-    "licence": "Public domain",
-    "artist": "Ottavio Leoni",
-    "credit": "",
-    "desc": "Posthumes Portr\u00e4t Caravaggios von Ottavio Leoni (Zeichnung, ca. 1621)"
-   },
-   {
-    "title": "File:Guido Reni - Self-portrait 2FXD.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Guido_Reni_-_Self-portrait_2FXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/d/de/Guido_Reni_-_Self-portrait_2FXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1038,
-    "height": 1279,
-    "licence": "Public domain",
-    "artist": "Guido Reni",
-    "credit": "",
-    "desc": "Description The painting was obscured by centuries of grime and an uneven surface, due to the presence of the letter, attached directly to the canvas. The inscr"
-   }
-  ],
-  "cardsharps": [],
-  "martyrdom": [],
-  "coin": [
-   {
-    "title": "File:Confocal measurement of 1-euro-star 3d and euro.png",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Confocal_measurement_of_1-euro-star_3d_and_euro.png/3840px-Confocal_measurement_of_1-euro-star_3d_and_euro.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Confocal_measurement_of_1-euro-star_3d_and_euro.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3908,
-    "height": 3100,
-    "licence": "CC BY-SA 3.0",
-    "artist": "Confocal_measurement_of_1-euro-star_3d.png: Dr. Schorsch EUR_1_(2007_issue).png:",
-    "credit": "Confocal_measurement_of_1-euro-star_3d.png: Dr. Schorsch EUR_1_(2007_issue).png: / CC BY-SA 3.0",
-    "desc": "Three dimensional representation of a 1-euro coin's surface detail: One of the stars embossed on one side of the coin is shown. The 3d profile has been measured"
-   },
-   {
-    "title": "File:Confocal measurement of 1-euro-star 3d.png",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Confocal_measurement_of_1-euro-star_3d.png/3840px-Confocal_measurement_of_1-euro-star_3d.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Confocal_measurement_of_1-euro-star_3d.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3908,
-    "height": 3100,
-    "licence": "CC BY-SA 3.0",
-    "artist": "Dr. Schorsch",
-    "credit": "Dr. Schorsch / CC BY-SA 3.0",
-    "desc": "Three dimensional representation of a 1-euro coin's surface detail: One of the stars embossed on one side of the coin is shown. The 3d profile has been measured"
-   },
-   {
-    "title": "File:Paid bill for coffee.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Paid_bill_for_coffee.jpg/1920px-Paid_bill_for_coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Paid_bill_for_coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3648,
-    "height": 5472,
-    "licence": "CC BY-SA 4.0",
-    "artist": "Kritzolina",
-    "credit": "Kritzolina / CC BY-SA 4.0",
-    "desc": "Bill for two cups of coffee in the Caf\u00e8 at the S\u00f3ller train station with Euro coins on a small plate"
-   }
-  ],
-  "inspiration": [
-   {
-    "title": "File:The Inspiration of Saint Matthew-Caravaggio (1602).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/The_Inspiration_of_Saint_Matthew-Caravaggio_%281602%29.jpg/3840px-The_Inspiration_of_Saint_Matthew-Caravaggio_%281602%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/f/ff/The_Inspiration_of_Saint_Matthew-Caravaggio_%281602%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 6911,
-    "height": 10816,
+    "title": "File:Caravaggio (Michelangelo Merisi) - The Cardsharps - Google Art Project.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Caravaggio_%28Michelangelo_Merisi%29_-_The_Cardsharps_-_Google_Art_Project.jpg/3840px-Caravaggio_%28Michelangelo_Merisi%29_-_The_Cardsharps_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Caravaggio_%28Michelangelo_Merisi%29_-_The_Cardsharps_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4501,
+    "height": 3239,
     "licence": "Public domain",
     "artist": "Caravaggio",
     "credit": "",
     "desc": ""
    },
    {
-    "title": "File:Michelangelo Caravaggio 046.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Michelangelo_Caravaggio_046.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Michelangelo_Caravaggio_046.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2024,
-    "height": 2472,
+    "title": "File:Caravaggio - The Cardsharps (1596-97) Kimbell Art Museum.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Caravaggio_-_The_Cardsharps_%281596-97%29_Kimbell_Art_Museum.jpg/3840px-Caravaggio_-_The_Cardsharps_%281596-97%29_Kimbell_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Caravaggio_-_The_Cardsharps_%281596-97%29_Kimbell_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 10113,
+    "height": 7269,
     "licence": "Public domain",
     "artist": "Caravaggio",
     "credit": "",
     "desc": ""
-   },
-   {
-    "title": "File:Michelangelo Caravaggio 045.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Michelangelo_Caravaggio_045.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/0/00/Michelangelo_Caravaggio_045.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1576,
-    "height": 2463,
-    "licence": "Public domain",
-    "artist": "Caravaggio",
-    "credit": "",
-    "desc": "Gem\u00e4lde der Contarelli-Kapelle in San Luigi di Francesi in Rom"
    }
-  ]
+  ],
+  "church": [],
+  "fortune": []
  }
 }
