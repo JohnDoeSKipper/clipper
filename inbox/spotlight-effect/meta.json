@@ -2,32 +2,46 @@
  "id": "spotlight-effect",
  "painting": null,
  "inserts": {
-  "cornell": [],
-  "uris": [],
-  "tshirt": [],
+  "cornell": [
+   {
+    "title": "File:Cornell University - Campus Scene, Arts Quadrangle.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Cornell_University_-_Campus_Scene%2C_Arts_Quadrangle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Cornell_University_-_Campus_Scene%2C_Arts_Quadrangle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1100,
+    "height": 681,
+    "licence": "Public domain",
+    "artist": "Published for Student Supply Store, Ithaca by The Albertype Co., Brooklyn",
+    "credit": "",
+    "desc": "Photomechanical print (postcard): collotype Divided back"
+   }
+  ],
+  "uris": [
+   {
+    "title": "File:Uris Hall, Cornell University.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Uris_Hall%2C_Cornell_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/46/Uris_Hall%2C_Cornell_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3000,
+    "height": 2000,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Kenneth C. Zirkel",
+    "credit": "Kenneth C. Zirkel / CC BY-SA 4.0",
+    "desc": "Uris Hall, Cornell University with statue Herakles in Ithaka."
+   }
+  ],
+  "tshirt": [
+   {
+    "title": "File:T-Shirt Logo.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/T-Shirt_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/82/T-Shirt_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1031,
+    "height": 1098,
+    "licence": "CC0",
+    "artist": "Relativity",
+    "credit": "",
+    "desc": "A blank white t-shirt drawing with a question mark on it."
+   }
+  ],
   "dartmouth": [
-   {
-    "title": "File:Dartmouth Baker Library Treasure Room.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Dartmouth_Baker_Library_Treasure_Room.jpg/3840px-Dartmouth_Baker_Library_Treasure_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Dartmouth_Baker_Library_Treasure_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3938,
-    "height": 3021,
-    "licence": "CC BY-SA 4.0",
-    "artist": "RyanAl6",
-    "credit": "RyanAl6 / CC BY-SA 4.0",
-    "desc": "The Baker Library Treasure Room, formerly the home of Dartmouth College's special collections, pictured in 2026"
-   },
-   {
-    "title": "File:Theodor Geisel Room Baker-Berry Library Dartmouth College Hanover NH October 2017.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Theodor_Geisel_Room_Baker-Berry_Library_Dartmouth_College_Hanover_NH_October_2017.jpg/1280px-Theodor_Geisel_Room_Baker-Berry_Library_Dartmouth_College_Hanover_NH_October_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Theodor_Geisel_Room_Baker-Berry_Library_Dartmouth_College_Hanover_NH_October_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1536,
-    "height": 2560,
-    "licence": "CC BY-SA 4.0",
-    "artist": "Artaxerxes",
-    "credit": "Artaxerxes / CC BY-SA 4.0",
-    "desc": "Sign for Theodor (\"Dr. Suess\") Geisel Room in Baker-Berry Library building at Dartmouth College, Hanover, New Hampshire."
-   },
    {
     "title": "File:Sanborn Library, Dartmouth College (145565525).jpg",
     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Sanborn_Library%2C_Dartmouth_College_%28145565525%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -40,7 +54,41 @@
     "desc": "500px provided description: Sanborn Library Dartmouth College Hanover, NH [#Hanover ,#Library ,#Dartmouth College ,#Baker Berry]"
    }
   ],
-  "mirror": [],
+  "mirror": [
+   {
+    "title": "File:L\u00fcdinghausen, Burg Vischering -- 2021 -- 5233.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/L%C3%BCdinghausen%2C_Burg_Vischering_--_2021_--_5233.jpg/3840px-L%C3%BCdinghausen%2C_Burg_Vischering_--_2021_--_5233.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/40/L%C3%BCdinghausen%2C_Burg_Vischering_--_2021_--_5233.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4302,
+    "height": 6023,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "credit": "Dietmar Rabich / CC BY-SA 4.0",
+    "desc": "Vischering Castle (with mirror of the info box reflecting the view of the castle) in L\u00fcdinghausen, North Rhine-Westphalia, GermanyVischering Castle is a moated "
+   },
+   {
+    "title": "File:Infinity mirror, hand-washing sink and wardrobes in the spa of Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Infinity_mirror%2C_hand-washing_sink_and_wardrobes_in_the_spa_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg/3840px-Infinity_mirror%2C_hand-washing_sink_and_wardrobes_in_the_spa_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Infinity_mirror%2C_hand-washing_sink_and_wardrobes_in_the_spa_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4024,
+    "height": 4024,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Basile Morin",
+    "credit": "Basile Morin / CC BY-SA 4.0",
+    "desc": "Infinity mirror, hand-washing sink and wardrobes in the spa of Amantaka luxury resort and hotel in Luang Prabang, Laos. Amantaka is one of the 34 properties ope"
+   },
+   {
+    "title": "File:Street crowd reflecting in the polyhedral mirrors of the station Tokyu Plaza Omotesando, Harajuku, Tokyo, Japan.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Street_crowd_reflecting_in_the_polyhedral_mirrors_of_the_station_Tokyu_Plaza_Omotesando%2C_Harajuku%2C_Tokyo%2C_Japan.jpg/3840px-Street_crowd_reflecting_in_the_polyhedral_mirrors_of_the_station_Tokyu_Plaza_Omotesando%2C_Harajuku%2C_Tokyo%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/28/Street_crowd_reflecting_in_the_polyhedral_mirrors_of_the_station_Tokyu_Plaza_Omotesando%2C_Harajuku%2C_Tokyo%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5519,
+    "height": 4139,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Basile Morin",
+    "credit": "Basile Morin / CC BY-SA 4.0",
+    "desc": "Street crowd reflecting in the polyhedral mirrors of Tokyu Plaza Omotesando, Harajuku station, Tokyo, Japan, a sunny Sunday afternoon. Designed by architect Hir"
+   }
+  ],
   "zoom": []
  }
 }
