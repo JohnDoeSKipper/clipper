@@ -4,43 +4,7 @@
  "inserts": {
   "cornell": [],
   "uris": [],
-  "tshirt": [
-   {
-    "title": "File:Wet t-shirt Lee0622.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Wet_t-shirt_Lee0622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Wet_t-shirt_Lee0622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1600,
-    "height": 1200,
-    "licence": "CC0",
-    "artist": "nhubby00",
-    "credit": "",
-    "desc": "Wet t-shirt"
-   },
-   {
-    "title": "File:Wiki Loves Bangla T-Shirt White.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Wiki_Loves_Bangla_T-Shirt_White.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Wiki_Loves_Bangla_T-Shirt_White.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2160,
-    "height": 2700,
-    "licence": "CC BY-SA 4.0",
-    "artist": "Moheen Reeyad",
-    "credit": "Moheen Reeyad / CC BY-SA 4.0",
-    "desc": "Wiki Loves Bangla T-Shirt White"
-   },
-   {
-    "title": "File:T-Shirt Logo.png",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/T-Shirt_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/8/82/T-Shirt_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1031,
-    "height": 1098,
-    "licence": "CC0",
-    "artist": "Relativity",
-    "credit": "",
-    "desc": "A blank white t-shirt drawing with a question mark on it."
-   }
-  ],
-  "tshirt2": [],
-  "mirror": [],
+  "tshirt": [],
   "dartmouth": [
    {
     "title": "File:Dartmouth Baker Library Treasure Room.jpg",
@@ -76,42 +40,7 @@
     "desc": "500px provided description: Sanborn Library Dartmouth College Hanover, NH [#Hanover ,#Library ,#Dartmouth College ,#Baker Berry]"
    }
   ],
-  "zoom": [],
-  "makeup": [],
-  "seminar": [
-   {
-    "title": "File:Chemistry Seminar Room For Students , Aligarh Muslim University.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Chemistry_Seminar_Room_For_Students_%2C_Aligarh_Muslim_University.jpg/1920px-Chemistry_Seminar_Room_For_Students_%2C_Aligarh_Muslim_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/4/43/Chemistry_Seminar_Room_For_Students_%2C_Aligarh_Muslim_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3000,
-    "height": 4000,
-    "licence": "CC BY-SA 4.0",
-    "artist": "Khanahmedsam",
-    "credit": "Khanahmedsam / CC BY-SA 4.0",
-    "desc": "The books surrounding the table are chemical abstracts of different papers and have plenty of knowledge inside them . The seminar has 2 different rooms and a bi"
-   },
-   {
-    "title": "File:Acting U.S. Consul General Martini responding to students at the University of Education (21539819274).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Acting_U.S._Consul_General_Martini_responding_to_students_at_the_University_of_Education_%2821539819274%29.jpg/3840px-Acting_U.S._Consul_General_Martini_responding_to_students_at_the_University_of_Education_%2821539819274%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/8/88/Acting_U.S._Consul_General_Martini_responding_to_students_at_the_University_of_Education_%2821539819274%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 4288,
-    "height": 2848,
-    "licence": "Public domain",
-    "artist": "USAID Pakistan",
-    "credit": "",
-    "desc": "Acting U.S. Consul General Erik Martini Inaugurates USAID-Funded Faculty of Education Building in Lahore Lahore, October 14, 2015 \u2013 Mr. Erik Martini, Acting U.S"
-   },
-   {
-    "title": "File:Lyman Hall (Syracuse University) 01.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Lyman_Hall_%28Syracuse_University%29_01.jpg/3840px-Lyman_Hall_%28Syracuse_University%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Lyman_Hall_%28Syracuse_University%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 9068,
-    "height": 6801,
-    "licence": "CC BY-SA 4.0",
-    "artist": "Kiran891",
-    "credit": "Kiran891 / CC BY-SA 4.0",
-    "desc": "Buildings Plans Announced: January 18, 1905 Construction Began: Summer 1905 Occupied: 1907 Cost: $250,000 Funding: $200,000 bequest from John Lyman in memory of"
-   }
-  ]
+  "mirror": [],
+  "zoom": []
  }
 }
