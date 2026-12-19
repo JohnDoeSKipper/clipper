@@ -33,7 +33,7 @@ The leads are starting points from memory, not facts: check each one before it g
 - made | death-of-marat | The Death of Marat, David | propaganda painted by a friend; the letter; the bath he lived in
 - made | ophelia | Ophelia, Millais | the model lay in a bathtub and fell ill; every flower has a meaning
 - made | hunters-in-snow | The Hunters in the Snow, Bruegel | one small fox; the Little Ice Age; Alps that Belgium doesn't have
-- todo | calling-matthew | The Calling of Saint Matthew, Caravaggio | which one is Matthew; light as a pointing finger; a hand borrowed from Michelangelo
-- todo | judith | Judith Slaying Holofernes, Artemisia Gentileschi | painted by a woman who went through a trial; the blood; compare Caravaggio's version
+- requested | calling-matthew | The Calling of Saint Matthew, Caravaggio | which one is Matthew; light as a pointing finger; a hand borrowed from Michelangelo
+- requested | judith | Judith Slaying Holofernes, Artemisia Gentileschi | painted by a woman who went through a trial; the blood; compare Caravaggio's version
 - todo | wheatfield-crows | Wheatfield with Crows, Van Gogh | not his last painting, whatever the legend says; three paths going nowhere
 - todo | tower-of-babel | The Tower of Babel, Bruegel | modelled on the Colosseum; built wrong on purpose; the tiny king
