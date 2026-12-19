@@ -1,0 +1,332 @@
+{
+ "id": "calling-matthew",
+ "channel": "paintings",
+ "angle": "Which of the men at the table is Matthew, and why can't anyone agree?",
+ "answer": "Caravaggio never settles it: the light and the borrowed hand land on two men, so Matthew is whoever the call finds; a pope even saw himself in him.",
+ "logline": "A hand comes for a tax collector, but nobody agrees which man is Matthew, because Caravaggio, handed a chapel stalled for thirty years while its money earned interest, aimed a beam of light and Adam's borrowed hand at the table, but the light lands on two men, so Matthew may not even have looked up yet, but a pope answered 'that's me', so Matthew is whoever the hand finds.",
+ "hook_text": "5 MEN. 1 FUTURE SAINT.",
+ "hooks": [
+  "That bearded man may be pointing at the real Matthew.",
+  "This finger was borrowed from the Sistine Chapel."
+ ],
+ "painting": {
+  "title": "The Calling of Saint Matthew",
+  "artist": "Caravaggio",
+  "year": "1599-1600",
+  "museum": "Contarelli Chapel, San Luigi dei Francesi, Rome"
+ },
+ "script": [
+  {
+   "text": "This hand has come for a tax collector.",
+   "beat": "hook"
+  },
+  {
+   "text": "Five men sit counting money.",
+   "beat": "hook",
+   "link": "detail"
+  },
+  {
+   "text": "But which one is Matthew? Even a pope had an answer.",
+   "beat": "question",
+   "link": "but"
+  },
+  {
+   "text": "It begins with a Roman chapel stalled for thirty years.",
+   "beat": "reveal1",
+   "link": "answer"
+  },
+  {
+   "text": "The priests claimed the heirs were living off its interest.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "So in 1599, the walls went to Caravaggio, 27, a painter of card cheats.",
+   "beat": "reveal1",
+   "link": "so",
+   "say": "So in fifteen ninety-nine, the walls went to Caravaggio, twenty-seven, a painter of card cheats."
+  },
+  {
+   "text": "He sets it in a Roman backroom: feathered hats, swords, coins.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "But he aims two things at Matthew: light, and a hand.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "The light enters from the right, where the chapel's real window is.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "The hand is Adam's, from Michelangelo's Sistine ceiling.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "Adam's hand waits for life; this one gives it.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "But follow the light: it lands on two men.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "The bearded one points at himself: me?",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "Or at the young man beside him, head down, still counting coins?",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "If so, Matthew hasn't even looked up yet.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "But Pope Francis answered: That finger of Jesus, pointing at Matthew. That's me.",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "So Matthew is whoever this hand finds, even the man still counting.",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "music": {
+  "piece": "mozart-fantasia-d-minor"
+ },
+ "timeline": [
+  {
+   "type": "reveal",
+   "from": [
+    0.65,
+    0.41,
+    2.6
+   ],
+   "until": 3.2
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.25,
+    0.55,
+    0.18,
+    0.14
+   ],
+   "ring": "1:sit",
+   "zoom": "1:sit+0.4",
+   "label": "COUNTING MONEY",
+   "labelAt": "1:counting",
+   "out": "2-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.28,
+    0.55,
+    0.1,
+    0.13
+   ],
+   "ring": "2",
+   "zoom": "2+0.4",
+   "label": "WHICH ONE?",
+   "labelAt": "2:Matthew",
+   "out": "3-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "church",
+    0
+   ],
+   "caption": "San Luigi dei Francesi, Rome",
+   "at": "3",
+   "to": "4-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "chapel",
+    0
+   ],
+   "caption": "The Contarelli Chapel, where it still hangs",
+   "at": "4",
+   "to": "5-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "cardsharps",
+    1
+   ],
+   "caption": "His Cardsharps, painted a few years earlier",
+   "at": "5",
+   "to": "6-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.46,
+    0.55,
+    0.13,
+    0.2
+   ],
+   "ring": "6",
+   "zoom": "6+0.4",
+   "label": "ROME, 1600",
+   "labelAt": "6:feathered",
+   "out": "7-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.72,
+    0.37,
+    0.2,
+    0.1
+   ],
+   "ring": "7",
+   "zoom": "7+0.4",
+   "label": "A LIGHT, A HAND",
+   "labelAt": "7:light",
+   "out": "8-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.88,
+    0.32,
+    0.1,
+    0.07
+   ],
+   "ring": "8",
+   "zoom": "8+0.4",
+   "label": "FROM THE RIGHT",
+   "labelAt": "8:right",
+   "out": "9-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "adam",
+    0
+   ],
+   "caption": "Michelangelo's Adam, Sistine Chapel",
+   "at": "9",
+   "to": "10-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.655,
+    0.41,
+    0.05,
+    0.04
+   ],
+   "ring": "10",
+   "zoom": "10+0.4",
+   "label": "GIVING LIFE",
+   "labelAt": "10:gives",
+   "out": "11-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.27,
+    0.55,
+    0.11,
+    0.14
+   ],
+   "ring": "11",
+   "zoom": "11+0.4",
+   "label": "TWO MEN",
+   "labelAt": "11:two",
+   "out": "12-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.32,
+    0.49,
+    0.06,
+    0.09
+   ],
+   "ring": "12",
+   "zoom": "12+0.4",
+   "label": "ME?",
+   "labelAt": "12:me",
+   "out": "13-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.23,
+    0.58,
+    0.08,
+    0.1
+   ],
+   "ring": "13",
+   "zoom": "13+0.4",
+   "label": "HIM?",
+   "labelAt": "13:counting",
+   "out": "15-0.3",
+   "then": {
+    "region": [
+     0.22,
+     0.53,
+     0.04,
+     0.04
+    ],
+    "ring": "14",
+    "zoom": "14+0.4",
+    "label": "NOT LOOKED UP",
+    "labelAt": "14:looked"
+   }
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "chapel",
+    1
+   ],
+   "caption": "The chapel Pope Francis came to visit",
+   "at": "15",
+   "to": "16-0.3"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew",
+  "https://en.wikipedia.org/wiki/Paintings_in_the_Contarelli_Chapel",
+  "https://depts.washington.edu/hrome/Authors/kelih/Caravaggio/pub_zbarticle_view_printable.html",
+  "https://smarthistory.org/?p=2445",
+  "https://www.mpg.de/9298461/F003_focus_032-038.pdf",
+  "https://www.vatican.va/content/francesco/en/speeches/2013/september/documents/papa-francesco_20130921_intervista-spadaro.html",
+  "https://dish.andrewsullivan.com/2013/12/08/who-is-matthew-in-the-calling-of-st-matthew/"
+ ],
+ "post": {
+  "caption": "Caravaggio borrowed Christ's hand from Michelangelo's Adam, and 400 years later nobody agrees which man it is calling. A pope had his own answer.\nThe bearded man or the boy counting coins?",
+  "tags": [
+   "#arthistory",
+   "#caravaggio",
+   "#callingofsaintmatthew",
+   "#baroqueart",
+   "#rome"
+  ],
+  "youtube_title": "Which One Is Matthew? Caravaggio's 400-Year Puzzle"
+ }
+}
