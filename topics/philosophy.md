@@ -34,5 +34,5 @@ Check what the original experiment or argument actually says (and whether later 
 - made | grandfather-paradox | The Grandfather Paradox | ps2 | a time-travel door; you meet your grandfather
 - requested | spotlight-effect | The Spotlight Effect | clay | you think everyone noticed your stain; nobody did
 - made | milgram | The Milgram Experiment | ps2 | a button, a man in a coat saying "please continue"; how far people went
-- requested | paradox-of-choice | The Paradox of Choice | clay | 6 jams against 24 jams; more options, fewer buyers (and the replication doubts)
+- inbox | paradox-of-choice | The Paradox of Choice | clay | 6 jams against 24 jams; more options, fewer buyers (and the replication doubts)
 - todo | hedonic-treadmill | The Hedonic Treadmill | clay | cash, crown, house; a year later the same face
