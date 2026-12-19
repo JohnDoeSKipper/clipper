@@ -134,6 +134,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-18",
    "at": "2026-12-18T13:06+08:00"
+  },
+  "sleeping-gypsy": {
+   "channel": "paintings",
+   "handed_out": "2026-12-19",
+   "at": "2026-12-19T12:57+08:00"
   }
  },
  "philosophy": {
@@ -271,6 +276,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-18",
    "at": "2026-12-18T13:06+08:00"
+  },
+  "survivorship-bias": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-19",
+   "at": "2026-12-19T12:57+08:00"
   }
  }
 }
