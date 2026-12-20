@@ -1,6 +1,29 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## wheatfield-crows (paintings, 2026-12-21)
+
+Angle: Is Wheatfield with Crows really the last thing Van Gogh painted before he shot himself?
+Logline: These crows are called Van Gogh's goodbye, but the legend comes from a novel and a film, because his letters date the canvas weeks before the gunshot; it was born of a crisis, so he wrote of 'sadness, extreme loneliness', but in the same letter called the fields 'healthy and fortifying', so he kept painting, and his real last canvas, Tree Roots, was remembered as 'full of sun and life'.
+On-screen hook: HIS FINAL PAINTING?
+
+[hook] This flock of crows is called Van Gogh's last goodbye.
+[hook / detail] Below them, the middle path stops dead in the wheat.
+[question / so] The story goes: he paints it, then shoots himself.
+[question / but] But is this really his last picture?
+[reveal1 / answer] In the 1956 film, these crows are the last thing he paints.
+[reveal1 / so] Then a gunshot cracks across the wheat.
+[reveal1 / but] But his own letter dates it to about July 10, 1890, weeks earlier.
+[reveal2 / but] Still, the darkness in it is real.
+[reveal2 / because] A tense visit to his brother in Paris has shaken him.
+[reveal2 / so] So he writes home: "My life, too, is attacked at the very root."
+[reveal2 / detail] These skies, he says, were meant to express "sadness, extreme loneliness."
+[reveal3 / but] But in the same letter, these fields show what is "healthy and fortifying."
+[reveal3 / so] So he keeps painting; his last canvas is probably Tree Roots, left unfinished.
+[reveal3 / detail] In 2020, a 1905 postcard pinned down its spot, 150 metres from his inn.
+[turn / but] But Theo's brother-in-law remembered it as "full of sun and life."
+[payoff / so] So the crows were never his goodbye; we painted that ending for him.
+
 ## spotlight-effect (philosophy, 2026-12-20)
 
 Angle: When you feel everyone staring at your embarrassing shirt, how many people actually noticed?
@@ -257,24 +280,3 @@ On-screen hook: POE WROTE IT FIRST
 [turn / detail] The captain moved to Sydney, and in 1900 became the city's first victim of bubonic plague.
 [payoff / so] So the law said murder, and mercy said six months, both at once.
 [payoff / so] Adrift and starving, would you have drawn lots?
-
-## folies-bergere (paintings, 2026-11-27)
-
-Angle: Why doesn't the mirror in Manet's bar make sense?
-Logline: The mirror doesn't add up, so did Manet get it wrong? Ill at 49, he rebuilt the bar in his studio and posed a real barmaid, but he moved her reflection on purpose, so there are two of her: blank to us, leaning toward a customer, but the bar holds more clues, trapeze boots and Britain's first trademark, so everything is for sale, but in 2000 a staged photo showed the view works from the side, so the mirror shows two women: the one at work and the one we can't reach.
-On-screen hook: THE MIRROR DOESN'T ADD UP
-
-[hook] The mirror in Manet's last great painting doesn't add up.
-[hook / detail] Her reflection sits far to the right, facing a man who isn't there.
-[question / so] So did Manet get it wrong, or is the mistake the point?
-[reveal1 / answer] In 1881, Manet was 49 and seriously ill.
-[reveal1 / so] So he rebuilt the music hall's bar in his studio.
-[reveal1 / detail] A real barmaid there, Suzon, posed behind it.
-[reveal2 / but] But he moved her reflection on purpose.
-[reveal2 / because] An earlier sketch puts it right behind her, where a mirror would.
-[reveal2 / so] So now there are two of her: one blank and still, one leaning toward a customer.
-[reveal3 / but] But look up: a trapeze artist's green boots dangle over the crowd.
-[reveal3 / detail] The beer wears a red triangle: Bass, Britain's first registered trademark.
-[reveal3 / so] Drinks, oranges, the show: all for sale, and contemporaries hinted, the barmaids too.
-[turn / but] But in 2000, a researcher staged it: the mirror works if you stand to one side.
-[payoff / so] So the mirror shows two women: the one at work, and the one no customer reaches.

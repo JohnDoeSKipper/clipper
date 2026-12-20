@@ -1,0 +1,279 @@
+{
+ "id": "wheatfield-crows",
+ "channel": "paintings",
+ "angle": "Is Wheatfield with Crows really the last thing Van Gogh painted before he shot himself?",
+ "answer": "No: his own letter dates it to about 10 July 1890, weeks earlier; he meant it as sadness but also as something 'healthy and fortifying'; his probable last canvas is the unfinished Tree Roots, which family remembered as 'full of sun and life'.",
+ "logline": "These crows are called Van Gogh's goodbye, but the legend comes from a novel and a film, because his letters date the canvas weeks before the gunshot; it was born of a crisis, so he wrote of 'sadness, extreme loneliness', but in the same letter called the fields 'healthy and fortifying', so he kept painting, and his real last canvas, Tree Roots, was remembered as 'full of sun and life'.",
+ "hook_text": "HIS FINAL PAINTING?",
+ "hooks": [
+  "That middle path stops dead, and so, the legend says, did Van Gogh.",
+  "This field is famous as a goodbye Van Gogh never wrote."
+ ],
+ "painting": {
+  "title": "Wheatfield with Crows",
+  "artist": "Vincent van Gogh",
+  "year": "July 1890",
+  "museum": "Van Gogh Museum, Amsterdam"
+ },
+ "script": [
+  {
+   "text": "This flock of crows is called Van Gogh's last goodbye.",
+   "beat": "hook"
+  },
+  {
+   "text": "Below them, the middle path stops dead in the wheat.",
+   "beat": "hook",
+   "link": "detail"
+  },
+  {
+   "text": "The story goes: he paints it, then shoots himself.",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "But is this really his last picture?",
+   "beat": "question",
+   "link": "but"
+  },
+  {
+   "text": "In the 1956 film, these crows are the last thing he paints.",
+   "say": "In the nineteen fifty-six film, these crows are the last thing he paints.",
+   "beat": "reveal1",
+   "link": "answer"
+  },
+  {
+   "text": "Then a gunshot cracks across the wheat.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "But his own letter dates it to about July 10, 1890, weeks earlier.",
+   "say": "But his own letter dates it to about the tenth of July, eighteen ninety, weeks earlier.",
+   "beat": "reveal1",
+   "link": "but"
+  },
+  {
+   "text": "Still, the darkness in it is real.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "A tense visit to his brother in Paris has shaken him.",
+   "beat": "reveal2",
+   "link": "because"
+  },
+  {
+   "text": "So he writes home: \"My life, too, is attacked at the very root.\"",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "These skies, he says, were meant to express \"sadness, extreme loneliness.\"",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "But in the same letter, these fields show what is \"healthy and fortifying.\"",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "So he keeps painting; his last canvas is probably Tree Roots, left unfinished.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "In 2020, a 1905 postcard pinned down its spot, 150 metres from his inn.",
+   "say": "In twenty twenty, a nineteen-oh-five postcard pinned down its spot, a hundred and fifty metres from his inn.",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "But Theo's brother-in-law remembered it as \"full of sun and life.\"",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "So the crows were never his goodbye; we painted that ending for him.",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "music": {
+  "piece": "brahms-intermezzo-op118-2"
+ },
+ "timeline": [
+  {
+   "type": "reveal",
+   "from": [
+    0.8,
+    0.3,
+    2.6
+   ],
+   "until": 3.2
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.56,
+    0.74,
+    0.11,
+    0.26
+   ],
+   "ring": "1:middle",
+   "zoom": "1:path",
+   "label": "A ROAD TO NOWHERE",
+   "labelAt": "1:dead",
+   "out": "2-0.4"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.8,
+    0.3,
+    0.18,
+    0.2
+   ],
+   "ring": "4:film",
+   "zoom": "4:crows",
+   "label": "HOLLYWOOD'S ENDING",
+   "labelAt": "4:last",
+   "out": "5-0.4"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "auvers",
+    0
+   ],
+   "caption": "Wheat fields at Auvers-sur-Oise",
+   "at": "5",
+   "to": "6-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "letter",
+    2
+   ],
+   "caption": "Sketch in a letter to Theo, July 1890",
+   "at": "6",
+   "to": "7-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.24,
+    0.17,
+    0.22,
+    0.15
+   ],
+   "ring": "7:darkness",
+   "zoom": "7:darkness+0.4",
+   "out": "8-0.4"
+  },
+  {
+   "type": "insert",
+   "kind": "map",
+   "place": "Paris",
+   "sub": "Theo's home, 30 km from Auvers",
+   "lat": 48.86,
+   "lon": 2.35,
+   "at": "8",
+   "to": "9-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "auvers",
+    1
+   ],
+   "caption": "Wheatfield under Thunderclouds, same month",
+   "at": "9",
+   "to": "10-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.55,
+    0.2,
+    0.25,
+    0.18
+   ],
+   "ring": "10:skies",
+   "zoom": "10:says",
+   "label": "SADNESS, LONELINESS",
+   "labelAt": "10:sadness",
+   "out": "11-0.4"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.8,
+    0.62,
+    0.17,
+    0.15
+   ],
+   "ring": "11:same",
+   "zoom": "11:fields",
+   "label": "HEALTHY AND FORTIFYING",
+   "labelAt": "11:healthy",
+   "out": "12-0.4"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "roots",
+    0
+   ],
+   "caption": "Tree Roots, July 1890, unfinished",
+   "at": "12",
+   "to": "13-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "inn",
+    0
+   ],
+   "caption": "Auberge Ravoux, the inn where he died",
+   "at": "13",
+   "to": "14-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "roots",
+    2
+   ],
+   "caption": "Tree Roots, Van Gogh Museum",
+   "at": "14",
+   "to": "15-0.3"
+  }
+ ],
+ "sources": [
+  "https://www.vangoghmuseum.nl/en/collection/s0149v1962",
+  "https://www.smithsonianmag.com/smart-news/van-gogh-museum-suggests-artists-last-painting-has-long-been-misidentified-180971572/",
+  "https://www.smithsonianmag.com/smart-news/how-one-art-historian-discovered-exactly-where-van-gogh-painted-his-final-work-180975438/",
+  "https://www.theartnewspaper.com/2021/09/03/van-goghs-mysterious-wheatfield-with-crowswhat-does-it-really-mean",
+  "https://www.vangoghmuseum.nl/en/highlights/letters/898",
+  "https://en.wikipedia.org/wiki/Wheatfield_with_Crows"
+ ],
+ "post": {
+  "caption": "For decades this was sold as Van Gogh's farewell, painted just before the gunshot. His own letters say otherwise, and his real last canvas looks nothing like it.\nDid you grow up believing the crows story?",
+  "tags": [
+   "#arthistory",
+   "#vangogh",
+   "#wheatfieldwithcrows",
+   "#vangoghmuseum",
+   "#paintingstories"
+  ],
+  "youtube_title": "Van Gogh's 'last painting' wasn't his last"
+ }
+}
