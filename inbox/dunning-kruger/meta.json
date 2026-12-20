@@ -1,0 +1,79 @@
+{
+ "id": "dunning-kruger",
+ "painting": null,
+ "inserts": {
+  "cornell": [
+   {
+    "title": "File:Cornell University - McGraw Tower (Uris Library).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Cornell_University_-_McGraw_Tower_%28Uris_Library%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Cornell_University_-_McGraw_Tower_%28Uris_Library%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2768,
+    "height": 4220,
+    "licence": "CC BY-SA 4.0",
+    "artist": "P. Hughes",
+    "credit": "P. Hughes / CC BY-SA 4.0",
+    "desc": "McGraw Tower, Uris Library, Cornell University, Ithaca, New York"
+   },
+   {
+    "title": "File:Cornell University - McGraw Tower.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Cornell_University_-_McGraw_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Cornell_University_-_McGraw_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2040,
+    "height": 3239,
+    "licence": "Public domain",
+    "artist": "Herbert Lanks",
+    "credit": "",
+    "desc": "Photomechanical print (postcard) : halftone, colored Divided back Published by Wm. Jubb Co., Inc."
+   },
+   {
+    "title": "File:Cornell University - McGraw Tower and Olin Library.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Cornell_University_-_McGraw_Tower_and_Olin_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Cornell_University_-_McGraw_Tower_and_Olin_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2848,
+    "height": 4288,
+    "licence": "CC BY 4.0",
+    "artist": "P. Hughes",
+    "credit": "P. Hughes / CC BY 4.0",
+    "desc": "McGraw Tower and Olin Library, Cornell University, Ithaca, New York"
+   }
+  ],
+  "lemon": [],
+  "darwin": [
+   {
+    "title": "File:Charles Darwin photograph by Oscar Rejlander, circa 1871.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Charles_Darwin_photograph_by_Oscar_Rejlander%2C_circa_1871.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Charles_Darwin_photograph_by_Oscar_Rejlander%2C_circa_1871.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2165,
+    "height": 3580,
+    "licence": "Public domain",
+    "artist": "Oscar Gustave Rejlander",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:Charles Robert Darwin. Colour lithograph, 1871. Wellcome V0001471.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Charles_Robert_Darwin._Colour_lithograph%2C_1871._Wellcome_V0001471.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Charles_Robert_Darwin._Colour_lithograph%2C_1871._Wellcome_V0001471.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2134,
+    "height": 3346,
+    "licence": "CC BY 2.0",
+    "artist": "",
+    "credit": " / CC BY 2.0",
+    "desc": "Genre/Technique: Portrait prints. Lithographs. Subject name: Darwin, Charles, 1809-1882."
+   },
+   {
+    "title": "File:Charles Darwin photograph by Oscar Rejlander, circa 1871-b&w.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Charles_Darwin_photograph_by_Oscar_Rejlander%2C_circa_1871-b%26w.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Charles_Darwin_photograph_by_Oscar_Rejlander%2C_circa_1871-b%26w.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1946,
+    "height": 3028,
+    "licence": "Public domain",
+    "artist": "Oscar Gustave Rejlander",
+    "credit": "",
+    "desc": "Charles Darwin, circa 1871, by Oscar Gustave Rejlander (1813-1875)"
+   }
+  ],
+  "exam": [],
+  "pittsburgh": []
+ }
+}

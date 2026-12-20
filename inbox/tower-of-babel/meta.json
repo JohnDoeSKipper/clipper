@@ -1,0 +1,45 @@
+{
+ "id": "tower-of-babel",
+ "painting": null,
+ "inserts": {
+  "colosseum": [],
+  "rotterdam": [],
+  "khm": [],
+  "antwerp": [
+   {
+    "title": "File:Probably Antwerp 16th Century, A Member of the de Hondecoeter Family (obverse), 1543, NGA 42395.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Probably_Antwerp_16th_Century%2C_A_Member_of_the_de_Hondecoeter_Family_%28obverse%29%2C_1543%2C_NGA_42395.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Probably_Antwerp_16th_Century%2C_A_Member_of_the_de_Hondecoeter_Family_%28obverse%29%2C_1543%2C_NGA_42395.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3057,
+    "height": 4000,
+    "licence": "CC0",
+    "artist": "Unidentified painter",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:Probably Antwerp 16th Century, Wife of a Member of the de Hondecoeter Family, 1543, NGA 42397.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Probably_Antwerp_16th_Century%2C_Wife_of_a_Member_of_the_de_Hondecoeter_Family%2C_1543%2C_NGA_42397.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Probably_Antwerp_16th_Century%2C_Wife_of_a_Member_of_the_de_Hondecoeter_Family%2C_1543%2C_NGA_42397.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3039,
+    "height": 4000,
+    "licence": "CC0",
+    "artist": "Unidentified painter",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:Antwerp 16th Century City Hall in Christmas Decorations - panoramio.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Antwerp_16th_Century_City_Hall_in_Christmas_Decorations_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Antwerp_16th_Century_City_Hall_in_Christmas_Decorations_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2898,
+    "height": 2954,
+    "licence": "CC BY-SA 3.0",
+    "artist": "agracier - NO VIEWS",
+    "credit": "agracier - NO VIEWS / CC BY-SA 3.0",
+    "desc": "Antwerp 16th Century City Hall in Christmas Decorations"
+   }
+  ],
+  "selfportrait": []
+ }
+}
