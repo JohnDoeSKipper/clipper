@@ -144,6 +144,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-20",
    "at": "2026-12-20T04:59+08:00"
+  },
+  "whistlers-mother": {
+   "channel": "paintings",
+   "handed_out": "2026-12-21",
+   "at": "2026-12-21T04:55+08:00"
   }
  },
  "philosophy": {
@@ -291,6 +296,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-20",
    "at": "2026-12-20T04:59+08:00"
+  },
+  "violinist": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-21",
+   "at": "2026-12-21T04:55+08:00"
   }
  }
 }
