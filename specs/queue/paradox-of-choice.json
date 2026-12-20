@@ -1,0 +1,1394 @@
+{
+ "id": "paradox-of-choice",
+ "channel": "philosophy",
+ "style": "clay",
+ "title": "THE PARADOX OF CHOICE",
+ "angle": "Does more choice really make you less likely to choose, as the famous jam study says?",
+ "answer": "Sometimes: in the 2000 jam study 24 jams drew more shoppers but only 3% bought against 30% with 6, yet a meta-analysis of 50 experiments found the average effect 'virtually zero'; overload bites when choosing is hard and you don't know what you want.",
+ "logline": "You face 24 jams, so Stanford psychologists tested whether more choice sells more, but the big table drew the crowd and sold a tenth as much, because people 'can't do the math', but others could not repeat it, so pooled 50 experiments found 'virtually zero', so the trap is not the shelf but not knowing what you want.",
+ "hook_text": "24 JAMS OR 6?",
+ "hooks": [
+  "You're tasting jam, and there are twenty-four to choose from.",
+  "You're at a free tasting table with twenty-four jams."
+ ],
+ "world": {
+  "scenery": "room"
+ },
+ "script": [
+  {
+   "text": "You're standing in front of twenty-four jams.",
+   "beat": "hook"
+  },
+  {
+   "text": "Kiwi, black cherry, lemon curd. Free tastes of every one.",
+   "beat": "hook",
+   "link": "detail"
+  },
+  {
+   "text": "So, will all that choice send you home with a jar?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "Two Stanford psychologists tested exactly this in a California grocery store.",
+   "beat": "reveal1",
+   "link": "answer"
+  },
+  {
+   "text": "The store, Draeger's, stocked 348 kinds of jam.",
+   "beat": "reveal1",
+   "link": "detail",
+   "say": "The store, Draygers, stocked three hundred and forty-eight kinds of jam."
+  },
+  {
+   "text": "On two Saturdays, its tasting table switched every hour: six jams, then twenty-four.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "The big table won the crowd: sixty percent stopped, against forty.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "But at the till, everything flipped.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "From the six, about thirty percent of tasters bought a jar.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "From the twenty-four? Three percent.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "As the lead researcher put it: \"We can't actually do the math.\"",
+   "beat": "reveal2",
+   "link": "because"
+  },
+  {
+   "text": "But then other scientists tried to repeat the jam test.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "In an upscale German supermarket, the big display did no harm at all.",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "So they pooled fifty experiments, with over five thousand people.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "But the average effect of too much choice was \"virtually zero.\"",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "It bites when choosing is hard, and you don't know what you want.",
+   "beat": "turn",
+   "link": "detail"
+  },
+  {
+   "text": "So think of forty minutes scrolling for a film, then watching nothing.",
+   "beat": "mirror",
+   "link": "so"
+  },
+  {
+   "text": "A menu with eight pages. A dating app that never ends.",
+   "beat": "mirror",
+   "link": "detail"
+  },
+  {
+   "text": "So more choice isn't the trap; not knowing what you want is.",
+   "beat": "payoff",
+   "link": "so"
+  },
+  {
+   "text": "Next time you freeze at a shelf: is it the twenty-four jams, or is it you?",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "objects": [
+  {
+   "id": "t24",
+   "kind": "table",
+   "at": [
+    2.2,
+    0,
+    -0.6
+   ]
+  },
+  {
+   "id": "t6",
+   "kind": "table",
+   "at": [
+    -3.4,
+    0,
+    -0.6
+   ]
+  },
+  {
+   "id": "j0",
+   "kind": "jar",
+   "tint": "#C0392B",
+   "at": [
+    1.22,
+    1.07,
+    -1.0
+   ]
+  },
+  {
+   "id": "j1",
+   "kind": "jar",
+   "tint": "#7D3C98",
+   "at": [
+    1.5,
+    1.07,
+    -1.0
+   ]
+  },
+  {
+   "id": "j2",
+   "kind": "jar",
+   "tint": "#E67E22",
+   "at": [
+    1.78,
+    1.07,
+    -1.0
+   ]
+  },
+  {
+   "id": "j3",
+   "kind": "jar",
+   "tint": "#27AE60",
+   "at": [
+    2.06,
+    1.07,
+    -1.0
+   ]
+  },
+  {
+   "id": "j4",
+   "kind": "jar",
+   "tint": "#D35400",
+   "at": [
+    2.34,
+    1.07,
+    -1.0
+   ]
+  },
+  {
+   "id": "j5",
+   "kind": "jar",
+   "tint": "#8E44AD",
+   "at": [
+    2.62,
+    1.07,
+    -1.0
+   ]
+  },
+  {
+   "id": "j6",
+   "kind": "jar",
+   "tint": "#E74C3C",
+   "at": [
+    2.9,
+    1.07,
+    -1.0
+   ]
+  },
+  {
+   "id": "j7",
+   "kind": "jar",
+   "tint": "#F1C40F",
+   "at": [
+    3.18,
+    1.07,
+    -1.0
+   ]
+  },
+  {
+   "id": "j8",
+   "kind": "jar",
+   "tint": "#27AE60",
+   "at": [
+    1.22,
+    1.07,
+    -0.6
+   ]
+  },
+  {
+   "id": "j9",
+   "kind": "jar",
+   "tint": "#D35400",
+   "at": [
+    1.5,
+    1.07,
+    -0.6
+   ]
+  },
+  {
+   "id": "j10",
+   "kind": "jar",
+   "tint": "#8E44AD",
+   "at": [
+    1.78,
+    1.07,
+    -0.6
+   ]
+  },
+  {
+   "id": "j11",
+   "kind": "jar",
+   "tint": "#E74C3C",
+   "at": [
+    2.06,
+    1.07,
+    -0.6
+   ]
+  },
+  {
+   "id": "j12",
+   "kind": "jar",
+   "tint": "#F1C40F",
+   "at": [
+    2.34,
+    1.07,
+    -0.6
+   ]
+  },
+  {
+   "id": "j13",
+   "kind": "jar",
+   "tint": "#C0392B",
+   "at": [
+    2.62,
+    1.07,
+    -0.6
+   ]
+  },
+  {
+   "id": "j14",
+   "kind": "jar",
+   "tint": "#7D3C98",
+   "at": [
+    2.9,
+    1.07,
+    -0.6
+   ]
+  },
+  {
+   "id": "j15",
+   "kind": "jar",
+   "tint": "#E67E22",
+   "at": [
+    3.18,
+    1.07,
+    -0.6
+   ]
+  },
+  {
+   "id": "j16",
+   "kind": "jar",
+   "tint": "#E74C3C",
+   "at": [
+    1.22,
+    1.07,
+    -0.2
+   ]
+  },
+  {
+   "id": "j17",
+   "kind": "jar",
+   "tint": "#F1C40F",
+   "at": [
+    1.5,
+    1.07,
+    -0.2
+   ]
+  },
+  {
+   "id": "j18",
+   "kind": "jar",
+   "tint": "#C0392B",
+   "at": [
+    1.78,
+    1.07,
+    -0.2
+   ]
+  },
+  {
+   "id": "j19",
+   "kind": "jar",
+   "tint": "#7D3C98",
+   "at": [
+    2.06,
+    1.07,
+    -0.2
+   ]
+  },
+  {
+   "id": "j20",
+   "kind": "jar",
+   "tint": "#E67E22",
+   "at": [
+    2.34,
+    1.07,
+    -0.2
+   ]
+  },
+  {
+   "id": "j21",
+   "kind": "jar",
+   "tint": "#27AE60",
+   "at": [
+    2.62,
+    1.07,
+    -0.2
+   ]
+  },
+  {
+   "id": "j22",
+   "kind": "jar",
+   "tint": "#D35400",
+   "at": [
+    2.9,
+    1.07,
+    -0.2
+   ]
+  },
+  {
+   "id": "j23",
+   "kind": "jar",
+   "tint": "#8E44AD",
+   "at": [
+    3.18,
+    1.07,
+    -0.2
+   ]
+  },
+  {
+   "id": "s0",
+   "kind": "jar",
+   "tint": "#C0392B",
+   "at": [
+    -3.9,
+    1.07,
+    -0.8
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "jar",
+   "tint": "#27AE60",
+   "at": [
+    -3.4,
+    1.07,
+    -0.8
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "jar",
+   "tint": "#E74C3C",
+   "at": [
+    -2.9,
+    1.07,
+    -0.8
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "jar",
+   "tint": "#7D3C98",
+   "at": [
+    -3.9,
+    1.07,
+    -0.4
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "jar",
+   "tint": "#D35400",
+   "at": [
+    -3.4,
+    1.07,
+    -0.4
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "jar",
+   "tint": "#F1C40F",
+   "at": [
+    -2.9,
+    1.07,
+    -0.4
+   ]
+  },
+  {
+   "id": "you",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    0.9,
+    0,
+    1.5
+   ],
+   "face": "t24"
+  },
+  {
+   "id": "a",
+   "kind": "person",
+   "look": "a",
+   "at": [
+    7.5,
+    0,
+    -2.5
+   ],
+   "face": -90
+  },
+  {
+   "id": "b",
+   "kind": "person",
+   "look": "b",
+   "at": [
+    8.2,
+    0,
+    -1.5
+   ],
+   "face": -90
+  },
+  {
+   "id": "c",
+   "kind": "person",
+   "look": "c",
+   "at": [
+    7.8,
+    0,
+    -3.5
+   ],
+   "face": -90
+  },
+  {
+   "id": "d",
+   "kind": "person",
+   "look": "d",
+   "at": [
+    -8.0,
+    0,
+    -2.0
+   ],
+   "face": 90
+  },
+  {
+   "id": "e",
+   "kind": "person",
+   "look": "e",
+   "at": [
+    -8.4,
+    0,
+    -3.2
+   ],
+   "face": 90
+  },
+  {
+   "id": "scale",
+   "kind": "scale",
+   "at": [
+    -0.6,
+    0,
+    -4.2
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "scr",
+   "kind": "screen",
+   "at": [
+    -1.4,
+    0,
+    2.6
+   ],
+   "face": "you",
+   "show": false
+  },
+  {
+   "id": "menu",
+   "kind": "book",
+   "tint": "#B03A2E",
+   "at": [
+    2.6,
+    0,
+    2.6
+   ],
+   "face": -30,
+   "show": false
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "t24"
+    ]
+   },
+   "focus": [
+    "you",
+    "t24"
+   ]
+  },
+  {
+   "at": "1",
+   "cam": {
+    "preset": "close",
+    "on": "t24",
+    "side": 1,
+    "dist": 0.8
+   },
+   "focus": [
+    "t24",
+    "j0",
+    "j1",
+    "j2",
+    "j3",
+    "j4",
+    "j5",
+    "j6",
+    "j7",
+    "j8",
+    "j9",
+    "j10",
+    "j11",
+    "j12",
+    "j13",
+    "j14",
+    "j15",
+    "j16",
+    "j17",
+    "j18",
+    "j19",
+    "j20",
+    "j21",
+    "j22",
+    "j23"
+   ]
+  },
+  {
+   "at": "1:Free",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "2",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "3",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "t24"
+    ]
+   },
+   "focus": [
+    "you",
+    "t24"
+   ]
+  },
+  {
+   "at": "4",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "t6",
+     "t24",
+     "you"
+    ]
+   }
+  },
+  {
+   "at": "5",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "t6",
+     "t24"
+    ]
+   }
+  },
+  {
+   "at": "6",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "t6",
+     "t24",
+     "a",
+     "d"
+    ]
+   }
+  },
+  {
+   "at": "7",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "t6",
+     "d",
+     "e"
+    ]
+   },
+   "focus": [
+    "t6",
+    "d",
+    "e"
+   ]
+  },
+  {
+   "at": "8:bought",
+   "cam": {
+    "preset": "close",
+    "on": "d"
+   },
+   "focus": [
+    "d"
+   ]
+  },
+  {
+   "at": "9",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "t24",
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "focus": [
+    "t24",
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "at": "10",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "11",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "t6",
+     "t24",
+     "you"
+    ]
+   }
+  },
+  {
+   "at": "12",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "focus": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "at": "13",
+   "cam": {
+    "preset": "mid",
+    "on": "scale"
+   },
+   "focus": [
+    "scale"
+   ]
+  },
+  {
+   "at": "14",
+   "cam": {
+    "preset": "close",
+    "on": "scale",
+    "side": 1
+   },
+   "focus": [
+    "scale"
+   ]
+  },
+  {
+   "at": "14:virtually",
+   "cam": {
+    "preset": "mid",
+    "on": "scale"
+   },
+   "focus": [
+    "scale"
+   ]
+  },
+  {
+   "at": "15",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "15:don't",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "16",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "scr"
+    ]
+   },
+   "focus": [
+    "you",
+    "scr"
+   ]
+  },
+  {
+   "at": "16:then",
+   "cam": {
+    "preset": "close",
+    "on": "scr"
+   },
+   "focus": [
+    "scr"
+   ]
+  },
+  {
+   "at": "17",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "menu"
+    ]
+   },
+   "focus": [
+    "you",
+    "menu"
+   ]
+  },
+  {
+   "at": "18",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "t24"
+    ]
+   },
+   "focus": [
+    "you",
+    "t24"
+   ]
+  },
+  {
+   "at": "19",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "t24"
+    ]
+   },
+   "focus": [
+    "you",
+    "t24"
+   ]
+  },
+  {
+   "at": "19:or",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "you",
+   "at": "0:jams",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "1",
+   "dur": 0.4,
+   "pose": "reach"
+  },
+  {
+   "id": "j3",
+   "at": "1:Kiwi",
+   "dur": 0.3,
+   "wobble": true
+  },
+  {
+   "id": "j9",
+   "at": "1:cherry",
+   "dur": 0.3,
+   "wobble": true
+  },
+  {
+   "id": "j18",
+   "at": "1:lemon",
+   "dur": 0.3,
+   "wobble": true
+  },
+  {
+   "id": "you",
+   "at": "2",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "you",
+   "at": "5",
+   "dur": 0.4,
+   "pose": "stand"
+  },
+  {
+   "id": "a",
+   "at": "6",
+   "until": "6:stopped",
+   "pos": [
+    1.4,
+    0,
+    -1.85
+   ],
+   "walk": true
+  },
+  {
+   "id": "b",
+   "at": "6",
+   "until": "6:stopped",
+   "pos": [
+    2.4,
+    0,
+    -1.95
+   ],
+   "walk": true
+  },
+  {
+   "id": "c",
+   "at": "6",
+   "until": "6:stopped",
+   "pos": [
+    3.3,
+    0,
+    -1.85
+   ],
+   "walk": true
+  },
+  {
+   "id": "d",
+   "at": "6:against",
+   "until": "6:forty+0.6",
+   "pos": [
+    -3.9,
+    0,
+    -1.85
+   ],
+   "walk": true
+  },
+  {
+   "id": "e",
+   "at": "6:against",
+   "until": "6:forty+0.6",
+   "pos": [
+    -2.9,
+    0,
+    -1.9
+   ],
+   "walk": true
+  },
+  {
+   "id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "at": "6:stopped+0.1",
+   "dur": 0.3,
+   "face": "t24"
+  },
+  {
+   "id": [
+    "d",
+    "e"
+   ],
+   "at": "7",
+   "dur": 0.3,
+   "face": "t6"
+  },
+  {
+   "id": "d",
+   "at": "8:bought",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": "s2",
+   "at": "8:bought",
+   "dur": 0.5,
+   "pos": [
+    -3.9,
+    1.5,
+    -1.5
+   ]
+  },
+  {
+   "id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "at": "9:Three",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "you",
+   "at": "10",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "a",
+   "at": "11+0.3",
+   "until": "12",
+   "pos": [
+    7.4,
+    0,
+    -3.35
+   ],
+   "walk": true
+  },
+  {
+   "id": "b",
+   "at": "11+0.3",
+   "until": "12",
+   "pos": [
+    8.4,
+    0,
+    -3.45
+   ],
+   "walk": true
+  },
+  {
+   "id": "c",
+   "at": "11+0.3",
+   "until": "12",
+   "pos": [
+    9.3,
+    0,
+    -3.35
+   ],
+   "walk": true
+  },
+  {
+   "id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "at": "12",
+   "dur": 0.3,
+   "face": "you"
+  },
+  {
+   "id": "scale",
+   "at": "13",
+   "dur": 0.5,
+   "show": true
+  },
+  {
+   "id": "scale",
+   "at": "13:pooled",
+   "dur": 0.6,
+   "part": "beam",
+   "rot": [
+    0,
+    0,
+    -14
+   ]
+  },
+  {
+   "id": "scale",
+   "at": "14:virtually",
+   "dur": 0.8,
+   "part": "beam",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "you",
+   "at": "15",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "scr",
+   "at": "16",
+   "dur": 0.4,
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "16:nothing",
+   "dur": 0.4,
+   "pose": "sad"
+  },
+  {
+   "id": "scr",
+   "at": "17",
+   "dur": 0.3,
+   "show": false
+  },
+  {
+   "id": "menu",
+   "at": "17",
+   "dur": 0.4,
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "18",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "19",
+   "dur": 0.4,
+   "pose": "think"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "label",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "you",
+   "from": "0:You're",
+   "to": "1"
+  },
+  {
+   "type": "number",
+   "text": "24",
+   "on": [
+    2.2,
+    2.3,
+    -0.6
+   ],
+   "from": "0:twenty-four",
+   "to": "1"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "2:jar",
+   "to": "3"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "menlo",
+    0
+   ],
+   "caption": "Menlo Park, California, next to Stanford",
+   "from": "3",
+   "to": "4-0.2"
+  },
+  {
+   "type": "label",
+   "text": "348 KINDS OF JAM",
+   "pos": [
+    540,
+    420
+   ],
+   "from": "4:348",
+   "to": "5"
+  },
+  {
+   "type": "icon",
+   "icon": "clock",
+   "pos": [
+    540,
+    420
+   ],
+   "from": "5:hour",
+   "to": "6"
+  },
+  {
+   "type": "number",
+   "text": "6",
+   "on": [
+    -3.4,
+    2.3,
+    -0.6
+   ],
+   "from": "5:six",
+   "to": "6"
+  },
+  {
+   "type": "number",
+   "text": "24",
+   "on": [
+    2.2,
+    2.3,
+    -0.6
+   ],
+   "from": "5:twenty-four",
+   "to": "6"
+  },
+  {
+   "type": "number",
+   "text": "60%",
+   "on": [
+    2.2,
+    3.0,
+    -0.6
+   ],
+   "from": "6:sixty",
+   "to": "7"
+  },
+  {
+   "type": "number",
+   "text": "40%",
+   "on": [
+    -3.4,
+    3.0,
+    -0.6
+   ],
+   "from": "6:forty",
+   "to": "7"
+  },
+  {
+   "type": "number",
+   "text": "30%",
+   "on": [
+    -3.4,
+    3.0,
+    -0.6
+   ],
+   "from": "8:thirty",
+   "to": "9"
+  },
+  {
+   "type": "check",
+   "on": "d",
+   "from": "8:bought",
+   "to": "9"
+  },
+  {
+   "type": "number",
+   "text": "3%",
+   "on": [
+    2.2,
+    3.0,
+    -0.6
+   ],
+   "from": "9:Three",
+   "to": "10"
+  },
+  {
+   "type": "xmark",
+   "on": "t24",
+   "from": "9:percent",
+   "to": "10"
+  },
+  {
+   "type": "icon",
+   "icon": "brain",
+   "on": "you",
+   "from": "10:math",
+   "to": "11"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "supermarket",
+    0
+   ],
+   "caption": "A big supermarket display",
+   "from": "12",
+   "to": "13-0.2"
+  },
+  {
+   "type": "label",
+   "text": "50 EXPERIMENTS · 5,036 PEOPLE",
+   "pos": [
+    540,
+    420
+   ],
+   "from": "13:fifty",
+   "to": "14"
+  },
+  {
+   "type": "label",
+   "text": "EFFECT: VIRTUALLY ZERO",
+   "pos": [
+    540,
+    420
+   ],
+   "from": "14:virtually",
+   "to": "15"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "15:know",
+   "to": "16"
+  },
+  {
+   "type": "icon",
+   "icon": "clock",
+   "on": "scr",
+   "from": "16:forty",
+   "to": "17"
+  },
+  {
+   "type": "icon",
+   "icon": "heart",
+   "on": "you",
+   "from": "17:dating",
+   "to": "18"
+  },
+  {
+   "type": "pill",
+   "text": "The jams, or you?",
+   "from": "19:freeze"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "1:Kiwi",
+   "s": "pluck",
+   "gain": 0.25
+  },
+  {
+   "at": "1:cherry",
+   "s": "pluck",
+   "gain": 0.25
+  },
+  {
+   "at": "1:lemon",
+   "s": "pluck",
+   "gain": 0.25
+  },
+  {
+   "at": "5:hour",
+   "s": "tick",
+   "gain": 0.3
+  },
+  {
+   "at": "8:bought",
+   "s": "confirmation",
+   "gain": 0.3
+  },
+  {
+   "at": "13:pooled",
+   "s": "clank",
+   "gain": 0.3
+  },
+  {
+   "at": "14:virtually",
+   "s": "clank",
+   "gain": 0.3
+  },
+  {
+   "at": "16",
+   "s": "click",
+   "gain": 0.25
+  },
+  {
+   "at": "17",
+   "s": "drop",
+   "gain": 0.2
+  }
+ ],
+ "music": {
+  "mood": "warm"
+ },
+ "sources": [
+  "https://faculty.washington.edu/jdb/345/345%20Articles/Iyengar%20&%20Lepper%20(2000).pdf",
+  "https://www.npr.org/transcripts/519266687",
+  "https://abcwest.cogs.indiana.edu/pmwiki/pdf/scheibehenne.options.2010.pdf",
+  "https://insight.kellogg.northwestern.edu/article/what-predicts-consumer-choice-overload",
+  "https://www.tiaa.org/content/dam/tiaa/institute/pdf/full-report/2017-02/effectsofchoiceproliferation.pdf"
+ ],
+ "post": {
+  "caption": "Twenty-four jams pulled in more shoppers and sold a tenth as much as six. Then scientists tried to repeat it, and the famous result nearly vanished.\nWhen did too many options last freeze you?",
+  "tags": [
+   "#philosophy",
+   "#psychology",
+   "#paradoxofchoice",
+   "#decisionmaking",
+   "#choiceoverload"
+  ],
+  "youtube_title": "The famous jam study that couldn't be repeated"
+ }
+}

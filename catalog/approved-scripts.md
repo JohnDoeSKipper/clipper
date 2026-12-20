@@ -1,6 +1,33 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## paradox-of-choice (philosophy, 2026-12-21)
+
+Angle: Does more choice really make you less likely to choose, as the famous jam study says?
+Logline: You face 24 jams, so Stanford psychologists tested whether more choice sells more, but the big table drew the crowd and sold a tenth as much, because people 'can't do the math', but others could not repeat it, so pooled 50 experiments found 'virtually zero', so the trap is not the shelf but not knowing what you want.
+On-screen hook: 24 JAMS OR 6?
+
+[hook] You're standing in front of twenty-four jams.
+[hook / detail] Kiwi, black cherry, lemon curd. Free tastes of every one.
+[question / so] So, will all that choice send you home with a jar?
+[reveal1 / answer] Two Stanford psychologists tested exactly this in a California grocery store.
+[reveal1 / detail] The store, Draeger's, stocked 348 kinds of jam.
+[reveal1 / detail] On two Saturdays, its tasting table switched every hour: six jams, then twenty-four.
+[reveal1 / so] The big table won the crowd: sixty percent stopped, against forty.
+[reveal2 / but] But at the till, everything flipped.
+[reveal2 / detail] From the six, about thirty percent of tasters bought a jar.
+[reveal2 / detail] From the twenty-four? Three percent.
+[reveal2 / because] As the lead researcher put it: "We can't actually do the math."
+[reveal3 / but] But then other scientists tried to repeat the jam test.
+[reveal3 / detail] In an upscale German supermarket, the big display did no harm at all.
+[reveal3 / so] So they pooled fifty experiments, with over five thousand people.
+[turn / but] But the average effect of too much choice was "virtually zero."
+[turn / detail] It bites when choosing is hard, and you don't know what you want.
+[mirror / so] So think of forty minutes scrolling for a film, then watching nothing.
+[mirror / detail] A menu with eight pages. A dating app that never ends.
+[payoff / so] So more choice isn't the trap; not knowing what you want is.
+[payoff / so] Next time you freeze at a shelf: is it the twenty-four jams, or is it you?
+
 ## wheatfield-crows (paintings, 2026-12-21)
 
 Angle: Is Wheatfield with Crows really the last thing Van Gogh painted before he shot himself?
@@ -254,29 +281,3 @@ On-screen hook: PAINTED BY HIS FRIEND
 [turn / but] But the Revolution turned: within a year, David was in prison and the painting hidden away.
 [turn / detail] He died in exile in Brussels, and that's where it hangs today.
 [payoff / so] So it's a murder scene and a recruiting poster at once, painted by a friend.
-
-## lifeboat (philosophy, 2026-11-27)
-
-Angle: If killing one person could save three, is it still murder?
-Logline: Poe imagined castaways eating Richard Parker, and in 1884 it happened to a real Richard Parker, so is killing one to save three murder? The Mignonette sank, four men drifted 19 days, so the captain killed the dying cabin boy, but they hid nothing, because sailors trusted a custom of the sea, but the court made it a test case and ruled necessity no defence, because no one may judge whose life is worth less, but the Crown cut the death sentence to six months, so law said murder and mercy said six months.
-On-screen hook: POE WROTE IT FIRST
-
-[hook] In 1838, Poe wrote about castaways eating a boy named Richard Parker.
-[hook / but] In 1884, castaways really did, and his name was Richard Parker.
-[question / so] So if killing one could save three, is it still murder?
-[reveal1 / answer] The yacht Mignonette sank in the South Atlantic that July.
-[reveal1 / detail] Four men drifted in a small dinghy with two tins of turnips.
-[reveal1 / detail] After 19 days, the 17-year-old cabin boy, sick from drinking seawater, lay dying.
-[reveal1 / so] So the captain killed him, and the three men ate him.
-[reveal2 / but] But they didn't hide it.
-[reveal2 / detail] Rescued days later, they told the police in Falmouth everything.
-[reveal2 / because] Sailors believed in a custom of the sea: in extremity, someone must die.
-[reveal2 / so] Most of Falmouth took their side, and the sailor who had refused to join in was never charged.
-[reveal3 / but] But the court turned it into a test case.
-[reveal3 / detail] The judges ruled that necessity is no defence to murder.
-[reveal3 / because] Who is to judge, they asked, whose life is worth less? And the boy had drawn no lot.
-[reveal3 / so] So both men were sentenced to death.
-[turn / but] But the Crown cut it to six months in prison.
-[turn / detail] The captain moved to Sydney, and in 1900 became the city's first victim of bubonic plague.
-[payoff / so] So the law said murder, and mercy said six months, both at once.
-[payoff / so] Adrift and starving, would you have drawn lots?
