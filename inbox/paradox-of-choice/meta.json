@@ -1,0 +1,113 @@
+{
+ "id": "paradox-of-choice",
+ "painting": null,
+ "inserts": {
+  "jam": [],
+  "supermarket": [
+   {
+    "title": "File:Maxima supermarket in Jelgava - the interior 02.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Maxima_supermarket_in_Jelgava_-_the_interior_02.jpg/3840px-Maxima_supermarket_in_Jelgava_-_the_interior_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Maxima_supermarket_in_Jelgava_-_the_interior_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4080,
+    "height": 3072,
+    "licence": "CC BY-SA 4.0",
+    "artist": "\u0410\u043d\u0434\u0440\u0435\u0439 \u0420\u043e\u043c\u0430\u043d\u0435\u043d\u043a\u043e",
+    "credit": "\u0410\u043d\u0434\u0440\u0435\u0439 \u0420\u043e\u043c\u0430\u043d\u0435\u043d\u043a\u043e / CC BY-SA 4.0",
+    "desc": "Maxima supermarket in Jelgava - the interior"
+   },
+   {
+    "title": "File:Maxima supermarket in Jelgava - the interior 04.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Maxima_supermarket_in_Jelgava_-_the_interior_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Maxima_supermarket_in_Jelgava_-_the_interior_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3072,
+    "height": 4080,
+    "licence": "CC BY-SA 4.0",
+    "artist": "\u0410\u043d\u0434\u0440\u0435\u0439 \u0420\u043e\u043c\u0430\u043d\u0435\u043d\u043a\u043e",
+    "credit": "\u0410\u043d\u0434\u0440\u0435\u0439 \u0420\u043e\u043c\u0430\u043d\u0435\u043d\u043a\u043e / CC BY-SA 4.0",
+    "desc": "Maxima supermarket in Jelgava - the interior"
+   },
+   {
+    "title": "File:HK Wan Chai Road \u4f73\u5bf6\u98df\u54c1\u8d85\u7d1a\u5e02\u5834 Kai Bo Food Supermarket interior September 2016 LG3.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/HK_Wan_Chai_Road_%E4%BD%B3%E5%AF%B6%E9%A3%9F%E5%93%81%E8%B6%85%E7%B4%9A%E5%B8%82%E5%A0%B4_Kai_Bo_Food_Supermarket_interior_September_2016_LG3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/7/72/HK_Wan_Chai_Road_%E4%BD%B3%E5%AF%B6%E9%A3%9F%E5%93%81%E8%B6%85%E7%B4%9A%E5%B8%82%E5%A0%B4_Kai_Bo_Food_Supermarket_interior_September_2016_LG3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3264,
+    "height": 1836,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Woanbsom Windy",
+    "credit": "Woanbsom Windy / CC BY-SA 4.0",
+    "desc": "HK Wan Chai Road \u4f73\u5bf6\u98df\u54c1\u8d85\u7d1a\u5e02\u5834 Kai Bo Food Supermarket September 2016"
+   }
+  ],
+  "stanford": [],
+  "menlo": [
+   {
+    "title": "File:Downtown Menlo Park California.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Downtown_Menlo_Park_California.jpg/3840px-Downtown_Menlo_Park_California.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Downtown_Menlo_Park_California.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4928,
+    "height": 3264,
+    "licence": "CC0",
+    "artist": "LPS.1",
+    "credit": "",
+    "desc": "Downtown Menlo Park, California"
+   },
+   {
+    "title": "File:Church of the Nativity (Menlo Park, California).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Church_of_the_Nativity_%28Menlo_Park%2C_California%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/39/Church_of_the_Nativity_%28Menlo_Park%2C_California%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2304,
+    "height": 3072,
+    "licence": "CC BY 3.0",
+    "artist": "W Nowicki",
+    "credit": "W Nowicki / CC BY 3.0",
+    "desc": "Side view of the Church of the Nativity in Menlo Park, California. It is listed on the National Register of Historic Places in San Mateo County, California."
+   },
+   {
+    "title": "File:West Menlo Park California - 2.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/West_Menlo_Park_California_-_2.jpg/3840px-West_Menlo_Park_California_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/d1/West_Menlo_Park_California_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 6016,
+    "height": 4016,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Sashimi-b",
+    "credit": "Sashimi-b / CC BY-SA 4.0",
+    "desc": "Looking east along the Alameda in West Menlo Park, California"
+   }
+  ],
+  "grocery": [
+   {
+    "title": "File:Young vendor in a grocery store in Don Som (2).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Young_vendor_in_a_grocery_store_in_Don_Som_%282%29.jpg/3840px-Young_vendor_in_a_grocery_store_in_Don_Som_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Young_vendor_in_a_grocery_store_in_Don_Som_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 6558,
+    "height": 3689,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Basile Morin",
+    "credit": "Basile Morin / CC BY-SA 4.0",
+    "desc": "Young vendor smiling, sitting in a grocery store in Don Som, Si Phan Don, Laos"
+   },
+   {
+    "title": "File:Grocery-store-widtsoe-utah-.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Grocery-store-widtsoe-utah-.jpg/3840px-Grocery-store-widtsoe-utah-.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/68/Grocery-store-widtsoe-utah-.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 8606,
+    "height": 6094,
+    "licence": "Public domain",
+    "artist": "Dorothea Lange",
+    "credit": "",
+    "desc": "Emery Valley Mercantile Co. store in Widtsoe, Utah."
+   },
+   {
+    "title": "File:VDNKh Grocery Store, former Pavilion Preserved Food (1).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/VDNKh_Grocery_Store%2C_former_Pavilion_Preserved_Food_%281%29.jpg/3840px-VDNKh_Grocery_Store%2C_former_Pavilion_Preserved_Food_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c5/VDNKh_Grocery_Store%2C_former_Pavilion_Preserved_Food_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4160,
+    "height": 2828,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Dmitry Ivanov.",
+    "credit": "Dmitry Ivanov. / CC BY-SA 4.0",
+    "desc": "Moscow. VDNKh (the Exhibition of Achievements of the National Economy). The Grocery Store, the former Pavilion Preserved Food. Architect G. I. Yesmensky. 1954. "
+   }
+  ]
+ }
+}
