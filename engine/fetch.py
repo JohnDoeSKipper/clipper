@@ -112,7 +112,14 @@ def commons_search(query, limit=6, min_width=1000):
     else:
         params = dict(action="query", generator="search", gsrsearch=query + " filetype:bitmap", gsrnamespace=6, gsrlimit=limit * 3, prop="imageinfo")
     params.update(format="json", iiprop="url|size|mime|extmetadata", iiurlwidth=3840)
-    data = json.loads(get(API + "?" + urllib.parse.urlencode(params)))
+    for attempt in range(5):         # a busy search backend answers 200 with an "error" body: wait and try again
+        data = json.loads(get(API + "?" + urllib.parse.urlencode(params)))
+        if "error" not in data:
+            break
+        print("commons busy:", query, data["error"].get("code"), flush=True)
+        import time
+        time.sleep(10 * (attempt + 1))
+    time.sleep(1.5)                  # pace searches so a big request does not trip the throttle
     pages = sorted((data.get("query", {}).get("pages", {}) or {}).values(), key=lambda p: p.get("index", 0))
     out = []
     for p in pages:
