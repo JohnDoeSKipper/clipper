@@ -12,8 +12,76 @@
   "desc": "Two women pin down a man on a bed. With one hand, Judith holds his head; with the other, she slices his throat with a long sword. The intensity of the scene is "
  },
  "inserts": {
-  "selfportrait": [],
-  "naples": [],
+  "selfportrait": [
+   {
+    "title": "File:Self-portrait as the Allegory of Painting (La Pittura) - Artemisia Gentileschi.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Self-portrait_as_the_Allegory_of_Painting_%28La_Pittura%29_-_Artemisia_Gentileschi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/05/Self-portrait_as_the_Allegory_of_Painting_%28La_Pittura%29_-_Artemisia_Gentileschi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3767,
+    "height": 5088,
+    "licence": "Public domain",
+    "artist": "Artemisia Gentileschi",
+    "credit": "",
+    "desc": "Depicted person: Artemisia Gentileschi"
+   },
+   {
+    "title": "File:Self-portrait as the Allegory of Painting (La Pittura) - Artemisia GentileschiFXD.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Self-portrait_as_the_Allegory_of_Painting_%28La_Pittura%29_-_Artemisia_GentileschiFXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Self-portrait_as_the_Allegory_of_Painting_%28La_Pittura%29_-_Artemisia_GentileschiFXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1498,
+    "height": 2000,
+    "licence": "Public domain",
+    "artist": "Artemisia Gentileschi",
+    "credit": "",
+    "desc": "Depicted person: Artemisia Gentileschi"
+   },
+   {
+    "title": "File:Self-Portrait as the Allegory of Painting (La Pittura) - Artemisia Gentileschi.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Self-Portrait_as_the_Allegory_of_Painting_%28La_Pittura%29_-_Artemisia_Gentileschi.jpg/3840px-Self-Portrait_as_the_Allegory_of_Painting_%28La_Pittura%29_-_Artemisia_Gentileschi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/5/52/Self-Portrait_as_the_Allegory_of_Painting_%28La_Pittura%29_-_Artemisia_Gentileschi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 34035,
+    "height": 44945,
+    "licence": "Public domain",
+    "artist": "Artemisia Gentileschi",
+    "credit": "",
+    "desc": "Autoportrait en all\u00e9gorie de la peinture"
+   }
+  ],
+  "naples": [
+   {
+    "title": "File:Gentileschi Artemisia Judith Beheading Holofernes Naples.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Gentileschi_Artemisia_Judith_Beheading_Holofernes_Naples.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Gentileschi_Artemisia_Judith_Beheading_Holofernes_Naples.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2000,
+    "height": 2519,
+    "licence": "Public domain",
+    "artist": "Artemisia Gentileschi",
+    "credit": "",
+    "desc": "Judith and Holofernes"
+   },
+   {
+    "title": "File:Judith beheading Holofernes (Florence) by Artemisia Gentileschi-Uffizi.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Judith_beheading_Holofernes_%28Florence%29_by_Artemisia_Gentileschi-Uffizi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/38/Judith_beheading_Holofernes_%28Florence%29_by_Artemisia_Gentileschi-Uffizi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2371,
+    "height": 2813,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Yair Haklai",
+    "credit": "Yair Haklai / CC BY-SA 4.0",
+    "desc": "Judith beheading Holofernes (Florence) by Artemisia Gentileschi"
+   },
+   {
+    "title": "File:Artemisia Gentileschi - Judith and Holofernes.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Artemisia_Gentileschi_-_Judith_and_Holofernes.jpg/3840px-Artemisia_Gentileschi_-_Judith_and_Holofernes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/00/Artemisia_Gentileschi_-_Judith_and_Holofernes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 8614,
+    "height": 11094,
+    "licence": "Public domain",
+    "artist": "Artemisia Gentileschi",
+    "credit": "",
+    "desc": "Judith and Holofernes (circa 1612\u20131613), by Artemisia Gentileschi. Museo e Real Bosco di Capodimonte, Naples. Faithful Google Arts &amp; Culture reproduction, d"
+   }
+  ],
   "caravaggio": [
    {
     "title": "File:Caravaggio - Giuditta e Oloferne (ca. 1599).jpg",
@@ -49,8 +117,76 @@
     "desc": "Giuditta e Oloferne (dettaglio) Caravaggio ca. 1597 Olio su tela 145\u00d7195 cm Gallerie nazionali d'arte antica, Palazzo Barberini, Roma"
    }
   ],
-  "galileo": [],
-  "cosimo": [],
+  "galileo": [
+   {
+    "title": "File:Justus Sustermans - Portrait of Galileo Galilei (Uffizi).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Justus_Sustermans_-_Portrait_of_Galileo_Galilei_%28Uffizi%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Justus_Sustermans_-_Portrait_of_Galileo_Galilei_%28Uffizi%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2113,
+    "height": 2500,
+    "licence": "Public domain",
+    "artist": "Justus Sustermans",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:Justus Sustermans - Portrait of Galileo Galilei, 1636.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2500,
+    "height": 3176,
+    "licence": "Public domain",
+    "artist": "Justus Sustermans",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:Justus Sustermans - Portrait of Galileo Galilei (Uffizi) (cropped).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Justus_Sustermans_-_Portrait_of_Galileo_Galilei_%28Uffizi%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/be/Justus_Sustermans_-_Portrait_of_Galileo_Galilei_%28Uffizi%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1271,
+    "height": 1395,
+    "licence": "Public domain",
+    "artist": "Justus Sustermans",
+    "credit": "",
+    "desc": ""
+   }
+  ],
+  "cosimo": [
+   {
+    "title": "File:Cosimo ii de' medici adn two.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Cosimo_ii_de%27_medici_adn_two.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Cosimo_ii_de%27_medici_adn_two.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1964,
+    "height": 2500,
+    "licence": "Public domain",
+    "artist": "Justus Sustermans",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:Cosimo II de' Medici (1590\u20131621), Grand Duke of Tuscany MET DT271726.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Cosimo_II_de%27_Medici_%281590%E2%80%931621%29%2C_Grand_Duke_of_Tuscany_MET_DT271726.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Cosimo_II_de%27_Medici_%281590%E2%80%931621%29%2C_Grand_Duke_of_Tuscany_MET_DT271726.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1149,
+    "height": 1858,
+    "licence": "CC0",
+    "artist": "Workshop of Justus Sustermans",
+    "credit": "",
+    "desc": "Flemish; Portrait; Miscellaneous-Paintings &amp; Portraits"
+   },
+   {
+    "title": "File:Attributed to Sustermans and workshop - Portrait of Leopoldo di Cosimo II de' Medici.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Attributed_to_Sustermans_and_workshop_-_Portrait_of_Leopoldo_di_Cosimo_II_de%27_Medici.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/38/Attributed_to_Sustermans_and_workshop_-_Portrait_of_Leopoldo_di_Cosimo_II_de%27_Medici.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1000,
+    "height": 1185,
+    "licence": "Public domain",
+    "artist": "Justus Sustermans",
+    "credit": "",
+    "desc": "Portrait of Leopoldo de' Medici (1617-1675), brother of Ferdinando II de' Medici (1610-1670). \"This portrait is an adaptation of the full-length effigy of Leopo"
+   }
+  ],
   "parabola": []
  }
 }
