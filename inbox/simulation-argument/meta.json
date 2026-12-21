@@ -1,0 +1,45 @@
+{
+ "id": "simulation-argument",
+ "painting": null,
+ "inserts": {
+  "oxford": [
+   {
+    "title": "File:Radcliffe Camera, Oxford - Oct 2006.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Radcliffe_Camera%2C_Oxford_-_Oct_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Radcliffe_Camera%2C_Oxford_-_Oct_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3077,
+    "height": 4524,
+    "licence": "CC BY 2.5",
+    "artist": "Diliff",
+    "credit": "Diliff / CC BY 2.5",
+    "desc": "The Radcliffe Camera in Oxford, England as viewed from the tower of the Church of St Mary the Virgin. This is a 10 (2x5) segment panorama taken by myself with a"
+   },
+   {
+    "title": "File:Radcliffe Camera Oxford 2018 04.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Radcliffe_Camera_Oxford_2018_04.jpg/3840px-Radcliffe_Camera_Oxford_2018_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Radcliffe_Camera_Oxford_2018_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4714,
+    "height": 5216,
+    "licence": "CC BY 4.0",
+    "artist": "Julian Herzog (Website)",
+    "credit": "Julian Herzog (Website) / CC BY 4.0",
+    "desc": "Radcliffe Camera Oxford, view from the south."
+   },
+   {
+    "title": "File:Radcliffe Camera Oxford 2018 03.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Radcliffe_Camera_Oxford_2018_03.jpg/3840px-Radcliffe_Camera_Oxford_2018_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Radcliffe_Camera_Oxford_2018_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 8257,
+    "height": 7157,
+    "licence": "CC BY 4.0",
+    "artist": "Julian Herzog (Website)",
+    "credit": "Julian Herzog (Website) / CC BY 4.0",
+    "desc": "Radcliffe Camera Oxford, view from the northwest with All Souls College on the left."
+   }
+  ],
+  "pong": [],
+  "crt": [],
+  "datacenter": [],
+  "philosophical": []
+ }
+}

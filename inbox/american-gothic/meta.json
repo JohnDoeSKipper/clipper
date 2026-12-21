@@ -1,0 +1,55 @@
+{
+ "id": "american-gothic",
+ "painting": {
+  "title": "File:Grant Wood - American Gothic - Google Art Project.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg/3840px-Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 4973,
+  "height": 6001,
+  "licence": "Public domain",
+  "artist": "Grant Wood",
+  "credit": "",
+  "desc": ""
+ },
+ "inserts": {
+  "house": [],
+  "window": [],
+  "artic": [],
+  "iowa": [],
+  "pitchfork": [
+   {
+    "title": "File:Lipica (18) (3992028109).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Lipica_%2818%29_%283992028109%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/9/94/Lipica_%2818%29_%283992028109%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1676,
+    "height": 1135,
+    "licence": "CC BY-SA 2.0",
+    "artist": "J\u00e1nos Korom Dr. from Wien, Austria",
+    "credit": "J\u00e1nos Korom Dr. from Wien, Austria / CC BY-SA 2.0",
+    "desc": "Lipica (18)"
+   },
+   {
+    "title": "File:Carl Brown, eleven years old. He and his father run a farm of 160 acres in Southern Vermont. He is overgrown, sluggish, but he said- 'I'd ruther go to school.' See Hine Report, Rural Child LOC nclc.00309.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Carl_Brown%2C_eleven_years_old._He_and_his_father_run_a_farm_of_160_acres_in_Southern_Vermont._He_is_overgrown%2C_sluggish%2C_but_he_said-_%27I%27d_ruther_go_to_school.%27_See_Hine_Report%2C_Rural_Child_LOC_nclc.00309.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Carl_Brown%2C_eleven_years_old._He_and_his_father_run_a_farm_of_160_acres_in_Southern_Vermont._He_is_overgrown%2C_sluggish%2C_but_he_said-_%27I%27d_ruther_go_to_school.%27_See_Hine_Report%2C_Rural_Child_LOC_nclc.00309.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1024,
+    "height": 640,
+    "licence": "Public domain",
+    "artist": "Hine, Lewis Wickes; National Child Labor Committee Collection",
+    "credit": "",
+    "desc": "Title: Carl Brown, eleven years old. He and his father run a farm of 160 acres in Southern Vermont. He is overgrown, sluggish, but he said: \"I'd ruther go to sc"
+   },
+   {
+    "title": "File:Thrashing - Threshing (9770044575).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Thrashing_-_Threshing_%289770044575%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Thrashing_-_Threshing_%289770044575%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2500,
+    "height": 1904,
+    "licence": "No restrictions",
+    "artist": "National Library of Ireland on The Commons",
+    "credit": "",
+    "desc": "This is an intriguing little one! We've been at Gracedieu in Co. Waterford before (or Gracediew, as it's sometimes spelled), but never accompanied by an armed g"
+   }
+  ]
+ }
+}
