@@ -2,10 +2,180 @@
  "id": "stanford-prison",
  "painting": null,
  "inserts": {
-  "stanford": [],
-  "cell": [],
-  "sunglasses": [],
-  "basement": [],
-  "tape": []
+  "stanford": [
+   {
+    "title": "File:Agassiz statue Mwc00715.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Agassiz_statue_Mwc00715.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Agassiz_statue_Mwc00715.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2087,
+    "height": 1479,
+    "licence": "Public domain",
+    "artist": "",
+    "credit": "",
+    "desc": "The Agassiz statue, Stanford University, California. April 1906. San Francisco earthquake of 1906. Credit: ID. MENDENHALL, 715"
+   },
+   {
+    "title": "File:Louis Agassiz and Alexander von Humboldt statues at Jordan Hall, Stanford.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Louis_Agassiz_and_Alexander_von_Humboldt_statues_at_Jordan_Hall%2C_Stanford.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Louis_Agassiz_and_Alexander_von_Humboldt_statues_at_Jordan_Hall%2C_Stanford.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1512,
+    "height": 2688,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Dicklyon",
+    "credit": "Dicklyon / CC BY-SA 4.0",
+    "desc": "Louis Agassiz and Alexander von Humboldt statues at Jordan Hall, Stanford University main quad"
+   },
+   {
+    "title": "File:Removal of Agassiz Statue at Stanford University.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Removal_of_Agassiz_Statue_at_Stanford_University.jpg/1920px-Removal_of_Agassiz_Statue_at_Stanford_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Removal_of_Agassiz_Statue_at_Stanford_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3024,
+    "height": 4032,
+    "licence": "CC BY-SA 4.0",
+    "artist": "MariaLourdesMartinez",
+    "credit": "MariaLourdesMartinez / CC BY-SA 4.0",
+    "desc": "Photo shows the removal from Jordan Hall at Stanford University of the status of Louis Agassiz on October 23, 2020. It depicts the scaffold that has been constr"
+   }
+  ],
+  "cell": [
+   {
+    "title": "File:Yuma Territorial Prison cell doors.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Yuma_Territorial_Prison_cell_doors.jpg/3840px-Yuma_Territorial_Prison_cell_doors.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/09/Yuma_Territorial_Prison_cell_doors.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4032,
+    "height": 3024,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Capvideo",
+    "credit": "Capvideo / CC BY-SA 4.0",
+    "desc": "Iron bars of a Yuma Territorial Prison cell with double doors, from December 30, 2010."
+   },
+   {
+    "title": "File:Prison Cell Entrance Matchsafe, late 19th century (CH 18495485).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Prison_Cell_Entrance_Matchsafe%2C_late_19th_century_%28CH_18495485%29.jpg/3840px-Prison_Cell_Entrance_Matchsafe%2C_late_19th_century_%28CH_18495485%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Prison_Cell_Entrance_Matchsafe%2C_late_19th_century_%28CH_18495485%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4096,
+    "height": 2647,
+    "licence": "Public domain",
+    "artist": "Unknown artistUnknown artist",
+    "credit": "",
+    "desc": "Oblong, curved vertical sides, featuring woven and applied strips of cardboard, painted and varnished to resemble a bricked prison cell entrance. Rectangular, r"
+   },
+   {
+    "title": "File:OMPMScellwithscreen.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/OMPMScellwithscreen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/81/OMPMScellwithscreen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1600,
+    "height": 1200,
+    "licence": "Public domain",
+    "artist": "Tanankyo",
+    "credit": "",
+    "desc": "A view of the door to a maximum security cell in the Old Montana Prison, displaying the screen on the outside of the bars to protect guards from the sloshing of"
+   }
+  ],
+  "sunglasses": [
+   {
+    "title": "File:Mezmay, Sports sunglasses, Reflective mirrored sunglasses, Russia.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Mezmay%2C_Sports_sunglasses%2C_Reflective_mirrored_sunglasses%2C_Russia.jpg/3840px-Mezmay%2C_Sports_sunglasses%2C_Reflective_mirrored_sunglasses%2C_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Mezmay%2C_Sports_sunglasses%2C_Reflective_mirrored_sunglasses%2C_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4912,
+    "height": 3264,
+    "licence": "CC BY 4.0",
+    "artist": "Vyacheslav Argenberg",
+    "credit": "Vyacheslav Argenberg / CC BY 4.0",
+    "desc": "Sports sunglasses. Reflective mirrored sunglasses. Your thoughts can do more than just reflect your reality. What if your thoughts are indeed creating your real"
+   },
+   {
+    "title": "File:Krasnoyarsk Stolby, Black sunglasses in the woods, Russia.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Krasnoyarsk_Stolby%2C_Black_sunglasses_in_the_woods%2C_Russia.jpg/3840px-Krasnoyarsk_Stolby%2C_Black_sunglasses_in_the_woods%2C_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Krasnoyarsk_Stolby%2C_Black_sunglasses_in_the_woods%2C_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 6000,
+    "height": 4000,
+    "licence": "CC BY 4.0",
+    "artist": "Vyacheslav Argenberg",
+    "credit": "Vyacheslav Argenberg / CC BY 4.0",
+    "desc": "Black sunglasses in the woods. Krasnoyarsk Stolby Park. Krasnoyarsk, Russia."
+   },
+   {
+    "title": "File:Koh Kut, Thailand, Reflections on sunglasses.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Koh_Kut%2C_Thailand%2C_Reflections_on_sunglasses.jpg/3840px-Koh_Kut%2C_Thailand%2C_Reflections_on_sunglasses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Koh_Kut%2C_Thailand%2C_Reflections_on_sunglasses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4032,
+    "height": 2688,
+    "licence": "CC BY 4.0",
+    "artist": "Vyacheslav Argenberg",
+    "credit": "Vyacheslav Argenberg / CC BY 4.0",
+    "desc": "Reflections in mirror sunglasses. Koh Kut, Koh Kood, Trat, Thailand."
+   }
+  ],
+  "basement": [
+   {
+    "title": "File:The Way Out (2675771813).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/The_Way_Out_%282675771813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/61/The_Way_Out_%282675771813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1280,
+    "height": 1707,
+    "licence": "CC BY-SA 2.0",
+    "artist": "daryl_mitchell from Saskatoon, Saskatchewan, Canada",
+    "credit": "daryl_mitchell from Saskatoon, Saskatchewan, Canada / CC BY-SA 2.0",
+    "desc": "This long, narrow hallway in the basement of the College Building leads to a doorway out, with no handle on the outside - one way only."
+   },
+   {
+    "title": "File:University of Worcester - Worcester Business School - Infirmary Walk, Worcester (20280455330).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/University_of_Worcester_-_Worcester_Business_School_-_Infirmary_Walk%2C_Worcester_%2820280455330%29.jpg/3840px-University_of_Worcester_-_Worcester_Business_School_-_Infirmary_Walk%2C_Worcester_%2820280455330%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/43/University_of_Worcester_-_Worcester_Business_School_-_Infirmary_Walk%2C_Worcester_%2820280455330%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4288,
+    "height": 3216,
+    "licence": "CC BY-SA 2.0",
+    "artist": "Elliott Brown from Birmingham, United Kingdom",
+    "credit": "Elliott Brown from Birmingham, United Kingdom / CC BY-SA 2.0",
+    "desc": "Part of the University of Worcester, the Worcester Business School. It is on Castle Street and Infirmary Walk. Grade II listed building. Worcester Royal Infirma"
+   },
+   {
+    "title": "File:University of Worcester - Worcester Business School - Castle Street, Worcester (20281824599).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/University_of_Worcester_-_Worcester_Business_School_-_Castle_Street%2C_Worcester_%2820281824599%29.jpg/3840px-University_of_Worcester_-_Worcester_Business_School_-_Castle_Street%2C_Worcester_%2820281824599%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/45/University_of_Worcester_-_Worcester_Business_School_-_Castle_Street%2C_Worcester_%2820281824599%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4288,
+    "height": 3216,
+    "licence": "CC BY-SA 2.0",
+    "artist": "Elliott Brown from Birmingham, United Kingdom",
+    "credit": "Elliott Brown from Birmingham, United Kingdom / CC BY-SA 2.0",
+    "desc": "Part of the University of Worcester, the Worcester Business School. It is on Castle Street and Infirmary Walk. Grade II listed building. &lt;a href=\"http://www."
+   }
+  ],
+  "tape": [
+   {
+    "title": "File:Reel to reel tape cleaner (2).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Reel_to_reel_tape_cleaner_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/48/Reel_to_reel_tape_cleaner_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1568,
+    "height": 1080,
+    "licence": "CC BY-SA 2.0",
+    "artist": "Dilshan Jayakody",
+    "credit": "Dilshan Jayakody / CC BY-SA 2.0",
+    "desc": "Simple tape cleaner build by using parts of old reel to reel tape players."
+   },
+   {
+    "title": "File:Wollensak portable reel-to-reel tape recorder.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Wollensak_portable_reel-to-reel_tape_recorder.jpg/3840px-Wollensak_portable_reel-to-reel_tape_recorder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Wollensak_portable_reel-to-reel_tape_recorder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 6000,
+    "height": 4000,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Bubba73 (Jud McCranie)",
+    "credit": "Bubba73 (Jud McCranie) / CC BY-SA 4.0",
+    "desc": "Wollensak portable reel-to-reel tape recorder"
+   },
+   {
+    "title": "File:Beocord 1100 open reel tape recorder.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Beocord_1100_open_reel_tape_recorder.jpg/3840px-Beocord_1100_open_reel_tape_recorder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Beocord_1100_open_reel_tape_recorder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4320,
+    "height": 3240,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Khaosaming",
+    "credit": "Khaosaming / CC BY-SA 4.0",
+    "desc": "Beocord 1100 reel-to-reel tape recorder manufactured by B&amp;O playing back an Ampex tape. Beocord is a monaural two-track recorder, so it can play both sides "
+   }
+  ]
  }
 }
