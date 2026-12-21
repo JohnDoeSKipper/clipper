@@ -1,0 +1,12 @@
+== hedonic-treadmill philosophy
+Traceback (most recent call last):
+  File "/home/runner/work/clipper/clipper/engine/build.py", line 363, in <module>
+    build(p, frames_only="--frames" in sys.argv, draft="--draft" in sys.argv)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/clipper/clipper/engine/build.py", line 308, in build
+    credits = fetch.resolve_spec_assets(spec)
+  File "/home/runner/work/clipper/clipper/engine/fetch.py", line 205, in resolve_spec_assets
+    src = meta["inserts"][key][n]
+          ~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+FAILED: [('specs/queue/hedonic-treadmill.json', 'list index out of range')]
