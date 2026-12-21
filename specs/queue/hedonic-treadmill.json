@@ -83,7 +83,7 @@
    "link": "but"
   },
   {
-   "text": "Later, tracking nearly forty thousand Germans, one psychologist found disability's blow mostly stays.",
+   "text": "Later, a study of forty thousand Germans found disability's blow mostly stays.",
    "beat": "reveal3",
    "link": "so"
   },
@@ -275,7 +275,8 @@
     0,
     2.6
    ],
-   "face": -60
+   "face": -60,
+   "scale": 1.4
   },
   {
    "id": "v1",
@@ -283,7 +284,7 @@
    "look": "one",
    "at": [
     5.0,
-    0,
+    0.5,
     2.6
    ],
    "face": -60,
@@ -308,11 +309,11 @@
    "kind": "house",
    "tint": "#F4A6A6",
    "at": [
-    -1.2,
+    -3.6,
     0,
-    -4.6
+    3.0
    ],
-   "face": 0,
+   "face": 40,
    "show": false
   }
  ],
@@ -355,6 +356,18 @@
    ]
   },
   {
+   "at": "3",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "w1",
+     "w2",
+     "w3",
+     "cash3"
+    ]
+   }
+  },
+  {
    "at": "4",
    "cam": {
     "preset": "mid",
@@ -378,7 +391,8 @@
      "l1",
      "l2",
      "l3"
-    ]
+    ],
+    "azimuth": 0
    },
    "focus": [
     "l1",
@@ -400,6 +414,21 @@
    ]
   },
   {
+   "at": "7",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "w3",
+     "table"
+    ],
+    "side": 1
+   },
+   "focus": [
+    "w3",
+    "table"
+   ]
+  },
+  {
    "at": "8",
    "cam": {
     "preset": "mid",
@@ -414,6 +443,16 @@
     "jam",
     "egg",
     "cup"
+   ]
+  },
+  {
+   "at": "9",
+   "cam": {
+    "preset": "tight",
+    "on": "w3"
+   },
+   "focus": [
+    "w3"
    ]
   },
   {
@@ -435,6 +474,18 @@
      "w2"
     ]
    }
+  },
+  {
+   "at": "10:paralysed",
+   "cam": {
+    "preset": "close",
+    "on": "v1",
+    "side": -1
+   },
+   "focus": [
+    "v1",
+    "chair"
+   ]
   },
   {
    "at": "11",
@@ -463,6 +514,18 @@
    ]
   },
   {
+   "at": "13",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "l1",
+     "l2",
+     "l3",
+     "v1"
+    ]
+   }
+  },
+  {
    "at": "14",
    "cam": {
     "preset": "close",
@@ -476,6 +539,21 @@
     "cash1",
     "cash2",
     "cash3"
+   ]
+  },
+  {
+   "at": "15",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "w1",
+     "w2",
+     "w3"
+    ]
+   },
+   "focus": [
+    "w1",
+    "w2"
    ]
   },
   {
@@ -497,12 +575,22 @@
   {
    "at": "17",
    "cam": {
-    "preset": "wide",
-    "on": [
-     "you",
-     "flat"
-    ]
-   }
+    "pos": [
+     -0.6,
+     2.6,
+     9.5
+    ],
+    "look": [
+     -1.8,
+     1.1,
+     2.2
+    ],
+    "fov": 46
+   },
+   "focus": [
+    "you",
+    "flat"
+   ]
   },
   {
    "at": "18",
@@ -519,6 +607,17 @@
    "cam": {
     "preset": "tight",
     "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "19:breakfast",
+   "cam": {
+    "preset": "close",
+    "on": "you",
+    "side": 1
    },
    "focus": [
     "you"
@@ -582,7 +681,7 @@
    "pos": [
     -2.6,
     0,
-    0.5
+    1.1
    ],
    "face": "table",
    "walk": true
@@ -607,19 +706,13 @@
    "show": true
   },
   {
-   "id": "v1",
-   "at": "11:enjoyed",
-   "dur": 0.4,
-   "pose": "cheer"
-  },
-  {
    "id": "vg",
-   "at": "12:bounce",
+   "at": "12:famous",
    "show": true
   },
   {
    "id": "vg",
-   "at": "12:bounce",
+   "at": "12:famous",
    "dur": 0.5,
    "pose": "cheer"
   },
@@ -654,6 +747,21 @@
    "at": "18:lasts",
    "dur": 0.4,
    "pose": "think"
+  },
+  {
+   "id": [
+    "w1",
+    "w2"
+   ],
+   "at": "15:higher",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": "v1",
+   "at": "11:enjoyed",
+   "dur": 0.5,
+   "wobble": true
   }
  ],
  "overlays": [
@@ -702,10 +810,10 @@
   {
    "type": "photo",
    "pick": [
-    "illinois",
-    0
+    "lottery",
+    1
    ],
-   "caption": "Illinois State Lottery",
+   "caption": "22 Illinois lottery winners took part (1978)",
    "from": "3",
    "to": "4-0.2"
   },
@@ -751,7 +859,7 @@
    "type": "photo",
    "pick": [
     "treadmill",
-    0
+    1
    ],
    "caption": "The hedonic treadmill: running to stay in place",
    "from": "9:hedonic",
@@ -761,7 +869,7 @@
    "type": "photo",
    "pick": [
     "wheelchair",
-    0
+    1
    ],
    "caption": "29 people paralysed in accidents took part",
    "from": "10:paralysed",
@@ -778,7 +886,7 @@
    "type": "label",
    "text": "THEIR GUESS",
    "on": "vg",
-   "from": "12:bounce",
+   "from": "12:famous",
    "to": "13"
   },
   {
@@ -791,7 +899,7 @@
    "type": "photo",
    "pick": [
     "germany",
-    0
+    1
    ],
    "caption": "Germany: nearly 40,000 people followed for years (2007)",
    "from": "13",
@@ -808,7 +916,7 @@
    "type": "photo",
    "pick": [
     "sweden",
-    0
+    1
    ],
    "caption": "Sweden: winners surveyed 5 to 22 years later (2020)",
    "from": "15",
@@ -869,7 +977,7 @@
    "gain": 0.25
   },
   {
-   "at": "12:bounce",
+   "at": "12:famous",
    "s": "whoosh",
    "gain": 0.25
   },
@@ -906,7 +1014,7 @@
   "https://nber.org/papers/w24667"
  ],
  "post": {
-  "caption": "Lottery winners in a famous 1978 study enjoyed breakfast less than people who'd been paralysed in accidents. But that's not where the story ends.\nWould you trade the small joys for the million?",
+  "caption": "In a famous 1978 study, lottery winners enjoyed breakfast less than people paralysed in accidents. Twenty years of Swedish data tell a twist.\nWould you trade the small joys for the million?",
   "tags": [
    "#philosophy",
    "#psychology",

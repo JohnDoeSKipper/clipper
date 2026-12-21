@@ -1,0 +1,290 @@
+{
+ "id": "judith",
+ "channel": "paintings",
+ "angle": "Why does Artemisia Gentileschi's Judith fight so much harder than anyone else's?",
+ "answer": "Because Artemisia had to fight: tortured with cords on her fingers to prove her rape testimony in 1612, she painted a Judith who acts instead of flinching; her second version adds blood flying in parabolas (Galileo, her friend, had found the curve), she needed Galileo's help to get paid after the Medici duke died, and her first Judith was later credited to Caravaggio.",
+ "logline": "Her Judith saws through a neck while Caravaggio's leans away, because Artemisia had to fight to be believed in a 1612 rape trial where cords crushed her fingers; so she painted it again for the Medici with blood that flies in parabolas her friend Galileo had found, but she needed Galileo just to get paid, and her first Judith was even credited to Caravaggio, so her Judith fights for being believed, paid and named.",
+ "motif": "her hands (bound fingers, the hand on the sword)",
+ "hook_text": "WHY DOESN'T SHE FLINCH?",
+ "hooks": [
+  "This woman is not looking away.",
+  "This sword is held by a woman a court once tortured."
+ ],
+ "painting": {
+  "title": "Judith Slaying Holofernes",
+  "artist": "Artemisia Gentileschi",
+  "year": "c. 1620",
+  "museum": "Uffizi Gallery, Florence"
+ },
+ "script": [
+  {
+   "text": "This hand is sawing through a general's neck.",
+   "beat": "hook"
+  },
+  {
+   "text": "But Caravaggio's Judith leans away, almost disgusted.",
+   "beat": "question",
+   "link": "but"
+  },
+  {
+   "text": "So why does Artemisia's Judith fight so much harder?",
+   "beat": "question",
+   "link": "so",
+   "say": "So why does Arteh-MEE-zee-ah's Judith fight so much harder?"
+  },
+  {
+   "text": "In 1612, Artemisia, eighteen, takes her rapist to court.",
+   "beat": "reveal1",
+   "link": "answer",
+   "say": "In sixteen twelve, Arteh-MEE-zee-ah, eighteen, takes her rapist to court."
+  },
+  {
+   "text": "To test her word, they bind her fingers with cords and pull.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "She tells him: \"This is the ring that you give me, and these are your promises.\"",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "But her first Judith, painted then, is quieter: the blood soaks the sheets.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "So years later, for the Medici, she paints it again, and the blood flies in arcs.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "Because in Florence, she had befriended Galileo, who had found that thrown things fly in parabolas.",
+   "beat": "reveal3",
+   "link": "because"
+  },
+  {
+   "text": "In 1996, two scholars traced these jets: close to true parabolas.",
+   "beat": "reveal3",
+   "link": "detail",
+   "say": "In nineteen ninety-six, two scholars traced these jets: close to true parabolas."
+  },
+  {
+   "text": "But when the Medici duke dies, she needs Galileo just to get paid.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "But in the 1800s, her first Judith was credited to Caravaggio.",
+   "beat": "turn",
+   "link": "but",
+   "say": "But in the eighteen hundreds, her first Judith was credited to Caravaggio."
+  },
+  {
+   "text": "So she fights harder because Artemisia had to: to be believed, paid, named.",
+   "beat": "payoff",
+   "link": "so",
+   "say": "So she fights harder because Arteh-MEE-zee-ah had to: to be believed, paid, named."
+  },
+  {
+   "text": "They once bound her fingers; this hand never lets go.",
+   "beat": "payoff",
+   "link": "detail"
+  }
+ ],
+ "music": {
+  "piece": "mozart-fantasia-d-minor"
+ },
+ "timeline": [
+  {
+   "type": "reveal",
+   "from": [
+    0.46,
+    0.53,
+    2.6
+   ],
+   "until": 3.2
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "caravaggio",
+    0
+   ],
+   "caption": "Caravaggio's Judith, c. 1599",
+   "at": "1",
+   "to": "2-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.86,
+    0.35,
+    0.08,
+    0.07
+   ],
+   "ring": "2:Judith",
+   "zoom": "2:fight",
+   "label": "NO FLINCH",
+   "labelAt": "2:harder",
+   "out": "3-0.4"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "selfportrait",
+    0
+   ],
+   "caption": "Artemisia, self-portrait, c. 1638",
+   "at": "3",
+   "to": "4-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.6,
+    0.62,
+    0.07,
+    0.06
+   ],
+   "ring": "4",
+   "zoom": "4:fingers",
+   "label": "A PAINTER'S FINGERS",
+   "labelAt": "4:cords",
+   "out": "5-0.4"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.71,
+    0.59,
+    0.05,
+    0.04
+   ],
+   "ring": "5",
+   "zoom": "5:ring",
+   "out": "6-0.4"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "naples",
+    0
+   ],
+   "caption": "Her first Judith, c. 1612",
+   "at": "6",
+   "to": "7-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.55,
+    0.6,
+    0.12,
+    0.12
+   ],
+   "ring": "7",
+   "zoom": "7:blood",
+   "label": "BLOOD IN FLIGHT",
+   "labelAt": "7:arcs",
+   "out": "8-0.4"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "galileo",
+    2
+   ],
+   "caption": "Galileo Galilei, by Justus Sustermans",
+   "at": "8",
+   "to": "8:who"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.58,
+    0.55,
+    0.07,
+    0.06
+   ],
+   "ring": "8:thrown",
+   "zoom": "8:parabolas",
+   "label": "THROWN THINGS' CURVE",
+   "labelAt": "8:parabolas",
+   "out": "9-0.4"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.57,
+    0.56,
+    0.09,
+    0.08
+   ],
+   "ring": "9",
+   "zoom": "9:jets",
+   "label": "CLOSE TO TRUE PARABOLAS",
+   "labelAt": "9:close",
+   "out": "10-0.4"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "cosimo",
+    1
+   ],
+   "caption": "Cosimo II de' Medici, died 1621",
+   "at": "10",
+   "to": "11-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "naples",
+    0
+   ],
+   "caption": "Her first Judith: once 'a Caravaggio'",
+   "at": "11",
+   "to": "12-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.46,
+    0.52,
+    0.07,
+    0.06
+   ],
+   "ring": "13",
+   "zoom": "13:hand",
+   "label": "NEVER LETS GO",
+   "labelAt": "13:never",
+   "out": "end"
+  }
+ ],
+ "sources": [
+  "https://www.uffizi.it/en/artworks/judith-beheading-holofernes",
+  "https://smarthistory.org/?p=932",
+  "https://nationalgallery.org.uk/exhibitions/artemisia/artemisia-in-her-own-words",
+  "https://www.nationalgeographic.com/history/history-magazine/article/artist-artemisia-gentileschi-shocked-17th-century-italy",
+  "https://artlark.org/2022/02/15/art-and-science-galilean-influences-in-artemisias-judith-beheading-holofernes/",
+  "https://news.artnet.com/art-world/artemisia-gentileschi-judith-beheading-holofernes-1897872"
+ ],
+ "post": {
+  "caption": "The blood in this painting comes close to a curve Galileo had worked out but not yet published. And the painter needed his help just to get paid.\nWhose Judith hits harder: Caravaggio's or Artemisia's?",
+  "tags": [
+   "#arthistory",
+   "#artemisiagentileschi",
+   "#baroque",
+   "#caravaggio",
+   "#womeninart"
+  ],
+  "youtube_title": "Why this Judith doesn't flinch, unlike Caravaggio's"
+ }
+}

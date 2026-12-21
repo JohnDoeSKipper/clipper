@@ -1,6 +1,54 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## hedonic-treadmill (philosophy, 2026-12-22)
+
+Angle: If you won a million dollars tomorrow, how long would the happiness last?
+Logline: You win a million, so you expect joy for life, but 1978 Illinois winners were barely happier than locals, because breakfast and a joke had gone grey next to the win, so psychologists called it a treadmill; but the paralysed victims' famous bounce-back was only their guess, as 40,000 Germans later showed, but the money itself didn't wear off in Sweden, so the thrill fades and a better-rated life stays.
+On-screen hook: YOU JUST WON $1,000,000
+
+[hook] You're holding a lottery ticket worth a million dollars.
+[hook / detail] Your hands won't stop shaking.
+[question / so] So how long will this feeling last?
+[reveal1 / answer] In 1978, psychologists found twenty-two Illinois lottery winners, with prizes up to a million.
+[reveal1 / detail] The winners rated their happiness four out of five.
+[reveal1 / but] But locals who won nothing? Three point eight.
+[reveal2 / but] But the strangest result was at the breakfast table.
+[reveal2 / detail] Winners enjoyed everyday things less: breakfast, a joke, a chat with a friend.
+[reveal2 / because] Next to the big win, small joys went grey.
+[reveal2 / so] Even the thrill, the authors predicted, "will itself wear off": a hedonic treadmill, where you run but stay in place.
+[reveal3 / but] But the study held a darker group: twenty-nine people paralysed in accidents.
+[reveal3 / detail] They enjoyed those breakfasts slightly more than the winners.
+[reveal3 / but] But their famous bounce-back was only a guess about their future.
+[reveal3 / so] Later, a study of forty thousand Germans found disability's blow mostly stays.
+[turn / but] But the money doesn't wear off.
+[turn / detail] Swedish winners still rated their lives higher, up to twenty-two years later.
+[mirror / so] You see, the treadmill takes the thrill, not the cushion.
+[mirror / detail] The new phone. The raise. The bigger flat.
+[payoff / so] So the rush fades; what lasts is a life you rate higher.
+[payoff / so] Would you take the million if breakfast never tasted as good again?
+
+## judith (paintings, 2026-12-22)
+
+Angle: Why does Artemisia Gentileschi's Judith fight so much harder than anyone else's?
+Logline: Her Judith saws through a neck while Caravaggio's leans away, because Artemisia had to fight to be believed in a 1612 rape trial where cords crushed her fingers; so she painted it again for the Medici with blood that flies in parabolas her friend Galileo had found, but she needed Galileo just to get paid, and her first Judith was even credited to Caravaggio, so her Judith fights for being believed, paid and named.
+On-screen hook: WHY DOESN'T SHE FLINCH?
+
+[hook] This hand is sawing through a general's neck.
+[question / but] But Caravaggio's Judith leans away, almost disgusted.
+[question / so] So why does Artemisia's Judith fight so much harder?
+[reveal1 / answer] In 1612, Artemisia, eighteen, takes her rapist to court.
+[reveal1 / detail] To test her word, they bind her fingers with cords and pull.
+[reveal1 / detail] She tells him: "This is the ring that you give me, and these are your promises."
+[reveal2 / but] But her first Judith, painted then, is quieter: the blood soaks the sheets.
+[reveal2 / so] So years later, for the Medici, she paints it again, and the blood flies in arcs.
+[reveal3 / because] Because in Florence, she had befriended Galileo, who had found that thrown things fly in parabolas.
+[reveal3 / detail] In 1996, two scholars traced these jets: close to true parabolas.
+[reveal3 / but] But when the Medici duke dies, she needs Galileo just to get paid.
+[turn / but] But in the 1800s, her first Judith was credited to Caravaggio.
+[payoff / so] So she fights harder because Artemisia had to: to be believed, paid, named.
+[payoff / detail] They once bound her fingers; this hand never lets go.
+
 ## paradox-of-choice (philosophy, 2026-12-21)
 
 Angle: Does more choice really make you less likely to choose, as the famous jam study says?
@@ -236,48 +284,3 @@ On-screen hook: A MODEL IN A COLD BATH
 [reveal3 / detail] Even the robin echoes her song: bonny sweet Robin is all my joy.
 [turn / but] But Siddal's own story ended young: she died of a laudanum overdose at 32.
 [payoff / so] So every petal is real, and the drowning came close to real too.
-
-## newcombs-paradox (philosophy, 2026-11-27)
-
-Angle: If a near-perfect predictor has already filled the boxes, should you take one box or both?
-Logline: A near-perfect predictor has filled the boxes, so one or two? A physicist at a weapons lab set the rule: a million only if you'll take one box, but the money is already there, so two boxes always earns more, but one-boxers walk away rich, so when Nozick published it the world split almost in half, but predictors are now real, so the question becomes whether a predictable choice is still yours.
-On-screen hook: $1,000 OR $1,000,000?
-
-[hook] A glass box holds 1,000 dollars; the closed box, maybe a million.
-[hook / detail] A machine that's almost never wrong has already decided what's inside.
-[question / so] So do you take both boxes, or just the closed one?
-[reveal1 / answer] A physicist at a California weapons lab invented this puzzle around 1960.
-[reveal1 / detail] The rule: if the machine predicted you'd take only the closed box, it holds the million.
-[reveal1 / detail] If it predicted you'd take both, the closed box is empty.
-[reveal2 / but] But the money is already in place; nothing you do now can change it.
-[reveal2 / so] So taking both always gets you 1,000 dollars more. Logic says: two boxes.
-[reveal2 / but] But people who take one box almost always walk away millionaires.
-[reveal3 / so] So when Robert Nozick published it in 1969, the world split.
-[reveal3 / detail] Almost everyone, he wrote, finds the answer obvious, and the other half silly.
-[reveal3 / detail] In a 2016 online poll of 31,000 people, 53 percent took one box.
-[reveal3 / but] Among professional philosophers in 2020, two boxes led, 39 to 31.
-[turn / but] But predictors are no longer science fiction: algorithms already forecast what you'll click and buy.
-[payoff / so] So the real question isn't the money; it's whether a choice that can be predicted is still yours.
-[payoff / so] One box, or two?
-
-## death-of-marat (paintings, 2026-11-27)
-
-Angle: Is The Death of Marat a record of a murder, or propaganda?
-Logline: Its painter had visited the victim the day before and was his political ally, so record or propaganda? Marat was stabbed in his medicinal bath by Corday, who got in with a letter, but David cleaned up the scene: flawless skin, a Christ-like pose, no killer, only a knife, but his boldest touch is a charity note he invented, so the killer asks for kindness and the victim gives it, but the Revolution turned and David went to prison, so the martyr was hidden, and it hangs in Brussels, where David died in exile.
-On-screen hook: PAINTED BY HIS FRIEND
-
-[hook] Its painter had visited the murdered man the day before.
-[hook / detail] Jacques-Louis David was also his political ally.
-[question / so] So is this a record of a murder, or propaganda?
-[reveal1 / answer] Jean-Paul Marat, a radical journalist, was stabbed in his bath on 13 July 1793.
-[reveal1 / detail] He worked from the tub to soothe a painful skin disease.
-[reveal1 / detail] His killer, Charlotte Corday, got in with a letter begging for his help.
-[reveal2 / but] But David cleaned up the scene.
-[reveal2 / detail] Marat's skin is flawless, his body limp like a dead Christ's.
-[reveal2 / detail] Corday has vanished; only her knife lies on the floor.
-[reveal3 / but] But his boldest touch is on the wooden box.
-[reveal3 / detail] A note sends money to a widowed mother of five: a kindness David invented.
-[reveal3 / so] So the killer's letter asks for kindness, and the dying man gives it.
-[turn / but] But the Revolution turned: within a year, David was in prison and the painting hidden away.
-[turn / detail] He died in exile in Brussels, and that's where it hangs today.
-[payoff / so] So it's a murder scene and a recruiting poster at once, painted by a friend.
