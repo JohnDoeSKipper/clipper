@@ -1,0 +1,919 @@
+{
+ "id": "hedonic-treadmill",
+ "channel": "philosophy",
+ "style": "clay",
+ "title": "THE HEDONIC TREADMILL",
+ "angle": "If you won a million dollars tomorrow, how long would the happiness last?",
+ "answer": "The rush fades: in 1978 Illinois winners were barely happier than locals (4.0 vs 3.8 of 5) and enjoyed everyday pleasures less; but adaptation is not total, since disability's blow mostly stays and Swedish winners still rated their lives higher up to 22 years later. What lasts is a life you rate higher, not mornings that feel brighter.",
+ "logline": "You win a million, so you expect joy for life, but 1978 Illinois winners were barely happier than locals, because breakfast and a joke had gone grey next to the win, so psychologists called it a treadmill; but the paralysed victims' famous bounce-back was only their guess, as 40,000 Germans later showed, but the money itself didn't wear off in Sweden, so the thrill fades and a better-rated life stays.",
+ "motif": "breakfast",
+ "hook_text": "YOU JUST WON $1,000,000",
+ "hooks": [
+  "You've just won a million dollars, and you can't stop smiling.",
+  "You're staring at a winning ticket: one million dollars."
+ ],
+ "world": {
+  "scenery": "room"
+ },
+ "script": [
+  {
+   "text": "You're holding a lottery ticket worth a million dollars.",
+   "beat": "hook"
+  },
+  {
+   "text": "Your hands won't stop shaking.",
+   "beat": "hook",
+   "link": "detail"
+  },
+  {
+   "text": "So how long will this feeling last?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "In 1978, psychologists found twenty-two Illinois lottery winners, with prizes up to a million.",
+   "beat": "reveal1",
+   "link": "answer",
+   "say": "In nineteen seventy-eight, psychologists found twenty-two Illinois lottery winners, with prizes up to a million."
+  },
+  {
+   "text": "The winners rated their happiness four out of five.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "But locals who won nothing? Three point eight.",
+   "beat": "reveal1",
+   "link": "but"
+  },
+  {
+   "text": "But the strangest result was at the breakfast table.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "Winners enjoyed everyday things less: breakfast, a joke, a chat with a friend.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "Next to the big win, small joys went grey.",
+   "beat": "reveal2",
+   "link": "because"
+  },
+  {
+   "text": "Even the thrill, the authors predicted, \"will itself wear off\": a hedonic treadmill, where you run but stay in place.",
+   "beat": "reveal2",
+   "link": "so",
+   "say": "Even the thrill, the authors predicted, will itself wear off: a hedonic treadmill, where you run but stay in place."
+  },
+  {
+   "text": "But the study held a darker group: twenty-nine people paralysed in accidents.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "They enjoyed those breakfasts slightly more than the winners.",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "But their famous bounce-back was only a guess about their future.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "Later, tracking nearly forty thousand Germans, one psychologist found disability's blow mostly stays.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "But the money doesn't wear off.",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "Swedish winners still rated their lives higher, up to twenty-two years later.",
+   "beat": "turn",
+   "link": "detail"
+  },
+  {
+   "text": "You see, the treadmill takes the thrill, not the cushion.",
+   "beat": "mirror",
+   "link": "so"
+  },
+  {
+   "text": "The new phone. The raise. The bigger flat.",
+   "beat": "mirror",
+   "link": "detail"
+  },
+  {
+   "text": "So the rush fades; what lasts is a life you rate higher.",
+   "beat": "payoff",
+   "link": "so"
+  },
+  {
+   "text": "Would you take the million if breakfast never tasted as good again?",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "objects": [
+  {
+   "id": "you",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    0,
+    0,
+    1.4
+   ],
+   "face": 0
+  },
+  {
+   "id": "table",
+   "kind": "table",
+   "at": [
+    -2.8,
+    0,
+    -0.6
+   ]
+  },
+  {
+   "id": "jam",
+   "kind": "jar",
+   "tint": "#E67E22",
+   "at": [
+    -3.3,
+    1.07,
+    -0.7
+   ]
+  },
+  {
+   "id": "egg",
+   "kind": "ball",
+   "tint": "#FFF5E0",
+   "scale": 0.22,
+   "at": [
+    -2.7,
+    1.07,
+    -0.5
+   ]
+  },
+  {
+   "id": "cup",
+   "kind": "jar",
+   "tint": "#8E5B3A",
+   "at": [
+    -2.2,
+    1.07,
+    -0.7
+   ]
+  },
+  {
+   "id": "cash1",
+   "kind": "cash",
+   "at": [
+    2.0,
+    0,
+    -0.4
+   ],
+   "scale": 0.01
+  },
+  {
+   "id": "cash2",
+   "kind": "cash",
+   "at": [
+    2.0,
+    0.5,
+    -0.4
+   ],
+   "scale": 0.01
+  },
+  {
+   "id": "cash3",
+   "kind": "cash",
+   "at": [
+    2.0,
+    1.0,
+    -0.4
+   ],
+   "scale": 0.01
+  },
+  {
+   "id": "w1",
+   "kind": "person",
+   "look": "a",
+   "at": [
+    4.4,
+    0,
+    -2.4
+   ],
+   "face": -20
+  },
+  {
+   "id": "w2",
+   "kind": "person",
+   "look": "b",
+   "at": [
+    5.6,
+    0,
+    -1.6
+   ],
+   "face": -30
+  },
+  {
+   "id": "w3",
+   "kind": "person",
+   "look": "c",
+   "at": [
+    3.4,
+    0,
+    -1.2
+   ],
+   "face": -10
+  },
+  {
+   "id": "l1",
+   "kind": "person",
+   "look": "d",
+   "at": [
+    -5.2,
+    0,
+    -2.8
+   ],
+   "face": 20
+  },
+  {
+   "id": "l2",
+   "kind": "person",
+   "look": "e",
+   "at": [
+    -6.4,
+    0,
+    -2.0
+   ],
+   "face": 30
+  },
+  {
+   "id": "l3",
+   "kind": "person",
+   "look": "stranger",
+   "at": [
+    -4.4,
+    0,
+    -1.6
+   ],
+   "face": 15
+  },
+  {
+   "id": "chair",
+   "kind": "chair",
+   "tint": "#9AA5B1",
+   "at": [
+    5.0,
+    0,
+    2.6
+   ],
+   "face": -60
+  },
+  {
+   "id": "v1",
+   "kind": "person",
+   "look": "one",
+   "at": [
+    5.0,
+    0,
+    2.6
+   ],
+   "face": -60,
+   "pose": "sit",
+   "show": false
+  },
+  {
+   "id": "vg",
+   "kind": "person",
+   "look": "one",
+   "ghost": true,
+   "at": [
+    6.4,
+    0,
+    2.0
+   ],
+   "face": -60,
+   "show": false
+  },
+  {
+   "id": "flat",
+   "kind": "house",
+   "tint": "#F4A6A6",
+   "at": [
+    -1.2,
+    0,
+    -4.6
+   ],
+   "face": 0,
+   "show": false
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "cash3"
+    ]
+   },
+   "focus": [
+    "you",
+    "cash1",
+    "cash2",
+    "cash3"
+   ]
+  },
+  {
+   "at": "1",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "2",
+   "cam": {
+    "preset": "close",
+    "on": "you",
+    "side": -1
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "4",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "w1",
+     "w2",
+     "w3"
+    ]
+   },
+   "focus": [
+    "w1",
+    "w2",
+    "w3"
+   ]
+  },
+  {
+   "at": "5",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "l1",
+     "l2",
+     "l3"
+    ]
+   },
+   "focus": [
+    "l1",
+    "l2",
+    "l3"
+   ]
+  },
+  {
+   "at": "6",
+   "cam": {
+    "preset": "close",
+    "on": "table"
+   },
+   "focus": [
+    "table",
+    "jam",
+    "egg",
+    "cup"
+   ]
+  },
+  {
+   "at": "8",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "w3",
+     "table"
+    ]
+   },
+   "focus": [
+    "w3",
+    "table",
+    "jam",
+    "egg",
+    "cup"
+   ]
+  },
+  {
+   "at": "9:treadmill+1.2",
+   "cam": {
+    "preset": "close",
+    "on": "w3"
+   },
+   "focus": [
+    "w3"
+   ]
+  },
+  {
+   "at": "10",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "chair",
+     "w2"
+    ]
+   }
+  },
+  {
+   "at": "11",
+   "cam": {
+    "preset": "close",
+    "on": "v1"
+   },
+   "focus": [
+    "v1",
+    "chair"
+   ]
+  },
+  {
+   "at": "12",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "v1",
+     "vg"
+    ]
+   },
+   "focus": [
+    "v1",
+    "vg",
+    "chair"
+   ]
+  },
+  {
+   "at": "14",
+   "cam": {
+    "preset": "close",
+    "on": [
+     "cash1",
+     "cash2",
+     "cash3"
+    ]
+   },
+   "focus": [
+    "cash1",
+    "cash2",
+    "cash3"
+   ]
+  },
+  {
+   "at": "16",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "cash3"
+    ]
+   },
+   "focus": [
+    "you",
+    "cash1",
+    "cash2",
+    "cash3"
+   ]
+  },
+  {
+   "at": "17",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "you",
+     "flat"
+    ]
+   }
+  },
+  {
+   "at": "18",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "19",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "you",
+   "at": "0:million",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": [
+    "cash1",
+    "cash2",
+    "cash3"
+   ],
+   "at": "0:million",
+   "dur": 0.5,
+   "scale": 1,
+   "ease": "out"
+  },
+  {
+   "id": "you",
+   "at": "1",
+   "dur": 0.6,
+   "wobble": true
+  },
+  {
+   "id": "you",
+   "at": "2",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": [
+    "w1",
+    "w2",
+    "w3"
+   ],
+   "at": "4:winners",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": [
+    "l1",
+    "l2",
+    "l3"
+   ],
+   "at": "5:nothing",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "w3",
+   "at": "6",
+   "until": "6:breakfast",
+   "pos": [
+    -2.6,
+    0,
+    0.5
+   ],
+   "face": "table",
+   "walk": true
+  },
+  {
+   "id": "w3",
+   "at": "7:less",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "w3",
+   "at": "8:grey",
+   "dur": 0.5,
+   "pose": "sad"
+  },
+  {
+   "id": [
+    "v1"
+   ],
+   "at": "10:group",
+   "show": true
+  },
+  {
+   "id": "v1",
+   "at": "11:enjoyed",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": "vg",
+   "at": "12:bounce",
+   "show": true
+  },
+  {
+   "id": "vg",
+   "at": "12:bounce",
+   "dur": 0.5,
+   "pose": "cheer"
+  },
+  {
+   "id": "vg",
+   "at": "13",
+   "show": false
+  },
+  {
+   "id": [
+    "cash1",
+    "cash2",
+    "cash3"
+   ],
+   "at": "14:money",
+   "dur": 0.4,
+   "wobble": true
+  },
+  {
+   "id": "you",
+   "at": "16:thrill",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "flat",
+   "at": "17:flat",
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "18:lasts",
+   "dur": 0.4,
+   "pose": "think"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "label",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "you",
+   "from": "0:You're",
+   "to": "1"
+  },
+  {
+   "type": "number",
+   "text": "$1,000,000",
+   "on": [
+    2.0,
+    2.1,
+    -0.4
+   ],
+   "from": "0:million",
+   "to": "1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "lottery",
+    0
+   ],
+   "caption": "Lottery tickets",
+   "from": "1",
+   "to": "2-0.2"
+  },
+  {
+   "type": "icon",
+   "icon": "clock",
+   "on": "you",
+   "from": "2:long",
+   "to": "3"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "2:last",
+   "to": "3"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "illinois",
+    0
+   ],
+   "caption": "Illinois State Lottery",
+   "from": "3",
+   "to": "4-0.2"
+  },
+  {
+   "type": "number",
+   "text": "4.0",
+   "on": "w1",
+   "from": "4:four",
+   "to": "5"
+  },
+  {
+   "type": "number",
+   "text": "3.8",
+   "on": "l1",
+   "from": "5:Three",
+   "to": "6"
+  },
+  {
+   "type": "icon",
+   "icon": "heart",
+   "on": "table",
+   "from": "6:breakfast",
+   "to": "7"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "breakfast",
+    0
+   ],
+   "caption": "Breakfast: one of the everyday pleasures they rated",
+   "from": "7",
+   "to": "8-0.2"
+  },
+  {
+   "type": "icon",
+   "icon": "zzz",
+   "on": "w3",
+   "from": "8:grey",
+   "to": "9"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "treadmill",
+    0
+   ],
+   "caption": "The hedonic treadmill: running to stay in place",
+   "from": "9:hedonic",
+   "to": "10-0.2"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "wheelchair",
+    0
+   ],
+   "caption": "29 people paralysed in accidents took part",
+   "from": "10:paralysed",
+   "to": "11-0.2"
+  },
+  {
+   "type": "icon",
+   "icon": "heart",
+   "on": "v1",
+   "from": "11:enjoyed",
+   "to": "12"
+  },
+  {
+   "type": "label",
+   "text": "THEIR GUESS",
+   "on": "vg",
+   "from": "12:bounce",
+   "to": "13"
+  },
+  {
+   "type": "question",
+   "on": "vg",
+   "from": "12:guess",
+   "to": "13"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "germany",
+    0
+   ],
+   "caption": "Germany: nearly 40,000 people followed for years (2007)",
+   "from": "13",
+   "to": "14-0.2"
+  },
+  {
+   "type": "icon",
+   "icon": "coin",
+   "on": "cash3",
+   "from": "14:money",
+   "to": "15"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "sweden",
+    0
+   ],
+   "caption": "Sweden: winners surveyed 5 to 22 years later (2020)",
+   "from": "15",
+   "to": "16-0.2"
+  },
+  {
+   "type": "cross",
+   "on": "you",
+   "from": "16:thrill",
+   "to": "17"
+  },
+  {
+   "type": "icon",
+   "icon": "bolt",
+   "pos": [
+    300,
+    520
+   ],
+   "from": "17:phone",
+   "to": "18"
+  },
+  {
+   "type": "icon",
+   "icon": "coin",
+   "pos": [
+    540,
+    520
+   ],
+   "from": "17:raise",
+   "to": "18"
+  },
+  {
+   "type": "check",
+   "on": "you",
+   "from": "18:higher",
+   "to": "19"
+  },
+  {
+   "type": "pill",
+   "text": "The million, or breakfast?",
+   "from": "19:million"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "0:million",
+   "s": "confirmation",
+   "gain": 0.3
+  },
+  {
+   "at": "6:breakfast",
+   "s": "clank",
+   "gain": 0.25
+  },
+  {
+   "at": "8:grey",
+   "s": "drop",
+   "gain": 0.25
+  },
+  {
+   "at": "12:bounce",
+   "s": "whoosh",
+   "gain": 0.25
+  },
+  {
+   "at": "14:money",
+   "s": "pluck",
+   "gain": 0.3
+  },
+  {
+   "at": "17:phone",
+   "s": "click",
+   "gain": 0.25
+  },
+  {
+   "at": "17:raise",
+   "s": "tick",
+   "gain": 0.25
+  },
+  {
+   "at": "17:flat",
+   "s": "thud",
+   "gain": 0.3
+  }
+ ],
+ "music": {
+  "mood": "warm"
+ },
+ "sources": [
+  "https://worlddatabaseofhappiness.eur.nl/studies/Brickman et al. (1978): study US 1977-56",
+  "https://www.sbs.com.au/news/article/a-classic-psychology-study-on-why-winning-the-lottery-wont-make-you-happier/zx90ykk8k",
+  "https://psychologytoday.com/za/blog/significant-results/201304/one-myth-positive-psychology-clearly-explained",
+  "https://gwern.net/doc/psychology/2007-lucas.pdf",
+  "https://www.ifn.se:443/media/40xmdwsq/wp1220.pdf",
+  "https://nber.org/papers/w24667"
+ ],
+ "post": {
+  "caption": "Lottery winners in a famous 1978 study enjoyed breakfast less than people who'd been paralysed in accidents. But that's not where the story ends.\nWould you trade the small joys for the million?",
+  "tags": [
+   "#philosophy",
+   "#psychology",
+   "#hedonictreadmill",
+   "#happiness",
+   "#lottery"
+  ],
+  "youtube_title": "Does winning the lottery make you happy? Not how you think"
+ }
+}
