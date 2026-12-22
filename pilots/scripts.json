@@ -29,7 +29,8 @@
   "lines": ["Every time you switch on a ceiling fan, you start a tiny war between magnets.", "Look inside. Copper wire, wound around iron.", "Send electricity through it, and the iron becomes a magnet.", "A magnet that keeps racing around the ring.", "The outer shell chases it... and never catches it.", "And that chase... is the spin."],
   "voices": {
    "a": "A friendly, curious man in his early thirties who has just discovered something amazing and cannot wait to tell a friend. Bright, warm, energetic but clear, medium pace, lively intonation, a delighted smile in the voice, a playful pause before the reveal.",
-   "b": "A clever, enthusiastic male science storyteller in his thirties with a clear mid-range voice. Conversational, full of wonder, natural rhythm, building excitement, then slowing down for the final line."
+   "b": "A clever, enthusiastic male science storyteller in his thirties with a clear mid-range voice. Conversational, full of wonder, natural rhythm, building excitement, then slowing down for the final line.",
+   "c": "An adult man of about thirty-five with a clearly masculine, warm, medium-low baritone voice. A relaxed, clever friend explaining a wonderful secret: conversational, smiling, curious, natural rhythm at a medium pace, a playful pause before each reveal and a slower, satisfied final line. Never shrill, never shouting."
   }
  }
 }

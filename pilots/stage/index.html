@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cormorant;src:url(../../assets/fonts/Cormorant-600.ttf)}
+@font-face{font-family:Fell;src:url(../fonts/IMFeENrm28P.ttf)}
+@font-face{font-family:Cinzel;src:url(../fonts/Cinzel-var.ttf);font-weight:400 900}
+@font-face{font-family:Playfair;src:url(../../assets/fonts/Playfair-700.ttf)}
+@font-face{font-family:Barlow;src:url(../fonts/Barlow-SemiBold.ttf)}
+@font-face{font-family:BarlowC;src:url(../fonts/BarlowCondensed-SemiBold.ttf)}
+body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../engine/stage/node_modules/three/build/three.module.js","three/addons/":"../../engine/stage/node_modules/three/examples/jsm/"}}</script>
+</head><body><script type="module">
+const q = new URLSearchParams(location.search), id = q.get('pilot'), [ch, v] = id.split('_');
+try {
+  await Promise.all(['Cormorant', 'Fell', 'Cinzel', 'Playfair', 'Barlow', 'BarlowC'].map(f => document.fonts.load(`40px ${f}`)));
+  const S = await (await fetch(`../work/${ch}.json`)).json();
+  const { canvas } = await import('./lib.js');
+  const mod = await import(`./${{ davinci_a: 'livingcanvas', davinci_b: 'restorer', diogenes_a: 'lifeboat', diogenes_b: 'lifeboat', dionysus_a: 'marionette', dionysus_b: 'tapestry', daedalus_a: 'fan', daedalus_b: 'fan' }[id]}.js`);
+  const [c, g] = canvas(); document.body.append(c);
+  const film = await mod.default({ S, g, c, v });
+  window.shot = async (t, q = 0.93) => { g.reset(); g.lineCap = g.lineJoin = 'round'; await film(t); return c.toDataURL('image/jpeg', q); };
+  window.total = S.total; window.step = film.step || 1; window.ready = true;
+} catch (e) { window.failed = String(e.stack || e); }
+</script></body></html>

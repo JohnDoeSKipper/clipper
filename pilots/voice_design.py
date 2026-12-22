@@ -15,9 +15,11 @@ torch.set_num_threads(os.cpu_count())
 model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu",
                                       dtype=torch.float32, attn_implementation="sdpa")
 for vid, instruct in spec["voices"].items():
+    path = os.path.join(out, f"{ch}_{vid}.wav")
+    if os.path.exists(path):
+        continue
     torch.manual_seed(7)
     t0 = time.time()
     wavs, sr = model.generate_voice_design(text=text, language="English", instruct=instruct)
-    path = os.path.join(out, f"{ch}_{vid}.wav")
     sf.write(path, wavs[0], sr)
     print(f"{path}: {len(wavs[0]) / sr:.1f}s of speech in {time.time() - t0:.0f}s", flush=True)
