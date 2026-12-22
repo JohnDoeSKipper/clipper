@@ -1,0 +1,83 @@
+{
+ "id": "clever-hans",
+ "painting": null,
+ "inserts": {
+  "osten": [],
+  "hans": [
+   {
+    "title": "File:Hans mit Photographien.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Hans_mit_Photographien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Hans_mit_Photographien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1975,
+    "height": 1307,
+    "licence": "Public domain",
+    "artist": "Karl Krall",
+    "credit": "",
+    "desc": "Wilhelm von Osten zeigt dem klugen Hans eine Phogographie"
+   }
+  ],
+  "adds": [
+   {
+    "title": "File:Hans lernt addieren.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Hans_lernt_addieren.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Hans_lernt_addieren.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1943,
+    "height": 1479,
+    "licence": "Public domain",
+    "artist": "Karl Krall",
+    "credit": "",
+    "desc": "Der kluge Hans lernt: 4 + 2 = 6"
+   },
+   {
+    "title": "File:Hans zeigt Zahlen an.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Hans_zeigt_Zahlen_an.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/38/Hans_zeigt_Zahlen_an.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1967,
+    "height": 1643,
+    "licence": "Public domain",
+    "artist": "Karl Krall",
+    "credit": "",
+    "desc": "der kluge Hans zeigt mit der Nase auf die gew\u00fcnschte Ziffer"
+   }
+  ],
+  "shapes": [
+   {
+    "title": "File:Hans lernt krumm und gerade.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Hans_lernt_krumm_und_gerade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/5/50/Hans_lernt_krumm_und_gerade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3213,
+    "height": 2269,
+    "licence": "Public domain",
+    "artist": "Karl Krall",
+    "credit": "",
+    "desc": "Der kluge Hans lernt den Unterschied zwischen gerade und krumm."
+   }
+  ],
+  "farewell": [
+   {
+    "title": "File:Abschied von Hans.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Abschied_von_Hans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Abschied_von_Hans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2217,
+    "height": 1297,
+    "licence": "Public domain",
+    "artist": "unbekannt, Urheberrechte bei Karl Krall",
+    "credit": "",
+    "desc": "Der kluge Hans und Karl Krall"
+   }
+  ],
+  "stumpf": [
+   {
+    "title": "File:Stumpf Portrait.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Stumpf_Portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Stumpf_Portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2473,
+    "height": 3768,
+    "licence": "Public domain",
+    "artist": "upload by Adrian Michael",
+    "credit": "",
+    "desc": "Johannes Stumpf im Alter von ca. 36 Jahren. Radierung von Conrad Meyer (1618-1689) aus dem Jahr 1662 nach einer Vorlage eines Gem\u00e4ldes von Hans Asper, 1536, heu"
+   }
+  ]
+ }
+}

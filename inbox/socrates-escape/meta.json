@@ -1,0 +1,56 @@
+{
+ "id": "socrates-escape",
+ "painting": null,
+ "inserts": {
+  "death": [
+   {
+    "title": "File:David - The Death of Socrates.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/David_-_The_Death_of_Socrates.jpg/3840px-David_-_The_Death_of_Socrates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/8c/David_-_The_Death_of_Socrates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3896,
+    "height": 2559,
+    "licence": "Public domain",
+    "artist": "Jacques-Louis David",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:The Death of Socrates MET DT40.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/The_Death_of_Socrates_MET_DT40.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/21/The_Death_of_Socrates_MET_DT40.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3811,
+    "height": 2528,
+    "licence": "CC0",
+    "artist": "Jacques-Louis David",
+    "credit": "",
+    "desc": ""
+   }
+  ],
+  "detail": [],
+  "crito": [],
+  "socrates": [
+   {
+    "title": "File:Socrate du Louvre.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Socrate_du_Louvre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Socrate_du_Louvre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1500,
+    "height": 2000,
+    "licence": "CC BY-SA 2.5",
+    "artist": "Copy of Lysippos (?)",
+    "credit": "Copy of Lysippos (?) / CC BY-SA 2.5",
+    "desc": "Portrait of Socrates. Marble, Roman artwork (1st century), perhaps a copy of a lost bronze statue made by Lysippos."
+   },
+   {
+    "title": "File:Socrates Louvre.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Socrates_Louvre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Socrates_Louvre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1944,
+    "height": 2592,
+    "licence": "Public domain",
+    "artist": "Copy of Lysippos (?)",
+    "credit": "",
+    "desc": "Portrait of Socrates. Marble, Roman artwork (1st century), perhaps a copy of a lost bronze statue made by Lysippos."
+   }
+  ]
+ }
+}
