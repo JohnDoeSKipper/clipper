@@ -9,7 +9,8 @@ SR = 48000
 rng = np.random.default_rng(4)
 pilot, video, out = sys.argv[1:4]
 ch, look = pilot.split("_")
-S = json.load(open(f"{HERE}/work/{ch}.json"))
+src = f"{ch}_full" if look == "full" else ch
+S = json.load(open(f"{HERE}/work/{src}.json"))
 L = [l["start"] for l in S["lines"]]; E = [l["end"] for l in S["lines"]]; total = S["total"]
 word = lambda li, w: next(x[1] for x in S["lines"][li]["words"] if w in x[0].lower())
 N = int(total * SR)
@@ -71,7 +72,16 @@ def sea(level):
 def creak(d=.8, f=210): t = T(d); return norm(band(np.sign(np.sin(2 * np.pi * np.cumsum(f * (1 + .25 * np.sin(2 * np.pi * 1.1 * t)) * .12) / SR)) , 200, 1600) * np.sin(np.pi * t / d))
 
 
-if ch == "davinci":  # solo piano, as on the channel today
+def loop(t0, t1, x, gain, pan=0.0):  # a steady sound that swells in and dies away
+    k = np.resize(x, int(max(.1, t1 - t0) * SR)); t = np.arange(len(k)) / SR; put(fx, t0, k * np.minimum(1, t / .3) * np.minimum(1, (t[-1] - t) / .3), gain, pan)
+def bell(f, d=2.2): return ting(f, d)
+def rice_boil(d): x = np.zeros(int(d * SR)); [x.__setitem__(slice(a, a + 1200), x[a:a + 1200] + np.sin(2 * np.pi * np.cumsum(np.linspace(f, f * 1.9, 1200)) / SR) * np.hanning(1200) * g) for a, f, g in zip(rng.integers(0, len(x) - 1300, int(d * 26)), rng.uniform(240, 900, int(d * 26)), rng.uniform(.2, 1, int(d * 26)))]; return norm(x)
+
+
+if look == "full":
+    import full_sound
+    full_sound.score(ch, globals())
+elif ch == "davinci":  # solo piano, as on the channel today
     import fetch, piano
     fetch.ensure_piano()
     m = next(m for m in json.load(open(os.path.join(fetch.ROOT, "catalog/music.json"))) if m["id"] == "satie-gymnopedie-1")
@@ -134,7 +144,7 @@ else:
     put(fx, E[5] + .46, thud(70, .4), .55); put(fx, E[5] + .46, knock(), .3)
 
 # ---- mix: voice first, music well under it, a breath of the same room on everything
-v, vr = sf.read(f"{HERE}/work/{ch}.flac", dtype="float32"); v = np.interp(np.linspace(0, len(v) - 1, int(len(v) * SR / vr)), np.arange(len(v)), v)[:N]; v = np.pad(v, (0, N - len(v)))
+v, vr = sf.read(f"{HERE}/work/{src}.flac", dtype="float32"); v = np.interp(np.linspace(0, len(v) - 1, int(len(v) * SR / vr)), np.arange(len(v)), v)[:N]; v = np.pad(v, (0, N - len(v)))
 v = band(v, 60, 15000); rv = np.sqrt((v[np.abs(v) > .02] ** 2).mean()); v = v * (.13 / rv); v = np.tanh(v * 1.1) / 1.1
 bed = np.pad(bed, ((0, N - len(bed)), (0, 0))).astype(np.float64); rm = np.sqrt((bed ** 2).mean()); env = np.convolve(np.abs(v), np.ones(int(.05 * SR)) / int(.05 * SR), "same")[::480]; k = np.hanning(61); env = np.convolve(env, k / k.sum(), "same"); env = np.interp(np.arange(N), np.arange(len(env)) * 480, np.clip(env / np.percentile(env, 85), 0, 1))
 bed *= .13 * 10 ** (-13 / 20) / rm; bed *= (1 - .45 * env)[:, None]

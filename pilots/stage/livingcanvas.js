@@ -5,7 +5,7 @@ const PEARL = [0.6255, 0.5465];                        // centre of the pearl, a
 const AR = 4548 / 3840;                               // height / width
 
 // strokes that follow the forms in the picture, big to small
-function strokes(ctx, w, h, sizes, seed) {
+export function strokes(ctx, w, h, sizes, seed) {
   const r = rng(seed), d = ctx.getImageData(0, 0, w, h).data, L = new Float32Array(w * h);
   for (let i = 0; i < w * h; i++) L[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
   const at = (x, y) => L[clamp(y | 0, 0, h - 1) * w + clamp(x | 0, 0, w - 1)], list = [];
@@ -19,13 +19,13 @@ function strokes(ctx, w, h, sizes, seed) {
       list.push({ x: px, y: py, a: a + (k0 - .5) * .3, l: size * (m > 24 ? 1.5 : 2.3) * (.7 + k1 * .6), w: size * (.75 + k2 * .4), c: mean(px, py, size * .18), b: (k3 - .5) * 16, k: k0, q: (k1 - .5) * size * .6, li }); } });
   return list;
 }
-function dab(g, s, dx = 0, dy = 0, da = 0, sc = 1, al = 1) {
+export function dab(g, s, dx = 0, dy = 0, da = 0, sc = 1, al = 1) {
   const n = s.w > 26 ? 7 : s.w > 11 ? 5 : 3, ca = Math.cos(s.a + da), sa = Math.sin(s.a + da), l = s.l * sc / 2, bw = s.w * sc / n;
   g.lineWidth = bw * 1.75;
   for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * bw, v = s.b + (hash(s.k * 99 + i) - .5) * 20, e = 1 - Math.abs(o) / (s.w * sc) * .5, x = s.x + dx - sa * o, y = s.y + dy + ca * o;
     g.strokeStyle = `rgba(${clamp(s.c[0] + v, 0, 255) | 0},${clamp(s.c[1] + v, 0, 255) | 0},${clamp(s.c[2] + v * .9, 0, 255) | 0},${al})`; g.beginPath(); g.moveTo(x - ca * l * e, y - sa * l * e); g.quadraticCurveTo(x - sa * s.q, y + ca * s.q, x + ca * l * e, y + sa * l * e); g.stroke(); }
 }
-function brush(g, x, y, press, tip = '#ddd') { // a sable brush, tip at x, y
+export function brush(g, x, y, press, tip = '#ddd') { // a sable brush, tip at x, y
   g.save(); g.translate(x, y); g.rotate(.62); g.translate(0, -press * 14);
   g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 34; g.shadowOffsetX = -46; g.shadowOffsetY = 40;
   const h = g.createLinearGradient(-26, 0, 26, 0); h.addColorStop(0, '#3a1408'); h.addColorStop(.35, '#a8481f'); h.addColorStop(.5, '#f0a070'); h.addColorStop(.62, '#8f3917'); h.addColorStop(1, '#2a0d05');
@@ -37,6 +37,18 @@ function brush(g, x, y, press, tip = '#ddd') { // a sable brush, tip at x, y
   g.strokeStyle = 'rgba(20,8,2,.35)'; g.lineWidth = 1.6; for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(i * 5, -168); g.quadraticCurveTo(i * 7, -80, i * 1.2, -16); g.stroke(); }
   g.restore();
 }
+
+export const varnish = () => fx(`
+    uniform float x;
+    float hgt(vec2 p){ return lum(texture(tex0,p).rgb); }
+    void main(){ vec2 px=1./res; vec2 q=uv*res;
+      // paint that breathes: a very slow swim along the strokes
+      vec2 w=vec2(vn(q/70.+vec2(t*.35,0.))-.5, vn(q/70.+vec2(9.,t*.31))-.5)*life*7.;
+      vec2 p=uv+w*px; vec3 c=texture(tex0,p).rgb;
+      float dx=hgt(p+vec2(1.6,0)*px)-hgt(p-vec2(1.6,0)*px), dy=hgt(p+vec2(0,1.6)*px)-hgt(p-vec2(0,1.6)*px);
+      float weave=(sin(q.x*1.05)*sin(q.y*1.05))*.012; vec3 n=normalize(vec3(-dx*2.6,-dy*2.6,1.));
+      vec3 l=normalize(vec3(-.55+.25*sin(t*.5),-.6,.75)); float d=dot(n,l)/l.z; float s=pow(max(0.,dot(reflect(-l,n),vec3(0,0,1))),22.);
+      c=c*(.42+.58*d)+vec3(1.,.96,.86)*s*.05*wet+weave; col=vec4(c,1.); }`, { t: 'float', life: 'float', wet: 'float' });
 
 export default async function ({ S, g: out }) {
   const src = await image('../img/girl.jpg'), L = S.lines.map(l => l.start), E = S.lines.map(l => l.end), endcard = E[5] + .5;
@@ -59,17 +71,7 @@ export default async function ({ S, g: out }) {
   // order for the self-painting: rough strokes first, spreading outwards from the pearl
   const order = whole.map(s => ({ s, t: Math.hypot(s.x / PW - PEARL[0], (s.y / PH - PEARL[1]) * AR) * .75 + s.li * .1 + hash(s.k * 7) * .1 })).sort((a, b) => a.t - b.t); const tmax = order.at(-1).t;
   const [pc, pg] = canvas(PW, PH); let done = 0, lastT = -1;
-  const linen = grain(W, H, 3, 26), finish = fx(`
-    uniform float x;
-    float hgt(vec2 p){ return lum(texture(tex0,p).rgb); }
-    void main(){ vec2 px=1./res; vec2 q=uv*res;
-      // paint that breathes: a very slow swim along the strokes
-      vec2 w=vec2(vn(q/70.+vec2(t*.35,0.))-.5, vn(q/70.+vec2(9.,t*.31))-.5)*life*7.;
-      vec2 p=uv+w*px; vec3 c=texture(tex0,p).rgb;
-      float dx=hgt(p+vec2(1.6,0)*px)-hgt(p-vec2(1.6,0)*px), dy=hgt(p+vec2(0,1.6)*px)-hgt(p-vec2(0,1.6)*px);
-      float weave=(sin(q.x*1.05)*sin(q.y*1.05))*.012; vec3 n=normalize(vec3(-dx*2.6,-dy*2.6,1.));
-      vec3 l=normalize(vec3(-.55+.25*sin(t*.5),-.6,.75)); float d=dot(n,l)/l.z; float s=pow(max(0.,dot(reflect(-l,n),vec3(0,0,1))),22.);
-      c=c*(.42+.58*d)+vec3(1.,.96,.86)*s*.05*wet+weave; col=vec4(c,1.); }`, { t: 'float', life: 'float', wet: 'float' });
+  const linen = grain(W, H, 3, 26), finish = varnish();
   const [fc, fg] = canvas();
   const cut = [0, L[1] - .12, L[2] - .1, L[3] - .15, L[5] - .2];
   const macroAt = (g, im, z) => { g.save(); g.translate(W / 2, 860); g.scale(z, z); g.drawImage(im, -MW / 2, -MH / 2); g.restore(); };
