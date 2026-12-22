@@ -62,7 +62,30 @@
     "desc": "\u00c9glise Saint-Roch de Paris."
    }
   ],
-  "bishop": [],
+  "bishop": [
+   {
+    "title": "File:(Narbonne) Portrait de Mgr Arthur Dillon - Mus\u00e9e des Beaux-Arts de Narbonne.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/%28Narbonne%29_Portrait_de_Mgr_Arthur_Dillon_-_Mus%C3%A9e_des_Beaux-Arts_de_Narbonne.jpg/3840px-%28Narbonne%29_Portrait_de_Mgr_Arthur_Dillon_-_Mus%C3%A9e_des_Beaux-Arts_de_Narbonne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/03/%28Narbonne%29_Portrait_de_Mgr_Arthur_Dillon_-_Mus%C3%A9e_des_Beaux-Arts_de_Narbonne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5895,
+    "height": 7115,
+    "licence": "Public domain",
+    "artist": "Didier Descouens",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:Barth\u00e9l\u00e9my-Louis Chaumont de la Galaizi\u00e8re.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Barth%C3%A9l%C3%A9my-Louis_Chaumont_de_la_Galaizi%C3%A8re.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/be/Barth%C3%A9l%C3%A9my-Louis_Chaumont_de_la_Galaizi%C3%A8re.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1445,
+    "height": 1779,
+    "licence": "CC BY-SA 3.0",
+    "artist": "Unidentified painter",
+    "credit": "Unidentified painter / CC BY-SA 3.0",
+    "desc": "Portrait de Mgr Barth\u00e9l\u00e9my-Louis Chaumont de la Galaizi\u00e8re, premier \u00e9v\u00eaque de Saint-Di\u00e9."
+   }
+  ],
   "paris": [
    {
     "title": "File:Nicolas-Jean-Baptiste Raguenet, A View of Paris from the Pont Neuf - Getty Museum.jpg",
