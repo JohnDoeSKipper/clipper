@@ -11,9 +11,14 @@ def sized(url, w):
 OK_LICENCES = ("public domain", "pd", "cc0", "cc by", "cc-by", "no restrictions")
 
 
+def headers_for(url):
+    """The Art Institute of Chicago asks programs to say who they are in a header of its own, and refuses pictures without it."""
+    return {**UA, "AIC-User-Agent": UA["User-Agent"]} if ".artic.edu/" in url else UA
+
+
 def get(url, dest=None, timeout=120):
     import time, urllib.error
-    req = urllib.request.Request(url, headers=UA)
+    req = urllib.request.Request(url, headers=headers_for(url))
     for attempt in range(5):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -140,6 +145,165 @@ def commons_search(query, limit=6, min_width=1000):
     return out
 
 
+# ---------------------------------------------------------------- museum collections (second source)
+# The Met, the Art Institute of Chicago and the Cleveland Museum of Art give away their public-domain works as CC0:
+# free for any use, no key, no credit required. Only works each museum itself marks as public domain / CC0 are returned.
+_STOP = set("the and for with from into near painting paintings painted picture photo photograph portrait print drawing "
+            "detail view image museum exterior interior artist work scene self van von der del".split())
+
+
+def _words(text):
+    import unicodedata
+    text = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode().lower()
+    return re.findall(r"[a-z0-9]{3,}", text)
+
+
+def _fits(query, name, *more):
+    """Museum searches are loose (they answer almost anything): most of the telling words must really be in the record,
+    and at least half of them in `name` (its title, artist and subject tags), not just mentioned in passing."""
+    want = {w for w in _words(query) if w not in _STOP}
+    named = want & set(_words(name))
+    found = named | (want & set(_words(" ".join(m or "" for m in more))))
+    return bool(want) and len(named) / len(want) >= 0.5 and len(found) / len(want) >= 0.6
+
+
+def _museum_json(url):
+    """One quick try: a museum that is down must never hold up a request (Commons stays the main source)."""
+    req = urllib.request.Request(url, headers=headers_for(url))
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read())
+
+
+def _pic(museum, title, artist, date, url, small, width, height, desc):
+    return dict(title=f"{title} ({museum})", url=url, full=url, small=small, width=width, height=height, licence="CC0",
+                artist=_strip(artist)[:80], credit="", desc=_strip(f"{date}. {desc}")[:160], source=museum)
+
+
+def cleveland_search(query, limit, min_width):
+    data = _museum_json("https://openaccess-api.clevelandart.org/api/artworks/?" + urllib.parse.urlencode(
+        dict(q=query, cc0=1, has_image=1, limit=limit * 4)))
+    out = []
+    for a in data.get("data", []):
+        im = a.get("images") or {}
+        big, web = im.get("print") or im.get("web") or {}, im.get("web") or {}
+        artist = "; ".join(c.get("description") or "" for c in a.get("creators") or [])
+        desc = _strip(a.get("description") or a.get("tombstone"))
+        if a.get("share_license_status") == "CC0" and big.get("url") and int(big.get("width") or 0) >= min_width \
+                and _fits(query, f"{a.get('title')} {artist}", desc, a.get("type"), " ".join(a.get("culture") or [])):
+            out.append(_pic("Cleveland Museum of Art", a["title"], artist, a.get("creation_date"), big["url"],
+                            web.get("url") or big["url"], int(big["width"]), int(big.get("height") or 0), desc))
+    return out[:limit]
+
+
+def chicago_search(query, limit, min_width):
+    data = _museum_json("https://api.artic.edu/api/v1/artworks/search?" + urllib.parse.urlencode({
+        "q": query, "query[term][is_public_domain]": "true", "limit": limit * 4,
+        "fields": "title,artist_display,date_display,image_id,is_public_domain,thumbnail,place_of_origin,short_description,artwork_type_title"}))
+    iiif = (data.get("config") or {}).get("iiif_url") or "https://www.artic.edu/iiif/2"
+    out = []
+    for a in data.get("data", []):
+        th = a.get("thumbnail") or {}
+        w, h = int(th.get("width") or 0), int(th.get("height") or 0)
+        if not (a.get("is_public_domain") and a.get("image_id") and w >= min_width):
+            continue
+        desc = a.get("short_description") or th.get("alt_text") or ""
+        if not _fits(query, f"{a.get('title')} {a.get('artist_display')}", desc, a.get("place_of_origin"), a.get("artwork_type_title")):
+            continue
+        base = f"{iiif}/{a['image_id']}/full"
+        url = f"{base}/{min(w, 1686)},/0/default.jpg"      # the largest size their server hands out without fuss
+        w, h = _jpeg_size(url)
+        if w < min_width:
+            continue
+        out.append(_pic("Art Institute of Chicago", a["title"], a.get("artist_display"), a.get("date_display"),
+                        url, f"{base}/843,/0/default.jpg", w, h, desc))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def met_search(query, limit, min_width):
+    import time, urllib.error
+    api = "https://collectionapi.metmuseum.org/public/collection/"      # search moved to v1.1 in 2026, objects stayed on v1
+    ids = _museum_json(api + "v1.1/search?" + urllib.parse.urlencode(dict(hasImages="true", q=query, offset=0, limit=limit * 4))).get("objectIDs") or []
+    out = []
+    for i in ids[:limit * 4]:
+        time.sleep(0.5)                  # the Met turns away anyone who asks too fast
+        try:
+            a = _museum_json(f"{api}v1/objects/{i}")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:            # some ids in their own search no longer exist
+                continue
+            raise
+        tags = " ".join(t.get("term") or "" for t in a.get("tags") or [])
+        where = " ".join(a.get(k) or "" for k in ("culture", "period", "country", "city", "objectName", "medium"))
+        if not (a.get("isPublicDomain") and a.get("primaryImage")
+                and _fits(query, f"{a.get('title')} {a.get('artistDisplayName')} {tags}", where)):
+            continue
+        big = urllib.parse.quote(a["primaryImage"], safe=":/%")
+        small = urllib.parse.quote(a.get("primaryImageSmall") or a["primaryImage"], safe=":/%")
+        w, h = _jpeg_size(big)
+        if w >= min_width:
+            out.append(_pic("The Met", a["title"], a.get("artistDisplayName"), a.get("objectDate"), big, small, w, h, a.get("medium") or ""))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _jpeg_size(url):
+    """The real size of a picture, from just the start of the file (the Met lists none; Chicago sometimes sends a smaller one)."""
+    from PIL import ImageFile
+    try:
+        req = urllib.request.Request(url, headers=headers_for(url))
+        parser = ImageFile.Parser()
+        with urllib.request.urlopen(req, timeout=20) as r:
+            for _ in range(64):
+                chunk = r.read(16384)
+                if not chunk:
+                    break
+                parser.feed(chunk)
+                if parser.image:
+                    return parser.image.size
+    except Exception as e:
+        print("size check failed:", url, e, flush=True)
+    return (0, 0)
+
+
+_refused = set()
+
+
+def museum_search(query, limit=3, min_width=1000):
+    """Up to `limit` CC0 works, taking turns between the museums. A museum that fails is skipped."""
+    import urllib.error
+    found = []
+    for name, search in (("Cleveland", cleveland_search), ("Chicago", chicago_search), ("Met", met_search)):
+        if name in _refused:
+            continue
+        try:
+            found.append(search(query, limit, min_width))
+        except Exception as e:
+            print("museum skipped:", name, query, e, flush=True)
+            if isinstance(e, urllib.error.HTTPError) and e.code in (403, 429):
+                _refused.add(name)       # it said no: leave it alone for the rest of this run
+    out = []
+    for n in range(limit):
+        out += [f[n] for f in found if len(f) > n]
+    return out[:limit]
+
+
+def find_pictures(query, limit=3, min_width=1000):
+    """Wikimedia Commons first; the museums fill whatever it leaves empty. Start a search with "museum:" to ask only the museums."""
+    if query.lower().startswith("museum:"):
+        return museum_search(query[7:].strip(), limit, min_width)
+    try:
+        out = commons_search(query, limit=limit, min_width=min_width)
+    except Exception as e:
+        print("search failed:", query, e, flush=True)
+        out = []
+    if len(out) < limit and not query.lower().startswith("file:"):
+        out += museum_search(query, limit - len(out), min_width)
+    return out
+
+
 def run_request(path):
     """Phase 1 of a Paintings video. A request names a painting and things to look for; this downloads
     candidates and writes small previews into inbox/<id>/ for the writer to look at."""
@@ -161,15 +325,11 @@ def run_request(path):
             meta["painting"] = best
         sheet, cell = [], 380
         for key, query in item.get("look_for", {}).items():
-            try:
-                found = commons_search(query, limit=3)
-            except Exception as e:
-                print("search failed:", query, e)
-                found = []
+            found = find_pictures(query)
             meta["inserts"][key] = found
             for n, c in enumerate(found):
                 try:
-                    tmp = get(sized(c["url"], 500), os.path.join(CACHE, "tmp", f"{item['id']}_{key}_{n}.jpg"))
+                    tmp = get(c.get("small") or sized(c["url"], 500), os.path.join(CACHE, "tmp", f"{item['id']}_{key}_{n}.jpg"))
                     im = Image.open(tmp).convert("RGB")
                     im.thumbnail((cell, cell - 40))
                     sheet.append((f"{key} #{n}", im))
