@@ -7,6 +7,7 @@ import copy, hashlib, json, os, pickle, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import core as C
 import fetch
+import story
 
 ROOT = C.ROOT
 CUE_KEYS = {"at", "to", "from", "until", "ring", "zoom", "labelAt", "out", "bars"}
@@ -62,7 +63,7 @@ def check_story(spec, TL, out):
         i = next(i for i in range(1, len(order)) if order[i] < order[i - 1])
         out.append(f'sentence {i}: beat "{s[i]["beat"]}" comes after "{s[i - 1]["beat"]}"; the beats must run in order: ' + " > ".join(BEATS))
     counts = {b: sum(1 for x in s if x["beat"] == b) for b in BEATS}
-    limits = {"hook": (1, 2), "question": (1, 2), "reveal1": (2, 4), "reveal2": (2, 4), "reveal3": (2, 4), "turn": (1, 2), "mirror": (0, 3), "payoff": (1, 2)}
+    limits = {"hook": (1, 2), "question": (1, 2), "reveal1": (2, 6), "reveal2": (2, 6), "reveal3": (2, 6), "turn": (1, 2), "mirror": (0, 3), "payoff": (1, 4)}
     for b, (lo, hi) in limits.items():
         if not lo <= counts[b] <= hi:
             out.append(f'beat "{b}" has {counts[b]} sentence(s); it needs {lo}-{hi}')
@@ -73,8 +74,8 @@ def check_story(spec, TL, out):
         out.append(f"the question starts at {TL[first['question']]['start']:.0f}s; ask it by 12s so the viewer knows what they are waiting for")
     if first["reveal2"] is not None and not 0.25 <= TL[first["reveal2"]]["start"] / total <= 0.55:
         out.append(f"reveal2 starts at {TL[first['reveal2']]['start']:.0f}s; it is the mid-video re-hook and belongs between 25% and 55% of the video")
-    if first["payoff"] is not None and TL[first["payoff"]]["start"] / total < 0.75:
-        out.append(f"the payoff starts at {TL[first['payoff']]['start']:.0f}s, too early; keep the answer for the last quarter")
+    if first["payoff"] is not None and TL[first["payoff"]]["start"] / total < 0.7:
+        out.append(f"the payoff starts at {TL[first['payoff']]['start']:.0f}s, too early; keep it for the last 30% of the video")
     buts = 0
     for i, x in enumerate(s[1:], 1):
         l = x.get("link")
@@ -216,11 +217,12 @@ def check(spec, TL):
     out, ch = [], spec["channel"]
     total, words = TL[-1]["scene_end"], sum(len(s["words"]) for s in TL)
     check_story(spec, TL, out)
-    lo, hi = 75, 88          # Facebook's posting API refuses Reels over 90 s
+    lo, hi = 65, 88          # Facebook's posting API refuses Reels over 90 s
     if total > 89.5:
         out.append(f"the video runs {total:.0f}s: over 90 s Facebook will not take it; cut to {lo}-{hi}s")
     elif not lo <= total <= hi:
         out.append(f"the video runs {total:.0f}s; aim for {lo}-{hi}s")
+    out += story.check_card(spec) + story.check_lines(spec["script"])
     check_coverage(spec, TL, out)
     for i, s in enumerate(spec["script"]):
         if len(s["text"].split()) > 22:
