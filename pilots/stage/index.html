@@ -13,7 +13,7 @@ try {
   await Promise.all(['Cormorant', 'Fell', 'Cinzel', 'Playfair', 'Barlow', 'BarlowC'].map(f => document.fonts.load(`40px ${f}`)));
   const S = await (await fetch(`../work/${v === 'full' ? id : ch}.json`)).json();
   const { canvas } = await import('./lib.js');
-  const mod = await import(`./${{ davinci_a: 'livingcanvas', davinci_b: 'restorer', diogenes_a: 'lifeboat', diogenes_b: 'lifeboat', dionysus_a: 'marionette', dionysus_b: 'tapestry', daedalus_a: 'fan', daedalus_b: 'fan', davinci_full: 'judith', diogenes_full: 'market', dionysus_full: 'petrov', daedalus_full: 'ricecooker' }[id]}.js`);
+  const mod = await import(`./${{ davinci_a: 'livingcanvas', davinci_b: 'restorer', diogenes_a: 'lifeboat', diogenes_b: 'lifeboat', dionysus_a: 'marionette', dionysus_b: 'tapestry', daedalus_a: 'fan', daedalus_b: 'fan', davinci_full: 'judith', diogenes_full: 'market', dionysus_full: 'petrov', daedalus_full: 'ricecooker' }[id] || ch}.js`);
   const [c, g] = canvas(); document.body.append(c);
   const film = await mod.default({ S, g, c, v });
   window.shot = async (t, q = 0.93) => { g.reset(); g.lineCap = g.lineJoin = 'round'; await film(t); return c.toDataURL('image/jpeg', q); };
