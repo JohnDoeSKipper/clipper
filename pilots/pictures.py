@@ -9,9 +9,13 @@ def get(u):
         except Exception as e: print("retry", e); time.sleep(8 * (k + 1))
 found = {}
 for name, q in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pictures-full.json"))).items():
-    p = dict(action="query", format="json", generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=4, prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=2560)
-    r = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)) or b"{}")
-    for i, pg in enumerate(sorted(r.get("query", {}).get("pages", {}).values(), key=lambda x: x["index"])):
+    p = dict(action="query", format="json", titles=q, prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=3840) if q.startswith("File:") else dict(action="query", format="json", generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=4, prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=2560)
+    for k in range(5):   # Commons sometimes answers "too busy"
+        r = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)) or b"{}")
+        if r.get("query"): break
+        print(name, str(r)[:200]); time.sleep(6 * (k + 1))
+    for i, pg in enumerate(sorted(r.get("query", {}).get("pages", {}).values(), key=lambda x: x.get("index", 0))):
+        if not pg.get("imageinfo"): continue
         ii = pg["imageinfo"][0]; b = get(ii.get("thumburl") or ii["url"])
         if not b: continue
         open(os.path.join(out, f"{name}_{i}.jpg"), "wb").write(b)
