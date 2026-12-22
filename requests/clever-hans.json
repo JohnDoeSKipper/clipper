@@ -1,0 +1,15 @@
+{
+ "items": [
+  {
+   "id": "clever-hans",
+   "look_for": {
+    "osten": "File:Osten und Hans.jpg",
+    "hans": "File:CleverHans.jpg|File:Hans mit Photographien.jpg",
+    "adds": "File:Hans lernt addieren.jpg|File:Hans zeigt Zahlen an.jpg",
+    "shapes": "File:Hans lernt krumm und gerade.jpg",
+    "farewell": "File:Abschied von Hans.jpg",
+    "stumpf": "File:Stumpf Portrait.jpg"
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "items": [
+  {
+   "id": "socrates-escape",
+   "look_for": {
+    "death": "File:David - The Death of Socrates.jpg|File:The Death of Socrates MET DT40.jpg",
+    "detail": "File:Death of Socrates (detail) (1787) (1251919163).jpg",
+    "crito": "File:Artgate Fondazione Cariplo - Canova Antonio, Critone chiude gli occhi a Socrate.jpg",
+    "socrates": "File:Socrates Louvre.jpg|File:Socrate du Louvre.jpg|File:Louvre, Socrates-Sculpture.jpg"
+   }
+  }
+ ]
+}

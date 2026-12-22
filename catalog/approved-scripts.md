@@ -1,6 +1,64 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## dunning-kruger (philosophy, 2026-12-23, shape: reversal)
+
+Angle: Why was a bank robber so sure that lemon juice made him invisible?
+Logline: You rob two banks wearing lemon juice because a photo test told you it hides your face, but the news shows your face to the whole city, so a psychologist asks why you were so sure, and finds that the skill you lacked was the one you needed to check, therefore the test itself was the mistake.
+On-screen hook: DISGUISE: LEMON JUICE
+
+[hook] You're robbing a bank with lemon juice on your face.
+[hook / detail] No mask. Just juice.
+[question / so] Why are you so sure nobody can see you?
+[reveal1 / answer] Pittsburgh, January 1995. Your name is McArthur Wheeler.
+[reveal1 / because] Your partner has told you a secret: lemon juice is invisible ink, so cameras can't see it.
+[reveal1 / but] You don't just believe him. You test it.
+[reveal1 / detail] You rub it on. It burns your eyes.
+[reveal1 / so] You squint, and take a Polaroid of yourself.
+[reveal1 / detail] You're not in the picture.
+[reveal2 / so] Two banks, one day. You walk out with thousands.
+[reveal2 / but] But in April, your face is on the eleven o'clock news.
+[reveal2 / so] Within an hour, the police have you.
+[reveal2 / detail] They show you the photos, and you stare.
+[reveal2 / but] "But I wore the lemon juice," you say.
+[reveal3 / so] A psychologist, David Dunning, reads your story and can't let it go.
+[reveal3 / so] With a student, Justin Kruger, he tests people on logic.
+[reveal3 / detail] The worst scorers beat twelve people in a hundred. They think they beat sixty-two.
+[reveal3 / but] Critics say some of that gap is a trick of the numbers.
+[turn / but] But remember your Polaroid? You probably missed your own face.
+[mirror / so] You did check. You checked with the same head that had the idea.
+[mirror / but] And before anyone laughs, Dunning says: "The effect is about us, not them."
+[payoff / so] So take the thing you're surest of today.
+[payoff / but] Who was holding the camera?
+
+## the-swing (paintings, 2026-12-23, shape: choice)
+
+Angle: Who said yes to painting this scandalous swing, and who said no?
+Logline: A courtier asks the serious painter Doyen for a picture of his mistress on a swing pushed by a bishop, but Doyen is appalled, so he sends him to Fragonard, but not before adding one idea of his own, the flying shoe, so the most famous thing in the picture belongs to the man who refused it.
+On-screen hook: HE ORDERED THIS VIEW
+
+[hook] This man is lying exactly where he asked to be.
+[hook / detail] Look where he's looking.
+[question / so] What respectable painter says yes to that?
+[reveal1 / answer] Paris, 1767. Gabriel-François Doyen has just shown the altarpiece that makes his name.
+[reveal1 / so] A gentleman of the court sends for him.
+[reveal1 / but] Doyen finds him with his mistress.
+[reveal2 / so] He wants her painted on a swing, "that a bishop would set going."
+[reveal2 / detail] A bishop.
+[reveal2 / detail] And him? Somewhere low, where he can "see the legs of the lovely girl."
+[reveal2 / so] Doyen is speechless.
+[reveal3 / but] Then he makes it worse.
+[reveal3 / detail] "Ah, Monsieur," he says, make Madame's shoes fly, and let cupids catch them.
+[reveal3 / but] Paint it himself? Never. He sends the man to Jean-Honoré Fragonard.
+[reveal3 / so] Fragonard says yes.
+[reveal3 / but] He loses the bishop. An ordinary man pulls the ropes.
+[reveal3 / detail] The cupid is stone, with a finger to his lips.
+[turn / but] But he keeps the shoe.
+[payoff / so] Doyen's altarpiece still hangs in its Paris church.
+[payoff / but] The world knows the picture he refused.
+[payoff / detail] And there, in mid-air, is his idea.
+[payoff / but] Nobody has caught it yet.
+
 ## hedonic-treadmill (philosophy, 2026-12-22)
 
 Angle: If you won a million dollars tomorrow, how long would the happiness last?
@@ -240,47 +298,3 @@ On-screen hook: A MIND THAT KNOWS EVERYTHING
 [turn / because] Inside the universe, it would have to predict its own predictions, forever.
 [payoff / so] So the future might be fixed, but no mind inside it can ever read all of it.
 [payoff / so] If no one could ever predict your choice, would it matter whether it was written?
-
-## hunters-in-snow (paintings, 2026-11-27)
-
-Angle: Why did Bruegel paint a failed hunt in a frozen village, and put the Alps behind it?
-Logline: The hunters bring home one skinny fox, so why paint failure? It was 1565, after one of the harshest winters, as Europe slid into the Little Ice Age, so the village is ice, but on the horizon rise Alps that Flanders doesn't have, because Bruegel had crossed them years before, so it's a whole world, but it was made for a merchant's dining room as a series of months, but debt sent the set to a Habsburg archduke, so a failed hunt ended in one of Europe's great collections.
-On-screen hook: ALL DAY. ONE FOX.
-
-[hook] After a day's hunting, these men bring home one skinny fox.
-[hook / detail] Their dogs trudge behind them, heads down.
-[question / so] So why did Bruegel paint a winter of failure?
-[reveal1 / answer] He painted it in 1565, after one of the harshest winters in memory.
-[reveal1 / because] Europe was sliding into the Little Ice Age, when even London's Thames froze.
-[reveal1 / so] So the valley is locked in ice: skaters, a frozen mill, a fire for warmth.
-[reveal2 / but] But look at the horizon: jagged Alpine peaks.
-[reveal2 / because] Flanders is flat; Bruegel had crossed the Alps on his journey to Italy.
-[reveal2 / so] So this isn't one real place; it's a whole world seen from a hilltop.
-[reveal3 / but] But it was made for a dining room.
-[reveal3 / detail] An Antwerp merchant ordered a series of the months; five survive.
-[reveal3 / detail] Even the inn sign is a joke: a hunting saint, dangling from one hook.
-[turn / but] But the merchant fell into debt, and pledged his paintings.
-[turn / so] In 1594, Antwerp gave the set to a Habsburg archduke; that's why it's in Vienna.
-[payoff / so] So a hunt that caught almost nothing ended in one of Europe's richest collections.
-
-## ophelia (paintings, 2026-11-27)
-
-Angle: Why did painting a drowning nearly make its model seriously ill?
-Logline: Millais kept his model in a cold bath, so why such lengths? The Pre-Raphaelites swore to paint nature exactly, so he painted the riverbank outdoors for five months, but Ophelia had to be painted indoors in winter, so Siddal floated in a bath warmed by lamps that went out, so she fell ill and he paid the doctor, but the real story is the flowers, exact, symbolic and impossible together, but Siddal herself died young ten years later, so every petal is real and the drowning was nearly real too.
-On-screen hook: A MODEL IN A COLD BATH
-
-[hook] Millais kept his model in a cold bath to paint this drowning.
-[hook / so] She fell seriously ill, and her father threatened to sue.
-[question / so] So why go to such lengths for a scene from Hamlet?
-[reveal1 / answer] Millais, 22, was a Pre-Raphaelite, sworn to paint nature exactly as it is.
-[reveal1 / so] So he painted this riverbank outdoors for five months, eleven hours a day.
-[reveal2 / but] But Ophelia herself was painted indoors, in winter.
-[reveal2 / detail] Elizabeth Siddal, 19, floated in a bath, warmed by oil lamps underneath.
-[reveal2 / but] One day the lamps went out, and Millais didn't notice.
-[reveal2 / so] She caught a severe cold, and he paid her doctor's bills.
-[reveal3 / but] But the real story is in the flowers.
-[reveal3 / detail] Poppies for death, violets for faithfulness, pansies for love in vain.
-[reveal3 / but] They bloom in different seasons: no real riverbank holds them all at once.
-[reveal3 / detail] Even the robin echoes her song: bonny sweet Robin is all my joy.
-[turn / but] But Siddal's own story ended young: she died of a laudanum overdose at 32.
-[payoff / so] So every petal is real, and the drowning came close to real too.
