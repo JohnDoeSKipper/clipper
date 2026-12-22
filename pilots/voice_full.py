@@ -8,7 +8,7 @@ from qwen_tts import Qwen3TTSModel
 
 ch, refs, out = sys.argv[1:4]
 here = os.path.dirname(os.path.abspath(__file__))
-spec = json.load(open(os.path.join(here, "full.json")))[ch]
+spec = json.load(open(os.path.join(here, os.environ.get("SCRIPT", "full.json"))))[ch]
 pilot = json.load(open(os.path.join(here, "scripts.json")))[ch]
 ref_text = " ".join(pilot.get("say", {}).get(str(i), s) for i, s in enumerate(pilot["lines"]))
 os.makedirs(out, exist_ok=True)

@@ -8,10 +8,11 @@ import soundfile as sf
 import voice as V
 
 ch, folder = sys.argv[1:3]
-spec = json.load(open(os.path.join(HERE, "full.json")))[ch]
+spec = json.load(open(os.path.join(HERE, os.environ.get("SCRIPT", "full.json"))))[ch]
+NAME = os.environ.get("NAME", ch + "_full")                # what the finished voice is called
 LEAD, TAIL, GAP = .45, 2.9, .7
 BREATH = .16                          # a little more air after every sentence
-HOLD = {int(a): b for a, b in json.load(open(os.path.join(HERE, "holds.json")))[ch].items()}   # line: seconds of silence before it, where the story needs it
+HOLD = {int(a): b for a, b in ({} if "SCRIPT" in os.environ else json.load(open(os.path.join(HERE, "holds.json")))[ch]).items()}   # line: seconds of silence before it, where the story needs it
 force = dict(a.split("=") for a in sys.argv[3:])          # section=take, to overrule the choice
 
 
@@ -90,6 +91,6 @@ y = np.concatenate([np.zeros(int(LEAD * sr), np.float32), *parts[:-1], np.zeros(
 L = []
 for i in range(len(spec["lines"])):
     ws = [[w, a, b] for li, w, a, b in words if li == i]; L.append(dict(words=ws, start=ws[0][1], end=ws[-1][2]))
-total = round(len(y) / sr, 2); json.dump(dict(total=total, hook=spec["hook"], lines=L), open(os.path.join(HERE, "work", ch + "_full.json"), "w")); sf.write(os.path.join(HERE, "work", ch + "_full.flac"), y, sr)
+total = round(len(y) / sr, 2); json.dump(dict(total=total, hook=spec["hook"], lines=L), open(os.path.join(HERE, "work", NAME + ".json"), "w")); sf.write(os.path.join(HERE, "work", NAME + ".flac"), y, sr)
 bad = [i for i in range(len(words) - 1) if words[i + 1][2] <= words[i][2]]
 print(f"{ch}: {total}s in all, {len(words) / (total - LEAD - TAIL) * 60:.0f} wpm, words out of order: {bad}")
