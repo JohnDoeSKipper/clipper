@@ -77,8 +77,9 @@ function hull(K, g, { open = 0, water = 0, t = 0, v } = {}) {
   if (open > 0) { // open-work hull: you can see the water climbing inside
     g.save(); g.beginPath(); shell(g); g.clip();
     for (let i = -5; i <= 5; i++) K.hole(g, g => g.roundRect(i * 94 - 38, 34, 76, 122, 12));
+    g.beginPath(); for (let i = -5; i <= 5; i++) g.roundRect(i * 94 - 38, 34, 76, 122, 12); g.clip();
     g.beginPath(); g.moveTo(-660, 170 - water * 140); for (let x = -660; x <= 660; x += 20) g.lineTo(x, 160 - water * 128 + Math.sin(x * .03 + t * 4) * 5); g.lineTo(660, 200); g.lineTo(-660, 200); g.closePath();
-    g.globalCompositeOperation = 'source-atop'; g.fillStyle = v === 'a' ? 'rgba(10,84,92,.78)' : 'rgba(30,20,18,.9)'; g.fill(); g.globalCompositeOperation = 'source-over'; g.restore();
+    g.fillStyle = v === 'a' ? 'rgba(4,78,88,.88)' : 'rgba(30,20,18,.9)'; g.fill(); g.restore();
     for (let i = -5; i <= 6; i++) K.dot(g, g => g.rect(i * 94 - 52, 30, 10, 130));
   } else {
     K.line(g, g => { g.moveTo(-622, 0); g.bezierCurveTo(-540, 44, -520, 46, -480, 48); g.lineTo(480, 48); g.bezierCurveTo(520, 46, 560, 42, 622, 0); }, 3);
@@ -140,7 +141,7 @@ export default async function ({ S, g: out, v }) {
     if (s === 1) { const k = ease(u / (d * .75)), z = lerp(.95, 1.75, k), x = lerp(-240, 410, k), y = lerp(-110, -130, k), a = [0, 1, 2].map(i => cam(i, x, y, z));
       waves(K, a[0], 60, 250, 90, t * 34); boat(a[1], 90, rest, { lift: i => i === 10 ? out3((u - d * .5) / .5) * 26 : 0 }); waves(K, a[1], 150, 210, 84, -t * 46); waves(K, a[2], 290, 300, 110, t * 70 + 500, { near: true }); }
     if (s === 2) { const k = u / d, z = lerp(1.2, 1.34, k), a = [0, 1, 2].map(i => cam(i, -90, lerp(-10, -40, k), z)), rise = ease(k) * 88;
-      waves(K, a[0], 40 - rise * .8, 250, 130, t * 60); boat(a[1], 90, rest, { hull: { open: 1, water: ease(k * 1.05) }, tilt: .03 * k }); waves(K, a[1], 236 - rise, 210, 110, -t * 80); waves(K, a[2], 330 - rise * 1.1, 300, 150, t * 120 + 90, { near: true }); }
+      waves(K, a[0], 40 - rise * .8, 250, 130, t * 60); boat(a[1], 90, rest, { hull: { open: 1, water: ease(k * 1.05) }, tilt: .03 * k }); waves(K, a[1], 292 - rise, 210, 110, -t * 80); waves(K, a[2], 400 - rise * 1.1, 300, 150, t * 120 + 90, { near: true }); }
     if (s === 3) { const k = u / d, z = lerp(.98, .84, ease(k)), a = [0, 1, 2].map(i => cam(i, 0, -60, z)), sink = ease(seg(u, d * .3, d)) ;
       waves(K, a[0], 60 - 60 * sink, 250, 170, t * 70); boat(a[1], 90, i => (Math.sin(t * 5 + i * 2) > 0 ? 1 : -1), { sink: sink * 190, tilt: sink * .24, open: 1 }); waves(K, a[1], 150 - 30 * sink, 210, 130, -t * 90, { amp: 1 + sink * .5 }); waves(K, a[2], 330 - 90 * sink, 300, 180, t * 130 + 90, { near: true }); }
     if (s === 4) { const z = lerp(1.72, 1.98, ease(u / d)), a = [0, 1, 2].map(i => cam(i, 70, -166, z)), step = d * .72 / 10;

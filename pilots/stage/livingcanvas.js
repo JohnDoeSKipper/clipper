@@ -99,8 +99,8 @@ export default async function ({ S, g: out }) {
       const p = ease(seg(t, A + .1, A + .95)), arc = [cx + r * .02, cy + r * .02, r * .6], a0 = -.75, a1 = 3.35;
       if (p > 0) reveal(m => { m.lineWidth = r * .92; m.strokeStyle = '#000'; m.beginPath(); m.arc(arc[0], arc[1], arc[2] * .8, a0, lerp(a0, a1, p)); m.stroke(); });
       const hx = cx - r * .36, hy = cy - r * .34, q = ease(seg(t, B + .15, B + .5));
-      if (q <= 0) { g.save(); g.filter = 'blur(10px)'; g.fillStyle = '#5c5347'; g.globalAlpha = p; g.beginPath(); g.ellipse(hx, hy, r * .34, r * .36, 0, 0, 7); g.fill(); g.restore(); }
-      else { g.save(); g.filter = 'blur(10px)'; g.fillStyle = '#5c5347'; g.globalAlpha = 1 - q; g.beginPath(); g.ellipse(hx, hy, r * .34, r * .36, 0, 0, 7); g.fill(); g.restore(); reveal(m => { m.beginPath(); m.ellipse(hx, hy, r * .5 * q, r * .5 * q, 0, 0, 7); m.fill(); }); }
+      if (q <= 0) { g.save(); g.filter = 'blur(26px)'; g.fillStyle = '#5b4c3e'; g.globalAlpha = p; g.beginPath(); g.ellipse(hx - r * .02, hy, r * .47, r * .52, 0, 0, 7); g.fill(); g.restore(); }
+      else { g.save(); g.filter = 'blur(26px)'; g.fillStyle = '#5b4c3e'; g.globalAlpha = 1 - q; g.beginPath(); g.ellipse(hx - r * .02, hy, r * .47, r * .52, 0, 0, 7); g.fill(); g.restore(); reveal(m => { m.beginPath(); m.ellipse(hx, hy, r * .62 * q, r * .66 * q, 0, 0, 7); m.fill(); }); }
       const hv = noise1(t * 1.6) * 8, ang = lerp(a0, a1, p), P1 = [arc[0] + Math.cos(ang) * arc[2], arc[1] + Math.sin(ang) * arc[2]], P0 = [P1[0] + 210, P1[1] - 240], inn = ease(seg(t, A - .15, A + .1)), leave = ease(seg(t, A + 1, B - .05));
       const mid = [cx + 180, cy - 250]; let x = lerp(P0[0], P1[0], inn), y = lerp(P0[1], P1[1], inn), pr = inn * (1 - leave); x = lerp(x, mid[0], leave); y = lerp(y, mid[1], leave);
       const to = ease(seg(t, B - .05, B + .2)), off = ease(seg(t, B + .55, B + 1.2)); x = lerp(x, hx, to); y = lerp(y, hy, to); if (to) pr = to * (1 - off); x += off * 620; y -= off * 700; tool = [x + hv * (1 - pr), y + hv * (1 - pr), pr, t > (A + B) / 2 + .3 ? '#fffdf4' : '#a39a8c'];

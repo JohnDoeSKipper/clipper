@@ -39,7 +39,7 @@ export default async function ({ S, g: out }) {
     g.globalCompositeOperation = 'screen'; g.strokeStyle = 'rgba(255,240,210,.2)'; g.lineWidth = r * .1; g.beginPath(); g.arc(0, 0, r * .86, 3.5, 4.5); g.stroke(); g.lineWidth = r * .035; g.beginPath(); g.arc(0, 0, r * .74, 3.6, 4.2); g.stroke(); g.restore();
   }
   function glass(cx, cy, r, w, u, v, opt) { // what you see through it: the same paint, bigger, slightly bent
-    const im = light([view(u, v, w, cx, cy)], opt); lg.reset(); lg.save(); lg.beginPath(); lg.arc(cx, cy, r, 0, 7); lg.clip(); lg.drawImage(im, 0, 0); for (let i = 1; i <= 7; i++) { const q = r * (1 - i * .022); lg.beginPath(); lg.rect(0, 0, W, H); lg.arc(cx, cy, q, 0, 7, true); lg.save(); lg.clip(); const k = 1 - (8 - i) * .012; lg.translate(cx, cy); lg.scale(1 / k, 1 / k); lg.translate(-cx, -cy); lg.restore(); } lg.restore(); out.drawImage(lens, 0, 0);
+    const im = light([view(u, v, w, cx, cy)], opt); lg.reset(); lg.save(); lg.beginPath(); lg.arc(cx, cy, r, 0, 7); lg.clip(); lg.drawImage(im, 0, 0); lg.restore(); out.drawImage(lens, 0, 0);
   }
   return async t => {
     const base = { relief: 2.7, spread: 860, gain: 1, amb: 1, iso: [0, 0, 1], isoy: 1, isoa: 0, k: 1, z: 1 }, lamp = lampAt(t);
@@ -75,6 +75,6 @@ export default async function ({ S, g: out }) {
     if (e > 0) { out.fillStyle = `rgba(3,9,10,${e * .35})`; out.fillRect(0, 0, W, H); centered(out, 'decoded.', 1610, { font: 'Cormorant', size: 116, a: e }); centered(out, 'Follow for tomorrow’s painting', 1676, { font: 'Cormorant', size: 40, a: ease(seg(t, endcard + .4, endcard + 1)) * .85, color: '#f0d48e' }); }
     mark(out, 'davinci decode', { font: 'Cormorant', size: 32, color: 'rgba(240,212,142,.9)' });
     captions(out, S, t, { font: 'Cormorant', size: 88, y: 1500, until: endcard });
-    function loupeRim(t) { const g = out, r = 760, cy = 800; g.save(); g.beginPath(); g.rect(0, 0, W, H); g.arc(W / 2, cy, r - 10, 0, 7, true); g.fillStyle = 'rgba(2,8,9,.9)'; g.fill(); const cg = g.createConicGradient(1 + t * .05, W / 2, cy); [[0, '#6d4d16'], [.1, '#f8dd8f'], [.14, '#fffbe2'], [.22, '#d6a746'], [.4, '#60430f'], [.55, '#ffefb4'], [.68, '#a87826'], [1, '#6d4d16']].forEach(([a, c]) => cg.addColorStop(a, c)); g.strokeStyle = cg; g.lineWidth = 46; g.beginPath(); g.arc(W / 2, cy, r + 8, 0, 7); g.stroke(); g.lineWidth = 4; g.strokeStyle = 'rgba(30,18,2,.8)'; g.beginPath(); g.arc(W / 2, cy, r - 14, 0, 7); g.stroke(); g.restore(); }
+    function loupeRim(t) { const g = out, r = 760, cy = 800; g.save(); g.beginPath(); g.rect(0, 0, W, H); g.moveTo(W / 2 + r - 10, cy); g.arc(W / 2, cy, r - 10, 0, Math.PI * 2); g.fillStyle = 'rgba(2,8,9,.9)'; g.fill('evenodd'); const cg = g.createConicGradient(1 + t * .05, W / 2, cy); [[0, '#6d4d16'], [.1, '#f8dd8f'], [.14, '#fffbe2'], [.22, '#d6a746'], [.4, '#60430f'], [.55, '#ffefb4'], [.68, '#a87826'], [1, '#6d4d16']].forEach(([a, c]) => cg.addColorStop(a, c)); g.strokeStyle = cg; g.lineWidth = 46; g.beginPath(); g.arc(W / 2, cy, r + 8, 0, 7); g.stroke(); g.lineWidth = 4; g.strokeStyle = 'rgba(30,18,2,.8)'; g.beginPath(); g.arc(W / 2, cy, r - 14, 0, 7); g.stroke(); g.restore(); }
   };
 }
