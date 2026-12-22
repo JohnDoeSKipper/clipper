@@ -1,0 +1,18 @@
+name: Style pilots, pictures
+# Public-domain pictures for the full pilots. Never runs on main and never touches the daily videos.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['pilots/pictures-full.json', 'pilots/pictures.py']
+permissions:
+  contents: write
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 pilots/pictures.py pics && tar czf pics.tgz -C pics . && gh release upload pilot-assets pics.tgz --clobber
