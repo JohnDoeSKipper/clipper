@@ -1,0 +1,1202 @@
+{
+ "id": "dunning-kruger",
+ "channel": "philosophy",
+ "style": "clay",
+ "title": "THE DUNNING-KRUGER EFFECT",
+ "angle": "Why was a bank robber so sure that lemon juice made him invisible?",
+ "logline": "You rob two banks wearing lemon juice because a photo test told you it hides your face, but the news shows your face to the whole city, so a psychologist asks why you were so sure, and finds that the skill you lacked was the one you needed to check, therefore the test itself was the mistake.",
+ "story": {
+  "who": "you, as McArthur Wheeler, bank robber",
+  "wants": "to rob a bank without being seen",
+  "moment": "one January day in Pittsburgh, and the night the police knock",
+  "obstacle": "the cameras, and your own certainty",
+  "change": "the proof you trusted turns out to be your biggest mistake",
+  "shape": "reversal"
+ },
+ "hook_text": "DISGUISE: LEMON JUICE",
+ "hooks": [
+  "You're wearing the perfect disguise, and it's made of lemons.",
+  "You're on camera, robbing a bank, and you think you're invisible."
+ ],
+ "world": {
+  "scenery": "room"
+ },
+ "script": [
+  {
+   "text": "You're robbing a bank with lemon juice on your face.",
+   "beat": "hook"
+  },
+  {
+   "text": "No mask. Just juice.",
+   "beat": "hook",
+   "link": "detail"
+  },
+  {
+   "text": "Why are you so sure nobody can see you?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "Pittsburgh, January 1995. Your name is McArthur Wheeler.",
+   "beat": "reveal1",
+   "link": "answer",
+   "say": "Pittsburgh, January nineteen ninety-five. Your name is McArthur Wheeler."
+  },
+  {
+   "text": "Your partner has told you a secret: lemon juice is invisible ink, so cameras can't see it.",
+   "beat": "reveal1",
+   "link": "because"
+  },
+  {
+   "text": "You don't just believe him. You test it.",
+   "beat": "reveal1",
+   "link": "but"
+  },
+  {
+   "text": "You rub it on. It burns your eyes.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "You squint, and take a Polaroid of yourself.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "You're not in the picture.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "Two banks, one day. You walk out with thousands.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "But in April, your face is on the eleven o'clock news.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "Within an hour, the police have you.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "They show you the photos, and you stare.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "\"But I wore the lemon juice,\" you say.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "A psychologist, David Dunning, reads your story and can't let it go.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "With a student, Justin Kruger, he tests people on logic.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "The worst scorers beat twelve people in a hundred. They think they beat sixty-two.",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "Critics say some of that gap is a trick of the numbers.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "But remember your Polaroid? You probably missed your own face.",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "You did check. You checked with the same head that had the idea.",
+   "beat": "mirror",
+   "link": "so"
+  },
+  {
+   "text": "And before anyone laughs, Dunning says: \"The effect is about us, not them.\"",
+   "beat": "mirror",
+   "link": "but"
+  },
+  {
+   "text": "So take the thing you're surest of today.",
+   "beat": "payoff",
+   "link": "so"
+  },
+  {
+   "text": "Who was holding the camera?",
+   "beat": "payoff",
+   "link": "but"
+  }
+ ],
+ "objects": [
+  {
+   "id": "you",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    4,
+    0,
+    0.9
+   ],
+   "face": 180,
+   "pose": "stand"
+  },
+  {
+   "id": "counter",
+   "kind": "table",
+   "at": [
+    4,
+    0,
+    -1.2
+   ]
+  },
+  {
+   "id": "teller",
+   "kind": "person",
+   "look": "stranger",
+   "at": [
+    4,
+    0,
+    -2.6
+   ],
+   "face": 0,
+   "pose": "shock"
+  },
+  {
+   "id": "seccam",
+   "kind": "seccam",
+   "at": [
+    6.2,
+    0,
+    -1.0
+   ],
+   "face": "you"
+  },
+  {
+   "id": "bill1",
+   "kind": "cash",
+   "at": [
+    3.6,
+    1.07,
+    -1.1
+   ],
+   "scale": 0.6,
+   "show": false
+  },
+  {
+   "id": "bill2",
+   "kind": "cash",
+   "at": [
+    4.4,
+    1.07,
+    -1.1
+   ],
+   "scale": 0.6,
+   "show": false
+  },
+  {
+   "id": "desk",
+   "kind": "table",
+   "at": [
+    -4,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lemon1",
+   "kind": "lemon",
+   "at": [
+    -4.8,
+    1.07,
+    0.2
+   ]
+  },
+  {
+   "id": "lemon2",
+   "kind": "lemon",
+   "at": [
+    -4.45,
+    1.07,
+    -0.1
+   ]
+  },
+  {
+   "id": "polaroid",
+   "kind": "polaroid",
+   "at": [
+    -3.5,
+    1.07,
+    0.1
+   ],
+   "face": 180,
+   "scale": 1.3
+  },
+  {
+   "id": "partner",
+   "kind": "person",
+   "look": "c",
+   "at": [
+    -6.0,
+    0,
+    1.6
+   ],
+   "face": 60
+  },
+  {
+   "id": "tv",
+   "kind": "screen",
+   "at": [
+    0,
+    0,
+    -7
+   ],
+   "tint": "#BFF3FF"
+  },
+  {
+   "id": "cop1",
+   "kind": "person",
+   "look": "a",
+   "at": [
+    -1.3,
+    0,
+    -3.4
+   ],
+   "face": "tv",
+   "show": false
+  },
+  {
+   "id": "cop2",
+   "kind": "person",
+   "look": "b",
+   "at": [
+    1.5,
+    0,
+    -3.4
+   ],
+   "face": "tv",
+   "show": false
+  },
+  {
+   "id": "dunning",
+   "kind": "person",
+   "look": "elder",
+   "at": [
+    -1.2,
+    0,
+    3.0
+   ],
+   "face": 10,
+   "show": false
+  },
+  {
+   "id": "kruger",
+   "kind": "person",
+   "look": "a",
+   "at": [
+    0.2,
+    0,
+    3.0
+   ],
+   "face": -10,
+   "show": false
+  },
+  {
+   "id": "t1",
+   "kind": "person",
+   "look": "d",
+   "at": [
+    2.2,
+    0,
+    0.9
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "t2",
+   "kind": "person",
+   "look": "e",
+   "at": [
+    3.4,
+    0,
+    1.1
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "t3",
+   "kind": "person",
+   "look": "b",
+   "at": [
+    4.6,
+    0,
+    0.9
+   ],
+   "face": 0,
+   "show": false
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "teller"
+    ]
+   },
+   "focus": [
+    "you",
+    "teller",
+    "counter"
+   ]
+  },
+  {
+   "at": "1",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "2",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "seccam"
+    ]
+   },
+   "focus": [
+    "you",
+    "seccam"
+   ]
+  },
+  {
+   "at": "3",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "you",
+     "teller",
+     "seccam"
+    ]
+   }
+  },
+  {
+   "at": "4",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "partner"
+    ],
+    "azimuth": 0
+   },
+   "focus": [
+    "you",
+    "partner",
+    "lemon1",
+    "lemon2"
+   ]
+  },
+  {
+   "at": "4:cameras",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "5",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "desk"
+    ],
+    "azimuth": 0
+   },
+   "focus": [
+    "you",
+    "desk",
+    "lemon1",
+    "lemon2",
+    "polaroid"
+   ]
+  },
+  {
+   "at": "6",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "7",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "polaroid"
+    ],
+    "azimuth": 15
+   },
+   "focus": [
+    "you",
+    "polaroid",
+    "desk"
+   ]
+  },
+  {
+   "at": "8",
+   "cam": {
+    "preset": "tight",
+    "on": "you",
+    "azimuth": 70
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "9",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "teller"
+    ],
+    "side": -1
+   },
+   "focus": [
+    "you",
+    "teller",
+    "bill1",
+    "bill2"
+   ]
+  },
+  {
+   "at": "10",
+   "cam": {
+    "preset": "close",
+    "on": "tv",
+    "azimuth": 0
+   },
+   "focus": [
+    "tv"
+   ]
+  },
+  {
+   "at": "11",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "cop1",
+     "you",
+     "cop2"
+    ],
+    "azimuth": 0
+   },
+   "focus": [
+    "you",
+    "cop1",
+    "cop2"
+   ]
+  },
+  {
+   "at": "13",
+   "cam": {
+    "preset": "tight",
+    "on": "you",
+    "azimuth": 0
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "14",
+   "cam": {
+    "preset": "close",
+    "on": "dunning"
+   },
+   "focus": [
+    "dunning"
+   ]
+  },
+  {
+   "at": "15",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "dunning",
+     "kruger"
+    ]
+   },
+   "focus": [
+    "dunning",
+    "kruger"
+   ]
+  },
+  {
+   "at": "16",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "t1",
+     "t2",
+     "t3"
+    ],
+    "azimuth": 0,
+    "dist": 0.8
+   },
+   "focus": [
+    "t1",
+    "t2",
+    "t3"
+   ]
+  },
+  {
+   "at": "16:think",
+   "cam": {
+    "preset": "close",
+    "on": "t2"
+   },
+   "focus": [
+    "t2"
+   ]
+  },
+  {
+   "at": "17",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "dunning",
+     "kruger",
+     "t1",
+     "t2",
+     "t3"
+    ]
+   }
+  },
+  {
+   "at": "18",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "polaroid"
+    ],
+    "azimuth": 20
+   },
+   "focus": [
+    "you",
+    "polaroid",
+    "desk"
+   ]
+  },
+  {
+   "at": "19",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "20",
+   "cam": {
+    "preset": "close",
+    "on": "dunning"
+   },
+   "focus": [
+    "dunning"
+   ]
+  },
+  {
+   "at": "21",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "22",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "you",
+   "at": "0:robbing",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "1-0.1",
+   "dur": 0.1,
+   "face": 0,
+   "pose": "stand"
+  },
+  {
+   "id": "partner",
+   "at": "5-0.05",
+   "show": false
+  },
+  {
+   "id": "you",
+   "at": "2:sure",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "seccam",
+   "at": "2:see",
+   "dur": 0.5,
+   "wobble": true
+  },
+  {
+   "id": "you",
+   "at": "4-0.05",
+   "dur": 0.01,
+   "pos": [
+    -4,
+    0,
+    1.8
+   ],
+   "face": -40,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "5-0.05",
+   "dur": 0.01,
+   "pos": [
+    -4,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "id": "partner",
+   "at": "4:secret",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "4:cameras",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": "you",
+   "at": "5",
+   "dur": 0.3,
+   "pose": "think",
+   "face": 0
+  },
+  {
+   "id": "polaroid",
+   "at": "5:test",
+   "dur": 0.5,
+   "wobble": true
+  },
+  {
+   "id": "you",
+   "at": "6:rub",
+   "dur": 0.4,
+   "pose": "sad"
+  },
+  {
+   "id": "you",
+   "at": "6:burns",
+   "dur": 0.6,
+   "wobble": true
+  },
+  {
+   "id": "you",
+   "at": "7",
+   "dur": 0.4,
+   "pose": "reach"
+  },
+  {
+   "id": "polaroid",
+   "at": "7",
+   "dur": 0.4,
+   "face": 215
+  },
+  {
+   "id": "you",
+   "at": "8:not",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": "you",
+   "at": "9-0.05",
+   "dur": 0.01,
+   "pos": [
+    4,
+    0,
+    0.9
+   ],
+   "face": 180,
+   "pose": "reach"
+  },
+  {
+   "id": [
+    "bill1",
+    "bill2"
+   ],
+   "at": "9:walk",
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "9:out",
+   "dur": 0.4,
+   "face": 0,
+   "pose": "carry"
+  },
+  {
+   "id": "tv",
+   "at": "10:news",
+   "dur": 0.5,
+   "wobble": true
+  },
+  {
+   "id": [
+    "cop1",
+    "cop2"
+   ],
+   "at": "11-0.05",
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "11-0.05",
+   "dur": 0.01,
+   "pos": [
+    0,
+    0,
+    -2.6
+   ],
+   "face": 0,
+   "pose": "shock"
+  },
+  {
+   "id": "cop1",
+   "at": "11-0.05",
+   "dur": 0.01,
+   "face": 40
+  },
+  {
+   "id": "cop2",
+   "at": "11-0.05",
+   "dur": 0.01,
+   "face": -40
+  },
+  {
+   "id": [
+    "cop1",
+    "cop2"
+   ],
+   "at": "11:police",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "13",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": [
+    "dunning",
+    "kruger",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "at": "14-0.05",
+   "show": true
+  },
+  {
+   "id": "dunning",
+   "at": "14:story",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": [
+    "cop1",
+    "cop2"
+   ],
+   "at": "14",
+   "show": false
+  },
+  {
+   "id": "kruger",
+   "at": "15:Kruger",
+   "dur": 0.4,
+   "pose": "wave"
+  },
+  {
+   "id": [
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "at": "16",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": [
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "at": "16:think",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": [
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "at": "17:numbers",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "you",
+   "at": "18-0.05",
+   "dur": 0.01,
+   "pos": [
+    -4,
+    0,
+    -1.3
+   ],
+   "face": 0,
+   "pose": "reach"
+  },
+  {
+   "id": "polaroid",
+   "at": "18:missed",
+   "dur": 0.5,
+   "face": 290
+  },
+  {
+   "id": "you",
+   "at": "19:head",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "dunning",
+   "at": "20:us",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "20",
+   "dur": 0.01,
+   "pos": [
+    -4,
+    0,
+    1.8
+   ],
+   "face": 0,
+   "pose": "think"
+  },
+  {
+   "id": "you",
+   "at": "22",
+   "dur": 0.4,
+   "pose": "shock"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "label",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "you",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "lemon",
+    1
+   ],
+   "caption": "The disguise",
+   "from": "1:juice",
+   "to": "2-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "on": "seccam",
+   "from": "2:nobody",
+   "to": "3"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "pittsburgh",
+    0
+   ],
+   "caption": "Pittsburgh, Pennsylvania",
+   "from": "3",
+   "to": "4-0.2"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "lemon",
+    0
+   ],
+   "caption": "Lemon juice, a kitchen invisible ink",
+   "from": "4:lemon",
+   "to": "4:cameras-0.1"
+  },
+  {
+   "type": "xmark",
+   "on": "you",
+   "from": "4:cameras",
+   "to": "5"
+  },
+  {
+   "type": "icon",
+   "icon": "bolt",
+   "on": "you",
+   "from": "6:burns",
+   "to": "7"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "polaroid",
+    2
+   ],
+   "caption": "A Polaroid instant camera",
+   "from": "7:Polaroid",
+   "to": "8-0.1"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "8:not",
+   "to": "9"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "swissvale",
+    2
+   ],
+   "caption": "Swissvale, where one of the banks stood",
+   "from": "9",
+   "to": "9:walk"
+  },
+  {
+   "type": "icon",
+   "icon": "clock",
+   "on": "tv",
+   "from": "10:eleven",
+   "to": "11"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "camera",
+    1
+   ],
+   "caption": "The cameras saw everything",
+   "from": "12",
+   "to": "13-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "cornell",
+    0
+   ],
+   "caption": "Cornell University, where Dunning taught",
+   "from": "14:reads",
+   "to": "15-0.2"
+  },
+  {
+   "type": "label",
+   "text": "KRUGER",
+   "on": "kruger",
+   "from": "15:Kruger",
+   "to": "16"
+  },
+  {
+   "type": "label",
+   "text": "DUNNING",
+   "on": "dunning",
+   "from": "14",
+   "to": "14:reads"
+  },
+  {
+   "type": "number",
+   "text": "12",
+   "on": "t2",
+   "from": "16:twelve",
+   "to": "16:think"
+  },
+  {
+   "type": "number",
+   "text": "62",
+   "on": "t2",
+   "from": "16:sixty-two",
+   "to": "17"
+  },
+  {
+   "type": "question",
+   "on": "t2",
+   "from": "17:trick",
+   "to": "18"
+  },
+  {
+   "type": "cross",
+   "on": "polaroid",
+   "from": "18:missed",
+   "to": "19"
+  },
+  {
+   "type": "check",
+   "on": "you",
+   "from": "19:check",
+   "to": "19:same"
+  },
+  {
+   "type": "icon",
+   "icon": "brain",
+   "on": "you",
+   "from": "19:same",
+   "to": "20"
+  },
+  {
+   "type": "label",
+   "text": "US",
+   "on": "dunning",
+   "from": "20:us",
+   "to": "21"
+  },
+  {
+   "type": "icon",
+   "icon": "star",
+   "on": "you",
+   "from": "21:surest",
+   "to": "22"
+  },
+  {
+   "type": "pill",
+   "text": "Who was holding the camera?",
+   "from": "22:holding"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "1:juice",
+   "s": "drop",
+   "gain": 0.3
+  },
+  {
+   "at": "6:rub",
+   "s": "scratch",
+   "gain": 0.25
+  },
+  {
+   "at": "7:Polaroid",
+   "s": "click",
+   "gain": 0.4
+  },
+  {
+   "at": "9:walk",
+   "s": "pluck",
+   "gain": 0.3
+  },
+  {
+   "at": "10:news",
+   "s": "switch",
+   "gain": 0.35
+  },
+  {
+   "at": "11:police",
+   "s": "thud",
+   "gain": 0.35
+  },
+  {
+   "at": "18:missed",
+   "s": "click",
+   "gain": 0.4
+  }
+ ],
+ "music": {
+  "mood": "neutral"
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/1995_Greater_Pittsburgh_bank_robberies",
+  "https://oddthisday.substack.com/p/odd-this-day-5ab550518844",
+  "https://www.gwern.net/doc/psychology/1999-kruger.pdf",
+  "https://www.mcgill.ca/oss/article/critical-thinking/dunning-kruger-effect-probably-not-real"
+ ],
+ "post": {
+  "caption": "In 1995 a man robbed two banks with lemon juice on his face, sure the cameras couldn't see him. He had even tested it first.\nWhat are you completely sure of, and how did you check?",
+  "tags": [
+   "#philosophy",
+   "#psychology",
+   "#dunningkruger",
+   "#criticalthinking",
+   "#truestory"
+  ],
+  "youtube_title": "He robbed two banks wearing lemon juice"
+ }
+}
