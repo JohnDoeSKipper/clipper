@@ -110,7 +110,19 @@
     "desc": "Boats filled with cargo make their way down the Seine River. On the near shore, several boats have docked and are unloading while gentlemen conduct business nea"
    }
   ],
-  "fragonard": [],
+  "fragonard": [
+   {
+    "title": "File:Jean-honor\u00e9 fragonard, ritratto d'uomo, 1768-70, 02.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Jean-honor%C3%A9_fragonard%2C_ritratto_d%27uomo%2C_1768-70%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/7/77/Jean-honor%C3%A9_fragonard%2C_ritratto_d%27uomo%2C_1768-70%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2304,
+    "height": 3456,
+    "licence": "CC BY 3.0",
+    "artist": "Sailko",
+    "credit": "Sailko / CC BY 3.0",
+    "desc": ""
+   }
+  ],
   "wallace": [
    {
     "title": "File:Hertford House, London.jpg",
@@ -122,6 +134,19 @@
     "artist": "Simon Burchell",
     "credit": "Simon Burchell / CC BY-SA 4.0",
     "desc": "Hertford House, Manchester Square, London, England. Grade II listed."
+   }
+  ],
+  "selfportrait": [
+   {
+    "title": "File:Jean-Honor\u00e9 Fragonard 001.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Jean-Honor%C3%A9_Fragonard_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/83/Jean-Honor%C3%A9_Fragonard_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2560,
+    "height": 1835,
+    "licence": "Public domain",
+    "artist": "Jean-Honor\u00e9 Fragonard",
+    "credit": "",
+    "desc": ""
    }
   ]
  }
