@@ -1,1 +1,16 @@
-{"items": [{"id": "dunning-kruger", "look_for": {"cornell": "Cornell University McGraw Tower", "lemon": "Lemons lemon juice", "darwin": "Charles Darwin portrait 1871", "exam": "Students taking exam", "pittsburgh": "Pittsburgh bank 1995"}}]}
+{
+ "items": [
+  {
+   "id": "dunning-kruger",
+   "look_for": {
+    "lemon": "File:Lemon juice.jpg|File:Presse-citron - 2.jpg|File:Limonu.jpg",
+    "polaroid": "File:Polaroid Sun 600 LMS instant camera.jpg|File:Polaroid Spirit 600 CL.jpg|File:Polaroid OneStep Express.jpg",
+    "pittsburgh": "File:Pittsburgh Skyline.JPG|File:Pittsburgh skyline view.jpg",
+    "swissvale": "File:Swissvale Carnegie library.jpg|File:St. Anselm Church, Swissvale, 2026-02-19-4.jpg|File:Longfellow School - Corner.jpg",
+    "camera": "File:Surveillance camera.jpg|File:Security camera.jpg|File:Surveilliance and security camera.jpg",
+    "invisible": "File:Invisible UV ink (2946865249).jpg|File:ArnoldCipherLetter.jpeg",
+    "cornell": "File:Cornell University - McGraw Tower (Uris Library).jpg"
+   }
+  }
+ ]
+}

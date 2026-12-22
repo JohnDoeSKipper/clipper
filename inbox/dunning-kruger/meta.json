@@ -2,6 +2,172 @@
  "id": "dunning-kruger",
  "painting": null,
  "inserts": {
+  "lemon": [
+   {
+    "title": "File:Lemon juice.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Lemon_juice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Lemon_juice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2635,
+    "height": 1752,
+    "licence": "CC BY 2.0",
+    "artist": "David Goehring",
+    "credit": "David Goehring / CC BY 2.0",
+    "desc": "Lemon juice"
+   },
+   {
+    "title": "File:Limonu.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Limonu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/05/Limonu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1600,
+    "height": 1200,
+    "licence": "CC BY-SA 3.0",
+    "artist": "",
+    "credit": " / CC BY-SA 3.0",
+    "desc": ""
+   },
+   {
+    "title": "File:Presse-citron - 2.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Presse-citron_-_2.jpg/3840px-Presse-citron_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/06/Presse-citron_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4997,
+    "height": 2057,
+    "licence": "CC BY-SA 3.0",
+    "artist": "Lionel Allorge",
+    "credit": "Lionel Allorge / CC BY-SA 3.0",
+    "desc": "Yellow lemon squeezer."
+   }
+  ],
+  "polaroid": [
+   {
+    "title": "File:Polaroid OneStep Express.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Polaroid_OneStep_Express.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/22/Polaroid_OneStep_Express.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2304,
+    "height": 1536,
+    "licence": "CC BY-SA 3.0",
+    "artist": "Retro00064",
+    "credit": "Retro00064 / CC BY-SA 3.0",
+    "desc": "This is a Polaroid OneStep 600 Express instant camera, circa 1997-2002. This is the view of the camera turned on (flash unit pulled up). Notice: Ignore the date"
+   },
+   {
+    "title": "File:Polaroid Spirit 600 CL.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Polaroid_Spirit_600_CL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Polaroid_Spirit_600_CL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2816,
+    "height": 2112,
+    "licence": "CC BY-SA 3.0",
+    "artist": "Krzysztof P. Jasiutowicz,",
+    "credit": "Krzysztof P. Jasiutowicz, / CC BY-SA 3.0",
+    "desc": "Polaroid Spirit 600 CL - instant camera"
+   },
+   {
+    "title": "File:Polaroid Sun 600 LMS instant camera.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Polaroid_Sun_600_LMS_instant_camera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/5/57/Polaroid_Sun_600_LMS_instant_camera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1000,
+    "height": 850,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Jonathan Mauer",
+    "credit": "Jonathan Mauer / CC BY-SA 4.0",
+    "desc": "Polaroid Sun 600 LMS instant camera"
+   }
+  ],
+  "pittsburgh": [
+   {
+    "title": "File:Pittsburgh Skyline.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Pittsburgh_Skyline.JPG/3840px-Pittsburgh_Skyline.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/49/Pittsburgh_Skyline.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4032,
+    "height": 3024,
+    "licence": "CC BY-SA 3.0",
+    "artist": "Robpinion",
+    "credit": "Robpinion / CC BY-SA 3.0",
+    "desc": "Downtown Pittsburgh skyline from Mt. Washington at the Duquesne Incline overlook platform. The tracks of the Duquesne Incline are in the foreground."
+   },
+   {
+    "title": "File:Pittsburgh skyline view.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Pittsburgh_skyline_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/60/Pittsburgh_skyline_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1264,
+    "height": 822,
+    "licence": "CC BY-SA 3.0",
+    "artist": "Originally created by Wikipedia.en user:Derek.cashman, altered by Wikipedia.en u",
+    "credit": "Originally created by Wikipedia.en user:Derek.cashman, altered by Wikipedia.en u / CC BY-SA 3.0",
+    "desc": "View of downtown Pittsburgh, Pennsylvania from the top of Mount Washington at the Duquesne Incline observation deck."
+   }
+  ],
+  "swissvale": [
+   {
+    "title": "File:Longfellow School - Corner.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Longfellow_School_-_Corner.jpg/3840px-Longfellow_School_-_Corner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Longfellow_School_-_Corner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4823,
+    "height": 3195,
+    "licence": "CC BY-SA 3.0",
+    "artist": "Max Chistokletov",
+    "credit": "Max Chistokletov / CC BY-SA 3.0",
+    "desc": "Longfellow School, Monroe Street and McClure Avenue, Swissvale, PA"
+   },
+   {
+    "title": "File:St. Anselm Church, Swissvale, 2026-02-19-4.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/St._Anselm_Church%2C_Swissvale%2C_2026-02-19-4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/5/53/St._Anselm_Church%2C_Swissvale%2C_2026-02-19-4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3384,
+    "height": 3383,
+    "licence": "CC0",
+    "artist": "Cbaile19",
+    "credit": "",
+    "desc": "St. Anselm Church in Swissvale, Pennsylvania"
+   },
+   {
+    "title": "File:Swissvale Carnegie library.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Swissvale_Carnegie_library.jpg/3840px-Swissvale_Carnegie_library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Swissvale_Carnegie_library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 6016,
+    "height": 4000,
+    "licence": "Public domain",
+    "artist": "Nyttend",
+    "credit": "",
+    "desc": "Carnegie library in Swissvale, Pennsylvania, United States, located at 1800 Monongahela Avenue. It was built in 1917."
+   }
+  ],
+  "camera": [
+   {
+    "title": "File:Surveillance camera.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Surveillance_camera.jpg/3840px-Surveillance_camera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/26/Surveillance_camera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5184,
+    "height": 3456,
+    "licence": "CC0",
+    "artist": "Neslihan_Turan",
+    "credit": "",
+    "desc": "Surveillance camera from Istanbul"
+   },
+   {
+    "title": "File:Surveilliance and security camera.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Surveilliance_and_security_camera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/7/71/Surveilliance_and_security_camera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1920,
+    "height": 1439,
+    "licence": "CC BY-SA 2.0",
+    "artist": "Intel Free Press",
+    "credit": "Intel Free Press / CC BY-SA 2.0",
+    "desc": "See more: Surveillance Society Not Choking on Data Exhaust Smart cities bristling with HD cameras and sensors capture huge volumes of data exhaust, but most of "
+   }
+  ],
+  "invisible": [
+   {
+    "title": "File:Invisible UV ink (2946865249).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Invisible_UV_ink_%282946865249%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Invisible_UV_ink_%282946865249%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1280,
+    "height": 960,
+    "licence": "CC BY-SA 2.0",
+    "artist": "Felix E. Guerrero",
+    "credit": "Felix E. Guerrero / CC BY-SA 2.0",
+    "desc": "This toy came in a ceral box. I wonder how safe is the ink."
+   }
+  ],
   "cornell": [
    {
     "title": "File:Cornell University - McGraw Tower (Uris Library).jpg",
@@ -13,67 +179,7 @@
     "artist": "P. Hughes",
     "credit": "P. Hughes / CC BY-SA 4.0",
     "desc": "McGraw Tower, Uris Library, Cornell University, Ithaca, New York"
-   },
-   {
-    "title": "File:Cornell University - McGraw Tower.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Cornell_University_-_McGraw_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Cornell_University_-_McGraw_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2040,
-    "height": 3239,
-    "licence": "Public domain",
-    "artist": "Herbert Lanks",
-    "credit": "",
-    "desc": "Photomechanical print (postcard) : halftone, colored Divided back Published by Wm. Jubb Co., Inc."
-   },
-   {
-    "title": "File:Cornell University - McGraw Tower and Olin Library.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Cornell_University_-_McGraw_Tower_and_Olin_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Cornell_University_-_McGraw_Tower_and_Olin_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2848,
-    "height": 4288,
-    "licence": "CC BY 4.0",
-    "artist": "P. Hughes",
-    "credit": "P. Hughes / CC BY 4.0",
-    "desc": "McGraw Tower and Olin Library, Cornell University, Ithaca, New York"
    }
-  ],
-  "lemon": [],
-  "darwin": [
-   {
-    "title": "File:Charles Darwin photograph by Oscar Rejlander, circa 1871.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Charles_Darwin_photograph_by_Oscar_Rejlander%2C_circa_1871.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Charles_Darwin_photograph_by_Oscar_Rejlander%2C_circa_1871.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2165,
-    "height": 3580,
-    "licence": "Public domain",
-    "artist": "Oscar Gustave Rejlander",
-    "credit": "",
-    "desc": ""
-   },
-   {
-    "title": "File:Charles Robert Darwin. Colour lithograph, 1871. Wellcome V0001471.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Charles_Robert_Darwin._Colour_lithograph%2C_1871._Wellcome_V0001471.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Charles_Robert_Darwin._Colour_lithograph%2C_1871._Wellcome_V0001471.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2134,
-    "height": 3346,
-    "licence": "CC BY 2.0",
-    "artist": "",
-    "credit": " / CC BY 2.0",
-    "desc": "Genre/Technique: Portrait prints. Lithographs. Subject name: Darwin, Charles, 1809-1882."
-   },
-   {
-    "title": "File:Charles Darwin photograph by Oscar Rejlander, circa 1871-b&w.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Charles_Darwin_photograph_by_Oscar_Rejlander%2C_circa_1871-b%26w.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Charles_Darwin_photograph_by_Oscar_Rejlander%2C_circa_1871-b%26w.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1946,
-    "height": 3028,
-    "licence": "Public domain",
-    "artist": "Oscar Gustave Rejlander",
-    "credit": "",
-    "desc": "Charles Darwin, circa 1871, by Oscar Gustave Rejlander (1813-1875)"
-   }
-  ],
-  "exam": [],
-  "pittsburgh": []
+  ]
  }
 }

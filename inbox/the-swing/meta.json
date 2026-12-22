@@ -12,6 +12,82 @@
   "desc": ""
  },
  "inserts": {
+  "doyenman": [
+   {
+    "title": "File:Gabriel-Fran\u00e7ois Doyen.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Gabriel-Fran%C3%A7ois_Doyen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Gabriel-Fran%C3%A7ois_Doyen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1114,
+    "height": 1500,
+    "licence": "Public domain",
+    "artist": "Antoine Vestier",
+    "credit": "",
+    "desc": "Portrait of French painter Gabriel-Fran\u00e7ois Doyen. Next to him is the sketch is a sketch of \"Cybele tormented by the elements\""
+   }
+  ],
+  "doyen": [
+   {
+    "title": "File:Doyen - Le Miracle des Ardents.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Doyen_-_Le_Miracle_des_Ardents.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Doyen_-_Le_Miracle_des_Ardents.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1794,
+    "height": 3026,
+    "licence": "Public domain",
+    "artist": "Gabriel Fran\u00e7ois Doyen",
+    "credit": "",
+    "desc": ""
+   }
+  ],
+  "saint": [
+   {
+    "title": "File:\u00c9glise Saint-Roch 1, Paris June 2011.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/%C3%89glise_Saint-Roch_1%2C_Paris_June_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/4e/%C3%89glise_Saint-Roch_1%2C_Paris_June_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3711,
+    "height": 2204,
+    "licence": "CC BY 2.0",
+    "artist": "Joe deSousa",
+    "credit": "Joe deSousa / CC BY 2.0",
+    "desc": "Saint-Roch church in Paris."
+   },
+   {
+    "title": "File:\u00c9glise Saint Roch - Paris I (FR75) - 2022-05-27 - 1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/%C3%89glise_Saint_Roch_-_Paris_I_%28FR75%29_-_2022-05-27_-_1.jpg/3840px-%C3%89glise_Saint_Roch_-_Paris_I_%28FR75%29_-_2022-05-27_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/e/ef/%C3%89glise_Saint_Roch_-_Paris_I_%28FR75%29_-_2022-05-27_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5250,
+    "height": 5228,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Chabe01",
+    "credit": "Chabe01 / CC BY-SA 4.0",
+    "desc": "\u00c9glise Saint-Roch de Paris."
+   }
+  ],
+  "bishop": [],
+  "paris": [
+   {
+    "title": "File:Nicolas-Jean-Baptiste Raguenet, A View of Paris from the Pont Neuf - Getty Museum.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Nicolas-Jean-Baptiste_Raguenet%2C_A_View_of_Paris_from_the_Pont_Neuf_-_Getty_Museum.jpg/3840px-Nicolas-Jean-Baptiste_Raguenet%2C_A_View_of_Paris_from_the_Pont_Neuf_-_Getty_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Nicolas-Jean-Baptiste_Raguenet%2C_A_View_of_Paris_from_the_Pont_Neuf_-_Getty_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5037,
+    "height": 2738,
+    "licence": "Public domain",
+    "artist": "Nicolas-Jean-Baptiste Raguenet",
+    "credit": "",
+    "desc": "Horse-drawn carriages and strolling couples make their way across the Pont Neuf, one of the oldest bridges in Paris. Boats are tied up on both sides of the Sein"
+   },
+   {
+    "title": "File:Nicolas-Jean-Baptiste Raguenet, A View of Paris with the \u00cele de la Cit\u00e9 - Getty Museum.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Nicolas-Jean-Baptiste_Raguenet%2C_A_View_of_Paris_with_the_%C3%8Ele_de_la_Cit%C3%A9_-_Getty_Museum.jpg/3840px-Nicolas-Jean-Baptiste_Raguenet%2C_A_View_of_Paris_with_the_%C3%8Ele_de_la_Cit%C3%A9_-_Getty_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Nicolas-Jean-Baptiste_Raguenet%2C_A_View_of_Paris_with_the_%C3%8Ele_de_la_Cit%C3%A9_-_Getty_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5029,
+    "height": 2726,
+    "licence": "Public domain",
+    "artist": "Nicolas-Jean-Baptiste Raguenet",
+    "credit": "",
+    "desc": "Boats filled with cargo make their way down the Seine River. On the near shore, several boats have docked and are unloading while gentlemen conduct business nea"
+   }
+  ],
+  "fragonard": [],
   "wallace": [
    {
     "title": "File:Hertford House, London.jpg",
@@ -23,123 +99,6 @@
     "artist": "Simon Burchell",
     "credit": "Simon Burchell / CC BY-SA 4.0",
     "desc": "Hertford House, Manchester Square, London, England. Grade II listed."
-   },
-   {
-    "title": "File:Hertford House, home to the Wallace Collection - geograph.org.uk - 8433406.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Hertford_House%2C_home_to_the_Wallace_Collection_-_geograph.org.uk_-_8433406.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Hertford_House%2C_home_to_the_Wallace_Collection_-_geograph.org.uk_-_8433406.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3000,
-    "height": 4000,
-    "licence": "CC BY-SA 2.0",
-    "artist": "David Smith",
-    "credit": "David Smith / CC BY-SA 2.0",
-    "desc": "Hertford House, home to the Wallace Collection"
-   },
-   {
-    "title": "File:Wallace Collection across Manchester Square.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Wallace_Collection_across_Manchester_Square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Wallace_Collection_across_Manchester_Square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3840,
-    "height": 2160,
-    "licence": "CC BY-SA 2.0",
-    "artist": "",
-    "credit": " / CC BY-SA 2.0",
-    "desc": ""
-   }
-  ],
-  "cupid": [],
-  "fragonard": [
-   {
-    "title": "File:Jean-honor\u00e9 fragonard, ritratto d'uomo, 1768-70, 01.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Jean-honor%C3%A9_fragonard%2C_ritratto_d%27uomo%2C_1768-70%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Jean-honor%C3%A9_fragonard%2C_ritratto_d%27uomo%2C_1768-70%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2124,
-    "height": 2520,
-    "licence": "CC BY 3.0",
-    "artist": "Sailko",
-    "credit": "Sailko / CC BY 3.0",
-    "desc": ""
-   },
-   {
-    "title": "File:Jean-honor\u00e9 fragonard, ritratto d'uomo, 1768-70, 02.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Jean-honor%C3%A9_fragonard%2C_ritratto_d%27uomo%2C_1768-70%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/7/77/Jean-honor%C3%A9_fragonard%2C_ritratto_d%27uomo%2C_1768-70%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2304,
-    "height": 3456,
-    "licence": "CC BY 3.0",
-    "artist": "Sailko",
-    "credit": "Sailko / CC BY 3.0",
-    "desc": ""
-   }
-  ],
-  "doyen": [
-   {
-    "title": "File:Collection Motais de Narbonne - Le sacrifice d'Iphig\u00e9nie - Gabriel-Fran\u00e7ois Doyen.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Collection_Motais_de_Narbonne_-_Le_sacrifice_d%27Iphig%C3%A9nie_-_Gabriel-Fran%C3%A7ois_Doyen.jpg/3840px-Collection_Motais_de_Narbonne_-_Le_sacrifice_d%27Iphig%C3%A9nie_-_Gabriel-Fran%C3%A7ois_Doyen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/5/51/Collection_Motais_de_Narbonne_-_Le_sacrifice_d%27Iphig%C3%A9nie_-_Gabriel-Fran%C3%A7ois_Doyen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 6331,
-    "height": 5181,
-    "licence": "Public domain",
-    "artist": "Didier Descouens",
-    "credit": "",
-    "desc": ""
-   },
-   {
-    "title": "File:Doyen - Le Miracle des Ardents.JPG",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Doyen_-_Le_Miracle_des_Ardents.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Doyen_-_Le_Miracle_des_Ardents.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 1794,
-    "height": 3026,
-    "licence": "Public domain",
-    "artist": "Gabriel Fran\u00e7ois Doyen",
-    "credit": "",
-    "desc": ""
-   },
-   {
-    "title": "File:David jouant de la harpe - anonyme - mus\u00e9e d'art et d'histoire de Saint-Brieucb.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/David_jouant_de_la_harpe_-_anonyme_-_mus%C3%A9e_d%27art_et_d%27histoire_de_Saint-Brieucb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/1/18/David_jouant_de_la_harpe_-_anonyme_-_mus%C3%A9e_d%27art_et_d%27histoire_de_Saint-Brieucb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2783,
-    "height": 3945,
-    "licence": "Public domain",
-    "artist": "Gabriel Fran\u00e7ois Doyen, d'apr\u00e8s Le Dominiquin",
-    "credit": "",
-    "desc": ""
-   }
-  ],
-  "versailles": [
-   {
-    "title": "File:Belv\u00e9d\u00e8re du Petit Trianon, Versailles 006.JPG",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Belv%C3%A9d%C3%A8re_du_Petit_Trianon%2C_Versailles_006.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Belv%C3%A9d%C3%A8re_du_Petit_Trianon%2C_Versailles_006.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3044,
-    "height": 2006,
-    "licence": "CC BY-SA 3.0",
-    "artist": "Moonik",
-    "credit": "Moonik / CC BY-SA 3.0",
-    "desc": "Gazebo in the gardens of Petit Trianon in Versailles, department of Yvelines in France."
-   },
-   {
-    "title": "File:Garden of the Petit Trianon 2.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Garden_of_the_Petit_Trianon_2.jpg/3840px-Garden_of_the_Petit_Trianon_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/6/61/Garden_of_the_Petit_Trianon_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 4000,
-    "height": 3000,
-    "licence": "CC BY-SA 4.0",
-    "artist": "DiscoA340",
-    "credit": "DiscoA340 / CC BY-SA 4.0",
-    "desc": "Garden of the Petit Trianon at the Ch\u00e2teau de Versailles in Versailles, France."
-   },
-   {
-    "title": "File:Plan du jardin et chateau de la Reine.png",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Plan_du_jardin_et_chateau_de_la_Reine.png/3840px-Plan_du_jardin_et_chateau_de_la_Reine.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Plan_du_jardin_et_chateau_de_la_Reine.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 11833,
-    "height": 7811,
-    "licence": "Public domain",
-    "artist": "Claude-Louis Ch\u00e2telet",
-    "credit": "",
-    "desc": "Plan of the Petit Trianon and the surrounding park, part of the gardens of Versailles, France."
    }
   ]
  }
