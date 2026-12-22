@@ -45,7 +45,7 @@ Story-first ideas (added 2026-12-22, each with its lead character and shape; lea
 - todo | adele-bloch-bauer | Portrait of Adele Bloch-Bauer I, Klimt | trial | Maria Altmann, in her eighties, takes Austria to court for her aunt's portrait
 - todo | madame-x | Portrait of Madame X, Sargent | trial | the 1884 Salon, one fallen strap, the sitter's mother begging him to take it down
 - todo | water-lilies | Water Lilies, Monet | obsession | going blind, he keeps painting the same pond; what changes after the eye operation
-- todo | rokeby-venus | The Rokeby Venus, Velazquez | choice | London, 1914: Mary Richardson walks into the National Gallery with a blade under her coat
+- requested | rokeby-venus | The Rokeby Venus, Velazquez | choice | London, 1914: Mary Richardson walks into the National Gallery with a blade under her coat
 - todo | art-of-painting | The Art of Painting, Vermeer | secret | his widow tries to keep it from the creditors; much later it is found in a salt mine
 - todo | olympia | Olympia, Manet | trial | the 1865 Salon crowd, the guards, the picture moved up out of reach; the model Victorine Meurent, herself a painter
 - todo | lady-with-ermine | Lady with an Ermine, Leonardo | secret | hidden, found, taken and brought home; layers under the paint show the ermine came later

@@ -1,0 +1,20 @@
+{
+ "items": [
+  {
+   "id": "the-swing",
+   "painting": "File:Fragonard, The Swing.jpg",
+   "look_for": {
+    "wallace": "Hertford House Wallace Collection London",
+    "fragonard": "Jean-Honoré Fragonard self-portrait",
+    "doyen": "Gabriel-François Doyen Le Miracle des Ardents",
+    "doyenman": "Gabriel-François Doyen portrait",
+    "cupid": "Falconet Amour menaçant marble",
+    "colle": "Charles Collé portrait",
+    "shoe": "18th century woman's shoe silk mule France",
+    "bishop": "French bishop portrait 18th century",
+    "paris": "Paris 1760s painting Raguenet Seine",
+    "saint": "Saint Roch church Paris interior"
+   }
+  }
+ ]
+}
