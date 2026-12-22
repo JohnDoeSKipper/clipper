@@ -1,1 +1,1 @@
-davinci_a davinci_b diogenes_a diogenes_b
+dionysus_a dionysus_b
