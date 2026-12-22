@@ -1,0 +1,48 @@
+name: Film the pilots
+# Films the style pilots named in pilots/film.txt, one machine each. Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['pilots/film.txt']
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      pilots: ${{ steps.l.outputs.pilots }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: l
+        run: echo "pilots=$(grep -v '^#' pilots/film.txt | xargs -n1 | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  film:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        pilot: ${{ fromJSON(needs.list.outputs.pilots) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 libsndfile1
+          pip install -q -r requirements.txt soundfile
+          (cd engine/stage && npm install --no-audit --no-fund --silent)
+          gh release download pilot-assets --pattern girl.jpg --dir pilots/img --clobber
+          mkdir -p out
+      - run: node pilots/film.mjs ${{ matrix.pilot }} video out/silent.mp4 4
+      - run: python pilots/sound.py ${{ matrix.pilot }} out/silent.mp4 out/pilot_${{ matrix.pilot }}.mp4
+      - run: gh release upload pilot-assets out/pilot_${{ matrix.pilot }}.mp4 --clobber

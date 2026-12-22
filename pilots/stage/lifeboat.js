@@ -37,10 +37,10 @@ const PEOPLE = [ // x, row (0 back, 1 front), size, look, where they face at res
   { x: 36, row: 1, s: .74, look: 'child', f: -1 }, { x: 122, row: 0, s: 1, look: 'bald', f: -1 }, { x: 208, row: 1, s: .92, look: 'scarf', f: 1 },
   { x: 300, row: 0, s: 1.02, look: 'long', f: -1 }, { x: 438, row: 1, s: 1, look: 'you', f: -1 }];
 
-function face(g) { g.moveTo(-30, 84); g.bezierCurveTo(-31, 60, -33, 46, -36, 32); g.bezierCurveTo(-54, 12, -52, -28, -30, -42); g.bezierCurveTo(-10, -55, 20, -52, 32, -34); g.bezierCurveTo(37, -26, 36, -18, 36, -12); g.bezierCurveTo(37, -4, 47, 8, 51, 13); g.bezierCurveTo(52, 18, 43, 18, 40, 19); g.bezierCurveTo(40, 22, 45, 24, 44, 27); g.lineTo(39, 29); g.bezierCurveTo(44, 31, 43, 35, 38, 37); g.bezierCurveTo(41, 42, 39, 51, 29, 52); g.bezierCurveTo(18, 52, 8, 48, 3, 45); g.bezierCurveTo(2, 58, 4, 70, 12, 84); g.closePath(); }
+export function face(g) { g.moveTo(-30, 84); g.bezierCurveTo(-31, 60, -33, 46, -36, 32); g.bezierCurveTo(-54, 12, -52, -28, -30, -42); g.bezierCurveTo(-10, -55, 20, -52, 32, -34); g.bezierCurveTo(37, -26, 36, -18, 36, -12); g.bezierCurveTo(37, -4, 47, 8, 51, 13); g.bezierCurveTo(52, 18, 43, 18, 40, 19); g.bezierCurveTo(40, 22, 45, 24, 44, 27); g.lineTo(39, 29); g.bezierCurveTo(44, 31, 43, 35, 38, 37); g.bezierCurveTo(41, 42, 39, 51, 29, 52); g.bezierCurveTo(18, 52, 8, 48, 3, 45); g.bezierCurveTo(2, 58, 4, 70, 12, 84); g.closePath(); }
 const crown = (g, back = -52, low = 30) => { g.moveTo(34, -30); g.bezierCurveTo(24, -58, -16, -64, -38, -46); g.bezierCurveTo(back - 8, -28, back - 6, 6, back + 10, low); g.bezierCurveTo(-26, 28, -22, 10, -16, 0); g.bezierCurveTo(-12, -12, 4, -20, 18, -22); g.bezierCurveTo(24, -24, 30, -26, 34, -30); };
 
-function head(K, g, look, open = 0) {
+export function head(K, g, look, open = 0) {
   if (look === 'long') K.hair(g, g => { crown(g); g.moveTo(-10, -30); g.bezierCurveTo(-70, -30, -62, 60, -74, 104); g.bezierCurveTo(-40, 116, -20, 90, -18, 20); });
   K.body(g, face, 2.4);
   const eye = g => { g.moveTo(14, -8); g.quadraticCurveTo(24, -17 - open * 5, 33, -9); g.quadraticCurveTo(24, -3 + open * 3, 14, -8); };
@@ -59,7 +59,7 @@ function head(K, g, look, open = 0) {
   if (look === 'scarf') { K.hair(g, g => { g.moveTo(36, -34); g.bezierCurveTo(20, -66, -58, -62, -54, 0); g.bezierCurveTo(-56, 40, -30, 60, 6, 56); g.quadraticCurveTo(12, 50, 14, 44); g.bezierCurveTo(-10, 30, -8, -16, 36, -34); }); for (let i = 0; i < 5; i++) K.line(g, g => g.arc(-36 + (i % 2) * 14, -28 + i * 15, 4, 0, TAU), 2.2); }
   if (look === 'you') { K.hair(g, g => { crown(g); g.moveTo(30, -34); g.quadraticCurveTo(44, -44, 40, -56); g.quadraticCurveTo(20, -58, 6, -52); }); ear(); }
 }
-function person(K, g, p, dir, { open = 0, lift = 0, t = 0, i = 0 } = {}) { // origin: where they sit
+export function person(K, g, p, dir, { open = 0, lift = 0, t = 0, i = 0 } = {}) { // origin: where they sit
   const s = p.s, breathe = Math.sin(t * 1.9 + i * 1.7) * 2;
   g.save(); g.scale(s, s);
   const hy = -176 - lift + breathe;

@@ -1,5 +1,5 @@
 """Listens to a narration with the speech recogniser and writes word timings for the pilot stage.
-python pilots/align.py <channel> <voice.wav> [take name]  -> pilots/work/<channel>.json + .wav"""
+python pilots/align.py <channel> <voice.wav> [take name]  -> pilots/work/<channel>.json + .flac"""
 import difflib, json, os, sys, wave
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -14,7 +14,7 @@ if x.ndim > 1:
     x = x.mean(1)
 loud = np.where(np.abs(x) > 0.02 * np.abs(x).max())[0]
 x = x[max(0, loud[0] - int(.05 * sr)): loud[-1] + int(.25 * sr)]
-LEAD, TAIL = 0.45, 2.9
+LEAD, TAIL = (1.35 if ch == "dionysus" else 0.45), 2.9   # the theatre needs room for its three knocks
 heard = V.heard_words(x, sr)
 script = [(li, w) for li, l in enumerate(spec["lines"]) for w in l.split()]
 n = lambda w: V._norm(w)
@@ -43,7 +43,7 @@ y = np.concatenate([np.zeros(int(LEAD * sr), np.float32), x, np.zeros(int(TAIL *
 total = round(len(y) / sr, 2)
 os.makedirs(os.path.join(HERE, "work"), exist_ok=True)
 json.dump(dict(total=total, lines=lines), open(os.path.join(HERE, "work", ch + ".json"), "w"))
-sf.write(os.path.join(HERE, "work", ch + ".wav"), y, sr)
+sf.write(os.path.join(HERE, "work", ch + ".flac"), y, sr)
 # numbers that stand in for listening: words understood, pace, pitch range, loud/quiet contrast
 def pitch(seg):
     seg = seg - seg.mean(); r = np.correlate(seg, seg, "full")[len(seg) - 1:]; lo, hi = int(sr / 320), int(sr / 60)
