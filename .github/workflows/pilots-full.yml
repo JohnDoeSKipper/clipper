@@ -76,5 +76,5 @@ jobs:
           test "$(ls parts/*.mp4 | wc -l)" = 6
           for i in 0 1 2 3 4 5; do echo "file '$PWD/parts/$i.mp4'"; done > list.txt
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy silent.mp4
-          python pilots/sound.py ${{ matrix.pilot }} silent.mp4 ${{ matrix.pilot }}.mp4
+          case "${{ matrix.pilot }}" in universal*) cp silent.mp4 ${{ matrix.pilot }}.mp4;; *) python pilots/sound.py ${{ matrix.pilot }} silent.mp4 ${{ matrix.pilot }}.mp4;; esac
           gh release upload pilot-assets ${{ matrix.pilot }}.mp4 --clobber
