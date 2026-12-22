@@ -50,7 +50,7 @@ export function chunks(S, max = 4, chars = 22) {
   res.forEach((c, i) => { c.b = i + 1 < res.length ? Math.min(res[i + 1].a, c.words.at(-1)[2] + 0.55) : c.words.at(-1)[2] + 0.6; });
   return res;
 }
-export function captions(g, S, t, { font, size = 76, y = 1470, upper = false, shadow = 'rgba(0,0,0,.85)', until = 1e9 }) {
+export function captions(g, S, t, { font, size = 76, y = 1470, upper = false, shadow = 'rgba(0,0,0,.85)', until = 1e9, color = '#fff' }) {
   S._ch ||= chunks(S);
   const c = S._ch.find(c => t >= c.a - 0.05 && t < c.b - 0.05);
   if (!c || t > until) return;
@@ -60,7 +60,7 @@ export function captions(g, S, t, { font, size = 76, y = 1470, upper = false, sh
   const tot = ws.reduce((p, q) => p + q, 0) + sp * (txt.length - 1), k = Math.min(1, 930 / tot);
   g.translate(W / 2, y); g.scale(k, k); let x = -tot / 2;
   txt.forEach((s, i) => { g.globalAlpha = a * (c.words[i][1] - 0.05 <= t ? 1 : 0.5);
-    g.fillStyle = '#fff'; for (const [b, dy] of [[26, 5], [9, 3], [3, 2]]) { g.shadowColor = shadow; g.shadowBlur = b; g.shadowOffsetY = dy; g.fillText(s, x, 0); }
+    g.fillStyle = color; for (const [b, dy] of [[26, 5], [9, 3], [3, 2]]) { g.shadowColor = shadow; g.shadowBlur = b; g.shadowOffsetY = dy; g.fillText(s, x, 0); }
     x += ws[i] + sp; });
   g.restore();
 }

@@ -103,6 +103,18 @@ elif ch == "diogenes":
     st = (L[5] - L[4]) * .072
     for k in range(10): put(fx, L[4] + .1 + k * st * .8, swish(.16, 500, 2500), .05, (k % 5 - 2) * .2)
     put(fx, L[5] - .05, thud(48, .9), .3)
+elif ch == "theseus":  # style tests: a lyre over low strings, the sea, oars, creaking wood, hammers
+    put(bed, 0, pad([73.4, 110, 146.8, 220], total), .55); sc = [146.8, 174.6, 196, 220, 261.6, 293.7, 349.2, 392]; b = .34
+    for a, f in zip(L, (73.4, 87.3, 98, 65.4, 73.4)): put(bed, a, cello(f, min(4.6, total - a)), .7)
+    for i in range(int((L[4] - .8) / b)):
+        if i % 8 != 7: put(bed, .3 + i * b, pluck(sc[[0, 3, 5, 4, 2, 5, 6, 3][i % 8] + (1 if (i // 8) % 2 else 0)], 2.0, .5, i % 8), .34 if i % 4 else .5, (i % 5 - 2) * .14)
+    sea(.075); q = .3
+    while q < total - .6: put(fx, q, swish(.75, 250, 1500), .045, -.2); q += 2.513
+    for a in (.5, L[1] + 1.4, L[3] + .4, L[3] + 2.1, L[4] + .6): put(fx, a, creak(.9, 190), .022)
+    for i, a in enumerate(np.arange(L[1] + .7, L[2] - .3, .62)): put(fx, a, knock(), .16, .3 * (-1) ** i); put(fx, a + .13, knock(), .1, .3 * (-1) ** i)
+    for i, a in enumerate(np.linspace(L[2] + .2, L[3] - .6, 26)): put(fx, a, knock(), .075 + .05 * (i % 3 == 0), rng.uniform(-.6, .6))
+    for i, a in enumerate(np.linspace(L[3] + .8, L[4] - .6, 16)): put(fx, a, knock(), .08, rng.uniform(-.5, .5))
+    put(fx, L[3] - .1, swish(1.2, 250, 1800), .08); put(fx, L[4] - .1, thud(50, 1.0), .22); put(fx, E[4] + .45, pluck(146.8, 2.4, .6, 2), .16); put(fx, E[4] + .45, pluck(293.7, 2.4, .6, 4), .1)
 elif ch == "dionysus":  # a kora-like harp, a low drum, three knocks
     sc = [146.8, 164.8, 196, 220, 246.9, 293.7, 329.6, 392, 440]; b = .31
     for i in range(int((total - 1.6) / b)):

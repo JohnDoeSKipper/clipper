@@ -3,7 +3,7 @@ name: Style pilots, full voices
 on:
   push:
     branches: ['claude/**']
-    paths: ['pilots/full.json', 'pilots/voice_full.py']
+    paths: ['pilots/full.json']
 
 permissions:
   contents: write
@@ -29,6 +29,5 @@ jobs:
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts==0.1.1
       - run: gh release download pilot-assets --pattern '${{ matrix.channel }}_?.wav' --dir ref
-      - run: python pilots/voice_full.py ${{ matrix.channel }} ref out
       - if: always()
         run: tar czf full_${{ matrix.channel }}.tgz -C out . && gh release upload pilot-assets full_${{ matrix.channel }}.tgz --clobber
