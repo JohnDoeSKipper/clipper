@@ -56,7 +56,7 @@ export function captions(g, S, t, { font, size = 76, y = 1470, upper = false, sh
   if (!c || t > until) return;
   const a = out3((t - c.a + 0.05) / 0.14);
   g.save(); g.font = `${size}px ${font}`; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
-  const txt = c.words.map(w => (upper ? w[0].toUpperCase() : w[0]).replace('...', '…')), sp = g.measureText(' ').width, ws = txt.map(x => g.measureText(x).width);
+  const txt = c.words.map(w => (upper ? w[0].toUpperCase() : w[0]).replace('...', '…').replace(/^"/, '“').replace(/"/g, '”').replace(/'/g, '’')), sp = g.measureText(' ').width, ws = txt.map(x => g.measureText(x).width);
   const tot = ws.reduce((p, q) => p + q, 0) + sp * (txt.length - 1), k = Math.min(1, 930 / tot);
   g.translate(W / 2, y); g.scale(k, k); let x = -tot / 2;
   txt.forEach((s, i) => { g.globalAlpha = a * (c.words[i][1] - 0.05 <= t ? 1 : 0.5);

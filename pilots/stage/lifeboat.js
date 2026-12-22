@@ -2,11 +2,11 @@
 //   a = Lantern Shadow Theatre (cut paper lit from behind)   b = Red-Figure Vase (painted pottery that turns)
 import { W, H, clamp, lerp, ease, out3, back, seg, rng, hash, noise1, canvas, cloud, grain, vignette, captions, centered } from './lib.js';
 
-const INK = '#140803', CLAY = '#cf6a34', GLAZE = '#15100e';
+export const INK = '#140803', CLAY = '#cf6a34', GLAZE = '#15100e';
 const TAU = Math.PI * 2;
 
 // ---------- the two skins share one set of drawings; only how a shape and a line are made differs
-function skins(v) {
+export function skins(v) {
   const run = (g, fn) => { g.beginPath(); fn(g); };
   if (v === 'a') return {
     body(g, fn, rim = 3) { if (rim) { g.save(); g.globalCompositeOperation = 'destination-out'; run(g, fn); g.lineWidth = rim * 2; g.stroke(); g.restore(); } run(g, fn); g.fillStyle = INK; g.fill(); },
@@ -90,7 +90,7 @@ function hull(K, g, { open = 0, water = 0, t = 0, v } = {}) {
   K.hole(g, g => { g.moveTo(-566, 56); g.quadraticCurveTo(-530, 20, -492, 60); g.quadraticCurveTo(-530, 84, -566, 56); }); K.dot(g, g => g.arc(-528, 55, 11, 0, TAU));
 }
 // a row of curling waves
-function waves(K, g, y, w, h, shift, { depth = 1700, lines = true, from = -1500, to = 1500, amp = 1, near = false } = {}) {
+export function waves(K, g, y, w, h, shift, { depth = 1700, lines = true, from = -1500, to = 1500, amp = 1, near = false } = {}) {
   const n0 = Math.floor((from - shift) / w), n1 = Math.ceil((to - shift) / w);
   const row = g => { g.moveTo(n0 * w + shift, y + depth); for (let i = n0; i < n1; i++) { const x = i * w + shift, k = h * (0.82 + 0.3 * hash(i + 40)) * amp;
       if (i === n0) g.lineTo(x, y);
@@ -116,7 +116,17 @@ function standing(K, g, t) { // you, on the edge, looking down. Origin at the fe
   K.gel(g, g => { g.moveTo(-36, -482); g.bezierCurveTo(-14, -458, 20, -460, 30, -482); g.bezierCurveTo(40, -464, 28, -440, 0, -438); g.bezierCurveTo(-30, -440, -46, -458, -36, -482); g.moveTo(-26, -462); g.bezierCurveTo(-90, -480 + fl, -120, -430 - fl, -180, -462 + fl); g.lineTo(-184, -430 + fl); g.bezierCurveTo(-120, -396 - fl, -80, -450 + fl, -22, -438); g.closePath(); }, 'rgba(214,28,14,.86)');
   g.restore();
 }
-const lantern = (g, a = 1) => { g.fillStyle = INK; g.fillRect(-2.5, -300, 5, 214); g.beginPath(); g.arc(0, -76, 13, 0, TAU); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.moveTo(-34, -40); g.quadraticCurveTo(0, -88, 34, -40); g.closePath(); g.fill(); g.fillRect(-42, -42, 84, 10); g.fillRect(-38, 52, 76, 14); g.fillRect(-26, 66, 52, 8); for (const x of [-36, -13, 13, 36]) g.fillRect(x - 2.5, -34, 5, 88); };
+export const lantern = (g, a = 1) => { g.fillStyle = INK; g.fillRect(-2.5, -300, 5, 214); g.beginPath(); g.arc(0, -76, 13, 0, TAU); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.moveTo(-34, -40); g.quadraticCurveTo(0, -88, 34, -40); g.closePath(); g.fill(); g.fillRect(-42, -42, 84, 10); g.fillRect(-38, 52, 76, 14); g.fillRect(-26, 66, 52, 8); for (const x of [-36, -13, 13, 36]) g.fillRect(x - 2.5, -34, 5, 88); };
+
+export function paperFrame(g) { // cut-paper proscenium with a lace edge
+  g.fillStyle = INK; g.beginPath(); g.rect(0, 0, W, H); g.moveTo(54, H); g.lineTo(54, 470); g.bezierCurveTo(60, 330, 250, 300, 330, 292); g.quadraticCurveTo(420, 284, 440, 236); g.lineTo(640, 236); g.quadraticCurveTo(660, 284, 750, 292); g.bezierCurveTo(830, 300, 1020, 330, 1026, 470); g.lineTo(1026, H); g.closePath(); g.fill('evenodd');
+  g.globalCompositeOperation = 'destination-out';
+  for (const m of [1, -1]) { g.save(); g.translate(W / 2, 0); g.scale(m, 1);
+    for (let i = 0; i < 26; i++) { const y = 500 + i * 56; g.beginPath(); g.arc(513, y, 7, 0, TAU); g.fill(); g.beginPath(); g.moveTo(526, y + 28); g.lineTo(519, y + 38); g.lineTo(512, y + 28); g.lineTo(519, y + 18); g.fill(); }
+    g.lineWidth = 5; g.strokeStyle = '#000'; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(500, 420 - k * 34); g.bezierCurveTo(480, 300 - k * 30, 300, 280 - k * 34, 220 + k * 20, 262 - k * 30); g.stroke(); }
+    for (let k = 0; k < 6; k++) { g.beginPath(); const a = -0.2 - k * .24, x = 340 + Math.cos(a) * 160, y = 370 + Math.sin(a) * 190; g.ellipse(x, y, 13, 6, a, 0, TAU); g.fill(); }
+    g.restore(); }
+}
 
 export default async function ({ S, g: out, v }) {
   const K = skins(v), L = S.lines.map(l => l.start), endcard = S.lines[5].end + 0.55;
@@ -157,15 +167,6 @@ export default async function ({ S, g: out, v }) {
   }
   const clear = () => layers.forEach(([c, g]) => { g.reset(); g.lineCap = g.lineJoin = 'round'; });
 
-  function paperFrame(g) { // cut-paper proscenium with a lace edge
-    g.fillStyle = INK; g.beginPath(); g.rect(0, 0, W, H); g.moveTo(54, H); g.lineTo(54, 470); g.bezierCurveTo(60, 330, 250, 300, 330, 292); g.quadraticCurveTo(420, 284, 440, 236); g.lineTo(640, 236); g.quadraticCurveTo(660, 284, 750, 292); g.bezierCurveTo(830, 300, 1020, 330, 1026, 470); g.lineTo(1026, H); g.closePath(); g.fill('evenodd');
-    g.globalCompositeOperation = 'destination-out';
-    for (const m of [1, -1]) { g.save(); g.translate(W / 2, 0); g.scale(m, 1);
-      for (let i = 0; i < 26; i++) { const y = 500 + i * 56; g.beginPath(); g.arc(513, y, 7, 0, TAU); g.fill(); g.beginPath(); g.moveTo(526, y + 28); g.lineTo(519, y + 38); g.lineTo(512, y + 28); g.lineTo(519, y + 18); g.fill(); }
-      g.lineWidth = 5; g.strokeStyle = '#000'; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(500, 420 - k * 34); g.bezierCurveTo(480, 300 - k * 30, 300, 280 - k * 34, 220 + k * 20, 262 - k * 30); g.stroke(); }
-      for (let k = 0; k < 6; k++) { g.beginPath(); const a = -0.2 - k * .24, x = 340 + Math.cos(a) * 160, y = 370 + Math.sin(a) * 190; g.ellipse(x, y, 13, 6, a, 0, TAU); g.fill(); }
-      g.restore(); }
-  }
   function shadowScreen(t, s, u) {
     const flick = 1 + noise1(t * 7, 3) * .05 + noise1(t * 17, 5) * .025, flare = 1 - ease(seg(t, 0, .9)), dim = s === 5 ? ease(seg(t, L[5] + .2, endcard + .6)) : s === 3 ? .28 * ease(u / 2) : 0;
     const r = (1 - flare * .92) * flick * (1 - dim * .42);

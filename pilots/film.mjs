@@ -1,5 +1,5 @@
 // node pilots/film.mjs <pilot> stills <outdir> t1 t2 ...     look at single moments
-// node pilots/film.mjs <pilot> video <out.mp4> [workers]     silent video, 30 fps
+// node pilots/film.mjs <pilot> video <out.mp4> [workers] [part/parts]     silent video, 30 fps (or one stretch of it)
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -27,12 +27,13 @@ if (mode === 'stills') {
   for (const s of rest) { const t0 = Date.now(); fs.writeFileSync(path.join(out, `${pilot}_${Number(s).toFixed(2).padStart(5, '0')}.jpg`), await shot(p, Number(s))); console.log(s, Date.now() - t0, 'ms'); }
 } else {
   const k = Number(rest[0] || 4), pages = await Promise.all(Array.from({ length: k }, open));
-  const total = await pages[0].evaluate('window.total'), step = await pages[0].evaluate('window.step'), n = Math.round(total * FPS), t0 = Date.now();
+  const total = await pages[0].evaluate('window.total'), step = await pages[0].evaluate('window.step'), N = Math.round(total * FPS), t0 = Date.now();
+  const [pi, pn] = (rest[1] || '0/1').split('/').map(Number), at = q => Math.min(N, Math.round(N * q / step) * step), from = at(pi / pn), n = (pi + 1 === pn ? N : at((pi + 1) / pn)) - from;
   // each worker films one stretch; frames are held for `step` frames (stop motion "on twos")
   const parts = await Promise.all(pages.map(async (p, i) => {
-    const a = Math.round(n * i / k / step) * step, b = Math.round(n * (i + 1) / k / step) * step, f = `${out}.${i}.mp4`;
+    const a = from + Math.round(n * i / k / step) * step, b = i + 1 === k ? from + n : from + Math.round(n * (i + 1) / k / step) * step, f = `${out}.${i}.mp4`;
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-threads', '1', '-pix_fmt', 'yuv420p', f], { stdio: ['pipe', 'inherit', 'inherit'] });
-    for (let x = a; x < b; x += step) { const buf = await shot(p, x / FPS); for (let j = 0; j < step; j++) if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
+    for (let x = a; x < b; x += step) { const buf = await shot(p, x / FPS); for (let j = 0; j < Math.min(step, b - x); j++) if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
     ff.stdin.end(); if (await new Promise(r => ff.on('close', r))) throw new Error('ffmpeg'); return f;
   }));
   const list = out + '.txt'; fs.writeFileSync(list, parts.map(p => `file '${path.resolve(p)}'`).join('\n'));
