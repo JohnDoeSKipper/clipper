@@ -41,8 +41,8 @@ Check what the original experiment or argument actually says (and whether later 
 - inbox | simulation-argument | The Simulation Argument (Bostrom) | ps2 | three options, one must be true; a screen inside a screen
 
 Story-first ideas (added 2026-12-22, each with its lead character and shape; leads from memory, check everything):
-- requested | clever-hans | Clever Hans | clay | secret | Berlin, 1904: a horse does sums in front of a commission, and one man works out what the horse is really reading
-- requested | socrates-escape | Socrates refuses to escape | ps2 | choice | the prison at dawn; Crito says the guards can be paid; why he stays
+- inbox | clever-hans | Clever Hans | clay | secret | Berlin, 1904: a horse does sums in front of a commission, and one man works out what the horse is really reading
+- inbox | socrates-escape | Socrates refuses to escape | ps2 | choice | the prison at dawn; Crito says the guards can be paid; why he stays
 - todo | murderer-at-the-door | Kant's murderer at the door | ps2 | choice | your friend is upstairs, the killer is on the step and asks you a question
 - todo | wittgenstein-poker | Wittgenstein's poker | clay | trial | Cambridge, 1946: ten minutes, two philosophers, one fire poker, and witnesses who can't agree
 - todo | spinoza-ban | The ban on Spinoza | ps2 | choice | twenty-three years old, cast out by his community rather than keep quiet
