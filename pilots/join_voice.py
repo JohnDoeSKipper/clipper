@@ -1,6 +1,6 @@
 """Picks the clearer take of each section, joins them, and writes word timings.
 python pilots/join_voice.py <channel> <folder of takes>  -> pilots/work/<channel>_full.json + .flac"""
-import difflib, glob, json, os, sys
+import difflib, glob, json, os, subprocess, sys, tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../engine"))
@@ -42,6 +42,11 @@ def tighten(x, sr, longest):   # a pause never runs longer than this
     return np.concatenate(out)
 
 
+def slower(x, sr, k):          # same pitch, k times the speed
+    with tempfile.TemporaryDirectory() as d:
+        sf.write(d + "/a.wav", x, sr); subprocess.run(["ffmpeg", "-v", "error", "-i", d + "/a.wav", "-af", f"atempo={k:.3f}", d + "/b.wav"], check=True); return sf.read(d + "/b.wav", dtype="float32")[0]
+
+
 def heard_as(x, sr, li):
     a = [(i, w) for i in li for w in spec["lines"][i].split()]; heard = V.heard_words(x, sr); st = [None] * len(a)
     for m in difflib.SequenceMatcher(None, [V._norm(w) for _, w in a], [V._norm(w) for w, _ in heard], autojunk=False).get_matching_blocks():
@@ -58,7 +63,9 @@ for s, (a, b) in enumerate(spec["sections"]):
         spread = 12 * np.log2(np.percentile(p, 90) / np.percentile(p, 10)); score = ok / len(sc) * 100 + min(spread, 16) * .4 - abs(wpm - 135) * .06 - 1.6 * abs(12 * np.log2(np.median(p) / HOME)) + (100 if force.get(str(s)) == k else 0)
         print(f"  section {s} take {k}: {len(x) / sr:5.1f}s {wpm:3.0f} wpm, words {ok}/{len(sc)}, pitch {np.median(p):3.0f} Hz, range {spread:4.1f} | missed: {' '.join(w for (_, w), v in zip(sc, st) if v is None)}")
         if best is None or score > best[0]: best = (score, x, sr, sc, st, k)
-    _, x, sr, sc, st, k = best; x = x * (.1 / np.sqrt((x[np.abs(x) > .02] ** 2).mean())); dur = len(x) / sr
+    _, x, sr, sc, st, k = best
+    if (wpm := len(sc) / (len(x) / sr) * 60) > 172: x = slower(x, sr, max(.86, 172 / wpm)); sc, st, _ = heard_as(x, sr, range(a, b))
+    x = x * (.1 / np.sqrt((x[np.abs(x) > .02] ** 2).mean())); dur = len(x) / sr
     known = [i for i, v in enumerate(st) if v is not None]
     for i in range(len(st)):                                # words the recogniser missed sit between their neighbours
         if st[i] is None:
