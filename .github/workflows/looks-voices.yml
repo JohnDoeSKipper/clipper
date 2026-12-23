@@ -1,0 +1,33 @@
+name: New voices
+# Free voice auditions for the four channels. Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['looks/voices.txt']
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        ch: [davinci, diogenes, dionysus, daedalus]
+        v: ['1', '2', '3']
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1
+          pip install -q torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm soundfile
+      - run: python looks/voices.py ${{ matrix.ch }} ${{ matrix.v }} out
+      - if: always()
+        run: tar czf voice2_${{ matrix.ch }}_${{ matrix.v }}.tgz -C out . && gh release upload pilot-assets voice2_${{ matrix.ch }}_${{ matrix.v }}.tgz --clobber

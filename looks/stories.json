@@ -1,0 +1,56 @@
+{
+ "davinci": {"name": "davinci decode", "title": "The Night Watch", "lines": [
+  ["This is The Night Watch. And part of it... is missing.", "quiet, intimate, letting a secret slip"],
+  ["In 1715, Amsterdam moved it into the town hall. But it wouldn't fit on the wall.", "warm storytelling, a hint of a smile"],
+  ["So... did they find a bigger wall?", "playful, teasing question"],
+  ["No. They took a blade to a Rembrandt.", "shocked and low, slow, heavy"],
+  ["All four sides. And on the left, two whole men... gone.", "grave, hushed, mournful"],
+  ["The pieces were never found.", "very soft, sad, slow"],
+  ["Three hundred years later, millions still cross the world to stand in front of it.", "swelling with warmth and wonder"],
+  ["And almost nobody notices the cut.", "near whisper, knowing"]],
+  "say": {"1": "In seventeen fifteen, Amsterdam moved it into the town hall. But it wouldn't fit on the wall."},
+  "voices": {
+   "1": "An elegant British man in his sixties, velvety deep baritone, a museum storyteller by lamplight, warm, close to the microphone, unhurried, sly humour, rich emotion",
+   "2": "A passionate Italian man in his fifties speaking English with a gentle Italian accent, warm husky voice, an old painter telling a story in his studio, expressive, tender",
+   "3": "A soft-spoken Irish man in his forties, light Irish accent, tender and lyrical storyteller, smooth, wistful, breathy and close"}},
+ "diogenes": {"name": "diogenes decode", "title": "The Cave", "lines": [
+  ["These men have never seen the sun.", "low, slow, ominous, matter of fact"],
+  ["All their lives, they've been chained in a cave, watching shadows move on a wall.", "deep, steady, painting a picture"],
+  ["They think the shadows... are the world.", "hushed, sad"],
+  ["Then one breaks free. He climbs. And the light hurts so much, he almost turns back.", "building tension, urgent, breath quickening"],
+  ["But then he sees it. Trees. Water. The sky.", "awestruck, tender, overwhelmed with wonder"],
+  ["So he runs back to tell them. And they laugh at him.", "hopeful, then hurt and bitter"],
+  ["Plato said if he tried to free them... they would kill him.", "very grave, cold, slow"],
+  ["So. What are you watching... that you've never turned around from?", "quiet, direct, piercing, speaking to one person"]],
+  "voices": {
+   "1": "A very old man with a deep gravelly weathered voice, wise and grave, telling a parable beside a fire at night, slow, heavy pauses, full of feeling",
+   "2": "A man in his forties with a calm, dark, intimate voice, almost whispering, very close to the microphone, hypnotic, slow and intense",
+   "3": "A Greek man in his sixties speaking English with a light Greek accent, resonant chesty voice, dry humour and warmth, a street philosopher, expressive"}},
+ "dionysus": {"name": "dionysus decode", "title": "Caesar and the pirates", "lines": [
+  ["This is Julius Caesar. He's twenty-five. And he's just been kidnapped by pirates.", "grand opening, then amused, a storyteller who loves this part"],
+  ["They want twenty talents of silver. And Caesar... laughs.", "building, then delighted"],
+  ["You have no idea who you've caught. Ask for fifty!", "arrogant, mocking, proud, loud"],
+  ["For thirty-eight days, he bosses them around. He tells them to be quiet when he's sleeping. He reads them his poems, and insults them when they don't clap.", "gossiping, funny, enjoying himself"],
+  ["And he keeps making one little joke.", "sly, conspiratorial"],
+  ["When I'm free... I'll have you all crucified.", "cheerful, smiling, playful menace"],
+  ["The pirates love it. Then the ransom comes. He's free. And he comes back... with ships.", "laughing, then darkening, speeding up, dread"],
+  ["He wasn't joking.", "ice cold, very quiet, slow"]],
+  "voices": {
+   "1": "A theatrical British stage actor in his fifties, big rich commanding baritone, dramatic, huge range from thunder to whisper, opening a play",
+   "2": "A witty charming man in his thirties, mischievous, quick, amused, telling scandalous gossip at a dinner table, lively, very expressive",
+   "3": "A rugged Scottish man in his fifties, deep rough voice with a Scottish accent, an epic saga teller, intense, dramatic and warm"}},
+ "daedalus": {"name": "daedalus decode", "title": "The lift", "lines": [
+  ["You do this every day. You step into a box, hanging over a very deep hole.", "bright, friendly, then a little wicked"],
+  ["And you're not even scared. Do you know why?", "curious, teasing, smiling"],
+  ["In 1854, Elisha Otis stood on a platform, high above a New York crowd. And had the rope cut.", "building suspense, dramatic"],
+  ["The platform dropped... a few inches. And stopped.", "breathless, then relief"],
+  ["Because that rope was doing a second job. Its pull was holding back two iron teeth.", "excited, explaining a clever trick, leaning in"],
+  ["No rope, no pull. The teeth spring out, and bite the rails.", "quick, punchy, delighted"],
+  ["All safe, gentlemen. All safe.", "a proud showman calling to a crowd"],
+  ["Without that bite, nobody lives on the fortieth floor. Every skyline you love... hangs on two iron teeth.", "warm, full of wonder, slowing down"]],
+  "say": {"2": "In eighteen fifty-four, Elisha Otis stood on a platform, high above a New York crowd. And had the rope cut."},
+  "voices": {
+   "1": "A curious cheerful man in his early thirties, bright warm American voice, smiling, full of wonder, natural and conversational, energetic",
+   "2": "A kind old Scottish engineer in his sixties, warm crinkly voice with a soft Scottish accent, a grandfather in his workshop, twinkling humour, expressive",
+   "3": "A clever dry-witted British man in his forties, crisp clear voice, playful science presenter, confident, animated, lots of variation"}}
+}
