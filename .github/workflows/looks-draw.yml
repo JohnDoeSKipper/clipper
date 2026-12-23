@@ -12,14 +12,14 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
+      max-parallel: 12
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v6
       - run: bash looks/sd.sh && pip install -q huggingface_hub --break-system-packages
-      - run: read f m < looks/draw.txt; python3 looks/draw.py /tmp/sd/sd-cli looks/$f.json ${{ matrix.part }}/10 out $m
-      - if: always()
-        run: read f m < looks/draw.txt; tar czf draw_${f}_${m}_${{ matrix.part }}.tgz -C out . && gh release upload pilot-assets draw_${f}_${m}_${{ matrix.part }}.tgz --clobber
+      - run: curl -sfL -A clipper-pictures -o looks/nightwatch.jpg 'https://commons.wikimedia.org/wiki/Special:FilePath/The%20Night%20Watch%20-%20HD.jpg?width=1280' || true
+      - run: read f m < looks/draw.txt; python3 looks/draw.py /tmp/sd/sd-cli looks/$f.json ${{ matrix.part }}/12 out $m
