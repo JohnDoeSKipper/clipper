@@ -16,7 +16,7 @@ for look in ids:   # look:0,2,5 draws only those shots
         img = O.get(look, {}).get(str(i), s["img"])
         for a, b in WHO.get(kind, {}).items(): img = re.sub(a, b, img) if str(i) not in O.get(look, {}) else img
         img = img.replace("HERO", hero, 1).replace("HERO", "the same man"); img = img[0].upper() + img[1:]
-        j = dict(id=f"{look}_{i}", w=576, h=1024, seed=11 + i, prompt=f"{img} {S[look]['style']} Vertical composition, main subject in the upper two thirds, no text, no watermark.")
+        j = dict(id=f"{look}_{i}", w=576, h=1024, seed=11 + i, prompt=f"{S[look].get('lead', '')} {img} {S[look]['style']} Vertical composition, main subject in the upper two thirds, no text, no watermark.".strip())
         if s.get("ref"): j["refs"] = [f"looks/{s['ref']}.jpg"]
         J.append(j)
 json.dump(J, open(out, "w"), indent=0); print(len(J), "pictures")

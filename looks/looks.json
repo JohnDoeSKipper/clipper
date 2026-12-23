@@ -13,20 +13,10 @@
   "hero": "the brass inventor",
   "move": "The people are tiny brass clockwork men with stiff mechanical movements; gears turn in the background."
  },
- "dionysus_mosaic": {
-  "title": "Living mosaic",
-  "hero": "the man",
-  "move": "Everything is made of small glittering mosaic tiles that catch the torchlight."
- },
  "davinci_mannequin": {
   "title": "The painter's mannequins",
   "hero": "the mannequin",
   "move": "The people are small jointed wooden artist's mannequins with blank wooden heads, moving at their ball joints; dust floats in the window light."
- },
- "davinci_impasto": {
-  "title": "Thick wet paint",
-  "hero": "the man",
-  "move": "Everything is made of thick wet oil paint; the ridges of paint shift and shine as things move."
  },
  "diogenes_origami": {
   "title": "The red paper man",
@@ -37,5 +27,15 @@
   "title": "Wind-up tin toys",
   "hero": "the tin inventor",
   "move": "The people are shiny wind-up tin toys that move in small clockwork jerks."
+ },
+ "davinci_paint": {
+  "title": "Thick wet paint",
+  "hero": "the man",
+  "move": "Everything is made of thick wet oil paint; the ridges of paint shift and shine as things move."
+ },
+ "dionysus_tiles": {
+  "title": "Living mosaic",
+  "hero": "the man",
+  "move": "Everything is made of small glittering mosaic tiles that catch the torchlight."
  }
 }

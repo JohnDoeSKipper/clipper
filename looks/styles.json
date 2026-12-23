@@ -6,13 +6,6 @@
    "A single mannequin in a crimson sash holds a giant pair of iron scissors against the edge of an enormous dark oil painting canvas, a long strip of painted canvas curling away and falling, tense dramatic side light."
   ]
  },
- "davinci_impasto": {
-  "style": "An oil painting brought to life: every surface, person, face and garment is sculpted from extremely thick oil paint laid on with a palette knife, bold faceted slabs, ridges and swirls of wet glossy paint standing off the canvas, visible strokes everywhere, faces made of a few confident thick strokes, nothing photographic, no smooth skin, raking side light catching every ridge, deep umber, ochre, vermilion, ultramarine and gold, dramatic old-master light and shadow.",
-  "shots": [
-   "Three men in seventeenth century Dutch hats and lace collars carry a huge gilt-framed painting toward a doorway that is too narrow.",
-   "Close view of a man in a wide black hat cutting the edge of a huge painting with a knife, a strip falling away, dramatic candlelight."
-  ]
- },
  "davinci_papertheatre": {
   "style": "Macro photograph of an ornate antique toy theatre made of layered cut paper and card, dozens of depth layers, engraved hatching printed on the paper, edges gilded with real gold leaf that glints, small paper actors on slots, warm footlights glowing between the layers, deep shadows, velvet curtain, rich burgundy, midnight blue and gold.",
   "shots": [
@@ -103,5 +96,13 @@
    "On top, a carved showman in a top hat stands high on a lift platform between two toothed wooden rails above a small carved crowd, a carved man about to cut the rope; gears and cams turn below.",
    "Close view of the mechanism: a bent spring and two pointed wooden teeth biting into toothed rails on both sides, a cut rope falling loose."
   ]
+ },
+ "davinci_paint": {
+  "lead": "A thick palette-knife impasto oil painting, painted and not photographed:",
+  "style": "The whole picture is an expressive old-master oil painting made with a palette knife: chunky slabs and swirls of wet oil paint, faces and hands built from a few bold flat strokes of ochre, rose and umber, clothes and walls in heavy ridges, thick visible canvas-like texture everywhere, no smooth skin, no photographic detail, no leather. Side light glints on the raised paint. Deep umber, ochre, vermilion, ultramarine and gold, strong light and shadow like Rembrandt."
+ },
+ "dionysus_tiles": {
+  "lead": "An ancient Roman mosaic made of thousands of tiny square stone and glass tiles:",
+  "style": "Everything is mosaic, the people too: faces, eyes, hair, skin and clothes are all made of small square tesserae with dark grout lines between them, stylised like a Byzantine mosaic with bold outlines, large dark eyes, no smooth skin, no photographic faces. Gold leaf tiles glitter in raking torchlight, deep ultramarine, wine red, ivory and gold, slightly raised uneven tiles, dramatic light."
  }
 }
