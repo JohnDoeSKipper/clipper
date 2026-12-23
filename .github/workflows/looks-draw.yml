@@ -1,0 +1,25 @@
+name: Draw look tests
+# looks/draw.txt: "<jobs file> <klein|zimage>". Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['looks/draw.txt']
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash looks/sd.sh && pip install -q huggingface_hub --break-system-packages
+      - run: read f m < looks/draw.txt; python3 looks/draw.py /tmp/sd/sd-cli looks/$f.json ${{ matrix.part }}/10 out $m
+      - if: always()
+        run: read f m < looks/draw.txt; tar czf draw_${f}_${m}_${{ matrix.part }}.tgz -C out . && gh release upload pilot-assets draw_${f}_${m}_${{ matrix.part }}.tgz --clobber
