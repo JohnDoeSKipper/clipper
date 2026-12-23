@@ -17,11 +17,14 @@
   "7": "Extreme close-up portrait of the red folded-paper man facing us in darkness, his blank faceted red paper head half lit gold and half in shadow, soft moving shadows on crumpled paper behind him."
  },
  "davinci_mannequin": {
-  "4": "Close view of a tiled floor beside a wooden mannequin's black buckled shoes: a long narrow curling strip cut from an old dark oil painting falls onto the floor, two seventeenth century men in black hats and white collars are painted on the strip. Scraps of canvas around it, dramatic side light. No figures standing."
+  "4": "Looking down at a tiled floor: one long, tall, narrow ribbon of cut painting canvas lies curling at both ends, rough torn edges, stretching from the top of the picture to the bottom. Two bearded men in black hats and white lace collars are painted on it in dark old oil paint. Small scraps of canvas and a fallen knife beside it, hard side light. There are no people in the room."
  },
  "daedalus_brassmen": {
   "3": "HERO wobbles on a wooden lift platform that has suddenly dropped, arms stretched out, his brass top hat flying up in the air, the cut end of the rope whipping above him. Below, a crowd of little brass men with round glowing goggles throw up their hands.",
   "4": "Inside the machine, close-up: a wooden lift platform hangs from one thick taut rope in the centre. On the left and on the right a tall brass rail with big saw teeth runs from top to bottom. Two little brass men, one on each side of the platform, each hold back a pointed steel hook on a spring, just clear of the toothed rail, looking up at the rope.",
   "5": "Inside the machine, close-up: the thick rope in the centre has snapped, its frayed end hanging loose. On the left and on the right two little brass men slam big pointed steel hooks deep between the teeth of tall brass saw-toothed rails, bright orange sparks fly, the wooden lift platform between them stops dead."
+ },
+ "davinci_paint": {
+  "4": "Looking down at a tiled floor: one long, tall, narrow ribbon of cut painting canvas lies curling at both ends, rough torn edges, stretching from the top of the picture to the bottom. Two bearded men in black hats and white lace collars are painted on it in dark old oil paint. Small scraps of canvas and a fallen knife beside it, hard side light. There are no people in the room."
  }
 }

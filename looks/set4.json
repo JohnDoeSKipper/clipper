@@ -1,0 +1,30 @@
+[
+{
+"id": "davinci_mannequin_4",
+"w": 576,
+"h": 1024,
+"seed": 15,
+"prompt": "Looking down at a tiled floor: one long, tall, narrow ribbon of cut painting canvas lies curling at both ends, rough torn edges, stretching from the top of the picture to the bottom. Two bearded men in black hats and white lace collars are painted on it in dark old oil paint. Small scraps of canvas and a fallen knife beside it, hard side light. There are no people in the room. Macro photograph of a handmade stop-motion miniature set. All people are small articulated wooden artist's mannequins with visible ball joints and smooth egg-shaped faceless wooden heads, wearing tiny exquisitely sewn period costumes. The world around them is built from real painter's tools: brushes as pillars, paint tubes, palettes, canvas, linen, pots of pigment. Warm north-window light, deep umber shadows, shallow depth of field, visible wood grain and brush bristles, rich old-master colour. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_paint_4",
+"w": 576,
+"h": 1024,
+"seed": 15,
+"prompt": "A thick palette-knife impasto oil painting, painted and not photographed: Looking down at a tiled floor: one long, tall, narrow ribbon of cut painting canvas lies curling at both ends, rough torn edges, stretching from the top of the picture to the bottom. Two bearded men in black hats and white lace collars are painted on it in dark old oil paint. Small scraps of canvas and a fallen knife beside it, hard side light. There are no people in the room. The whole picture is an expressive old-master oil painting made with a palette knife: chunky slabs and swirls of wet oil paint, faces and hands built from a few bold flat strokes of ochre, rose and umber, clothes and walls in heavy ridges, thick visible canvas-like texture everywhere, no smooth skin, no photographic detail, no leather. Side light glints on the raised paint. Deep umber, ochre, vermilion, ultramarine and gold, strong light and shadow like Rembrandt. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_mannequin_4b",
+"w": 576,
+"h": 1024,
+"seed": 77,
+"prompt": "Looking down at a tiled floor: one long, tall, narrow ribbon of cut painting canvas lies curling at both ends, rough torn edges, stretching from the top of the picture to the bottom. Two bearded men in black hats and white lace collars are painted on it in dark old oil paint. Small scraps of canvas and a fallen knife beside it, hard side light. There are no people in the room. Macro photograph of a handmade stop-motion miniature set. All people are small articulated wooden artist's mannequins with visible ball joints and smooth egg-shaped faceless wooden heads, wearing tiny exquisitely sewn period costumes. The world around them is built from real painter's tools: brushes as pillars, paint tubes, palettes, canvas, linen, pots of pigment. Warm north-window light, deep umber shadows, shallow depth of field, visible wood grain and brush bristles, rich old-master colour. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_paint_4b",
+"w": 576,
+"h": 1024,
+"seed": 77,
+"prompt": "A thick palette-knife impasto oil painting, painted and not photographed: Looking down at a tiled floor: one long, tall, narrow ribbon of cut painting canvas lies curling at both ends, rough torn edges, stretching from the top of the picture to the bottom. Two bearded men in black hats and white lace collars are painted on it in dark old oil paint. Small scraps of canvas and a fallen knife beside it, hard side light. There are no people in the room. The whole picture is an expressive old-master oil painting made with a palette knife: chunky slabs and swirls of wet oil paint, faces and hands built from a few bold flat strokes of ochre, rose and umber, clothes and walls in heavy ridges, thick visible canvas-like texture everywhere, no smooth skin, no photographic detail, no leather. Side light glints on the raised paint. Deep umber, ochre, vermilion, ultramarine and gold, strong light and shadow like Rembrandt. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+}
+]
