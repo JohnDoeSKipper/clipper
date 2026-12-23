@@ -126,9 +126,13 @@
    ]
   ],
   "voices": {
-   "1": "A theatrical British stage actor in his fifties, big rich commanding baritone, dramatic, huge range from thunder to whisper, opening a play",
-   "2": "A witty charming man in his thirties, mischievous, quick, amused, telling scandalous gossip at a dinner table, lively, very expressive",
+   "1": "A theatrical British stage actor in his late fifties, deep low chest voice, rich commanding bass-baritone, dramatic, from quiet menace to thunder, opening a play",
+   "2": "A witty charming man in his early forties with a low, smooth, velvety male baritone, British, mischievous and amused, telling scandalous gossip over wine, sly, relaxed and very expressive",
    "3": "A rugged Scottish man in his fifties, deep rough voice with a Scottish accent, an epic saga teller, intense, dramatic and warm"
+  },
+  "pitch": {
+   "1": 115,
+   "2": 120
   }
  },
  "daedalus": {
