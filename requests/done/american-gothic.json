@@ -1,1 +1,10 @@
-{"items": [{"id": "american-gothic", "painting": "File:Grant Wood - American Gothic - Google Art Project.jpg", "look_for": {"house": "American Gothic House Eldon Iowa", "window": "Carpenter Gothic window farmhouse", "artic": "Art Institute of Chicago Michigan Avenue lions", "iowa": "Iowa farmland 1930s", "pitchfork": "hay pitchfork farm"}}]}
+{"items": [{"id": "american-gothic",
+ "painting": "File:Grant Wood - American Gothic - Google Art Project.jpg",
+ "look_for": {
+  "house": "File:American Gothic House - Eldon Iowa (41149620180).jpg|File:American Gothic House in Eldon, Iowa - 50872351807.jpg",
+  "artic": "File:Art Institute of Chicago (49692750156).jpg|File:Art Institute, Michigan Avenue and Adams Street, Chicago (74251).jpg",
+  "wood": "File:Grant Wood.jpg|File:Grant wood, gennaio, 1940-41.jpg",
+  "nan": "File:Portrait of Nan, by Grant Wood.jpg|File:Portrait of Nan, by Grant WoodFXD.jpg",
+  "dentist": "File:Dentist's office, early 1930s - Arppeanum - DSC05417.JPG|File:Dental office.jpg|File:Hygiene, dental and general (1920) (14594655149).jpg",
+  "pitchfork": "File:Carl Brown, eleven years old. He and his father run a farm of 160 acres in Southern Vermont. He is overgrown, sluggish, but he said- 'I'd ruther go to school.' See Hine Report, Rural Child LOC nclc.00309.jpg"
+ }}]}

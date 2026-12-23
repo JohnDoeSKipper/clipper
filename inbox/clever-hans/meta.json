@@ -5,6 +5,17 @@
   "osten": [],
   "hans": [
    {
+    "title": "File:Hans 1910.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Hans_1910.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Hans_1910.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2327,
+    "height": 1743,
+    "licence": "Public domain",
+    "artist": "Karl Krall",
+    "credit": "",
+    "desc": "Der kluge Hans 1910"
+   },
+   {
     "title": "File:Hans mit Photographien.jpg",
     "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Hans_mit_Photographien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "full": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Hans_mit_Photographien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -66,17 +77,29 @@
     "desc": "Der kluge Hans und Karl Krall"
    }
   ],
-  "stumpf": [
+  "stumpf": [],
+  "berlin": [
    {
-    "title": "File:Stumpf Portrait.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Stumpf_Portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Stumpf_Portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2473,
-    "height": 3768,
+    "title": "File:Berlin - Potsdamer Platz - um 1900.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Berlin_-_Potsdamer_Platz_-_um_1900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/5/53/Berlin_-_Potsdamer_Platz_-_um_1900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3483,
+    "height": 2523,
     "licence": "Public domain",
-    "artist": "upload by Adrian Michael",
+    "artist": "Unknown authorUnknown author",
     "credit": "",
-    "desc": "Johannes Stumpf im Alter von ca. 36 Jahren. Radierung von Conrad Meyer (1618-1689) aus dem Jahr 1662 nach einer Vorlage eines Gem\u00e4ldes von Hans Asper, 1536, heu"
+    "desc": "Berlin - Potsdam Square. Potsdamer Platz around 1900. The Grand Hotel Belle Vue and Palast Hotel stand either side of K\u00f6niggr\u00e4tzer Stra\u00dfe, which stretches away "
+   },
+   {
+    "title": "File:Old photo of Berlin 1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Old_photo_of_Berlin_1.jpg/3840px-Old_photo_of_Berlin_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Old_photo_of_Berlin_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4032,
+    "height": 3024,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Sami Mlouhi",
+    "credit": "Sami Mlouhi / CC BY-SA 4.0",
+    "desc": "Berlin, Germany"
    }
   ]
  }
