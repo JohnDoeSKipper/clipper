@@ -11,3 +11,4 @@ for j in J:
     t = time.time(); refs = [a for r in j.get("refs", []) for a in ("-r", r if os.path.exists(r) else f"{out}/{r}.png")]
     r = subprocess.run([sd, *base, "--cfg-scale", "1.0", "--diffusion-fa", "-W", str(j.get("w", 720)), "-H", str(j.get("h", 1280)), "-s", str(j.get("seed", 7)), "-p", j["prompt"], *refs, "-t", str(os.cpu_count()), "-o", f"{out}/{j['id']}.png"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     print(j["id"], round(time.time() - t), "s", r.returncode, "" if r.returncode == 0 else r.stdout[-1500:], flush=True)
+    if r.returncode == 0 and os.environ.get("GH_REPO"): subprocess.run(["bash", "-c", f"cd {out} && ffmpeg -v error -y -i {j['id']}.png -q:v 2 pic_{j['id']}.jpg && gh release upload pilot-assets pic_{j['id']}.jpg --clobber"])   # seen as soon as it is drawn
