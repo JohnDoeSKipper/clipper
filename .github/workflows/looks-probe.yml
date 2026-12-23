@@ -1,0 +1,34 @@
+name: Test free picture and video models
+# Times open models on GitHub's processors, for the new channel looks. Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['looks/probe.txt']
+permissions:
+  contents: write
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+        what: [pictures, video]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: lscpu | grep -E "Model name|Flags" | cut -c1-900; free -g; df -h /
+      - run: |
+          git clone --recursive --depth 1 --shallow-submodules https://github.com/leejet/stable-diffusion.cpp /tmp/sd && cd /tmp/sd && git log -1 --format=%H
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON > /dev/null && cmake --build build --config Release -j4 --target sd-cli | tail -3; ls build/bin
+      - run: pip install -q huggingface_hub --break-system-packages
+      - run: python3 looks/probe.py /tmp/sd/build/bin/sd-cli
+        if: matrix.what == 'pictures'
+      - run: mkdir -p out && cp looks/start.png out/start.png && python3 looks/probe_video.py /tmp/sd/build/bin/sd-cli
+        if: matrix.what == 'video'
+      - if: always()
+        run: |
+          rm -f out/start.png; tar czf probe_${{ matrix.what }}_${{ runner.arch }}.tgz -C out . && gh release upload pilot-assets probe_${{ matrix.what }}_${{ runner.arch }}.tgz --clobber
