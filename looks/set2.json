@@ -1,0 +1,342 @@
+[
+{
+"id": "diogenes_jarhead_0",
+"w": 576,
+"h": 1024,
+"seed": 11,
+"prompt": "A row of four clay-pot-headed prisoners sit chained side by side on a long stone bench deep inside a dark cave, seen from the front, orange firelight on their blank cracked clay pots, only a very faint glow inside them. Cinematic macro photograph of a handmade stop-motion world. Every person has a plain round terracotta clay pot in place of a head: a smooth blank pot with two small handles and an open rim, completely faceless, no eyes, no nose, no mouth, no beard, no hair, only jagged cracks with warm golden light glowing out from inside. They wear rough grey woollen robes. Dark moody set of clay, plaster and dust, single light source, volumetric dust, deep blue-black shadows and ember orange light, shallow depth of field, film grain. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_jarhead_2",
+"w": 576,
+"h": 1024,
+"seed": 13,
+"prompt": "Close-up of a single clay-pot-headed prisoner in a dark cave, his blank cracked clay pot tilted upward in longing, faint light trembling in the cracks, the shadow of a bird falling across him. Cinematic macro photograph of a handmade stop-motion world. Every person has a plain round terracotta clay pot in place of a head: a smooth blank pot with two small handles and an open rim, completely faceless, no eyes, no nose, no mouth, no beard, no hair, only jagged cracks with warm golden light glowing out from inside. They wear rough grey woollen robes. Dark moody set of clay, plaster and dust, single light source, volumetric dust, deep blue-black shadows and ember orange light, shallow depth of field, film grain. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_jarhead_3",
+"w": 576,
+"h": 1024,
+"seed": 14,
+"prompt": "One clay-pot-headed man with a broken chain hanging from his wrist climbs a steep rocky tunnel toward a blinding white light high above, one arm raised to shield his blank cracked clay pot head. He is alone. Cinematic macro photograph of a handmade stop-motion world. Every person has a plain round terracotta clay pot in place of a head: a smooth blank pot with two small handles and an open rim, completely faceless, no eyes, no nose, no mouth, no beard, no hair, only jagged cracks with warm golden light glowing out from inside. They wear rough grey woollen robes. Dark moody set of clay, plaster and dust, single light source, volumetric dust, deep blue-black shadows and ember orange light, shallow depth of field, film grain. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_jarhead_5",
+"w": 576,
+"h": 1024,
+"seed": 16,
+"prompt": "Inside a dark cave, one standing clay-pot-headed man in a robe, golden light blazing out of every crack of his blank pot, stretches an arm to point back at the bright exit. Beside him a row of seated clay-pot-headed prisoners with dark unlit pots lean back, rocking, holding their bellies. Cinematic macro photograph of a handmade stop-motion world. Every person has a plain round terracotta clay pot in place of a head: a smooth blank pot with two small handles and an open rim, completely faceless, no eyes, no nose, no mouth, no beard, no hair, only jagged cracks with warm golden light glowing out from inside. They wear rough grey woollen robes. Dark moody set of clay, plaster and dust, single light source, volumetric dust, deep blue-black shadows and ember orange light, shallow depth of field, film grain. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_jarhead_7",
+"w": 576,
+"h": 1024,
+"seed": 18,
+"prompt": "Extreme close-up portrait of one clay-pot-headed man facing us in darkness, a blank cracked terracotta pot filling the picture, golden light pouring out of a large jagged crack, a wall of blurred moving shadows behind him. Cinematic macro photograph of a handmade stop-motion world. Every person has a plain round terracotta clay pot in place of a head: a smooth blank pot with two small handles and an open rim, completely faceless, no eyes, no nose, no mouth, no beard, no hair, only jagged cracks with warm golden light glowing out from inside. They wear rough grey woollen robes. Dark moody set of clay, plaster and dust, single light source, volumetric dust, deep blue-black shadows and ember orange light, shallow depth of field, film grain. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_mannequin_0",
+"w": 576,
+"h": 1024,
+"seed": 11,
+"prompt": "In a dark candlelit hall hangs the enormous gilt-framed painting shown in the reference image, exactly as in the reference. One wooden mannequin man in a long dark coat stands in front of it with his back to us, tiny beneath it, lifting a glowing lantern to look at it. Macro photograph of a handmade stop-motion miniature set. All people are small articulated wooden artist's mannequins with visible ball joints and smooth egg-shaped faceless wooden heads, wearing tiny exquisitely sewn period costumes. The world around them is built from real painter's tools: brushes as pillars, paint tubes, palettes, canvas, linen, pots of pigment. Warm north-window light, deep umber shadows, shallow depth of field, visible wood grain and brush bristles, rich old-master colour. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/nightwatch.jpg"
+]
+},
+{
+"id": "davinci_mannequin_1",
+"w": 576,
+"h": 1024,
+"seed": 12,
+"prompt": "Four wooden mannequin men in 1715 long coats, white powdered wigs and black tricorn hats struggle to carry an enormous gilt-framed dark painting through a grand town hall with tall windows and a black and white tiled floor. Macro photograph of a handmade stop-motion miniature set. All people are small articulated wooden artist's mannequins with visible ball joints and smooth egg-shaped faceless wooden heads, wearing tiny exquisitely sewn period costumes. The world around them is built from real painter's tools: brushes as pillars, paint tubes, palettes, canvas, linen, pots of pigment. Warm north-window light, deep umber shadows, shallow depth of field, visible wood grain and brush bristles, rich old-master colour. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_mannequin_2",
+"w": 576,
+"h": 1024,
+"seed": 13,
+"prompt": "Two wooden mannequin men in 1715 coats, powdered wigs and tricorn hats hold a long wooden measuring rod against a wall between two doors, beside an enormous painting that is clearly too wide for the space. One scratches his head, the other shrugs. Macro photograph of a handmade stop-motion miniature set. All people are small articulated wooden artist's mannequins with visible ball joints and smooth egg-shaped faceless wooden heads, wearing tiny exquisitely sewn period costumes. The world around them is built from real painter's tools: brushes as pillars, paint tubes, palettes, canvas, linen, pots of pigment. Warm north-window light, deep umber shadows, shallow depth of field, visible wood grain and brush bristles, rich old-master colour. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_mannequin_3",
+"w": 576,
+"h": 1024,
+"seed": 14,
+"prompt": "Dramatic close-up: one wooden mannequin man in a powdered wig and black tricorn hat grips a large knife and presses the blade against the edge of a huge dark oil painting. Single hard side light, deep black shadows. Macro photograph of a handmade stop-motion miniature set. All people are small articulated wooden artist's mannequins with visible ball joints and smooth egg-shaped faceless wooden heads, wearing tiny exquisitely sewn period costumes. The world around them is built from real painter's tools: brushes as pillars, paint tubes, palettes, canvas, linen, pots of pigment. Warm north-window light, deep umber shadows, shallow depth of field, visible wood grain and brush bristles, rich old-master colour. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_mannequin_4",
+"w": 576,
+"h": 1024,
+"seed": 15,
+"prompt": "A long narrow strip of old painted canvas showing two painted wooden mannequin men in dark hats curls and falls to a tiled floor beside black buckled shoes, dramatic side light, scraps of canvas on the floor. Macro photograph of a handmade stop-motion miniature set. All people are small articulated wooden artist's mannequins with visible ball joints and smooth egg-shaped faceless wooden heads, wearing tiny exquisitely sewn period costumes. The world around them is built from real painter's tools: brushes as pillars, paint tubes, palettes, canvas, linen, pots of pigment. Warm north-window light, deep umber shadows, shallow depth of field, visible wood grain and brush bristles, rich old-master colour. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_mannequin_5",
+"w": 576,
+"h": 1024,
+"seed": 16,
+"prompt": "A dusty abandoned attic with an empty open wooden chest in a single shaft of moonlight, cobwebs, one wooden mannequin man far away in the darkness searching with a small lantern. Macro photograph of a handmade stop-motion miniature set. All people are small articulated wooden artist's mannequins with visible ball joints and smooth egg-shaped faceless wooden heads, wearing tiny exquisitely sewn period costumes. The world around them is built from real painter's tools: brushes as pillars, paint tubes, palettes, canvas, linen, pots of pigment. Warm north-window light, deep umber shadows, shallow depth of field, visible wood grain and brush bristles, rich old-master colour. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_mannequin_6",
+"w": 576,
+"h": 1024,
+"seed": 17,
+"prompt": "A bright modern museum gallery. A crowd of wooden mannequin visitors in modern colourful clothes stands with backs to us, looking up in wonder at the enormous painting shown in the reference image, which glows under warm lights. Macro photograph of a handmade stop-motion miniature set. All people are small articulated wooden artist's mannequins with visible ball joints and smooth egg-shaped faceless wooden heads, wearing tiny exquisitely sewn period costumes. The world around them is built from real painter's tools: brushes as pillars, paint tubes, palettes, canvas, linen, pots of pigment. Warm north-window light, deep umber shadows, shallow depth of field, visible wood grain and brush bristles, rich old-master colour. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/nightwatch.jpg"
+]
+},
+{
+"id": "davinci_mannequin_7",
+"w": 576,
+"h": 1024,
+"seed": 18,
+"prompt": "Close view of the far left edge of the enormous painting shown in the reference image, in its gilt frame. One small wooden mannequin child in a red coat stands alone beside the edge, pointing at the place where the picture suddenly stops. Macro photograph of a handmade stop-motion miniature set. All people are small articulated wooden artist's mannequins with visible ball joints and smooth egg-shaped faceless wooden heads, wearing tiny exquisitely sewn period costumes. The world around them is built from real painter's tools: brushes as pillars, paint tubes, palettes, canvas, linen, pots of pigment. Warm north-window light, deep umber shadows, shallow depth of field, visible wood grain and brush bristles, rich old-master colour. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/nightwatch.jpg"
+]
+},
+{
+"id": "davinci_impasto_0",
+"w": 576,
+"h": 1024,
+"seed": 11,
+"prompt": "In a dark candlelit hall hangs the enormous gilt-framed painting shown in the reference image, exactly as in the reference. One man in a long dark coat stands in front of it with his back to us, tiny beneath it, lifting a glowing lantern to look at it. An oil painting brought to life: every surface, person, face and garment is sculpted from extremely thick oil paint laid on with a palette knife, bold faceted slabs, ridges and swirls of wet glossy paint standing off the canvas, visible strokes everywhere, faces made of a few confident thick strokes, nothing photographic, no smooth skin, raking side light catching every ridge, deep umber, ochre, vermilion, ultramarine and gold, dramatic old-master light and shadow. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/nightwatch.jpg"
+]
+},
+{
+"id": "davinci_impasto_1",
+"w": 576,
+"h": 1024,
+"seed": 12,
+"prompt": "Four men in 1715 long coats, white powdered wigs and black tricorn hats struggle to carry an enormous gilt-framed dark painting through a grand town hall with tall windows and a black and white tiled floor. An oil painting brought to life: every surface, person, face and garment is sculpted from extremely thick oil paint laid on with a palette knife, bold faceted slabs, ridges and swirls of wet glossy paint standing off the canvas, visible strokes everywhere, faces made of a few confident thick strokes, nothing photographic, no smooth skin, raking side light catching every ridge, deep umber, ochre, vermilion, ultramarine and gold, dramatic old-master light and shadow. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_impasto_2",
+"w": 576,
+"h": 1024,
+"seed": 13,
+"prompt": "Two men in 1715 coats, powdered wigs and tricorn hats hold a long wooden measuring rod against a wall between two doors, beside an enormous painting that is clearly too wide for the space. One scratches his head, the other shrugs. An oil painting brought to life: every surface, person, face and garment is sculpted from extremely thick oil paint laid on with a palette knife, bold faceted slabs, ridges and swirls of wet glossy paint standing off the canvas, visible strokes everywhere, faces made of a few confident thick strokes, nothing photographic, no smooth skin, raking side light catching every ridge, deep umber, ochre, vermilion, ultramarine and gold, dramatic old-master light and shadow. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_impasto_3",
+"w": 576,
+"h": 1024,
+"seed": 14,
+"prompt": "Dramatic close-up: one man in a powdered wig and black tricorn hat grips a large knife and presses the blade against the edge of a huge dark oil painting. Single hard side light, deep black shadows. An oil painting brought to life: every surface, person, face and garment is sculpted from extremely thick oil paint laid on with a palette knife, bold faceted slabs, ridges and swirls of wet glossy paint standing off the canvas, visible strokes everywhere, faces made of a few confident thick strokes, nothing photographic, no smooth skin, raking side light catching every ridge, deep umber, ochre, vermilion, ultramarine and gold, dramatic old-master light and shadow. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_impasto_4",
+"w": 576,
+"h": 1024,
+"seed": 15,
+"prompt": "A long narrow strip of old painted canvas showing two painted men in dark hats curls and falls to a tiled floor beside black buckled shoes, dramatic side light, scraps of canvas on the floor. An oil painting brought to life: every surface, person, face and garment is sculpted from extremely thick oil paint laid on with a palette knife, bold faceted slabs, ridges and swirls of wet glossy paint standing off the canvas, visible strokes everywhere, faces made of a few confident thick strokes, nothing photographic, no smooth skin, raking side light catching every ridge, deep umber, ochre, vermilion, ultramarine and gold, dramatic old-master light and shadow. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_impasto_5",
+"w": 576,
+"h": 1024,
+"seed": 16,
+"prompt": "A dusty abandoned attic with an empty open wooden chest in a single shaft of moonlight, cobwebs, one man far away in the darkness searching with a small lantern. An oil painting brought to life: every surface, person, face and garment is sculpted from extremely thick oil paint laid on with a palette knife, bold faceted slabs, ridges and swirls of wet glossy paint standing off the canvas, visible strokes everywhere, faces made of a few confident thick strokes, nothing photographic, no smooth skin, raking side light catching every ridge, deep umber, ochre, vermilion, ultramarine and gold, dramatic old-master light and shadow. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "davinci_impasto_6",
+"w": 576,
+"h": 1024,
+"seed": 17,
+"prompt": "A bright modern museum gallery. A crowd of visitors in modern colourful clothes stands with backs to us, looking up in wonder at the enormous painting shown in the reference image, which glows under warm lights. An oil painting brought to life: every surface, person, face and garment is sculpted from extremely thick oil paint laid on with a palette knife, bold faceted slabs, ridges and swirls of wet glossy paint standing off the canvas, visible strokes everywhere, faces made of a few confident thick strokes, nothing photographic, no smooth skin, raking side light catching every ridge, deep umber, ochre, vermilion, ultramarine and gold, dramatic old-master light and shadow. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/nightwatch.jpg"
+]
+},
+{
+"id": "davinci_impasto_7",
+"w": 576,
+"h": 1024,
+"seed": 18,
+"prompt": "Close view of the far left edge of the enormous painting shown in the reference image, in its gilt frame. One small child in a red coat stands alone beside the edge, pointing at the place where the picture suddenly stops. An oil painting brought to life: every surface, person, face and garment is sculpted from extremely thick oil paint laid on with a palette knife, bold faceted slabs, ridges and swirls of wet glossy paint standing off the canvas, visible strokes everywhere, faces made of a few confident thick strokes, nothing photographic, no smooth skin, raking side light catching every ridge, deep umber, ochre, vermilion, ultramarine and gold, dramatic old-master light and shadow. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/nightwatch.jpg"
+]
+},
+{
+"id": "dionysus_mosaic_0",
+"w": 576,
+"h": 1024,
+"seed": 11,
+"prompt": "Young Julius Caesar, slim, clean-shaven, short dark hair, golden laurel wreath, white toga with a broad purple edge, stands arrogantly with hands on hips on the deck of a wooden pirate ship, surrounded by scruffy bearded pirates pointing swords at him, stormy sea behind. A living Roman mosaic: figures and scenery made of thousands of small glass, stone and gold leaf tiles with visible grout, slightly raised relief, uneven tiles catching raking torchlight and glittering, deep ultramarine, wine red and gold, dramatic light, macro photograph. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_mosaic_1",
+"w": 576,
+"h": 1024,
+"seed": 12,
+"prompt": "On the ship's deck a big bearded pirate captain holds up a small bag of silver coins, and young Julius Caesar, slim, clean-shaven, short dark hair, golden laurel wreath, white toga with a broad purple edge, throws his head back laughing at him. A living Roman mosaic: figures and scenery made of thousands of small glass, stone and gold leaf tiles with visible grout, slightly raised relief, uneven tiles catching raking torchlight and glittering, deep ultramarine, wine red and gold, dramatic light, macro photograph. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_mosaic_2",
+"w": 576,
+"h": 1024,
+"seed": 13,
+"prompt": "Close-up portrait of young Julius Caesar, slim, clean-shaven, short dark hair, golden laurel wreath, white toga with a broad purple edge, shouting proudly, eyebrows raised, one finger pointing straight at us. A living Roman mosaic: figures and scenery made of thousands of small glass, stone and gold leaf tiles with visible grout, slightly raised relief, uneven tiles catching raking torchlight and glittering, deep ultramarine, wine red and gold, dramatic light, macro photograph. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_mosaic_3",
+"w": 576,
+"h": 1024,
+"seed": 14,
+"prompt": "Night in the pirate camp: young Julius Caesar, slim, clean-shaven, short dark hair, golden laurel wreath, white toga with a broad purple edge, lies on a pile of silk cushions with a finger to his lips, hushing a group of embarrassed bearded pirates who hold cups and a drum. A living Roman mosaic: figures and scenery made of thousands of small glass, stone and gold leaf tiles with visible grout, slightly raised relief, uneven tiles catching raking torchlight and glittering, deep ultramarine, wine red and gold, dramatic light, macro photograph. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_mosaic_4",
+"w": 576,
+"h": 1024,
+"seed": 15,
+"prompt": "Young Julius Caesar, slim, clean-shaven, short dark hair, golden laurel wreath, white toga with a broad purple edge, stands on a barrel reading dramatically from a long scroll, one arm flung wide, in front of bored bearded pirates, one of them asleep. A living Roman mosaic: figures and scenery made of thousands of small glass, stone and gold leaf tiles with visible grout, slightly raised relief, uneven tiles catching raking torchlight and glittering, deep ultramarine, wine red and gold, dramatic light, macro photograph. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_mosaic_5",
+"w": 576,
+"h": 1024,
+"seed": 16,
+"prompt": "Close-up of young Julius Caesar, slim, clean-shaven, short dark hair, golden laurel wreath, white toga with a broad purple edge, leaning in with a sly smile to whisper in the ear of a big bearded pirate captain, candlelight between them. A living Roman mosaic: figures and scenery made of thousands of small glass, stone and gold leaf tiles with visible grout, slightly raised relief, uneven tiles catching raking torchlight and glittering, deep ultramarine, wine red and gold, dramatic light, macro photograph. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_mosaic_6",
+"w": 576,
+"h": 1024,
+"seed": 17,
+"prompt": "Young Julius Caesar, slim, clean-shaven, short dark hair, golden laurel wreath, white toga with a broad purple edge, raises a golden wine cup and smiles sweetly at the centre of a table of roaring, laughing bearded pirates, torchlight, long shadows behind him. A living Roman mosaic: figures and scenery made of thousands of small glass, stone and gold leaf tiles with visible grout, slightly raised relief, uneven tiles catching raking torchlight and glittering, deep ultramarine, wine red and gold, dramatic light, macro photograph. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_mosaic_7",
+"w": 576,
+"h": 1024,
+"seed": 18,
+"prompt": "Storm at night: young Julius Caesar, slim, clean-shaven, short dark hair, golden laurel wreath, white toga with a broad purple edge, in a dark red cloak stands at the prow of a Roman warship leading a fleet of warships with red sails through huge black waves, lightning. A living Roman mosaic: figures and scenery made of thousands of small glass, stone and gold leaf tiles with visible grout, slightly raised relief, uneven tiles catching raking torchlight and glittering, deep ultramarine, wine red and gold, dramatic light, macro photograph. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_mosaic_8",
+"w": 576,
+"h": 1024,
+"seed": 19,
+"prompt": "Extreme close-up of young Julius Caesar, slim, clean-shaven, short dark hair, golden laurel wreath, white toga with a broad purple edge,, unsmiling, cold stare straight at us, half in shadow, a reflection of fire on him, darkness behind. A living Roman mosaic: figures and scenery made of thousands of small glass, stone and gold leaf tiles with visible grout, slightly raised relief, uneven tiles catching raking torchlight and glittering, deep ultramarine, wine red and gold, dramatic light, macro photograph. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_origami_0",
+"w": 576,
+"h": 1024,
+"seed": 11,
+"prompt": "A row of four folded cream paper prisoners sit bound with thick black thread on a long bench of folded charcoal paper deep inside a dark crumpled paper cave, seen from the front; the third one is folded from vermilion red paper. Flickering warm light. Macro photograph of an origami stop-motion world. Every person is an elegant folded figure of heavy cream washi paper with crisp creases, pointed paper hood and a blank faceted head with no face. Only the hero is folded from vermilion red paper. Landscape of folded and crumpled paper, soft directional light, long shadows, subtle paper fibre, muted cream, charcoal and red, poetic and minimal, shallow depth of field. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_origami_1",
+"w": 576,
+"h": 1024,
+"seed": 12,
+"prompt": "View from behind a row of seated folded paper people, one of them red, toward a huge crumpled paper cave wall on which giant crisp shadows of a horse, a tree and a bird are cast by a small glowing paper lantern. Macro photograph of an origami stop-motion world. Every person is an elegant folded figure of heavy cream washi paper with crisp creases, pointed paper hood and a blank faceted head with no face. Only the hero is folded from vermilion red paper. Landscape of folded and crumpled paper, soft directional light, long shadows, subtle paper fibre, muted cream, charcoal and red, poetic and minimal, shallow depth of field. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_origami_2",
+"w": 576,
+"h": 1024,
+"seed": 13,
+"prompt": "Close-up of the red folded-paper man in a dark crumpled paper cave, his blank faceted head tilted upward in longing, the shadow of a bird falling across him. Macro photograph of an origami stop-motion world. Every person is an elegant folded figure of heavy cream washi paper with crisp creases, pointed paper hood and a blank faceted head with no face. Only the hero is folded from vermilion red paper. Landscape of folded and crumpled paper, soft directional light, long shadows, subtle paper fibre, muted cream, charcoal and red, poetic and minimal, shallow depth of field. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_origami_3",
+"w": 576,
+"h": 1024,
+"seed": 14,
+"prompt": "The red folded-paper man, a snapped black thread hanging from his wrist, climbs a steep tunnel of crumpled charcoal paper toward a blinding white light high above, one arm raised to shield himself. Macro photograph of an origami stop-motion world. Every person is an elegant folded figure of heavy cream washi paper with crisp creases, pointed paper hood and a blank faceted head with no face. Only the hero is folded from vermilion red paper. Landscape of folded and crumpled paper, soft directional light, long shadows, subtle paper fibre, muted cream, charcoal and red, poetic and minimal, shallow depth of field. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_origami_4",
+"w": 576,
+"h": 1024,
+"seed": 15,
+"prompt": "The red folded-paper man stands small at the mouth of a paper cave with his arms opening wide before a vast glowing golden folded-paper sun over layered paper waves and folded paper olive trees. Macro photograph of an origami stop-motion world. Every person is an elegant folded figure of heavy cream washi paper with crisp creases, pointed paper hood and a blank faceted head with no face. Only the hero is folded from vermilion red paper. Landscape of folded and crumpled paper, soft directional light, long shadows, subtle paper fibre, muted cream, charcoal and red, poetic and minimal, shallow depth of field. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_origami_5",
+"w": 576,
+"h": 1024,
+"seed": 16,
+"prompt": "Inside a dark crumpled paper cave the red folded-paper man stands and points back toward a bright exit, while a row of seated folded cream paper prisoners lean back, rocking and holding their bellies. Macro photograph of an origami stop-motion world. Every person is an elegant folded figure of heavy cream washi paper with crisp creases, pointed paper hood and a blank faceted head with no face. Only the hero is folded from vermilion red paper. Landscape of folded and crumpled paper, soft directional light, long shadows, subtle paper fibre, muted cream, charcoal and red, poetic and minimal, shallow depth of field. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_origami_6",
+"w": 576,
+"h": 1024,
+"seed": 17,
+"prompt": "In a dark crumpled paper cave tall folded charcoal paper figures rise together, black threads pulled tight between them, looming over the red folded-paper man, who is small and steps back in fear, red light. Macro photograph of an origami stop-motion world. Every person is an elegant folded figure of heavy cream washi paper with crisp creases, pointed paper hood and a blank faceted head with no face. Only the hero is folded from vermilion red paper. Landscape of folded and crumpled paper, soft directional light, long shadows, subtle paper fibre, muted cream, charcoal and red, poetic and minimal, shallow depth of field. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_origami_7",
+"w": 576,
+"h": 1024,
+"seed": 18,
+"prompt": "Extreme close-up portrait of the red folded-paper man facing us in darkness, his blank faceted red paper head half lit gold and half in shadow, soft moving shadows on crumpled paper behind him. Macro photograph of an origami stop-motion world. Every person is an elegant folded figure of heavy cream washi paper with crisp creases, pointed paper hood and a blank faceted head with no face. Only the hero is folded from vermilion red paper. Landscape of folded and crumpled paper, soft directional light, long shadows, subtle paper fibre, muted cream, charcoal and red, poetic and minimal, shallow depth of field. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_tintoy_0",
+"w": 576,
+"h": 1024,
+"seed": 11,
+"prompt": "Cutaway view of a tall building: a cheerful tin toy man with a briefcase steps into a small open lift car hanging on one rope over a very deep dark lift shaft that falls away below. Macro photograph of a stop-motion world of vintage 1950s lithographed tin toys. People are charming wind-up tin toy figures with printed cheerful faces, rivets, folded metal tabs, a brass wind-up key in the back, slightly scratched glossy paint. Buildings and machines are bright pressed tin with visible cogs and springs. Clean teal background, tomato red, butter yellow, cream and mint, soft studio light, crisp reflections, shallow depth of field, playful. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_tintoy_1",
+"w": 576,
+"h": 1024,
+"seed": 12,
+"prompt": "Inside a small lift car four tin toy passengers stand calmly in a row, one reading a newspaper, one sipping tea, one with a small dog, looking bored. Macro photograph of a stop-motion world of vintage 1950s lithographed tin toys. People are charming wind-up tin toy figures with printed cheerful faces, rivets, folded metal tabs, a brass wind-up key in the back, slightly scratched glossy paint. Buildings and machines are bright pressed tin with visible cogs and springs. Clean teal background, tomato red, butter yellow, cream and mint, soft studio light, crisp reflections, shallow depth of field, playful. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_tintoy_2",
+"w": 576,
+"h": 1024,
+"seed": 13,
+"prompt": "The inventor, a tin toy man with a printed black beard, tall black top hat and printed black tail coat, stands high on an open lift platform between two tall toothed vertical rails, above a crowd of tin toy people looking up. Above him a tin toy worker with an axe is about to cut the single thick rope. Macro photograph of a stop-motion world of vintage 1950s lithographed tin toys. People are charming wind-up tin toy figures with printed cheerful faces, rivets, folded metal tabs, a brass wind-up key in the back, slightly scratched glossy paint. Buildings and machines are bright pressed tin with visible cogs and springs. Clean teal background, tomato red, butter yellow, cream and mint, soft studio light, crisp reflections, shallow depth of field, playful. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_tintoy_3",
+"w": 576,
+"h": 1024,
+"seed": 14,
+"prompt": "The inventor, a tin toy man with a printed black beard, tall black top hat and printed black tail coat, wobbles on a lift platform that has suddenly dropped, arms out, his top hat flying up in the air, the cut end of the rope whipping above him, crowd shocked below. Macro photograph of a stop-motion world of vintage 1950s lithographed tin toys. People are charming wind-up tin toy figures with printed cheerful faces, rivets, folded metal tabs, a brass wind-up key in the back, slightly scratched glossy paint. Buildings and machines are bright pressed tin with visible cogs and springs. Clean teal background, tomato red, butter yellow, cream and mint, soft studio light, crisp reflections, shallow depth of field, playful. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_tintoy_4",
+"w": 576,
+"h": 1024,
+"seed": 15,
+"prompt": "Cutaway close-up of the top of a lift platform: one thick taut rope in the centre pulls up a bent flat spring, holding back two pointed steel teeth, one on each side, just clear of two tall toothed vertical rails. Macro photograph of a stop-motion world of vintage 1950s lithographed tin toys. People are charming wind-up tin toy figures with printed cheerful faces, rivets, folded metal tabs, a brass wind-up key in the back, slightly scratched glossy paint. Buildings and machines are bright pressed tin with visible cogs and springs. Clean teal background, tomato red, butter yellow, cream and mint, soft studio light, crisp reflections, shallow depth of field, playful. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_tintoy_5",
+"w": 576,
+"h": 1024,
+"seed": 16,
+"prompt": "Cutaway close-up of the top of a lift platform: the rope in the centre is cut and hanging loose, the flat spring has straightened, and two pointed steel teeth bite deep into two tall toothed vertical rails on both sides, small sparks. Macro photograph of a stop-motion world of vintage 1950s lithographed tin toys. People are charming wind-up tin toy figures with printed cheerful faces, rivets, folded metal tabs, a brass wind-up key in the back, slightly scratched glossy paint. Buildings and machines are bright pressed tin with visible cogs and springs. Clean teal background, tomato red, butter yellow, cream and mint, soft studio light, crisp reflections, shallow depth of field, playful. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_tintoy_6",
+"w": 576,
+"h": 1024,
+"seed": 17,
+"prompt": "The inventor, a tin toy man with a printed black beard, tall black top hat and printed black tail coat, bows on the lift platform holding his top hat high, triumphant, the crowd of tin toy people throwing hats in the air. Macro photograph of a stop-motion world of vintage 1950s lithographed tin toys. People are charming wind-up tin toy figures with printed cheerful faces, rivets, folded metal tabs, a brass wind-up key in the back, slightly scratched glossy paint. Buildings and machines are bright pressed tin with visible cogs and springs. Clean teal background, tomato red, butter yellow, cream and mint, soft studio light, crisp reflections, shallow depth of field, playful. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_tintoy_7",
+"w": 576,
+"h": 1024,
+"seed": 18,
+"prompt": "A glorious city skyline of tall skyscrapers at dusk with hundreds of glowing windows, cutaway shafts showing tiny lifts travelling up and down inside every tower. Macro photograph of a stop-motion world of vintage 1950s lithographed tin toys. People are charming wind-up tin toy figures with printed cheerful faces, rivets, folded metal tabs, a brass wind-up key in the back, slightly scratched glossy paint. Buildings and machines are bright pressed tin with visible cogs and springs. Clean teal background, tomato red, butter yellow, cream and mint, soft studio light, crisp reflections, shallow depth of field, playful. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+}
+]
