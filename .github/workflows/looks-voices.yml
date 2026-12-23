@@ -14,8 +14,8 @@ jobs:
       fail-fast: false
       max-parallel: 12
       matrix:
-        ch: [davinci, diogenes, dionysus, daedalus]
-        v: ['1', '2', '3']
+        ch: [daedalus]
+        v: ['1', '3']
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
