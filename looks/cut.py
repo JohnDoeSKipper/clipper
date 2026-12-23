@@ -23,6 +23,10 @@ def frames(i):
         ok, x = c.read()
         if not ok: break
         f.append(x)
+    ref = cv2.cvtColor(f[0], cv2.COLOR_BGR2LAB); rm, rs = (q.ravel() for q in cv2.meanStdDev(ref))   # the model drifts brighter and harsher; pull each frame back to the drawing's colours
+    for k in range(1, len(f)):
+        q = cv2.cvtColor(f[k], cv2.COLOR_BGR2LAB); m, d = (z.ravel() for z in cv2.meanStdDev(q)); g = np.clip(rs / np.maximum(d, 1), .6, 1.15) * .85 + .15; o = (rm - m) * .85 + m
+        f[k] = cv2.cvtColor(cv2.merge([cv2.LUT(q[..., c], np.clip((np.arange(256) - m[c]) * g[c] + o[c], 0, 255).astype(np.uint8)) for c in range(3)]), cv2.COLOR_LAB2BGR)
     return f
 def words():   # three or four words at a time, lit as they are spoken
     out = []
@@ -55,9 +59,9 @@ cur = -1; N = int(total * FPS); base = None; hold = -1
 for n in range(N):
     t = n / FPS; i = max(k for k in range(len(cut)) if cut[k] <= t)
     if i != cur: fr = frames(i); cur = i; hold = -1
-    D = ends[i] - cut[i]; rate = min(24, max(8, (len(fr) - 1) / D)); k = min(len(fr) - 1, int((t - cut[i]) * rate))
+    D = ends[i] - cut[i]; rate = min(16, max(8, (len(fr) - 1) / D)); k = min(len(fr) - 1, int((t - cut[i]) * rate))
     if k != hold:
-        h, w = fr[k].shape[:2]; s = max(W / w, H / h) * 1.05; big = cv2.resize(fr[k], None, fx=s, fy=s, interpolation=cv2.INTER_LANCZOS4); bl = cv2.GaussianBlur(big, (0, 0), 1.6); big = cv2.addWeighted(big, 1.45, bl, -.45, 0); hold = k
+        h, w = fr[k].shape[:2]; s = max(W / w, H / h) * 1.05; big = cv2.resize(fr[k], None, fx=s, fy=s, interpolation=cv2.INTER_LANCZOS4); bl = cv2.GaussianBlur(big, (0, 0), 1.6); big = cv2.addWeighted(big, 1.15, bl, -.15, 0); hold = k
     p = (t - cut[i]) / D; z = 1 + .045 * (p if i % 2 == 0 else 1 - p); h, w = big.shape[:2]; M = np.float32([[z, 0, W / 2 - z * w / 2], [0, z, H / 2 - z * h / 2]]); f = cv2.warpAffine(big, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
     f *= vig; f[150:240] = f[150:240] * (1 - ms * .55) + 0; f[150:240] = f[150:240] * (1 - mark) + 250 * mark; c = caption(t)
     if c: f[1390:1650] = f[1390:1650] * (1 - c[0]); f[1390:1650] = f[1390:1650] * (1 - c[1]) + 255 * c[1]
@@ -74,4 +78,4 @@ T = lambda d: np.arange(int(d * SR)) / SR
 for i, a in enumerate(cut[1:]): d = .5; put(a - .22, band(r.normal(0, 1, int(d * SR)), 300, 2600) * np.sin(np.pi * T(d) / d) ** 2, .05, (-.3, .3)[i % 2])
 ir = r.normal(0, 1, (int(1.1 * SR))) * np.exp(-T(1.1) / .2); ir = band(ir, 250, 5000); ir /= np.sqrt((ir ** 2).sum()); wet = np.fft.irfft(np.fft.rfft(v, M + len(ir)) * np.fft.rfft(ir, M + len(ir)))[:M]
 mix = v[:, None] + m + fx + .05 * wet[:, None]; mix *= np.minimum(1, (total - np.arange(M) / SR) / .8)[:, None]; w = tempfile.mktemp(".wav"); sf.write(w, np.tanh(mix) * .98, SR)
-subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", w, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", str(SR), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out]); print(out, total, "s")
+subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", w, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-2:LRA=11,alimiter=limit=0.82:level=false", "-ar", str(SR), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out]); print(out, total, "s")
