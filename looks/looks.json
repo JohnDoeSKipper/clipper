@@ -24,7 +24,11 @@
  "diogenes_origami": {
   "title": "The red paper man",
   "hero": "the red paper man",
-  "move": "The people are folded paper figures that move stiffly at their creases; the paper stays crisp."
+  "move": "The people are folded paper figures that move stiffly at their creases; the paper stays crisp.",
+  "use": {
+   "1": "1b",
+   "6": "6b"
+  }
  },
  "daedalus_tintoy": {
   "title": "Wind-up tin toys",
@@ -34,7 +38,10 @@
  "davinci_paint": {
   "title": "Thick wet paint",
   "hero": "the man",
-  "move": "Everything is made of thick wet oil paint; the ridges of paint shift and shine as things move."
+  "move": "Everything is made of thick wet oil paint; the ridges of paint shift and shine as things move.",
+  "use": {
+   "4": "4b"
+  }
  },
  "dionysus_tiles": {
   "title": "Living mosaic",

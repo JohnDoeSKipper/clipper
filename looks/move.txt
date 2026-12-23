@@ -1,1 +1,1 @@
-dionysus_marionette dionysus_tiles diogenes_jarhead daedalus_brassmen daedalus_tintoy davinci_mannequin davinci_paint:0 davinci_paint:1 davinci_paint:2 davinci_paint:3 davinci_paint:5 davinci_paint:6 davinci_paint:7 diogenes_origami:0 diogenes_origami:2 diogenes_origami:3 diogenes_origami:4 diogenes_origami:5 diogenes_origami:7
+davinci_paint:4 diogenes_origami:1 diogenes_origami:6
