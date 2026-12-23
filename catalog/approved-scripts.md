@@ -1,6 +1,64 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## clever-hans (philosophy, 2026-12-24, shape: secret)
+
+Angle: If the horse isn't doing the sums, who is?
+Logline: You ask a horse sums and he gets them right, but he fails when you don't know the answer or he can't see you, so you watch his owner and spot a tiny movement of the head that tells the horse when to stop, but then you catch your own head doing it too.
+On-screen hook: THIS HORSE DOES MATHS
+
+[hook] You're asking a horse to do sums.
+[hook / detail] He gets them right.
+[question / so] So who's doing the thinking?
+[reveal1 / answer] Berlin, 1904. Your name is Oskar Pfungst. His is Clever Hans.
+[reveal1 / because] His owner, Wilhelm von Osten, has taught him like a schoolboy.
+[reveal1 / so] Hans taps out each answer with his hoof.
+[reveal1 / but] Thirteen experts came looking for a trick. They found none.
+[reveal2 / but] But what if you don't know the answer either?
+[reveal2 / answer] You test it. Three right, out of thirty-one.
+[reveal2 / so] You put big blinders on him, so he can't see you.
+[reveal2 / but] He strains to get a look at you.
+[reveal2 / so] He's lost. Von Osten rages at the horse.
+[reveal2 / but] By the next day, he believes in him again.
+[reveal3 / so] Why does a horse need to see you to count?
+[reveal3 / so] You stop watching Hans, and watch his owner.
+[reveal3 / answer] Von Osten asks, and leans forward, just a little. The hoof starts.
+[reveal3 / so] At the right number, his head lifts. The hoof stops.
+[reveal3 / so] A fraud, or a genius? "In truth he probably was neither," your professor writes.
+[turn / but] Then you check yourself. Your head moves too.
+[mirror / so] Next, you play the horse. Twenty-five people think of a number, and you tap.
+[mirror / but] Nearly all give it away.
+[payoff / so] Hans never read a number. He read you.
+[payoff / so] What did you tell someone today, without saying a word?
+
+## american-gothic (paintings, 2026-12-24, shape: secret)
+
+Angle: How long could the man in American Gothic keep his face a secret?
+Logline: A dentist refuses to pose, but the painter promises to disguise his face, so he puts on overalls, but the picture becomes famous and the face is plainly his, so he denies it to everybody until, five years later, he gives up and tells the truth.
+On-screen hook: HE MADE THE PAINTER PROMISE
+
+[hook] This farmer is a dentist, and nobody was supposed to know.
+[question / so] How do you hide a face like that?
+[reveal1 / answer] Cedar Rapids, Iowa, 1930. Grant Wood asks his dentist to pose.
+[reveal1 / but] The dentist says no.
+[reveal1 / so] Wood promises to exaggerate his face, so nobody will know it.
+[reveal1 / so] Byron McKeeby gives in.
+[reveal1 / detail] In his dental office, he puts on overalls, and holds a prop pitchfork.
+[reveal2 / but] But the woman beside him was never in the room.
+[reveal2 / because] She's Nan, the artist's sister, and she poses on her own.
+[reveal2 / so] It's the perfect disguise.
+[reveal3 / but] Then Chicago gives the picture a medal, and newspapers print that face.
+[reveal3 / so] One Iowa woman writes that Nan's face "would positively sour milk."
+[reveal3 / but] And the dentist's? His friends know exactly who it is.
+[reveal3 / so] They tease him about that pitchfork and his patients.
+[reveal3 / but] McKeeby says it isn't him.
+[reveal3 / detail] He keeps saying it.
+[turn / because] Wood never kept his promise.
+[payoff / so] In 1935, McKeeby finally admits it.
+[payoff / but] Later, on live radio, he says: "Nobody could really be mad at Grant Wood."
+[payoff / detail] Look at that mouth.
+[payoff / because] It lied for five years.
+
 ## dunning-kruger (philosophy, 2026-12-23, shape: reversal)
 
 Angle: Why was a bank robber so sure that lemon juice made him invisible?
@@ -250,51 +308,3 @@ On-screen hook: REPAINTED IN THE 1560s
 [reveal3 / because] Michelangelo dissected corpses; did he hide the seat of thought behind God?
 [turn / but] But until a cleaning in the 1980s lifted the soot, no one had seen these colours for centuries.
 [payoff / so] So the gap belongs to many hands: Michelangelo's, a repairer's, a restorer's, and yours.
-
-## milgram (philosophy, 2026-11-27)
-
-Angle: Would you hurt someone just because an authority told you to?
-Logline: Two in three pressed the 450-volt switch, so would you hurt someone on command? Milgram's 1961 Yale study used an actor and fake shocks, asking the Eichmann question, but obedience wasn't fixed: a shabby office, a phone, rebel peers all cut it, but the strongest clue was the words, because people stopped when told they had no choice, so they were serving science, not orders, but Milgram's files show many doubted the shocks, so it shows how far we go for something we trust.
-On-screen hook: THE MAN NEXT DOOR WENT QUIET
-
-[hook] Two out of three people pressed the switch marked 450 volts.
-[hook / detail] The man screaming next door had already gone silent.
-[question / so] So would you hurt someone just because an authority told you to?
-[reveal1 / answer] In 1961, Yale psychologist Stanley Milgram recruited 40 men for a memory study.
-[reveal1 / detail] Each shocked a learner for wrong answers, 15 volts higher each time.
-[reveal1 / but] The learner was an actor and the shocks were fake, but the volunteers didn't know.
-[reveal1 / because] Milgram was testing a question from the Eichmann trial, then under way in Jerusalem.
-[reveal2 / but] But obedience wasn't fixed.
-[reveal2 / detail] In a shabby office in Bridgeport instead of Yale, it fell to 48 percent.
-[reveal2 / detail] With orders by phone, about 20; with two fellow teachers refusing, just 10.
-[reveal3 / but] But the strongest clue was in the words.
-[reveal3 / detail] The scientist's prods ran from please continue, to you have no other choice.
-[reveal3 / but] Later analysis found that when told they had no choice, people stopped.
-[reveal3 / so] So they weren't simply obeying; they were serving a cause they believed in: science.
-[turn / but] But in 2012, a researcher reading Milgram's files found many volunteers doubted the shocks were real.
-[payoff / so] So it shows less blind obedience than how far we'll go for something we trust.
-[payoff / so] What cause would get you to press that switch?
-
-## laplaces-demon (philosophy, 2026-11-27)
-
-Angle: If a mind knew every particle in the universe, could it predict what you'll do next?
-Logline: In 1814 Laplace imagined a mind that foresees everything, so is your future written? He said an intellect knowing every particle would see the future like the past, but in 1961 a rounded weather simulation diverged completely, so tiny errors explode, but the demon would need perfect data, and Heisenberg showed physics forbids it, but the strangest limit is logical: no predictor can predict itself, so the future may be fixed but no mind inside it can read it all.
-On-screen hook: A MIND THAT KNOWS EVERYTHING
-
-[hook] In 1814, a mathematician imagined a mind that could foresee everything.
-[hook / detail] Including what you'll do next.
-[question / so] So if the universe runs like clockwork, is your future already written?
-[reveal1 / answer] Pierre-Simon Laplace wrote that a mind knowing every particle and force would see the future like the past.
-[reveal1 / detail] Later writers called it Laplace's demon.
-[reveal1 / detail] Asked by Napoleon where God fitted in, he reportedly said: I had no need of that hypothesis.
-[reveal2 / but] But in 1961, a weather simulation broke the dream.
-[reveal2 / detail] To save time, a meteorologist re-ran it with numbers rounded from six decimals to three.
-[reveal2 / so] Within simulated weeks, the weather was completely different.
-[reveal2 / so] Tiny errors explode: the famous butterfly in Brazil that sets off a tornado in Texas.
-[reveal3 / but] But the demon would also need perfect measurements, and physics forbids them.
-[reveal3 / because] In 1927, Werner Heisenberg showed you can't know a particle's position and momentum exactly at once.
-[reveal3 / so] So even a perfect mind would start from a blur.
-[turn / but] But the strangest limit is pure logic: in 2008, a physicist proved no predictor can predict everything.
-[turn / because] Inside the universe, it would have to predict its own predictions, forever.
-[payoff / so] So the future might be fixed, but no mind inside it can ever read all of it.
-[payoff / so] If no one could ever predict your choice, would it matter whether it was written?
