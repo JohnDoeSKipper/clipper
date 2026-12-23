@@ -1,6 +1,41 @@
 {
- "diogenes_jarhead": {"title": "Lit from within", "move": "The people have cracked clay jars for heads with flickering light inside; the jars stay solid."},
- "dionysus_marionette": {"title": "Candlelit marionettes", "hero": "the marionette", "move": "The people are wooden marionettes hanging on strings, swaying and jerking slightly as they act; candles flicker."},
- "dionysus_glass": {"title": "Living stained glass", "hero": "the glass man", "move": "Everything is made of coloured glass joined with lead; sunlight shimmers through the glass."},
- "daedalus_brassmen": {"title": "The little brass crew", "hero": "the brass inventor", "move": "The people are tiny brass clockwork men with stiff mechanical movements; gears turn in the background."}
+ "diogenes_jarhead": {
+  "title": "Lit from within",
+  "move": "The people have blank cracked clay pots for heads with warm light flickering inside; the pots stay solid and faceless."
+ },
+ "dionysus_marionette": {
+  "title": "Candlelit marionettes",
+  "hero": "the marionette",
+  "move": "The people are wooden marionettes hanging on strings, swaying and jerking slightly as they act; candles flicker."
+ },
+ "daedalus_brassmen": {
+  "title": "The little brass crew",
+  "hero": "the brass inventor",
+  "move": "The people are tiny brass clockwork men with stiff mechanical movements; gears turn in the background."
+ },
+ "dionysus_mosaic": {
+  "title": "Living mosaic",
+  "hero": "the man",
+  "move": "Everything is made of small glittering mosaic tiles that catch the torchlight."
+ },
+ "davinci_mannequin": {
+  "title": "The painter's mannequins",
+  "hero": "the mannequin",
+  "move": "The people are small jointed wooden artist's mannequins with blank wooden heads, moving at their ball joints; dust floats in the window light."
+ },
+ "davinci_impasto": {
+  "title": "Thick wet paint",
+  "hero": "the man",
+  "move": "Everything is made of thick wet oil paint; the ridges of paint shift and shine as things move."
+ },
+ "diogenes_origami": {
+  "title": "The red paper man",
+  "hero": "the red paper man",
+  "move": "The people are folded paper figures that move stiffly at their creases; the paper stays crisp."
+ },
+ "daedalus_tintoy": {
+  "title": "Wind-up tin toys",
+  "hero": "the tin inventor",
+  "move": "The people are shiny wind-up tin toys that move in small clockwork jerks."
+ }
 }
