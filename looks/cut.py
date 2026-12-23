@@ -55,7 +55,7 @@ def caption(t):
 mk = Image.new("L", (W, 90), 0); F = font(30, FONT[0]); g = 7; tw = sum(F.getlength(q) + g for q in name.upper()) - g; x = (W - tw) / 2; d = ImageDraw.Draw(mk)
 for q in name.upper(): d.text((x, 60), q, font=F, fill=235, anchor="ls"); x += F.getlength(q) + g
 mark = np.asarray(mk, np.float32)[..., None] / 255 * .85; ms = np.asarray(mk.filter(ImageFilter.GaussianBlur(7)), np.float32)[..., None] / 255 * .8
-yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1 - .34 * np.clip((((xx / W - .5) * 1.5) ** 2 + ((yy / H - .5) * 1.25) ** 2), 0, 1))[..., None]; low = np.clip((yy - 1250) / 520, 0, 1)[..., None] * .22; vig = vig * (1 - low)
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1 - .22 * np.clip((((xx / W - .5) * 1.5) ** 2 + ((yy / H - .5) * 1.25) ** 2), 0, 1))[..., None]; low = np.clip((yy - 1250) / 520, 0, 1)[..., None] * .14; vig = vig * (1 - low)
 silent = tempfile.mktemp(".mp4"); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "18M", "-bufsize", "36M", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
 cur = -1; N = int(total * FPS); base = None; hold = -1
 for n in range(N):
