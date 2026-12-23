@@ -13,7 +13,7 @@ w = get("hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF", ["Q8_0"]); t5 = get("city96/umt5-xxl
 for look, k, s in J:
     t = time.time(); a = f"{look}_{k}"; src = f"pic_{look}_{K[look].get('use', {}).get(str(k), k)}.png"; pic = f"{out}/{src}"   # "use" names a better drawing of the same shot
     while subprocess.run(["gh", "release", "download", "pilot-assets", "--pattern", src, "--dir", out, "--clobber"]).returncode and time.time() - t < 3600: time.sleep(60)
-    h = K[look]; hero = h.get("hero", "the man"); p = s["move"].replace("HERO", hero); p = f"{p} {h['move']}"
+    h = K[look]; hero = h.get("hero", "the man"); p = h.get("moves", {}).get(str(k), s["move"]).replace("HERO", hero); p = f"{p} {h['move']}"
     r = subprocess.run([sd, "-M", "vid_gen", "--diffusion-model", w, "--t5xxl", t5, "--vae", vae, "--tae", "/tmp/tae.safetensors", "--sampling-method", "euler", "--steps", "4", "--cfg-scale", "1", "--flow-shift", "5", "-p", p, "-s", str(5 + k), "--fps", "24", "-i", pic, "--diffusion-fa", "-W", "704", "-H", "1280", "--video-frames", str(s["frames"]), "-t", str(os.cpu_count()), "-o", f"{out}/{a}.avi"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); t1 = time.time()
     if r.returncode: print(a, "FAILED", r.stdout[-1500:], flush=True); continue
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{out}/{a}.avi", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", f"{out}/clip_{a}.mp4"], check=True); print(a, "moved in", round(t1 - t), "s", flush=True)

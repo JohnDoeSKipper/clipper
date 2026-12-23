@@ -5,6 +5,7 @@ import cv2, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 look, ch, vp, clips, out = sys.argv[1:6]; HERE = os.path.dirname(os.path.abspath(__file__)); W, H, FPS, SR = 1080, 1920, 30, 48000
 S = json.load(open(vp + ".json")); total = S["total"]; L = S["lines"]; shots = json.load(open(f"{HERE}/shots.json"))[ch]; name = json.load(open(f"{HERE}/stories.json"))[ch]["name"]
+KEEP = json.load(open(f"{HERE}/looks.json"))[look].get("keep", {})   # frames worth keeping, where a clip goes astray near its end
 FONT = {"davinci": ("IMFeENrm28P.ttf", 88), "diogenes": ("Cinzel-var.ttf", 66), "dionysus": ("Cinzel-var.ttf", 68), "daedalus": ("Barlow-SemiBold.ttf", 76)}[ch]
 def font(sz, f=FONT[0]):
     F = ImageFont.truetype(f"{HERE}/../pilots/fonts/{f}", sz)
@@ -23,6 +24,7 @@ def frames(i):
         ok, x = c.read()
         if not ok: break
         f.append(x)
+    f = f[:KEEP.get(str(i), len(f))]
     ref = cv2.cvtColor(f[0], cv2.COLOR_BGR2LAB); rm, rs = (q.ravel() for q in cv2.meanStdDev(ref))   # the model drifts brighter and harsher; pull each frame back to the drawing's colours
     for k in range(1, len(f)):
         q = cv2.cvtColor(f[k], cv2.COLOR_BGR2LAB); m, d = (z.ravel() for z in cv2.meanStdDev(q)); g = np.clip(rs / np.maximum(d, 1), .6, 1.15) * .85 + .15; o = (rm - m) * .85 + m
