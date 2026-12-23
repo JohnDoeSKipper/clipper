@@ -16,7 +16,10 @@
  "davinci_mannequin": {
   "title": "The painter's mannequins",
   "hero": "the mannequin",
-  "move": "The people are small jointed wooden artist's mannequins with blank wooden heads, moving at their ball joints; dust floats in the window light."
+  "move": "The people are small jointed wooden artist's mannequins with blank wooden heads, moving at their ball joints; dust floats in the window light.",
+  "use": {
+   "4": "4b"
+  }
  },
  "diogenes_origami": {
   "title": "The red paper man",
