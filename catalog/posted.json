@@ -159,6 +159,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-23",
    "at": "2026-12-23T05:56+08:00"
+  },
+  "judith": {
+   "channel": "paintings",
+   "handed_out": "2026-12-24",
+   "at": "2026-12-24T05:21+08:00"
   }
  },
  "philosophy": {
@@ -321,6 +326,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-23",
    "at": "2026-12-23T05:56+08:00"
+  },
+  "hedonic-treadmill": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-24",
+   "at": "2026-12-24T05:21+08:00"
   }
  }
 }
