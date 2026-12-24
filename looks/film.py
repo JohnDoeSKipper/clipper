@@ -2,7 +2,7 @@
 python looks/film.py <look> <channel> <voice prefix> <clips dir> <out.mp4>            the whole film, with sound
 python looks/film.py <look> <channel> <voice prefix> <clips dir> <folder> 1.5 7.2 ...  single moments, to look at
 clips dir holds clip_<look>_<n>.mp4, or pic_<look>_<n>.png where a shot has not been filmed yet. Settings: looks/films.json."""
-import json, os, subprocess, sys, tempfile
+import hashlib, json, os, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -34,10 +34,12 @@ TINT = np.uint8([[[round(v * q / 255) for q in K["tint"][::-1]] for v in range(2
 def few(f):   # every other colour turns to grey, white turns to paper
     if HUES is not None: w = cv2.merge([cv2.LUT(cv2.cvtColor(f, cv2.COLOR_BGR2HSV)[..., 0], HUES)] * 3); f = cv2.add(cv2.multiply(f, w, scale=1 / 255), cv2.multiply(cv2.merge([cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)] * 3), 255 - w, scale=1 / 255))
     return f if TINT is None else cv2.LUT(f, TINT)
+def source(i):   # the clip of a shot, or the best drawing of it
+    b = json.load(open(f"{HERE}/newstyles.json"))[look].get("use", {}).get(str(i), i); return [p for p in (f"{clips}/clip_{look}_{i}.mp4", f"{clips}/pic_{look}_{b}.png", f"{clips}/pic_{look}_{i}.png") if os.path.exists(p)][:1]
 def load(i): return [few(f) for f in frames(i)]
 def frames(i):   # the shot's frames, all held to the colours of the first
-    p = f"{clips}/clip_{look}_{i}.mp4"; f = []
-    if os.path.exists(p):
+    p, = source(i); f = []
+    if p.endswith(".mp4"):
         c = cv2.VideoCapture(p)
         while True:
             ok, x = c.read()
@@ -49,7 +51,7 @@ def frames(i):   # the shot's frames, all held to the colours of the first
             q = cv2.cvtColor(f[k], cv2.COLOR_BGR2LAB); m, d = (z.ravel() for z in cv2.meanStdDev(q)); g = np.clip(rs / np.maximum(d, 1), .6, 1.15) * .85 + .15; o = (rm - m) * .85 + m
             f[k] = cv2.cvtColor(cv2.merge([cv2.LUT(q[..., c], np.clip((np.arange(256) - m[c]) * g[c] + o[c], 0, 255).astype(np.uint8)) for c in range(3)]), cv2.COLOR_LAB2BGR)
         return f
-    b = json.load(open(f"{HERE}/newstyles.json"))[look].get("use", {}).get(str(i), i); return [cv2.imread(next(q for q in (f"{clips}/pic_{look}_{b}.png", f"{clips}/pic_{look}_{i}.png") if os.path.exists(q)))]
+    return [cv2.imread(p)]
 class Shot:
     def __init__(s, i): s.i = i; s.f = load(i); s.m = Smooth(s.f); s.D = max(.5, ends[i] - cut[i]); s.focus = K.get("focus", {}).get(str(i)) or SHOTS[i].get("focus", (.5, .36)); s.rate = min(22, max(7.5, (len(s.f) - 1) / (s.D + .35)))
     def raw(s, t):   # sharp, full size, the camera easing slowly
@@ -146,17 +148,22 @@ class Film:
         if b > 1: cv2.rectangle(o, (x - b - 6, y - b - 6), (x + w + b + 6, y + h + b + 6), tuple(int(q * .35) for q in a), -1); cv2.rectangle(o, (x - b, y - b), (x + w + b, y + h + b), tuple(int(q * .9) for q in a), max(2, b // 3), cv2.LINE_AA)
         o[y:y + h, x:x + w] = r; return o
 
-def stretch(a):   # one worker films one run of frames
-    n0, n1, path = a; cv2.setNumThreads(1); F = Film(); r = np.random.default_rng(n0); g = [r.normal(0, 1.7, (H, W, 1)).astype(np.float32) for _ in range(3)]
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-maxrate", "20M", "-bufsize", "40M", "-threads", "2", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
+def stretch(a):   # one worker films one shot
+    n0, n1, path = a; cv2.setNumThreads(1); F = globals().setdefault("CAMERA", None) or Film(); globals()["CAMERA"] = F; r = np.random.default_rng(n0); g = [r.normal(0, 1.7, (H, W, 1)).astype(np.float32) for _ in range(3)]
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-maxrate", "20M", "-bufsize", "40M", "-threads", "2", "-pix_fmt", "yuv420p", path + ".part.mp4"], stdin=subprocess.PIPE)
     for n in range(n0, n1): ff.stdin.write(np.clip(F.frame(n / FPS) + g[n % 3], 0, 255).astype(np.uint8).tobytes())
-    ff.stdin.close(); ff.wait(); return path
+    ff.stdin.close(); assert not ff.wait(), path; os.replace(path + ".part.mp4", path); return path
+def mark(i):   # changes when anything seen in this shot has changed: its clip, the one before it, the words, the settings or this code
+    o = [json.dumps([K, S, SHOTS[max(0, i - 1):i + 1], cut, i])] + [open(f"{HERE}/{f}.py").read() for f in ("film", "medium", "smooth")]
+    for q in range(max(0, i - 1), i + 1): o += [f"{p} {os.path.getsize(p)} {os.path.getmtime(p)}" for p in source(q)]
+    return hashlib.sha1("".join(o).encode()).hexdigest()[:16]
 if __name__ == "__main__":
     if moments:
         os.makedirs(out, exist_ok=True); cv2.setNumThreads(4); F = Film()
         for m in sorted(map(float, moments)): cv2.imwrite(f"{out}/{look}_{m:05.2f}.jpg", F.frame(m), [1, 92])
         sys.exit()
-    N = int(total * FPS); k = int(os.environ.get("WORKERS", os.cpu_count())); d = tempfile.mkdtemp(); edges = [round(N * q / k) for q in range(k + 1)]
-    with ProcessPoolExecutor(k) as ex: P = list(ex.map(stretch, [(a, b, f"{d}/{q:02d}.mp4") for q, (a, b) in enumerate(zip(edges, edges[1:]))]))
+    N = int(total * FPS); k = int(os.environ.get("WORKERS", os.cpu_count())); d = tempfile.mkdtemp(); keep = os.environ.get("FILM_CACHE", d); os.makedirs(keep, exist_ok=True)   # FILM_CACHE: shots already filmed are used again
+    edges = [0] + [int(np.ceil(c * FPS)) for c in cut[1:]] + [N]; P = [f"{keep}/{look}_{i:02d}_{mark(i)}.mp4" for i in range(len(cut))]; todo = sorted([(a, b, p) for a, b, p in zip(edges, edges[1:], P) if not os.path.exists(p)], key=lambda q: q[0] - q[1])
+    with ProcessPoolExecutor(k) as ex: list(ex.map(stretch, todo))
     open(d + "/l.txt", "w").write("".join(f"file '{p}'\n" for p in P)); silent = d + "/silent.mp4"; subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", d + "/l.txt", "-c", "copy", silent])
     subprocess.check_call([sys.executable, f"{HERE}/mix.py", look, ch, vp, json.dumps(cut), silent, out]); print(out, total, "s")
