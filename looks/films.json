@@ -410,7 +410,10 @@
    176,
    112
   ],
-  "open": 1
+  "open": 1,
+  "keep": {
+   "4": 14
+  }
  },
  "dionysus_noir": {
   "title": "Crimson ink",

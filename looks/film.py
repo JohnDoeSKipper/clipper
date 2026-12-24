@@ -155,8 +155,9 @@ def stretch(a):   # one worker films one shot
     for n in range(n0, n1): ff.stdin.write(np.clip(F.frame(n / FPS) + g[n % 3], 0, 255).astype(np.uint8).tobytes())
     ff.stdin.close(); assert not ff.wait(), path; os.replace(path + ".part.mp4", path); return path
 def mark(i):   # changes when anything seen in this shot has changed: its clip, the one before it, the words, the settings or this code
-    o = [json.dumps([K, S, SHOTS[max(0, i - 1):i + 1], cut, i])] + [open(f"{HERE}/{f}.py").read() for f in ("film", "medium", "smooth")]
-    for q in range(max(0, i - 1), i + 1): o += [f"{p} {os.path.getsize(p)} {os.path.getmtime(p)}" for p in source(q)]
+    seen = [i, *([i - 1] if i else [])]; own = {k: v for k, v in K.items() if k not in ("keep", "focus", "sounds", "music", "title")}
+    o = [json.dumps([own, [[K.get(k, {}).get(str(q)) for k in ("keep", "focus")] for q in seen], S, [SHOTS[q] for q in seen], cut, i])] + [open(f"{HERE}/{f}.py").read() for f in ("film", "medium", "smooth")]
+    for q in seen: o += [f"{p} {os.path.getsize(p)} {os.path.getmtime(p)}" for p in source(q)]
     return hashlib.sha1("".join(o).encode()).hexdigest()[:16]
 if __name__ == "__main__":
     if moments:
