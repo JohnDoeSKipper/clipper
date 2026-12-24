@@ -102,7 +102,7 @@ if K.get("hook"):
     while F.getlength(b) + 4 * len(b) > K.get("hook_w", 960): sz -= 2; F = font(FN, sz)
     HOOK = plate(row(a, font(FN, 70), 90, (*INK, 255), 6) + row(b, F, 110 + sz * .82, (*ACC, 255), 4), K.get("hook_y", 262), int(200 + sz * .9))
 DONE = plate(row("decoded.", font("cormorant", 104), 130, (255, 255, 255, 255)), 1640, 200, 1., (0, 0, 0))
-yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = 1 - K.get("vig", .34) * np.clip(((xx / W - .5) * 1.55) ** 2 + ((yy / H - .46) * 1.35) ** 2, 0, 1) - .16 * np.clip((yy - 1230) / 500, 0, 1); VIG = cv2.merge([VIG.astype(np.float32)] * 3); TOP = cv2.merge([(1 - (.0 if 'halo' in K else .55) * np.clip(1 - yy / 620, 0, 1)).astype(np.float32)] * 3)
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = 1 - K.get("vig", .34) * np.clip(((xx / W - .5) * 1.55) ** 2 + ((yy / H - .46) * 1.35) ** 2, 0, 1) - (0 if 'halo' in K else .16) * np.clip((yy - 1230) / 500, 0, 1); VIG = cv2.merge([VIG.astype(np.float32)] * 3); TOP = cv2.merge([(1 - (.0 if 'halo' in K else .55) * np.clip(1 - yy / 620, 0, 1)).astype(np.float32)] * 3)
 
 FRAME = None
 if K.get("frame"):   # a drawn border that stays put while the scenes change inside it, with the channel's name on its plate
