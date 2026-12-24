@@ -1,13 +1,8 @@
-{
- "items": [
-  {
-   "id": "socrates-escape",
-   "look_for": {
-    "death": "File:David - The Death of Socrates.jpg|File:The Death of Socrates MET DT40.jpg",
-    "detail": "File:Death of Socrates (detail) (1787) (1251919163).jpg",
-    "crito": "File:Artgate Fondazione Cariplo - Canova Antonio, Critone chiude gli occhi a Socrate.jpg",
-    "socrates": "File:Socrates Louvre.jpg|File:Socrate du Louvre.jpg|File:Louvre, Socrates-Sculpture.jpg"
-   }
-  }
- ]
-}
+{"items": [{"id": "socrates-escape",
+ "look_for": {
+  "death": "File:David - The Death of Socrates.jpg",
+  "socrates": "File:Socrate du Louvre.jpg|File:Socrates Louvre.jpg",
+  "prison": "File:Athens Socrates' prison 02.jpg|File:Prisión de Sócrates.JPG|File:Fylakes Sokratous 7234124.JPG",
+  "crito": "File:Artgate Fondazione Cariplo - Canova Antonio, Critone chiude gli occhi a Socrate.jpg|File:Antonio canova, critone chiude gli occhi a socrate, 1790-92, 01.JPG",
+  "hemlock": "File:Artgate Fondazione Cariplo - Canova Antonio, Socrate beve la cicuta.jpg",
+  "acropolis": "File:The Parthenon in Athens.jpg|File:Acropolis of Athens 01361.JPG|File:The Acropolis of Athens viewed from the Hill of the Muses (14220794964).jpg"}}]}

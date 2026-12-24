@@ -62,6 +62,80 @@
     "desc": "In May 1945, the Allied forces questioned banker and art dealer Alois Miedl regarding the newly discovered Vermeer. Based on Miedl's confession, the painting wa"
    }
   ],
-  "jacob": []
+  "goering": [],
+  "boijmans": [
+   {
+    "title": "File:Museum Boijmans Van Beuningen, Rotterdam, Zuid-Holland.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Museum_Boijmans_Van_Beuningen%2C_Rotterdam%2C_Zuid-Holland.jpg/3840px-Museum_Boijmans_Van_Beuningen%2C_Rotterdam%2C_Zuid-Holland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/5/56/Museum_Boijmans_Van_Beuningen%2C_Rotterdam%2C_Zuid-Holland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5472,
+    "height": 3648,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Davidh820",
+    "credit": "Davidh820 / CC BY-SA 4.0",
+    "desc": "Part of Museum Bijmans Van Beuningen, Rotterdam"
+   },
+   {
+    "title": "File:Museum Boijmans Van Beuningen, Rotterdam.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Museum_Boijmans_Van_Beuningen%2C_Rotterdam.jpg/3840px-Museum_Boijmans_Van_Beuningen%2C_Rotterdam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/33/Museum_Boijmans_Van_Beuningen%2C_Rotterdam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5472,
+    "height": 3648,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Davidh820",
+    "credit": "Davidh820 / CC BY-SA 4.0",
+    "desc": "Part of Sculpture garden of Museum Bijmans Van Beuningen, Rotterdam"
+   }
+  ],
+  "auction": [
+   {
+    "title": "File:Veiling nalatenschap Han van Meegeren, Bestanddeelnr 904-1663.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Veiling_nalatenschap_Han_van_Meegeren%2C_Bestanddeelnr_904-1663.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Veiling_nalatenschap_Han_van_Meegeren%2C_Bestanddeelnr_904-1663.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3265,
+    "height": 2527,
+    "licence": "CC0",
+    "artist": "Jack de Nijs for Anefo",
+    "credit": "",
+    "desc": "Collectie / Archief : Fotocollectie Anefo Reportage / Serie : [ onbekend ] Beschrijving : Veiling nalatenschap Han van Meegeren Datum : 5 september 1950 Trefwoo"
+   }
+  ],
+  "vermeer": [
+   {
+    "title": "File:1665 Girl with a Pearl Earring.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/3840px-1665_Girl_with_a_Pearl_Earring.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/0f/1665_Girl_with_a_Pearl_Earring.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 12285,
+    "height": 14550,
+    "licence": "Public domain",
+    "artist": "Johannes Vermeer",
+    "credit": "",
+    "desc": "Megapixel Girl with a Pearl Earring by Johannes Vermeer."
+   },
+   {
+    "title": "File:Johannes Vermeer - Het melkmeisje - Google Art Project.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg/3840px-Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/20/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4000,
+    "height": 4485,
+    "licence": "Public domain",
+    "artist": "Johannes Vermeer",
+    "credit": "",
+    "desc": ""
+   }
+  ],
+  "house": [
+   {
+    "title": "File:Amsterdam. Keizersgracht woonhuis van Han van Meegeren (1889-1947), Bestanddeelnr 133-1153.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Amsterdam._Keizersgracht_woonhuis_van_Han_van_Meegeren_%281889-1947%29%2C_Bestanddeelnr_133-1153.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Amsterdam._Keizersgracht_woonhuis_van_Han_van_Meegeren_%281889-1947%29%2C_Bestanddeelnr_133-1153.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2700,
+    "height": 3582,
+    "licence": "CC0",
+    "artist": "Koos Raucamp / Anefo",
+    "credit": "",
+    "desc": "Collectie / Archief : Fotocollectie Rijksvoorlichtingsdienst Eigen Reportage / Serie : [ onbekend ] Beschrijving : Amsterdam. Keizersgracht: woonhuis van Han va"
+   }
+  ]
  }
 }
