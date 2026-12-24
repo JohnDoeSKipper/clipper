@@ -21,7 +21,9 @@
    "9": "The four prisoners rock with laughter and jab their fingers toward us, the flames leap in front of them.",
    "12": "He slowly turns his head and looks straight at us, his eyes widen, the orange firelight behind him flickers and grows."
   },
-  "use": {}
+  "use": {
+   "4": "4b"
+  }
  },
  "diogenes_dreamfilm": {
   "lead": "A still from a hand-painted animated feature film for adults, surreal and poetic.",
@@ -36,7 +38,8 @@
    "12": "He blinks, his eyes widen, he slowly turns his face toward the warm light, and the warm light spreads across his face."
   },
   "use": {
-   "4": "4b"
+   "4": "4b",
+   "6": "6b"
   }
  },
  "dionysus_gilded": {
@@ -44,8 +47,15 @@
   "style": "Realistic, deeply expressive painted faces and hands emerge from flat ornamental clothing and backgrounds made of real gold leaf, spirals, eyes, mosaic squares and jewel colours. Burnished gold with visible leaf edges and small cracks, ultramarine, blood red, ivory. Sumptuous, dramatic, monumental."
  },
  "dionysus_noir": {
-  "lead": "A page-filling panel from a prestige European graphic novel for adults.",
-  "style": "Confident brush-and-ink drawing, heavy pools of black shadow, bone-coloured paper, dry-brush texture, cinematic camera angle, sharp expressive faces, one single colour: deep crimson red. Dramatic, tense, elegant."
+  "lead": "A full-bleed splash page from a prestige European graphic novel for adults.",
+  "style": "Confident brush-and-ink drawing, heavy pools of black shadow, bone-white paper, dry-brush texture, cinematic camera angle, sharp expressive adult faces. Only black ink, bone white and deep crimson red, plus a touch of gold in the laurel wreath, no other colour. Dramatic, tense, elegant. The picture fills the whole frame from edge to edge, no border, no margin, no panels.",
+  "move": "It stays a brush-and-ink comic drawing in black, bone white and crimson with clean bold lines, cloth, hair and smoke move smoothly. The camera is still.",
+  "moves": {
+   "2": "The silver coins pour down through his fingers and glitter, he laughs and leans closer, the red cloth flutters, the sea foam curls.",
+   "5": "He waves his hand lazily and points, the pirates behind him hurry and bow, the plate of fruit is held out to him, the sea foam curls.",
+   "9": "He slowly raises the golden cup and smiles, the pirates roar with laughter and bang the table, the black crosses sway behind them."
+  },
+  "use": {}
  },
  "dionysus_paintedfilm": {
   "lead": "A still from a lavish hand-painted animated feature film for adults.",
