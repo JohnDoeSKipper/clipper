@@ -11,12 +11,17 @@
  },
  "dionysus_nouveau": {
   "2": "A huge bearded pirate captain with a scarred face and a gold tooth grins greedily and lets a stream of silver coins run through his fingers, a halo of golden coins and skulls behind his head.",
-  "2b": "An ancient Mediterranean pirate captain of the first century before Christ, a huge bearded man with a scarred face, a red cloth tied around his bald head, a gold earring and a leather tunic, grins greedily and lets a stream of silver coins run through his fingers, a halo of golden coins and small skulls behind his head."
+  "2b": "An ancient Mediterranean pirate captain of the first century before Christ, a huge bearded man with a scarred face, a red cloth tied around his bald head, a gold earring and a leather tunic, grins greedily and lets a stream of silver coins run through his fingers, a halo of golden coins and small skulls behind his head.",
+  "4b": "Dramatic low-angle close-up of young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge draped over both his shoulders, leaning toward us and shouting proudly with raised eyebrows, his right arm stretched toward us and one finger pointing straight at us, his left hand on his hip.",
+  "8b": "Close-up by candlelight: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge draped over both his shoulders, leans in with a sly smile, one hand cupped beside his mouth, and whispers a secret into the ear of a big bearded ancient sea pirate with a red cloth tied around his head, a gold earring and a leather tunic, who grins."
  },
  "diogenes_dreamfilm": {
   "4b": "Extreme close-up of one man's two fists pulling an iron chain apart: one fist at the left edge, one fist at the right edge, the broken link bursting open in the middle with a flash of apricot light, sparks and dust, deep midnight darkness behind. Only two hands in the whole picture.",
   "5b": "Seen from behind and from far below: the dark figure of one man in a ragged tunic climbs up a steep, narrow, rocky shaft on his hands and feet, away from us, toward a blinding apricot light at the very top, a broken chain swings from his wrist.",
   "7b": "Seen from behind, one small man in a ragged tunic stands at the mouth of a dark cave with his two arms opened wide, before a shining sea, tall trees on both sides, and an endless sky full of birds. One single huge round golden sun is rising out of the sea.",
   "8b": "One slim bearded man in a ragged tunic, glowing from within with warm golden light, runs toward us through a dark blue cave with joy in his face, his left arm and his right arm stretched out wide. In front, at the bottom of the picture, the dark backs of a row of seated prisoners who look at him."
+ },
+ "diogenes_ember": {
+  "4b": "Extreme close-up of one man's two fists pulling an iron chain apart: the left fist at the left edge, the right fist at the right edge, the broken link bursting open in the middle in a blaze of orange sparks, thick black darkness behind. Only two hands in the whole picture."
  }
 }
