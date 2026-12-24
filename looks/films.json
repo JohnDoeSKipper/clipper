@@ -58,7 +58,10 @@
   ],
   "open": 1,
   "blank": 12,
-  "hook_y": 196
+  "hook_y": 196,
+  "keep": {
+   "4": 18
+  }
  },
  "diogenes_dreamfilm": {
   "title": "The lantern film",
@@ -216,7 +219,8 @@
   },
   "keep": {
    "3": 19,
-   "1": 25
+   "1": 25,
+   "0": 22
   }
  },
  "dionysus_paintedfilm": {
