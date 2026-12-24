@@ -43,7 +43,7 @@ def load(i):   # the shot's frames, all held to the colours of the first
             q = cv2.cvtColor(f[k], cv2.COLOR_BGR2LAB); m, d = (z.ravel() for z in cv2.meanStdDev(q)); g = np.clip(rs / np.maximum(d, 1), .6, 1.15) * .85 + .15; o = (rm - m) * .85 + m
             f[k] = cv2.cvtColor(cv2.merge([cv2.LUT(q[..., c], np.clip((np.arange(256) - m[c]) * g[c] + o[c], 0, 255).astype(np.uint8)) for c in range(3)]), cv2.COLOR_LAB2BGR)
         return f
-    return [cv2.imread(f"{clips}/pic_{look}_{i}.png")]
+    b = json.load(open(f"{HERE}/newstyles.json"))[look].get("use", {}).get(str(i), i); return [cv2.imread(next(q for q in (f"{clips}/pic_{look}_{b}.png", f"{clips}/pic_{look}_{i}.png") if os.path.exists(q)))]
 class Shot:
     def __init__(s, i): s.i = i; s.f = load(i); s.m = Smooth(s.f); s.D = max(.5, ends[i] - cut[i]); s.focus = SHOTS[i].get("focus", (.5, .36)); s.rate = min(22, max(7.5, (len(s.f) - 1) / (s.D + .35)))
     def raw(s, t):   # sharp, full size, the camera easing slowly
