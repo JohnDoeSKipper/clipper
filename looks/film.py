@@ -118,7 +118,7 @@ class Film:
         return s.sh[i]
     def pic(s, i, t): return s.shot(i).raw(t)
     def frame(s, t):
-        i = max(k for k in range(len(cut)) if cut[k] <= t); u = (t - cut[i]) / s.med.time
+        i = max(k for k in range(len(cut)) if cut[k] <= t); u = (t - cut[i]) / min(s.med.time, .55 * (ends[i] - cut[i]))   # a short shot appears faster, so that it can be seen
         eng = K["medium"] == "Engraving"
         if i != s.cur:
             s.old = s.look = None
