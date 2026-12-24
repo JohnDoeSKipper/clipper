@@ -95,6 +95,12 @@ if K.get("hook"):
 DONE = plate(row("decoded.", font("cormorant", 104), 130, (255, 255, 255, 255)), 1640, 200, 1., (0, 0, 0))
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = 1 - K.get("vig", .34) * np.clip(((xx / W - .5) * 1.55) ** 2 + ((yy / H - .46) * 1.35) ** 2, 0, 1) - .16 * np.clip((yy - 1230) / 500, 0, 1); VIG = cv2.merge([VIG.astype(np.float32)] * 3); TOP = cv2.merge([(1 - (.0 if 'halo' in K else .55) * np.clip(1 - yy / 620, 0, 1)).astype(np.float32)] * 3)
 
+FRAME = None
+if K.get("frame"):   # a drawn border that stays put while the scenes change inside it; it was drawn round a plain green middle
+    q = next(p for p in (f"{clips}/{K['frame']}", f"{HERE}/{K['frame']}") if os.path.exists(p)); q = cv2.resize(cv2.imread(q), (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32); gr = q[..., 1] - np.maximum(q[..., 0], q[..., 2]); al = 1 - np.clip((gr - 14) / 50, 0, 1); q[..., 1] = np.minimum(q[..., 1], np.maximum(q[..., 0], q[..., 2]) + 6); FRAME = (cv2.merge([(al * 255).astype(np.uint8)] * 3), np.clip(q, 0, 255).astype(np.uint8)); FSH = 255 - (cv2.GaussianBlur(FRAME[0], (0, 0), 16) // 9 * 4)   # its soft shadow on the picture
+def border(f):
+    a, q = FRAME; f = cv2.multiply(f, FSH, scale=1 / 255); return cv2.add(cv2.multiply(f, 255 - a, scale=1 / 255), cv2.multiply(q, a, scale=1 / 255))
+
 class Film:
     def __init__(s): s.med = getattr(medium, K["medium"])(**K.get("args", {})); s.sh = {}; s.cur = None; s.wall = None
     def shot(s, i):
@@ -113,6 +119,7 @@ class Film:
         f = s.med.touch(s.pic(i, t), t)
         if u < 1 and (i or K.get("open")): f = s.med.enter((s.prev if eng else s.med.touch(s.pic(i - 1, t), t)) if i else np.full_like(f, K.get("blank", 12)), f, u if i else .3 + .7 * u)
         f = cv2.multiply(f, VIG, dtype=cv2.CV_8U)
+        if FRAME: f = border(f)
         e = step(np.float32(t), endcard, endcard + .9)
         if e > 0: f = s.hang(f, float(e))
         if HOOK:
