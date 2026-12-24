@@ -1,1 +1,1 @@
-diogenes_ember:0,1,2,3,6,7,8,9,10,11,12 diogenes_dreamfilm:0,1,2,4,9,11,12 dionysus_nouveau:0,1,2,3,5,7,9 dionysus_paintedfilm:1,11 daedalus_glass:9 daedalus_notebook:0,3,5
+diogenes_ember:4 diogenes_dreamfilm:6 dionysus_nouveau:11,12 daedalus_glass:1,2,3,10 daedalus_notebook:1,2,9

@@ -19,7 +19,8 @@
    "7": "He slowly lifts his open arms higher, the rays of the sun grow brighter, the trees sway, the sea glitters and the birds fly across the sky.",
    "8": "He runs toward us, his arms wave, his golden glow lights up the seated men on both sides as he comes.",
    "9": "The four prisoners rock with laughter and jab their fingers toward us, the flames leap in front of them.",
-   "12": "He slowly turns his head and looks straight at us, his eyes widen, the orange firelight behind him flickers and grows."
+   "12": "He slowly turns his head and looks straight at us, his eyes widen, the orange firelight behind him flickers and grows.",
+   "4": "The two fists wrench apart, the broken links swing away, orange sparks fly outwards, the hanging chain swings."
   },
   "use": {
    "4": "4b"
@@ -35,7 +36,8 @@
    "2": "The big fire leaps and flickers, the giant black shadow of the horse rears and tosses its head on the rock wall, the shadow bird beats its wings, the small seated men stay still.",
    "4": "The two fists wrench apart, the broken links swing away, sparks fly outwards.",
    "9": "The prisoners rock with laughter and jab their fingers toward us, the flames leap in front of them.",
-   "12": "He blinks, his eyes widen, he slowly turns his face toward the warm light, and the warm light spreads across his face."
+   "12": "He blinks, his eyes widen, he slowly turns his face toward the warm light, and the warm light spreads across his face.",
+   "6": "He squeezes his closed eyes, the tear runs slowly down his cheek, he turns his face a little away from the light and back, the warm light on the wall grows stronger."
   },
   "use": {
    "4": "4b",
@@ -71,7 +73,9 @@
   "moves": {
    "2": "The silver coins pour down through his fingers and glitter, he laughs and leans closer, the red cloth flutters, the sea foam curls.",
    "5": "He waves his hand lazily and points, the pirates behind him hurry and bow, the plate of fruit is held out to him, the sea foam curls.",
-   "9": "He slowly raises the golden cup and smiles, the pirates roar with laughter and bang the table, the black crosses sway behind them."
+   "9": "He slowly raises the golden cup and smiles, the pirates roar with laughter and bang the table, the black crosses sway behind them.",
+   "11": "The ship surges up and down on the waves toward us, his dark red cloak whips in the wind, the foam curls, lightning flashes behind him.",
+   "12": "He stares straight at us and slowly lowers his chin, the fire glows in his eyes, thin smoke rises between the black crosses behind him."
   },
   "use": {
    "2": "2b"
@@ -85,7 +89,12 @@
   "lead": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass.",
   "style": "Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin.",
   "move": "The clear glass sparkles and light glides along its edges, the brass parts turn smoothly, everything stays sharp and photoreal. The camera is still.",
-  "moves": {},
+  "moves": {
+   "1": "The small glass lift car far below sways on its long rope, the brass machines in the walls turn, points of light twinkle.",
+   "2": "The four passengers sway gently, the man turns a newspaper page, the woman lifts her cup, the little dog moves its head, the brass wheels above turn.",
+   "3": "He looks down proudly and nods, the platform sways on its ropes, the crowd below looks up and points, the brass machines turn.",
+   "10": "The small lit lift cars glide up and down inside the glass towers, the brass wheels turn, the people below walk past."
+  },
   "use": {}
  },
  "daedalus_notebook": {
@@ -94,7 +103,10 @@
   "move": "It stays a brown ink and watercolour drawing on cream paper, only the drawn people and parts move, the paper stays still. The camera is still.",
   "moves": {
    "0": "The lift car with the man in it glides slowly down the shaft on its rope, the people on the floors walk and gesture.",
-   "5": "The platform drops a little and stops with a jolt, he wobbles with his arms out and then stands still, the cut end of the rope whips above him, the crowd below gasps."
+   "5": "The platform drops a little and stops with a jolt, he wobbles with his arms out and then stands still, the cut end of the rope whips above him, the crowd below gasps.",
+   "1": "The small lift car far below sways on its long rope, the tiny sketched men at the sides turn their cranks.",
+   "2": "The passengers sway gently, the woman turns a newspaper page, the man lifts his cup and sips, the dog wags its tail, the small sketched gears turn.",
+   "9": "She lifts the cup and sips, steam rises, her robe moves a little, the clouds drift slowly past the tall window."
   },
   "use": {}
  },
