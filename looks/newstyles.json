@@ -21,12 +21,15 @@
    "9": "The four prisoners rock with laughter and jab their fingers toward us, the flames leap in front of them.",
    "12": "He slowly turns his head and looks straight at us, his eyes widen, the orange firelight behind him flickers and grows.",
    "4": "The two fists wrench apart, the broken links swing away, orange sparks fly outwards, the hanging chain swings.",
-   "5": "He climbs upward step by step, reaching his hand toward the bright opening, the broken chain drags behind him, the orange light above grows brighter."
+   "5": "He climbs upward step by step, reaching his hand toward the bright opening, the broken chain drags behind him, the orange light above grows brighter.",
+   "10": "The angry men lean closer and reach in, the bearded man in the centre shrinks back and looks around in fear, the golden light around his head flickers."
   },
   "use": {
    "4": "4b",
    "5": "5b",
-   "6": "6b"
+   "6": "6b",
+   "8": "8b",
+   "10": "10b"
   },
   "move_seeds": {
    "3": 47
@@ -75,7 +78,7 @@
    "1": "The six pirates snarl, shout and jab their blades closer, the crimson sails flap in the wind and the black waves roll behind the ship; he stands completely still with folded arms and lifts his chin a little.",
    "4": "He speaks loudly and proudly and jabs his pointing finger toward us, his eyebrows rise, his toga moves with him.",
    "11": "The wooden boat surges up and down on the black waves toward us, white foam sprays over the prow, his crimson cloak whips in the wind, lightning flashes in the clouds.",
-   "0": "He slowly raises one eyebrow and smiles a little, the two crossed blades tremble in front of him, the wind moves his dark hair, the black clouds drift behind him.",
+   "0": "He smiles slowly and coldly and tilts his head a little, the wind moves his dark hair, the black clouds roll behind him, light glints along the two crossed blades.",
    "3": "He laughs with his whole body, his shoulders shake and his head rocks, the two pirates behind him glance at each other and frown.",
    "6": "He holds his finger to his lips and glares sideways, the three pirates behind him freeze and glance at each other, clouds drift across the moon.",
    "7": "He recites loudly and sweeps his arm wide, his toga swings, the pirates around the barrel groan, shout and shake their heads.",
@@ -83,7 +86,9 @@
    "10": "He walks slowly toward us without looking back, his toga moves in the wind, behind him the pirates wave their arms and cheer.",
    "12": "He stares straight at us without blinking and slowly lowers his chin, the fire glows in his eyes, thin smoke drifts between the black crosses behind him."
   },
-  "use": {}
+  "use": {
+   "10": "10b"
+  }
  },
  "dionysus_paintedfilm": {
   "lead": "A still from a lavish hand-painted animated feature film for adults.",
@@ -105,14 +110,20 @@
    "8": "He leans closer and whispers behind his hand, the pirate's eyes slide toward him and his grin widens, the red headscarf flutters.",
    "10": "He walks slowly toward us, his toga sways, behind him the pirates wave their arms and cheer, the waves curl.",
    "4": "He speaks loudly and proudly and jabs his finger, his eyebrows rise, his purple cloak flutters in the wind.",
-   "6": "He holds his finger to his lips and his eyes narrow, the three pirates behind him freeze and glance at each other, clouds drift across the moon."
+   "6": "He holds his finger to his lips and his eyes narrow, the three pirates behind him freeze and glance at each other, clouds drift across the moon.",
+   "0": "He smiles slowly and tilts his head a little, the wind moves his dark hair, the storm clouds roll behind the golden halo, light glints along the two crossed swords, the sea foam curls.",
+   "7": "He recites loudly and sweeps his arm wide, his purple cloak and the long scroll flutter in the wind, the pirates around the barrel yawn, groan and hold their heads."
   },
   "use": {
    "2": "2b",
    "8": "8b",
    "4": "4b",
    "6": "6b",
-   "9": "9b"
+   "9": "9b",
+   "7": "7b"
+  },
+  "move_seeds": {
+   "0": 61
   }
  },
  "daedalus_crosssection": {
@@ -131,12 +142,18 @@
    "0": "The glass lift car with the smiling man sways gently on its rope in the deep crystal shaft, the brass wheels on its roof turn, the tiny people on the walkways stroll.",
    "8": "He waves his top hat high and laughs, one hand on his heart, the crowd around him cheers and claps, the brass machines turn.",
    "6": "The taut rope trembles and pulls, the bent steel spring flexes a little, the two dark teeth quiver between the rails without touching them, light glides over the brass.",
-   "7": "Bright golden sparks spray from the two dark teeth and fall, the frayed rope end swings gently, light flickers over the brass and the glass."
+   "7": "Bright golden sparks spray from the two dark teeth and fall, the frayed rope end swings gently, light flickers over the brass and the glass.",
+   "4": "The axe bites deeper into the rope, the fibres snap one after another, golden splinters and sparks fly, the rope trembles, light glides through the glass towers.",
+   "5": "The glass platform drops a little and stops with a jolt, he wobbles with his arms out and then stands still, the hat swings on the rope above him, the crowd below gasps and points.",
+   "11": "Light glides slowly over the brass rails and the two dark teeth, the glass platform glitters, the city lights below twinkle."
   },
   "use": {
    "8": "8b",
    "6": "6b",
-   "7": "7b"
+   "7": "7b",
+   "4": "4c",
+   "5": "5c",
+   "11": "11b"
   }
  },
  "daedalus_notebook": {
