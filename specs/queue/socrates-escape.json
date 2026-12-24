@@ -399,23 +399,33 @@
   {
    "at": "2",
    "cam": {
-    "preset": "tight",
-    "on": "you",
-    "azimuth": -35
-   },
-   "focus": [
-    "you"
-   ]
+    "pos": [
+     1.9,
+     1.9,
+     3.3
+    ],
+    "look": [
+     0,
+     1.6,
+     1.5
+    ],
+    "fov": 50
+   }
   },
   {
    "at": "2:out",
    "cam": {
-    "preset": "mid",
-    "on": [
-     "crito",
-     "door"
+    "pos": [
+     0.4,
+     2.3,
+     6.4
     ],
-    "azimuth": -20
+    "look": [
+     3.2,
+     1.3,
+     0.8
+    ],
+    "fov": 46
    }
   },
   {
@@ -770,7 +780,7 @@
    "y": 0,
    "tip": 0,
    "pose": "shock",
-   "face": "crito"
+   "face": 60
   },
   {
    "id": "crito",
