@@ -41,13 +41,13 @@ The leads are starting points from memory, not facts: check each one before it g
 - made | american-gothic | American Gothic, Grant Wood | the models were his sister and his dentist; the house still stands; the window that named the style | made 2026-12-24 (the dentist McKeeby posed on a promise he'd be unrecognisable, denied it until 1935). Spares: Wood paid him for a dental bridge with a painting of a Paris bridge, now missing; 1943 radio show with Treasury Secretary Morgenthau; newspapers wrongly titled it 'An Iowa Farmer and His Wife', Nan insisted she was the daughter; $300 and a bronze medal; sketched on the back of an envelope; Wood later painted a glamorous Portrait of Nan
 
 Story-first ideas (added 2026-12-22, each with its lead character and shape; leads from memory, check everything):
-- requested | van-meegeren | The Supper at Emmaus, Han van Meegeren (died 1947) | reversal | accused of selling a Vermeer to the Nazis, he must prove in custody that he is "only" a forger, by painting another one
+- made | van-meegeren | The Supper at Emmaus, Han van Meegeren (died 1947) | trial | accused of selling a Vermeer to the Nazis, he must prove in custody that he is "only" a forger, by painting another one | made 2026-12-25. Spares: Göring traded 137 looted paintings for his fake; a 1947 poll ranked the forger second only to the prime minister; cobalt blue in the Göring picture gave it away; he stopped the proof painting once people started believing him; he cultivated Nazi links and signed a book for Hitler, so he was no hero
 - todo | adele-bloch-bauer | Portrait of Adele Bloch-Bauer I, Klimt | trial | Maria Altmann, in her eighties, takes Austria to court for her aunt's portrait
-- todo | madame-x | Portrait of Madame X, Sargent | trial | the 1884 Salon, one fallen strap, the sitter's mother begging him to take it down
+- requested | madame-x | Portrait of Madame X, Sargent | trial | the 1884 Salon, one fallen strap, the sitter's mother begging him to take it down
 - todo | water-lilies | Water Lilies, Monet | obsession | going blind, he keeps painting the same pond; what changes after the eye operation
 - todo | rokeby-venus | The Rokeby Venus, Velazquez | choice | London, 1914: Mary Richardson walks into the National Gallery with a blade under her coat
 - todo | art-of-painting | The Art of Painting, Vermeer | secret | his widow tries to keep it from the creditors; much later it is found in a salt mine
 - todo | olympia | Olympia, Manet | trial | the 1865 Salon crowd, the guards, the picture moved up out of reach; the model Victorine Meurent, herself a painter
 - todo | lady-with-ermine | Lady with an Ermine, Leonardo | secret | hidden, found, taken and brought home; layers under the paint show the ermine came later
 - todo | dr-gachet | Portrait of Dr Gachet, Van Gogh | obsession | the 1990 sale, the buyer who loved it too much, and nobody sure where it is now
-- todo | potato-eaters | The Potato Eaters, Van Gogh | trial | his friend Van Rappard tears it apart in a letter; Vincent answers
+- requested | potato-eaters | The Potato Eaters, Van Gogh | trial | his friend Van Rappard tears it apart in a letter; Vincent answers

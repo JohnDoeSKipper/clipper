@@ -1,0 +1,1466 @@
+{
+ "id": "socrates-escape",
+ "channel": "philosophy",
+ "style": "ps2",
+ "title": "SOCRATES REFUSES TO ESCAPE",
+ "angle": "If your friend can get you out of prison before your execution, why would you stay?",
+ "logline": "You are days from execution and a friend can get you out, but you ask him whether a wrong may be answered with a wrong, so you imagine the laws themselves blocking the door, therefore he has nothing left to say and you stay, but you once swore to break one law yourself.",
+ "story": {
+  "who": "you, as Socrates",
+  "wants": "to do what is right, even now",
+  "moment": "a prison cell in Athens before dawn, 399 BC",
+  "obstacle": "an old friend with money, a plan and good reasons",
+  "change": "the friend runs out of answers and the prisoner stays",
+  "shape": "choice"
+ },
+ "hook_text": "HE CAN GET YOU OUT TONIGHT",
+ "hooks": [
+  "You have days to live, and your friend can get you out.",
+  "You're about to turn down a prison break."
+ ],
+ "world": {
+  "scenery": "room"
+ },
+ "script": [
+  {
+   "text": "You wake up in prison, and an old friend is watching you.",
+   "beat": "hook"
+  },
+  {
+   "text": "He's been here in the dark, letting you sleep.",
+   "beat": "hook",
+   "link": "detail"
+  },
+  {
+   "text": "In days, you'll be put to death, and he can get you out.",
+   "beat": "question",
+   "link": "because"
+  },
+  {
+   "text": "Why would you stay?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "Athens, 399 BC. You're Socrates, condemned for the way you think.",
+   "beat": "reveal1",
+   "link": "answer",
+   "say": "Athens, three ninety-nine B C. You're Socrates, condemned for the way you think."
+  },
+  {
+   "text": "Crito has the money, and friends waiting in Thessaly.",
+   "beat": "reveal1",
+   "link": "so",
+   "say": "Cry-toe has the money, and friends waiting in Thessa-lee."
+  },
+  {
+   "text": "If you die, he says, people will think he was too cheap to save you.",
+   "beat": "reveal1",
+   "link": "because"
+  },
+  {
+   "text": "You don't move.",
+   "beat": "reveal1",
+   "link": "but"
+  },
+  {
+   "text": "He aims lower. You'd be \"betraying your children.\"",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "You ask him one question. May you do wrong, because someone wronged you?",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "No, says Crito.",
+   "beat": "reveal2",
+   "link": "answer",
+   "say": "No, says Cry-toe."
+  },
+  {
+   "text": "Then imagine the laws of Athens, you say, standing in that doorway.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "For seventy years, they say, you were free to leave. You stayed.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "At your trial, you could have asked for exile. You said you preferred death.",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "And now you'd run, wrapped in a goatskin?",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "Men wronged you, they say. We didn't.",
+   "beat": "reveal3",
+   "link": "because"
+  },
+  {
+   "text": "You ask Crito for his answer.",
+   "beat": "reveal3",
+   "link": "so",
+   "say": "You ask Cry-toe for his answer."
+  },
+  {
+   "text": "\"I have nothing to say, Socrates.\"",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "You see, you've stood at that door too. The rule you liked, until it landed on you.",
+   "beat": "mirror",
+   "link": "so"
+  },
+  {
+   "text": "So you stay. You drink the poison. Crito closes your eyes.",
+   "beat": "payoff",
+   "link": "so",
+   "say": "So you stay. You drink the poison. Cry-toe closes your eyes."
+  },
+  {
+   "text": "But you once told the jury you'd never obey an order to stop asking questions.",
+   "beat": "payoff",
+   "link": "but"
+  },
+  {
+   "text": "So which laws would you die for, and which would you break?",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "objects": [
+  {
+   "id": "bed",
+   "kind": "bed",
+   "at": [
+    -1.2,
+    0,
+    -0.5
+   ],
+   "tint": "#8C7B6B"
+  },
+  {
+   "id": "you",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    -1.2,
+    0.95,
+    0.6
+   ],
+   "tip": -90
+  },
+  {
+   "id": "crito",
+   "kind": "person",
+   "look": "elder",
+   "at": [
+    1.1,
+    0,
+    -0.6
+   ],
+   "face": "bed"
+  },
+  {
+   "id": "door",
+   "kind": "door",
+   "at": [
+    4.6,
+    0,
+    0
+   ],
+   "face": -90
+  },
+  {
+   "id": "cash",
+   "kind": "cash",
+   "at": [
+    1.4,
+    0,
+    2.3
+   ],
+   "show": false
+  },
+  {
+   "id": "runner",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    -0.2,
+    0,
+    3.0
+   ],
+   "face": 90,
+   "ghost": true,
+   "show": false,
+   "tint": "#B08D5B"
+  },
+  {
+   "id": "c1",
+   "kind": "person",
+   "look": "a",
+   "at": [
+    -2.8,
+    0,
+    4.2
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "c2",
+   "kind": "person",
+   "look": "b",
+   "at": [
+    -1.4,
+    0,
+    4.2
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "c3",
+   "kind": "person",
+   "look": "c",
+   "at": [
+    0.0,
+    0,
+    4.2
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "c4",
+   "kind": "person",
+   "look": "d",
+   "at": [
+    1.3999999999999995,
+    0,
+    4.2
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "c5",
+   "kind": "person",
+   "look": "e",
+   "at": [
+    2.8,
+    0,
+    4.2
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "l1",
+   "kind": "person",
+   "look": "elder",
+   "at": [
+    3.7,
+    0,
+    -1.3
+   ],
+   "face": -90,
+   "ghost": true,
+   "show": false,
+   "scale": 1.15
+  },
+  {
+   "id": "k1",
+   "kind": "person",
+   "look": "a",
+   "at": [
+    3.3,
+    0,
+    2.8
+   ],
+   "face": 0,
+   "scale": 0.75,
+   "ghost": true,
+   "show": false
+  },
+  {
+   "id": "l2",
+   "kind": "person",
+   "look": "one",
+   "at": [
+    3.7,
+    0,
+    0.0
+   ],
+   "face": -90,
+   "ghost": true,
+   "show": false,
+   "scale": 1.15
+  },
+  {
+   "id": "k2",
+   "kind": "person",
+   "look": "b",
+   "at": [
+    4.0,
+    0,
+    2.8
+   ],
+   "face": 0,
+   "scale": 0.6,
+   "ghost": true,
+   "show": false
+  },
+  {
+   "id": "l3",
+   "kind": "person",
+   "look": "elder",
+   "at": [
+    3.7,
+    0,
+    1.3
+   ],
+   "face": -90,
+   "ghost": true,
+   "show": false,
+   "scale": 1.15
+  },
+  {
+   "id": "k3",
+   "kind": "person",
+   "look": "c",
+   "at": [
+    4.699999999999999,
+    0,
+    2.8
+   ],
+   "face": 0,
+   "scale": 0.45,
+   "ghost": true,
+   "show": false
+  }
+ ],
+ "groups": {
+  "crowd": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "laws": [
+   "l1",
+   "l2",
+   "l3"
+  ],
+  "kids": [
+   "k1",
+   "k2",
+   "k3"
+  ]
+ },
+ "shots": [
+  {
+   "at": 0,
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "bed",
+     "crito"
+    ],
+    "azimuth": 35,
+    "dist": 0.85
+   },
+   "focus": [
+    "bed",
+    "you",
+    "crito"
+   ]
+  },
+  {
+   "at": "1",
+   "cam": {
+    "preset": "close",
+    "on": "crito"
+   },
+   "focus": [
+    "crito"
+   ]
+  },
+  {
+   "at": "2",
+   "cam": {
+    "preset": "tight",
+    "on": "you",
+    "azimuth": -35
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "2:out",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "crito",
+     "door"
+    ],
+    "azimuth": -20
+   }
+  },
+  {
+   "at": "3",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "4",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "crito"
+    ],
+    "azimuth": 0,
+    "dist": 0.8
+   },
+   "focus": [
+    "you",
+    "crito"
+   ]
+  },
+  {
+   "at": "5",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "crito",
+     "cash"
+    ],
+    "azimuth": 10,
+    "dist": 0.9
+   },
+   "focus": [
+    "crito",
+    "cash"
+   ]
+  },
+  {
+   "at": "6",
+   "cam": {
+    "preset": "close",
+    "on": "crito"
+   },
+   "focus": [
+    "crito"
+   ]
+  },
+  {
+   "at": "6:people",
+   "cam": {
+    "pos": [
+     0,
+     2.3,
+     9.8
+    ],
+    "look": [
+     0,
+     1.4,
+     4.2
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "7",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "8",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "crito",
+     "k2"
+    ],
+    "azimuth": 0,
+    "dist": 0.95
+   },
+   "focus": [
+    "crito",
+    "k1",
+    "k2",
+    "k3"
+   ]
+  },
+  {
+   "at": "9",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "crito"
+    ],
+    "azimuth": 20,
+    "dist": 0.8
+   },
+   "focus": [
+    "you",
+    "crito"
+   ]
+  },
+  {
+   "at": "10",
+   "cam": {
+    "preset": "close",
+    "on": "crito"
+   },
+   "focus": [
+    "crito"
+   ]
+  },
+  {
+   "at": "11",
+   "cam": {
+    "pos": [
+     -3.4,
+     2.6,
+     5.4
+    ],
+    "look": [
+     2.6,
+     1.2,
+     0.6
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "11:laws",
+   "cam": {
+    "pos": [
+     -1.6,
+     2.0,
+     0
+    ],
+    "look": [
+     3.7,
+     1.5,
+     0
+    ],
+    "fov": 44
+   }
+  },
+  {
+   "at": "12",
+   "cam": {
+    "pos": [
+     0.9,
+     1.8,
+     0.1
+    ],
+    "look": [
+     3.7,
+     1.8,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "12:free",
+   "cam": {
+    "pos": [
+     -3.2,
+     2.6,
+     4.8
+    ],
+    "look": [
+     2.2,
+     1.2,
+     0.2
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "13",
+   "cam": {
+    "pos": [
+     -0.4,
+     2.1,
+     -3.2
+    ],
+    "look": [
+     3.7,
+     1.5,
+     0
+    ],
+    "fov": 44
+   }
+  },
+  {
+   "at": "13:said",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "14",
+   "cam": {
+    "pos": [
+     1.0,
+     2.4,
+     9.9
+    ],
+    "look": [
+     1.0,
+     1.3,
+     1.5
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "15",
+   "cam": {
+    "pos": [
+     0.2,
+     1.7,
+     -0.5
+    ],
+    "look": [
+     3.7,
+     1.7,
+     0
+    ],
+    "fov": 52
+   }
+  },
+  {
+   "at": "16",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "crito"
+    ],
+    "azimuth": -10,
+    "dist": 0.8
+   },
+   "focus": [
+    "you",
+    "crito"
+   ]
+  },
+  {
+   "at": "17",
+   "cam": {
+    "preset": "tight",
+    "on": "crito"
+   },
+   "focus": [
+    "crito"
+   ]
+  },
+  {
+   "at": "18",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "door"
+    ],
+    "azimuth": 15,
+    "dist": 0.85
+   },
+   "focus": [
+    "you",
+    "door"
+   ]
+  },
+  {
+   "at": "18:rule",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "19",
+   "cam": {
+    "pos": [
+     -3.4,
+     2.6,
+     5.6
+    ],
+    "look": [
+     2.2,
+     1.2,
+     0.6
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "20",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "21",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "crito",
+   "at": "0:friend",
+   "dur": 0.5,
+   "pose": "think"
+  },
+  {
+   "id": "you",
+   "at": "2-0.05",
+   "dur": 0.01,
+   "pos": [
+    0,
+    0,
+    1.5
+   ],
+   "y": 0,
+   "tip": 0,
+   "pose": "shock",
+   "face": "crito"
+  },
+  {
+   "id": "crito",
+   "at": "2-0.05",
+   "dur": 0.01,
+   "pos": [
+    2.4,
+    0,
+    1.5
+   ],
+   "y": 0,
+   "pose": "stand",
+   "face": "you"
+  },
+  {
+   "id": "crito",
+   "at": "2:out",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "door",
+   "at": "2:out",
+   "dur": 0.7,
+   "part": "leaf",
+   "rot": [
+    0,
+    -100,
+    0
+   ]
+  },
+  {
+   "id": "you",
+   "at": "3:stay",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "you",
+   "at": "4-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "cash",
+   "at": "5-0.05",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": "crito",
+   "at": "5:money",
+   "dur": 0.4,
+   "pose": "reach"
+  },
+  {
+   "id": "crito",
+   "at": "6",
+   "dur": 0.4,
+   "pose": "sad"
+  },
+  {
+   "id": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "at": "6:people",
+   "dur": 0.2,
+   "show": true
+  },
+  {
+   "id": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "at": "6:cheap",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "at": "7-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "cash",
+   "at": "7-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "you",
+   "at": "7:move",
+   "dur": 0.5,
+   "face": 0
+  },
+  {
+   "id": [
+    "k1",
+    "k2",
+    "k3"
+   ],
+   "at": "8",
+   "dur": 0.3,
+   "show": true
+  },
+  {
+   "id": "crito",
+   "at": "8-0.05",
+   "dur": 0.01,
+   "pose": "point"
+  },
+  {
+   "id": [
+    "k1",
+    "k2",
+    "k3"
+   ],
+   "at": "8:children",
+   "dur": 0.4,
+   "pose": "wave"
+  },
+  {
+   "id": [
+    "k1",
+    "k2",
+    "k3"
+   ],
+   "at": "9-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "you",
+   "at": "9",
+   "dur": 0.4,
+   "face": "crito",
+   "pose": "point"
+  },
+  {
+   "id": "crito",
+   "at": "9-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "crito",
+   "at": "10",
+   "dur": 0.3,
+   "pose": "shrug"
+  },
+  {
+   "id": "crito",
+   "at": "11-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "11-0.05",
+   "dur": 0.01,
+   "pose": "stand",
+   "face": "door"
+  },
+  {
+   "id": "crito",
+   "at": "11-0.05",
+   "dur": 0.01,
+   "pos": [
+    1.6,
+    0,
+    3.4
+   ],
+   "face": "door"
+  },
+  {
+   "id": [
+    "l1",
+    "l2",
+    "l3"
+   ],
+   "at": "11:laws",
+   "dur": 0.5,
+   "show": true
+  },
+  {
+   "id": [
+    "l1",
+    "l2",
+    "l3"
+   ],
+   "at": "12:say",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": [
+    "l1",
+    "l2",
+    "l3"
+   ],
+   "at": "13-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "12:stayed",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "you",
+   "at": "13-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "l2",
+   "at": "13:exile",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "13:preferred",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "14-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "l2",
+   "at": "14-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "runner",
+   "at": "14-0.05",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": "crito",
+   "at": "14-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "crito",
+   "at": "16-0.06",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": "runner",
+   "at": "14:run",
+   "until": "15-0.2",
+   "pos": [
+    2.6,
+    0,
+    3.0
+   ],
+   "walk": true,
+   "ease": "linear"
+  },
+  {
+   "id": "runner",
+   "at": "15-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": [
+    "l1",
+    "l2",
+    "l3"
+   ],
+   "at": "15:men",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": [
+    "l1",
+    "l2",
+    "l3"
+   ],
+   "at": "15:We",
+   "dur": 0.4,
+   "pose": "stand"
+  },
+  {
+   "id": [
+    "l1",
+    "l2",
+    "l3"
+   ],
+   "at": "16-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "crito",
+   "at": "16-0.05",
+   "dur": 0.01,
+   "pos": [
+    2.4,
+    0,
+    1.5
+   ],
+   "face": "you",
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "16-0.05",
+   "dur": 0.01,
+   "face": "crito",
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "16:ask",
+   "dur": 0.4,
+   "pose": "reach"
+  },
+  {
+   "id": "crito",
+   "at": "17",
+   "dur": 0.6,
+   "pose": "sad"
+  },
+  {
+   "id": "you",
+   "at": "18-0.05",
+   "dur": 0.01,
+   "pos": [
+    2.6,
+    0,
+    0
+   ],
+   "face": "door",
+   "pose": "stand"
+  },
+  {
+   "id": "crito",
+   "at": "18-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "you",
+   "at": "18:rule",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "you",
+   "at": "18:landed",
+   "dur": 0.4,
+   "pose": "shock"
+  },
+  {
+   "id": "crito",
+   "at": "19-0.05",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "19-0.05",
+   "dur": 0.01,
+   "pos": [
+    0,
+    0,
+    1.5
+   ],
+   "face": "crito",
+   "pose": "stand"
+  },
+  {
+   "id": "door",
+   "at": "19:stay",
+   "dur": 0.7,
+   "part": "leaf",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "you",
+   "at": "20",
+   "dur": 0.5,
+   "face": 0,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "21",
+   "dur": 0.4,
+   "pose": "think"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "label",
+   "from": "0:You",
+   "to": "1-0.1",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "you"
+  },
+  {
+   "type": "icon",
+   "from": "1:sleep",
+   "to": "2-0.1",
+   "icon": "zzz",
+   "on": "you"
+  },
+  {
+   "type": "icon",
+   "from": "2:death",
+   "to": "2:out",
+   "icon": "skull",
+   "pos": [
+    540,
+    430
+   ]
+  },
+  {
+   "type": "question",
+   "from": "3:stay",
+   "to": "4-0.1",
+   "on": "you"
+  },
+  {
+   "type": "photo",
+   "from": "4",
+   "to": "4:Socrates-0.15",
+   "pick": [
+    "acropolis",
+    1
+   ],
+   "caption": "Athens, seen from the Hill of the Muses"
+  },
+  {
+   "type": "photo",
+   "from": "4:Socrates",
+   "to": "5-0.1",
+   "pick": [
+    "socrates",
+    0
+   ],
+   "caption": "Socrates, Roman marble, Louvre"
+  },
+  {
+   "type": "label",
+   "from": "5",
+   "to": "6-0.1",
+   "text": "CRITO",
+   "on": "crito"
+  },
+  {
+   "type": "icon",
+   "from": "5:money",
+   "to": "6-0.1",
+   "icon": "coin",
+   "on": "cash"
+  },
+  {
+   "type": "cross",
+   "from": "6:cheap",
+   "to": "7-0.1",
+   "on": "c3"
+  },
+  {
+   "type": "stop",
+   "from": "7",
+   "to": "8-0.1",
+   "on": "you"
+  },
+  {
+   "type": "question",
+   "from": "9:wrong",
+   "to": "10-0.1",
+   "on": "you"
+  },
+  {
+   "type": "cross",
+   "from": "10",
+   "to": "11-0.1",
+   "on": "crito"
+  },
+  {
+   "type": "photo",
+   "from": "11",
+   "to": "11:laws-0.2",
+   "pick": [
+    "prison",
+    1
+   ],
+   "caption": "The so-called Prison of Socrates, Athens (the real cell is unknown)"
+  },
+  {
+   "type": "label",
+   "from": "11:laws+0.3",
+   "to": "12",
+   "text": "THE LAWS OF ATHENS",
+   "pos": [
+    540,
+    400
+   ]
+  },
+  {
+   "type": "number",
+   "from": "12:seventy",
+   "to": "12:free",
+   "text": "70",
+   "pos": [
+    540,
+    430
+   ]
+  },
+  {
+   "type": "photo",
+   "from": "12:free",
+   "to": "12:stayed-0.5",
+   "pick": [
+    "acropolis",
+    2
+   ],
+   "caption": "The city he hardly ever left"
+  },
+  {
+   "type": "label",
+   "from": "13:exile",
+   "to": "13:said",
+   "text": "EXILE",
+   "pos": [
+    540,
+    430
+   ]
+  },
+  {
+   "type": "icon",
+   "from": "13:death",
+   "to": "14-0.1",
+   "icon": "skull",
+   "on": "you"
+  },
+  {
+   "type": "label",
+   "from": "14:run",
+   "to": "15-0.1",
+   "text": "IN A GOATSKIN",
+   "color": "yellow",
+   "on": "runner"
+  },
+  {
+   "type": "xmark",
+   "from": "15:men",
+   "to": "15:We",
+   "on": "l2"
+  },
+  {
+   "type": "check",
+   "from": "15:We",
+   "to": "16-0.1",
+   "on": "l2"
+  },
+  {
+   "type": "question",
+   "from": "16:answer",
+   "to": "17-0.1",
+   "on": "crito"
+  },
+  {
+   "type": "icon",
+   "from": "18:door",
+   "to": "18:rule",
+   "icon": "lock",
+   "on": "door"
+  },
+  {
+   "type": "icon",
+   "from": "18:landed",
+   "to": "19-0.1",
+   "icon": "bolt",
+   "on": "you"
+  },
+  {
+   "type": "photo",
+   "from": "19:drink-0.2",
+   "to": "19:Crito-0.2",
+   "pick": [
+    "death",
+    0
+   ],
+   "caption": "The Death of Socrates, Jacques-Louis David, 1787"
+  },
+  {
+   "type": "photo",
+   "from": "19:Crito",
+   "to": "20-0.1",
+   "pick": [
+    "crito",
+    0
+   ],
+   "caption": "Crito Closing the Eyes of Socrates, Antonio Canova"
+  },
+  {
+   "type": "stop",
+   "from": "20:stop",
+   "to": "21-0.1",
+   "pos": [
+    540,
+    430
+   ]
+  },
+  {
+   "type": "pill",
+   "text": "Which law would you break?",
+   "from": "21:break"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "2:out",
+   "s": "switch",
+   "gain": 0.3
+  },
+  {
+   "at": "5:money",
+   "s": "drop",
+   "gain": 0.3
+  },
+  {
+   "at": "11:laws",
+   "s": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "at": "14:run",
+   "s": "whoosh",
+   "gain": 0.25
+  },
+  {
+   "at": "19:stay",
+   "s": "thud",
+   "gain": 0.35
+  }
+ ],
+ "music": {
+  "mood": "dark"
+ },
+ "sources": [
+  "https://classics.mit.edu/Plato/crito.html",
+  "https://en.wikipedia.org/wiki/Crito",
+  "https://en.wikipedia.org/wiki/Trial_of_Socrates"
+ ],
+ "post": {
+  "caption": "His friend had the money and the escape plan. Socrates answered with one question.\nWould you have walked out?",
+  "tags": [
+   "#philosophy",
+   "#socrates",
+   "#plato",
+   "#ancientgreece",
+   "#ethics"
+  ],
+  "youtube_title": "Socrates Could Have Escaped. He Asked One Question."
+ }
+}

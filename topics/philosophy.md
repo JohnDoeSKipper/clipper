@@ -42,9 +42,9 @@ Check what the original experiment or argument actually says (and whether later 
 
 Story-first ideas (added 2026-12-22, each with its lead character and shape; leads from memory, check everything):
 - made | clever-hans | Clever Hans | clay | secret | Berlin, 1904: a horse does sums in front of a commission, and one man works out what the horse is really reading | made 2026-12-24. Spares: right 98% on numerals when the asker knew, 8% when not; 29 of 31 sums against 3 of 31; Pfungst and Schillings were bitten; Hans went to Karl Krall in Elberfeld after von Osten died (1909); AI models that cheat on hidden cues are called Clever Hans predictors (Lapuschkin 2019)
-- inbox | socrates-escape | Socrates refuses to escape | ps2 | choice | the prison at dawn; Crito says the guards can be paid; why he stays
+- made | socrates-escape | Socrates refuses to escape | ps2 | choice | the prison at dawn; Crito says the guards can be paid; why he stays | made 2026-12-25. Spares: the dream of the woman in white ('the third day hence'); Crito says the informers are cheap to buy; Hume saw in it the only ancient idea of a citizen's promise to obey; Xenophon also reports an escape plan; Canova carved the farewell scenes
 - todo | murderer-at-the-door | Kant's murderer at the door | ps2 | choice | your friend is upstairs, the killer is on the step and asks you a question
-- todo | wittgenstein-poker | Wittgenstein's poker | clay | trial | Cambridge, 1946: ten minutes, two philosophers, one fire poker, and witnesses who can't agree
+- requested | wittgenstein-poker | Wittgenstein's poker | clay | trial | Cambridge, 1946: ten minutes, two philosophers, one fire poker, and witnesses who can't agree
 - todo | spinoza-ban | The ban on Spinoza | ps2 | choice | twenty-three years old, cast out by his community rather than keep quiet
 - todo | libet-button | Libet's button | ps2 | reversal | you, wires on your head, told to move whenever you like; the needle moves first (and the later doubts)
 - todo | heinz-dilemma | The Heinz dilemma | clay | choice | your wife is dying, one chemist has the drug, and you can't pay

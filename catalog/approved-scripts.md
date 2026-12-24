@@ -1,6 +1,63 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## socrates-escape (philosophy, 2026-12-25, shape: choice)
+
+Angle: If your friend can get you out of prison before your execution, why would you stay?
+Logline: You are days from execution and a friend can get you out, but you ask him whether a wrong may be answered with a wrong, so you imagine the laws themselves blocking the door, therefore he has nothing left to say and you stay, but you once swore to break one law yourself.
+On-screen hook: HE CAN GET YOU OUT TONIGHT
+
+[hook] You wake up in prison, and an old friend is watching you.
+[hook / detail] He's been here in the dark, letting you sleep.
+[question / because] In days, you'll be put to death, and he can get you out.
+[question / so] Why would you stay?
+[reveal1 / answer] Athens, 399 BC. You're Socrates, condemned for the way you think.
+[reveal1 / so] Crito has the money, and friends waiting in Thessaly.
+[reveal1 / because] If you die, he says, people will think he was too cheap to save you.
+[reveal1 / but] You don't move.
+[reveal1 / so] He aims lower. You'd be "betraying your children."
+[reveal2 / but] You ask him one question. May you do wrong, because someone wronged you?
+[reveal2 / answer] No, says Crito.
+[reveal2 / so] Then imagine the laws of Athens, you say, standing in that doorway.
+[reveal3 / so] For seventy years, they say, you were free to leave. You stayed.
+[reveal3 / detail] At your trial, you could have asked for exile. You said you preferred death.
+[reveal3 / but] And now you'd run, wrapped in a goatskin?
+[reveal3 / because] Men wronged you, they say. We didn't.
+[reveal3 / so] You ask Crito for his answer.
+[turn / but] "I have nothing to say, Socrates."
+[mirror / so] You see, you've stood at that door too. The rule you liked, until it landed on you.
+[payoff / so] So you stay. You drink the poison. Crito closes your eyes.
+[payoff / but] But you once told the jury you'd never obey an order to stop asking questions.
+[payoff / so] So which laws would you die for, and which would you break?
+
+## van-meegeren (paintings, 2026-12-25, shape: trial)
+
+Angle: How do you prove that your masterpiece is a fake?
+Logline: A painter is arrested for selling a Vermeer to the Nazis, but he says he forged it, but nobody believes him, so he must paint another one under guard, so the first charge falls, but now he has proved himself a criminal.
+On-screen hook: THE FORGER NOBODY BELIEVED
+
+[hook] This is a fake, and a man's life depends on proving it.
+[question / so] How do you prove you're a liar?
+[reveal1 / answer] Amsterdam, 1945. Han van Meegeren is under arrest.
+[reveal1 / because] A Vermeer he sold has turned up with Hermann Göring.
+[reveal1 / so] Helping the enemy can mean death.
+[reveal1 / but] That's no Vermeer, he says. "I painted the picture!"
+[reveal1 / detail] And he painted this one too.
+[reveal2 / but] Nobody believes him.
+[reveal2 / because] An expert has called it "the masterpiece of Johannes Vermeer."
+[reveal2 / detail] A restorer points at the cracks. Only age does that.
+[reveal2 / but] Or an oven.
+[reveal2 / because] He mixed his paint with plastic, and baked it.
+[reveal3 / so] Then prove it. He must forge one more Vermeer, under guard.
+[reveal3 / so] Week after week, a young Jesus appears, with heavy, sleepy eyes.
+[reveal3 / detail] These eyes.
+[reveal3 / so] The charge of helping the enemy is dropped.
+[turn / but] But now he's on trial for forgery.
+[payoff / so] The judge asks about his prices.
+[payoff / answer] "Had I sold them for low prices, it would have been obvious they were fake."
+[payoff / so] He gets a year, and dies before serving it.
+[payoff / but] The museum kept this picture. It just changed the name.
+
 ## clever-hans (philosophy, 2026-12-24, shape: secret)
 
 Angle: If the horse isn't doing the sums, who is?
@@ -265,46 +322,3 @@ On-screen hook: 5 MEN. 1 FUTURE SAINT.
 [turn / but] But Pope Francis answered: That finger of Jesus, pointing at Matthew. That's me.
 [payoff / so] So Matthew is whoever this hand finds, even the man still counting.
 
-## grandfather-paradox (philosophy, 2026-11-27)
-
-Angle: If you travelled back and stopped your own grandparents meeting, what would happen?
-Logline: Hawking threw a party for time travellers and nobody came, so is the past off limits? Stop your grandparents meeting and you're never born, so you never go, but physics didn't rule it out: Einstein's equations allow loops, but maybe nature won't let you, because only consistent histories happen, as billiard balls through wormholes showed, but Hawking bet physics forbids the loop, so either the past can't be changed or can't be reached.
-On-screen hook: A PARTY NOBODY CAME TO
-
-[hook] In 2009, Stephen Hawking threw a party, and sent the invitations afterwards.
-[hook / so] Nobody came: no time travellers.
-[question / so] So is travel into the past impossible, or just paradoxical?
-[reveal1 / answer] The classic problem: go back and stop your grandfather meeting your grandmother.
-[reveal1 / so] Then you're never born, so you never go back, so they do meet after all.
-[reveal1 / detail] A French novelist, René Barjavel, put this trap in a story in 1943.
-[reveal2 / but] But physics never ruled it out.
-[reveal2 / detail] In 1949, a logician gave Einstein a 70th birthday present: a solution of his own equations that loops back in time.
-[reveal2 / so] Einstein admitted the problem had troubled him for years.
-[reveal3 / but] But maybe nature simply won't let you.
-[reveal3 / detail] Igor Novikov proposed that only consistent histories can happen: you'd slip, miss, or change your mind.
-[reveal3 / detail] In 1991, physicists modelled a billiard ball sent through a wormhole to knock its younger self away.
-[reveal3 / so] Every time, they found a consistent path: a glancing blow that still sends it in.
-[turn / but] But Hawking bet on a stricter rule: physics protects history and forbids the loop entirely.
-[payoff / so] So either the past can't be changed, or it can't be reached.
-[payoff / so] If you could go back but change nothing, would you still go?
-
-## creation-of-adam (paintings, 2026-11-27)
-
-Angle: What are we really looking at in the most famous gap in art?
-Logline: Part of Adam's famous finger isn't Michelangelo's, so what are we looking at? A pope ordered a sculptor to paint a ceiling, but he didn't lie on his back, he stood craning for four years and mocked his own pain, but the gap is the subject: God surging, Adam not yet alive, but in 1990 a doctor saw a brain in God's cloak, from an artist who dissected corpses, but for centuries no one saw these colours, so the gap belongs to Michelangelo, a repairer, a restorer and us.
-On-screen hook: REPAINTED IN THE 1560s
-
-[hook] Part of the world's most famous finger isn't Michelangelo's.
-[hook / detail] After the plaster cracked, Adam's fingers were repainted.
-[question / so] So what are we really looking at in this famous gap?
-[reveal1 / answer] In 1508, Pope Julius the Second ordered a sculptor to paint a ceiling.
-[reveal1 / detail] Michelangelo protested he was no painter, then spent four years up there.
-[reveal1 / but] He didn't lie on his back: he stood, head bent back, on his own scaffold.
-[reveal1 / so] In a poem he mocked the pain: my beard points at heaven.
-[reveal2 / but] But the gap is the real subject.
-[reveal2 / detail] God surges forward on his angels; Adam lies limp, not yet alive.
-[reveal2 / detail] The fingers almost touch: the instant before the spark.
-[reveal3 / but] But in 1990, a doctor claimed something stranger: God's cloak is shaped like a human brain.
-[reveal3 / because] Michelangelo dissected corpses; did he hide the seat of thought behind God?
-[turn / but] But until a cleaning in the 1980s lifted the soot, no one had seen these colours for centuries.
-[payoff / so] So the gap belongs to many hands: Michelangelo's, a repairer's, a restorer's, and yours.
