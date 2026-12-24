@@ -24,7 +24,8 @@
    "5": "5c"
   },
   "moves": {
-   "5": "The platform drops a little and stops with a jolt, bright sparks spray from the two steel wedges as they grip the toothed rails, the two brass workers wobble and then cheer."
+   "5": "The platform drops a little and stops with a jolt, bright sparks spray from the two steel wedges as they grip the toothed rails, the two brass workers wobble and then cheer.",
+   "7": "Night city of brass towers: the small lit lift cars glide up and down inside the towers, windows switch on one by one, the gears on the table turn slowly, the brass workers in front stand still and tilt their heads up. Nothing enters the picture."
   }
  },
  "davinci_mannequin": {
@@ -49,7 +50,8 @@
   "moves": {
    "4": "The small red folded-paper figure lifts its paper arms a little higher and lowers them again. The yellow paper sun turns slowly like a wheel, the white paper waves slide from side to side, the black paper leaves sway.",
    "7": "The red folded-paper head tilts slowly to one side, warm light slides across its flat folds and grows brighter, soft shadows move behind it.",
-   "6": "The big black folded-paper figures lean slowly closer, their long paper arms reach in, the small red folded-paper man leans back. Red light flickers from below."
+   "6": "The big black folded-paper figures lean slowly closer, their long paper arms reach in, the small red folded-paper man leans back. Red light flickers from below.",
+   "5": "The red folded-paper figure slowly raises one folded paper arm and lowers it, his faceted paper head turns left, then right. The small cream paper figures rock gently from side to side. The white opening behind glows brighter. Only paper moves, the camera is still."
   }
  },
  "daedalus_tintoy": {

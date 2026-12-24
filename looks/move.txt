@@ -1,1 +1,1 @@
-daedalus_brassmen:5 daedalus_tintoy:5
+diogenes_origami:5 daedalus_brassmen:7
