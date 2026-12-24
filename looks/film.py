@@ -11,6 +11,7 @@ import medium
 from medium import W, H, step
 from smooth import Smooth
 FPS, SR = 30, 48000
+cv2.setNumThreads(1)   # before anything is drawn: the workers are copies of this process, and a copied thread pool hangs
 look, ch, vp, clips, out, *moments = sys.argv[1:]
 K = json.load(open(f"{HERE}/films.json"))[look]; S = json.load(open(vp + ".json")); total = S["total"]; L = S["lines"]
 SHOTS = json.load(open(f"{HERE}/{K.get('shots', 'shots2.json')}")); SHOTS = SHOTS.get(look) or SHOTS[ch]; NAME = json.load(open(f"{HERE}/stories.json"))[ch]["name"]
