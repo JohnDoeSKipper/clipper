@@ -66,8 +66,11 @@
   "move": "It stays a brush-and-ink comic drawing in black, bone white and crimson with clean bold lines, cloth, hair and smoke move smoothly. The camera is still.",
   "moves": {
    "2": "The silver coins pour from his hand and glitter, his grin widens, the crimson bandana flutters.",
-   "5": "He waves his hand lazily and points, the pirates behind him hurry and bow, the plate of fruit is held out to him, the sea foam curls.",
-   "9": "He slowly raises the golden cup and smiles, the pirates roar with laughter and bang the table, the black crosses sway behind them."
+   "5": "He lazily waves his hand and points, the pirates slowly fan him with the palm leaves, one holds the tray of fruit out to him, they roll their eyes and sulk.",
+   "9": "He slowly raises the golden cup and smiles, the pirates roar with laughter and bang the table, the black crosses sway behind them.",
+   "1": "The six pirates snarl, shout and jab their blades closer, the crimson sails flap in the wind and the black waves roll behind the ship; he stands completely still with folded arms and lifts his chin a little.",
+   "4": "He speaks loudly and proudly and jabs his pointing finger toward us, his eyebrows rise, his toga moves with him.",
+   "11": "The wooden boat surges up and down on the black waves toward us, white foam sprays over the prow, his crimson cloak whips in the wind, lightning flashes in the clouds."
   },
   "use": {}
  },
@@ -137,12 +140,14 @@
    "4": "The axe bites deeper through the rope, the fibres snap one after another and the two rope ends spring apart, small splinters fly.",
    "10": "The windows of the towers light up one by one, the tiny people walk along the street, clouds drift behind the towers.",
    "6": "The taut rope trembles and pulls, the bent steel spring flexes a little, the two dark teeth quiver between the rails without touching them.",
-   "7": "Small golden sparks spray from the two dark teeth and fall, the frayed rope end swings gently."
+   "7": "Small golden sparks spray from the two dark teeth and fall, the frayed rope end swings gently.",
+   "8": "He waves his top hat high and laughs, one hand on his heart, the crowd below cheers, claps and waves their arms."
   },
   "use": {
    "4": "4b",
    "6": "6b",
-   "7": "7b"
+   "7": "7b",
+   "8": "8b"
   }
  },
  "daedalus_clearline": {
