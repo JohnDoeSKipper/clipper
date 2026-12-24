@@ -44,8 +44,8 @@ export function canvasFilm({ S, out, pic, shots, dark = '#15100a', hook, finale,
     const v = build(s), c = cam(s, t), T = s.paint || PAINT, u = t - s.a + (s.head || 0); g.save(); place(g, v, c);
     if (u < T && (s.i || s.head)) { const want = v.tm * 1.02 * Math.pow(u / T, s.paint ? 1 : .8); if (t < v.last) { v.pg.clearRect(0, 0, v.cw, v.ch); v.done = 0; } v.last = t; while (v.done < v.order.length && v.order[v.done].t <= want) dab(v.pg, v.order[v.done++].q);
       g.drawImage(v.pc, 0, 0); g.globalAlpha = ease(seg(u, T * (s.paint ? .86 : .62), T)); g.drawImage(v.d, 0, 0); g.globalAlpha = 1; }
-    else { g.drawImage(v.d, 0, 0);                       // the paint never quite sits still
-      const step = Math.floor(t * 7), n = v.mid.length; for (let i = 0; i < 70; i++) { const q = v.mid[Math.floor(hash(step * 13.7 + i * 3.1) * n)]; if (q) dab(g, q, (hash(i + step) - .5) * 7, (hash(i * 3 + step) - .5) * 7, (hash(i * 7 + step) - .5) * .22, .8, .3); } }
+    else { g.drawImage(v.d, 0, 0);                       // the paint never quite sits still (unless the shot is marked still)
+      if (!s.still) { const step = Math.floor(t * 7), n = v.mid.length; for (let i = 0; i < 70; i++) { const q = v.mid[Math.floor(hash(step * 13.7 + i * 3.1) * n)]; if (q) dab(g, q, (hash(i + step) - .5) * 7, (hash(i * 3 + step) - .5) * 7, (hash(i * 7 + step) - .5) * .22, .8, .3); } } }
     g.restore(); return c;
   }
   // strokes leave the picture: how = (stroke, h, v) -> [dx, dy, turn, alpha], in canvas px
@@ -56,6 +56,7 @@ export function canvasFilm({ S, out, pic, shots, dark = '#15100a', hook, finale,
     const si = Math.max(0, shots.findLastIndex(s => t >= s.a)), s = shots[si], g = fg; g.reset(); g.lineCap = g.lineJoin = 'round'; g.fillStyle = dark; g.fillRect(0, 0, W, H); let life = 1, tool = null;
     if (si > 0 && t - s.a < (s.paint || PAINT)) { const p = shots[si - 1], c = picture(g, p, t); over?.(g, p, c, t, 1 - seg(t, s.a + .1, s.a + .5), api); if (s.dim) { g.fillStyle = `rgba(21,16,10,${s.dim * ease(seg(t, s.a, s.a + .5))})`; g.fillRect(0, 0, W, H); } }
     const c = picture(g, s, t); const r = over?.(g, s, c, t, 1, api); if (r?.life !== undefined) life = r.life; tool = r?.tool || ownTool?.(s, c, t, api) || null;
+    if (s.still) life *= 1 - ease(seg(t, s.a + .1, s.a + .9)); else if (shots[si - 1]?.still) life *= ease(seg(t, s.a, s.a + .9));      // a still shot keeps its lines straight
     after?.(g, t, api);
     // last: back to the whole painting, on the wall
     const e = ease(seg(t, endcard, endcard + .9)); if (e > 0 && finale) { finale(g, s, t, e, api); life *= 1 - e; }

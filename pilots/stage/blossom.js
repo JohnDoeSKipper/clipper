@@ -42,7 +42,7 @@ export default async function ({ S, g: out }) {
     BABY({ a: w(18, /his/i) - .3, A: [.41, .55, .46], B: [.405, .545, .38] }),
     { p: P, a: L[19] - .2, A: [.300, .655, .235], B: [.31, .62, .36] },
   ];
-  shots.forEach(s => { if (s.p === P || s.p === 'wall') s.true = .8; });                                                // more of the painting's own surface, less of ours
+  shots.forEach(s => { if (s.p === P) s.true = .8; if (s.p === 'wall') s.true = s.still = 1; });                                                // more of the painting's own surface, less of ours
 
   // his brush comes in once: a first sweep of blue, then the branches
   const tool = (s, c, t) => { if (!s.brush) return; const u = t - s.a; if (s.brush === 1) return [lerp(180, 860, .5 + .5 * Math.sin(u * 3.1 - 1.2)), lerp(420, 1080, seg(u, 0, s.b - s.a)) + Math.cos(u * 6.2) * 26, .5, '#7fb4c4'];

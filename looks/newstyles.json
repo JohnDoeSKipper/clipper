@@ -37,11 +37,15 @@
    "4": "The two fists wrench apart, the broken links swing away, sparks fly outwards.",
    "9": "The prisoners rock with laughter and jab their fingers toward us, the flames leap in front of them.",
    "12": "He blinks, his eyes widen, he slowly turns his face toward the warm light, and the warm light spreads across his face.",
-   "6": "He squeezes his closed eyes, the tear runs slowly down his cheek, he turns his face a little away from the light and back, the warm light on the wall grows stronger."
+   "6": "He squeezes his closed eyes, the tear runs slowly down his cheek, he turns his face a little away from the light and back, the warm light on the wall grows stronger.",
+   "5": "The small dark figure climbs up step by step toward the huge glowing sun, the broken chain swings beside him, clouds drift.",
+   "10": "The dark blue crowd leans in and their hands reach closer, the man in the middle trembles and shrinks back, his yellow glow flickers and grows weaker."
   },
   "use": {
    "4": "4b",
-   "6": "6b"
+   "6": "6b",
+   "5": "5b",
+   "10": "10b"
   }
  },
  "dionysus_gilded": {
@@ -75,10 +79,13 @@
    "5": "He waves his hand lazily and points, the pirates behind him hurry and bow, the plate of fruit is held out to him, the sea foam curls.",
    "9": "He slowly raises the golden cup and smiles, the pirates roar with laughter and bang the table, the black crosses sway behind them.",
    "11": "The ship surges up and down on the waves toward us, his dark red cloak whips in the wind, the foam curls, lightning flashes behind him.",
-   "12": "He stares straight at us and slowly lowers his chin, the fire glows in his eyes, thin smoke rises between the black crosses behind him."
+   "12": "He stares straight at us and slowly lowers his chin, the fire glows in his eyes, thin smoke rises between the black crosses behind him.",
+   "8": "He leans closer and whispers behind his hand, the pirate's eyes slide toward him and his grin widens, the red headscarf flutters.",
+   "10": "He walks slowly toward us, his toga sways, behind him the pirates wave their arms and cheer, the waves curl."
   },
   "use": {
-   "2": "2b"
+   "2": "2b",
+   "8": "8b"
   }
  },
  "daedalus_crosssection": {
@@ -93,7 +100,8 @@
    "1": "The small glass lift car far below sways on its long rope, the brass machines in the walls turn, points of light twinkle.",
    "2": "The four passengers sway gently, the man turns a newspaper page, the woman lifts her cup, the little dog moves its head, the brass wheels above turn.",
    "3": "He looks down proudly and nods, the platform sways on its ropes, the crowd below looks up and points, the brass machines turn.",
-   "10": "The small lit lift cars glide up and down inside the glass towers, the brass wheels turn, the people below walk past."
+   "10": "The small lit lift cars glide up and down inside the glass towers, the brass wheels turn, the people below walk past.",
+   "0": "The glass lift car with the smiling man sways gently on its rope in the deep crystal shaft, the brass wheels on its roof turn, the tiny people on the walkways stroll."
   },
   "use": {}
  },
