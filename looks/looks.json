@@ -6,6 +6,9 @@
    "3": "The figure climbs one step higher and lifts his arm against the blinding light, his robe stirs, dust drifts through the beam. His head stays a plain clay pot.",
    "6": "The big figures sway and lean in, chains swing, the small glowing figure takes one step back, the light in his pot flickers.",
    "7": "The golden light inside the crack flares brighter and flickers, the plain clay pot rocks very slightly, glowing embers drift up out of its open top, blurred shadows slide across the wall behind."
+  },
+  "use": {
+   "6": "6b"
   }
  },
  "dionysus_marionette": {
@@ -42,7 +45,13 @@
  "daedalus_tintoy": {
   "title": "Wind-up tin toys",
   "hero": "the tin inventor",
-  "move": "The people are shiny wind-up tin toys that move in small clockwork jerks."
+  "move": "The people are shiny wind-up tin toys that move in small clockwork jerks.",
+  "use": {
+   "1": "1c"
+  },
+  "moves": {
+   "1": "The little tin lift car sways gently on its rope, one passenger lowers and raises the newspaper, another sips from the cup, they blink and look bored."
+  }
  },
  "davinci_paint": {
   "title": "Thick wet paint",
