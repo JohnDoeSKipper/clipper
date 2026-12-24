@@ -7,18 +7,29 @@ on:
 permissions:
   contents: write
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      n: ${{ steps.p.outputs.n }}
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: p
+        run: |
+          n=$(python3 looks/move.py count $(cat looks/move.txt)); n=$(( n > 32 ? 32 : n )); echo "n=$n" >> $GITHUB_OUTPUT; echo "parts=$(jq -nc "[range($n)]")" >> $GITHUB_OUTPUT
   move:
+    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
       fail-fast: false
       max-parallel: 32
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v6
       - run: bash looks/sd.sh && pip install -q huggingface_hub onnx onnxruntime opencv-python-headless --break-system-packages && (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -qqy ffmpeg > /dev/null))
-      - run: python3 looks/move.py /tmp/sd/sd-cli ${{ matrix.part }}/32 out $(cat looks/move.txt)
+      - run: python3 looks/move.py /tmp/sd/sd-cli ${{ matrix.part }}/${{ needs.plan.outputs.n }} out $(cat looks/move.txt)

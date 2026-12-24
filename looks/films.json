@@ -55,7 +55,9 @@
     "kind": "thud",
     "gain": 0.3
    }
-  ]
+  ],
+  "open": 1,
+  "blank": 12
  },
  "diogenes_dreamfilm": {
   "title": "The lantern film",
@@ -113,6 +115,12 @@
     "kind": "thud",
     "gain": 0.3
    }
+  ],
+  "open": 1,
+  "blank": [
+   26,
+   16,
+   8
   ]
  },
  "dionysus_nouveau": {
@@ -138,7 +146,11 @@
    38,
    58
   ],
-  "blank": 226,
+  "blank": [
+   206,
+   230,
+   242
+  ],
   "vig": 0.22,
   "music": -8,
   "sounds": [
@@ -181,7 +193,8 @@
    232,
    196,
    120
-  ]
+  ],
+  "open": 1
  },
  "dionysus_paintedfilm": {
   "title": "The painted epic",
@@ -233,6 +246,12 @@
     "kind": "thud",
     "gain": 0.26
    }
+  ],
+  "open": 1,
+  "blank": [
+   24,
+   20,
+   10
   ]
  },
  "daedalus_glass": {
@@ -285,6 +304,12 @@
     "kind": "thud",
     "gain": 0.26
    }
+  ],
+  "open": 1,
+  "blank": [
+   30,
+   14,
+   8
   ]
  },
  "daedalus_notebook": {
@@ -310,7 +335,11 @@
    62,
    82
   ],
-  "blank": 226,
+  "blank": [
+   206,
+   230,
+   242
+  ],
   "vig": 0.22,
   "music": -9,
   "sounds": [
@@ -353,6 +382,7 @@
    214,
    176,
    112
-  ]
+  ],
+  "open": 1
  }
 }

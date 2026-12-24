@@ -2,11 +2,17 @@
 Each shot starts from its picture (pic_<look>_<n>.png on the pilot-assets release) and comes back as clip_<look>_<n>.mp4, 1080 wide.
 A look id may name single shots, as in diogenes_ember:3,5"""
 import json, os, subprocess, sys, time, urllib.request
-from huggingface_hub import hf_hub_download, list_repo_files
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sd, shard, out, *ids = sys.argv[1:]; i, n = map(int, shard.split("/")); os.makedirs(out, exist_ok=True)
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sd, *rest = sys.argv[1:]; ids = rest if sd == "count" else rest[2:]   # "count" only says how many shots there are
 S = json.load(open(f"{HERE}/shots2.json")); K = json.load(open(f"{HERE}/newstyles.json"))
 J = [(l.split(":")[0], k, s) for l in ids for k, s in enumerate(S[l.split("_")[0]]) if ":" not in l or str(k) in l.split(":")[1].split(",")]
-J = sorted(J, key=lambda j: -j[2]["frames"])[i::n]   # long shots first, so that every machine gets a fair share
+if sd == "count": print(len(J)); sys.exit()
+from huggingface_hub import hf_hub_download, list_repo_files
+shard, out = rest[:2]; i, n = map(int, shard.split("/")); os.makedirs(out, exist_ok=True)
+cost = lambda j: 1.75 * j[2]["frames"] ** 1.35 / 33 ** .35; load = [0.] * n; mine = []   # minutes, roughly; long shots first, each to the machine with the least to do
+for j in sorted(J, key=lambda j: -cost(j)):
+    k = load.index(min(load)); load[k] += cost(j)
+    if k == i: mine.append(j)
+J = mine
 def get(repo, want): return hf_hub_download(repo, next(x for w in want for x in list_repo_files(repo) if w.lower() in x.lower() and x.endswith((".gguf", ".safetensors"))))
 if not J: sys.exit()
 w = get("hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF", ["Q8_0"]); t5 = get("city96/umt5-xxl-encoder-gguf", ["Q4_K_M"]); vae = get("Comfy-Org/Wan_2.2_ComfyUI_Repackaged", ["wan2.2_vae"]); urllib.request.urlretrieve("https://github.com/madebyollin/taehv/raw/main/safetensors/taew2_2.safetensors", "/tmp/tae.safetensors")
