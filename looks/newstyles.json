@@ -10,11 +10,11 @@
  "diogenes_ember": {
   "lead": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master.",
   "style": "Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin.",
-  "move": "It stays a charcoal and chalk drawing on black paper, the strokes shimmer softly, small glowing embers float up. The camera is still.",
+  "move": "It stays a dark animated film in black, silver and orange, only the figures in the scene move, small glowing embers float up. The camera is still.",
   "moves": {
    "0": "The three men breathe heavily and stare, their eyes shift from side to side, firelight flickers over their faces, the flames in front of them leap.",
    "2": "The big fire leaps and flickers, the giant black shadow of the horse rears and tosses its head on the rock wall, the shadow birds beat their wings, the small seated men stay still.",
-   "3": "His fingertips softly touch the bird, the black bird slowly beats its wings, the firelight flickers over his face.",
+   "3": "The big black bird on the rock wall slowly beats its wings, the bearded man gazes up at it, breathes deeply and blinks, the firelight flickers over his face.",
    "6": "He squeezes his eyes against the light and slowly turns his face away and back, the tear runs down his cheek, the orange light grows stronger.",
    "7": "He slowly lifts his open arms higher, the rays of the sun grow brighter, the trees sway, the sea glitters and the birds fly across the sky.",
    "8": "He runs toward us, his arms wave, his golden glow lights up the seated men on both sides as he comes.",
@@ -26,6 +26,9 @@
   "use": {
    "4": "4b",
    "5": "5b"
+  },
+  "move_seeds": {
+   "3": 47
   }
  },
  "diogenes_dreamfilm": {
@@ -63,7 +66,7 @@
  "dionysus_noir": {
   "lead": "A full-bleed splash page from a prestige European graphic novel for adults.",
   "style": "Confident brush-and-ink drawing, heavy pools of black shadow, bone-white paper, dry-brush texture, cinematic camera angle, sharp expressive adult faces. Only black ink, bone white and deep crimson red, plus a touch of gold in the laurel wreath, no other colour. Dramatic, tense, elegant. The picture fills the whole frame from edge to edge, no border, no margin, no panels.",
-  "move": "It stays a brush-and-ink comic drawing in black, bone white and crimson with clean bold lines, cloth, hair and smoke move smoothly. The camera is still.",
+  "move": "It stays an animated graphic novel in black, bone white and crimson with clean bold lines, only the figures in the scene move, cloth, hair and smoke move smoothly. The camera is still.",
   "moves": {
    "2": "The silver coins pour from his hand and glitter, his grin widens, the crimson bandana flutters.",
    "5": "He lazily waves his hand and points, the pirates slowly fan him with the palm leaves, one holds the tray of fruit out to him, they roll their eyes and sulk.",
@@ -100,7 +103,8 @@
    "2": "2b",
    "8": "8b",
    "4": "4b",
-   "6": "6b"
+   "6": "6b",
+   "9": "9b"
   }
  },
  "daedalus_crosssection": {
