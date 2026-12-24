@@ -223,7 +223,6 @@
   "keep": {
    "3": 19,
    "1": 25,
-   "0": 22,
    "7": 21,
    "9": 30
   },
@@ -232,7 +231,10 @@
   ],
   "bounce": [
    7
-  ]
+  ],
+  "hand": {
+   "4": "tell"
+  }
  },
  "dionysus_paintedfilm": {
   "title": "The painted epic",
@@ -358,7 +360,10 @@
    3,
    6,
    7
-  ]
+  ],
+  "hand": {
+   "0": "rise"
+  }
  },
  "daedalus_notebook": {
   "title": "The inventor's notebook",
@@ -436,6 +441,7 @@
    "4": 14
   },
   "hand": {
+   "2": "bored",
    "6": "hold",
    "7": "bite",
    "11": "hang"
@@ -546,6 +552,10 @@
   },
   "bounce": [
    7
-  ]
+  ],
+  "hand": {
+   "4": "jab",
+   "12": "stare"
+  }
  }
 }
