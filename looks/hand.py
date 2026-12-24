@@ -49,3 +49,11 @@ def bite(d, t, at):   # the rope hangs dead, the spring jumps flat, the teeth bi
     f = d.sparks(d.sparks(f, t, b, 128, 790, 1, seed=3), t, b, 572, 790, -1, seed=4)
     if jolt > .02: f = cv2.warpAffine(f, np.float32([[1, 0, 3 * jolt * np.sin(after * 70) * d.k], [0, 1, 10 * jolt * np.cos(after * 55) * d.k]]), (d.w, d.h), borderMode=cv2.BORDER_REFLECT)
     return f
+def hang(d, t, at):   # the windows of the city light up one by one, and the pen rings the two teeth that carry it all
+    if "city" not in d.seen:
+        q = cv2.cvtColor(d.im, cv2.COLOR_BGR2HSV); m = (q[..., 0] > 12) & (q[..., 0] < 36) & (q[..., 1] > 55) & (q[..., 2] > 190) & (d.x > 160) & (d.x < 492) & (d.y > 830) & (d.y < 1160)
+        n, l, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), connectivity=4); r = np.random.default_rng(5); on = r.uniform(.1, 2.6, n); on[(st[:, 4] < 5) | (st[:, 4] > 900 * d.k ** 2)] = -9; d.seen["city"] = l, on
+    l, on = d.seen["city"]; u = t - at("two") + .2; k = .34 + .66 * np.clip((u - on) / .16, 0, 1) + .22 * np.exp(-np.maximum(0, u - on) * 2.2) * (u > on) * (on > -5); k[0] = 1
+    y0 = int(820 * d.k); g = k[l[y0:]].astype(np.float32); f = d.move([(d.where("sky", lambda X, Y: np.exp(-((X - 330) / 150) ** 4 - ((Y - 510) / 75) ** 4)), 9 * np.sin(u * .8), 0)]); f[y0:] = cv2.multiply(f[y0:], cv2.merge([g] * 3), dtype=cv2.CV_8U)
+    ring = lambda x, a: [(x + 70 * np.cos(q) * (1 + .05 * np.sin(q * 2)), 604 + 58 * np.sin(q)) for q in np.linspace(a, a + 6.7, 12)]; a, b = at("iron"), at("teeth") + .05
+    return d.pen(d.pen(f, ring(168, -1.9), ease(t, a, a + .45), 4.2, False), ring(466, -1.2), ease(t, b, b + .45), 4.2, False)
