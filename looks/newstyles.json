@@ -40,14 +40,18 @@
    "6": "He squeezes his closed eyes, the tear runs slowly down his cheek, he turns his face a little away from the light and back, the warm light on the wall grows stronger.",
    "5": "The small dark figure climbs up step by step toward the huge glowing sun, the broken chain swings beside him, clouds drift.",
    "10": "The dark blue crowd leans in and their hands reach closer, the man in the middle trembles and shrinks back, his yellow glow flickers and grows weaker.",
-   "3": "He gently strokes the black shadow of the bird with his finger, the big black bird slowly beats its wings, he looks up in wonder."
+   "3": "He gently strokes the black shadow of the bird with his finger, the big black bird slowly beats its wings, he looks up in wonder.",
+   "7": "He slowly lifts his open arms higher, the big sun glows brighter, the sea glitters, the birds fly across the sky, the trees sway.",
+   "8": "He runs toward us with open arms, laughing, his golden glow lights the cave walls, the seated men in front turn their heads a little."
   },
   "use": {
    "4": "4b",
    "6": "6b",
    "5": "5b",
    "10": "10b",
-   "3": "3b"
+   "3": "3b",
+   "7": "7b",
+   "8": "8b"
   }
  },
  "dionysus_gilded": {
