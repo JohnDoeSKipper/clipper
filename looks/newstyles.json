@@ -20,10 +20,12 @@
    "8": "He runs toward us, his arms wave, his golden glow lights up the seated men on both sides as he comes.",
    "9": "The four prisoners rock with laughter and jab their fingers toward us, the flames leap in front of them.",
    "12": "He slowly turns his head and looks straight at us, his eyes widen, the orange firelight behind him flickers and grows.",
-   "4": "The two fists wrench apart, the broken links swing away, orange sparks fly outwards, the hanging chain swings."
+   "4": "The two fists wrench apart, the broken links swing away, orange sparks fly outwards, the hanging chain swings.",
+   "5": "He climbs upward step by step, reaching his hand toward the bright opening, the broken chain drags behind him, the orange light above grows brighter."
   },
   "use": {
-   "4": "4b"
+   "4": "4b",
+   "5": "5b"
   }
  },
  "diogenes_dreamfilm": {
