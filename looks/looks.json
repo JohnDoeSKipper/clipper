@@ -27,6 +27,9 @@
   "move": "The people are small jointed wooden artist's mannequins with blank wooden heads, moving at their ball joints; dust floats in the window light.",
   "use": {
    "4": "4b"
+  },
+  "moves": {
+   "3": "The small wooden mannequin leans forward and drags the long knife slowly down along the edge of the dark canvas, the canvas edge peels away and curls. Only the wooden figure moves."
   }
  },
  "diogenes_origami": {
@@ -38,7 +41,7 @@
    "6": "6b"
   },
   "moves": {
-   "4": "He slowly raises his arms higher, the paper sun glows brighter, layers of paper waves slide gently from side to side, paper branches sway.",
+   "4": "The small red folded-paper figure lifts its paper arms a little higher and lowers them again. The yellow paper sun turns slowly like a wheel, the white paper waves slide from side to side, the black paper leaves sway.",
    "7": "The red folded-paper head tilts slowly to one side, warm light slides across its flat folds and grows brighter, soft shadows move behind it.",
    "6": "The big black folded-paper figures lean slowly closer, their long paper arms reach in, the small red folded-paper man leans back. Red light flickers from below."
   }
@@ -70,7 +73,8 @@
   "hero": "the man",
   "move": "Everything is made of small glittering mosaic tiles that catch the torchlight.",
   "keep": {
-   "4": 20
+   "4": 20,
+   "8": 22
   }
  }
 }
