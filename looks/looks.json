@@ -65,6 +65,9 @@
   "moves": {
    "1": "The little tin lift car sways gently on its rope, one passenger lowers and raises the newspaper, another sips from the cup, they blink and look bored.",
    "5": "The red platform drops a little and stops with a jolt, bright sparks spray from the two steel wedges as they grip the toothed rails, the tin toy workers wobble and then cheer."
+  },
+  "keep": {
+   "5": 16
   }
  },
  "davinci_paint": {
