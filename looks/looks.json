@@ -39,7 +39,8 @@
   },
   "moves": {
    "4": "He slowly raises his arms higher, the paper sun glows brighter, layers of paper waves slide gently from side to side, paper branches sway.",
-   "7": "The red folded-paper head tilts slowly to one side, warm light slides across its flat folds and grows brighter, soft shadows move behind it."
+   "7": "The red folded-paper head tilts slowly to one side, warm light slides across its flat folds and grows brighter, soft shadows move behind it.",
+   "6": "The big black folded-paper figures lean slowly closer, their long paper arms reach in, the small red folded-paper man leans back. Red light flickers from below."
   }
  },
  "daedalus_tintoy": {
@@ -59,6 +60,9 @@
   "move": "Everything is made of thick wet oil paint; the ridges of paint shift and shine as things move.",
   "use": {
    "4": "4b"
+  },
+  "moves": {
+   "4": "The light slides slowly across the strip of painted canvas on the floor, its torn edges lift and tremble in a draught. The two painted portraits stay perfectly still."
   }
  },
  "dionysus_tiles": {
