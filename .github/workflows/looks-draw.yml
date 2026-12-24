@@ -12,13 +12,13 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 30
+      max-parallel: 38
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v6
       - run: bash looks/sd.sh && pip install -q huggingface_hub --break-system-packages
-      - run: read f m < looks/draw.txt; python3 looks/draw.py /tmp/sd/sd-cli looks/$f.json ${{ matrix.part }}/30 out $m
+      - run: read f m < looks/draw.txt; python3 looks/draw.py /tmp/sd/sd-cli looks/$f.json ${{ matrix.part }}/39 out $m

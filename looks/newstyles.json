@@ -9,11 +9,13 @@
  },
  "diogenes_ember": {
   "lead": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master.",
-  "style": "Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental."
+  "style": "Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin.",
+  "move": "It stays a charcoal and chalk drawing on black paper, the strokes shimmer softly, small glowing embers float up. The camera is still."
  },
  "diogenes_dreamfilm": {
   "lead": "A still from a hand-painted animated feature film for adults, surreal and poetic.",
-  "style": "Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions in the spirit of Rene Magritte, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light."
+  "style": "Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin.",
+  "move": "It stays a flat hand-painted animated film with clean shapes, moving smoothly and gracefully like hand-drawn animation. The camera is still."
  },
  "dionysus_gilded": {
   "lead": "A breathtaking oil painting of the Vienna Secession, around 1905.",
@@ -25,11 +27,13 @@
  },
  "dionysus_paintedfilm": {
   "lead": "A still from a lavish hand-painted animated feature film for adults.",
-  "style": "Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic low camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition."
+  "style": "Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin.",
+  "move": "Smooth, expressive character animation like a big hand-painted animated film, cloth and hair follow through naturally. The camera is still."
  },
  "dionysus_nouveau": {
   "lead": "An exquisite Art Nouveau colour lithograph poster, around 1898.",
-  "style": "Flowing dark outlines of varying thickness, flat soft areas of colour, an ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, ornate border."
+  "style": "Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin.",
+  "move": "It stays a flat Art Nouveau print with clean dark outlines, cloth, hair and smoke flow in long elegant curves, the gold ornaments shimmer. The camera is still."
  },
  "daedalus_crosssection": {
   "lead": "A magnificent golden-age cross-section illustration from a 1950s encyclopaedia, the whole scene sliced open like a cake.",
@@ -37,11 +41,13 @@
  },
  "daedalus_glass": {
   "lead": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass.",
-  "style": "Buildings, machines and walls are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit."
+  "style": "Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin.",
+  "move": "The clear glass sparkles and light glides along its edges, the brass parts turn smoothly, everything stays sharp and photoreal. The camera is still."
  },
  "daedalus_notebook": {
   "lead": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper.",
-  "style": "Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. No readable writing."
+  "style": "Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing.",
+  "move": "It stays a brown ink and watercolour drawing on cream paper, only the drawn people and parts move, the paper stays still. The camera is still."
  },
  "daedalus_clearline": {
   "lead": "A stunning wide panel from a French science-fiction clear-line comic.",
