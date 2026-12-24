@@ -1,9 +1,9 @@
 name: Style pilots, pictures
-# Public-domain pictures for the full pilots. Never runs on main and never touches the daily videos.
+# Public-domain pictures for a pilot: pilots/pictures.txt names the list, as in "blossom" (pilots/pictures-blossom.json -> pics_blossom.tgz). Never runs on main and never touches the daily videos.
 on:
   push:
     branches: ['claude/**']
-    paths: ['pilots/pictures-full.json', 'pilots/pictures.py']
+    paths: ['pilots/pictures.txt']
 permissions:
   contents: write
 jobs:
@@ -15,4 +15,4 @@ jobs:
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v6
-      - run: python3 pilots/pictures.py pics && tar czf pics.tgz -C pics . && gh release upload pilot-assets pics.tgz --clobber
+      - run: N=$(cat pilots/pictures.txt); python3 pilots/pictures.py pics pictures-$N.json && tar czf pics_$N.tgz -C pics . && gh release upload pilot-assets pics_$N.tgz --clobber

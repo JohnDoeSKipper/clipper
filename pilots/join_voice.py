@@ -12,7 +12,7 @@ spec = json.load(open(os.path.join(HERE, os.environ.get("SCRIPT", "full.json")))
 NAME = os.environ.get("NAME", ch + "_full")                # what the finished voice is called
 LEAD, TAIL, GAP = .45, 2.9, .7
 BREATH = .16                          # a little more air after every sentence
-HOLD = {int(a): b for a, b in ({} if "SCRIPT" in os.environ else json.load(open(os.path.join(HERE, "holds.json")))[ch]).items()}   # line: seconds of silence before it, where the story needs it
+HOLD = {int(a): b for a, b in (spec.get("holds", {}) if "SCRIPT" in os.environ else json.load(open(os.path.join(HERE, "holds.json")))[ch]).items()}   # line: seconds of silence before it, where the story needs it
 force = dict(a.split("=") for a in sys.argv[3:])          # section=take, to overrule the choice
 
 

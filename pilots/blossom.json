@@ -1,0 +1,96 @@
+{
+ "davinci": {
+  "voice": "b",
+  "hook": "PAINTED FOR A BABY",
+  "lines": [
+   "This painting was a present for a baby.",
+   "He was three weeks old.",
+   "Who paints a whole sky for somebody that small?",
+   "February, 1890. Vincent van Gogh is in an asylum.",
+   "A letter comes from his brother Theo. It's a boy.",
+   "\"We'll name him after you, and I'm making the wish that he may be as determined and as courageous as you.\"",
+   "Vincent picks up his brush.",
+   "Almond branches, wide open, against the blue.",
+   "No ground. No trunk. Just what you'd see lying on your back.",
+   "The next day, he writes, he's \"done for, like a brute.\"",
+   "But the blossom reaches Paris. They hang it over the baby's bed.",
+   "It's the one picture he can't stop looking at.",
+   "In May, Vincent comes to see him.",
+   "Two brothers stand beside the cradle, silent, with tears in their eyes.",
+   "Ten weeks later, Vincent is dead. Six months after that, so is Theo.",
+   "But the baby grows up.",
+   "The blossom hangs in his own sons' bedroom, and survives the pillow fights.",
+   "And when he's old, he helps build it a home, where anybody can look up.",
+   "The name on the door is Van Gogh. It's his name, too.",
+   "It was a present for a baby. He shared it."
+  ],
+  "beats": [
+   "hook",
+   "hook",
+   "question",
+   "reveal1",
+   "reveal1",
+   "reveal1",
+   "reveal2",
+   "reveal2",
+   "reveal2",
+   "reveal2",
+   "reveal3",
+   "reveal3",
+   "reveal3",
+   "reveal3",
+   "reveal3",
+   "turn",
+   "payoff",
+   "payoff",
+   "payoff",
+   "payoff"
+  ],
+  "sections": [
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    15,
+    18
+   ],
+   [
+    18,
+    20
+   ]
+  ],
+  "say": {
+   "1890.": "eighteen ninety.",
+   "van Gogh is": "van Goff is",
+   "Van Gogh.": "Van Goff."
+  },
+  "holds": {
+   "2": 0.4,
+   "4": 0.4,
+   "6": 0.7,
+   "9": 0.7,
+   "12": 0.4,
+   "14": 0.9,
+   "15": 1.2,
+   "18": 0.5,
+   "19": 0.9
+  }
+ }
+}

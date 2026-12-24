@@ -1,0 +1,121 @@
+{
+ "diogenes": {
+  "voice": "a",
+  "hook": "THEY HAVE NEVER SEEN THE SUN",
+  "lines": [
+   "These men have never seen the sun.",
+   "All their lives, they've been chained in a cave, watching shadows move on a wall.",
+   "They think the shadows... are the world.",
+   "Then one breaks free. He climbs. And the light hurts so much, he almost turns back.",
+   "But then he sees it. Trees. Water. The sky.",
+   "So he runs back to tell them. And they laugh at him.",
+   "Plato said if he tried to free them... they would kill him.",
+   "So. What are you watching... that you've never turned around from?"
+  ],
+  "sections": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    6,
+    8
+   ]
+  ],
+  "say": {},
+  "holds": {
+   "3": 0.5,
+   "4": 0.5,
+   "6": 0.6,
+   "7": 0.9
+  }
+ },
+ "dionysus": {
+  "voice": "a",
+  "hook": "KIDNAPPED BY PIRATES",
+  "lines": [
+   "This is Julius Caesar. He's twenty-five. And he's just been kidnapped by pirates.",
+   "They want twenty talents of silver. And Caesar... laughs.",
+   "\"You have no idea who you've caught. Ask for fifty!\"",
+   "For thirty-eight days, he bosses them around. He tells them to be quiet when he's sleeping. He reads them his poems, and insults them when they don't clap.",
+   "And he keeps making one little joke.",
+   "\"When I'm free... I'll have you all crucified.\"",
+   "The pirates love it. Then the ransom comes. He's free. And he comes back... with ships.",
+   "He wasn't joking."
+  ],
+  "sections": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    6,
+    8
+   ]
+  ],
+  "say": {},
+  "holds": {
+   "2": 0.4,
+   "4": 0.4,
+   "5": 0.6,
+   "7": 1.1
+  }
+ },
+ "daedalus": {
+  "voice": "c",
+  "hook": "WHY THE LIFT DOESN'T FALL",
+  "lines": [
+   "You do this every day. You step into a box, hanging over a very deep hole.",
+   "And you're not even scared. Do you know why?",
+   "In 1854, Elisha Otis stood on a platform, high above a New York crowd. And had the rope cut.",
+   "The platform dropped... a few inches. And stopped.",
+   "Because that rope was doing a second job. Its pull was holding back two iron teeth.",
+   "No rope, no pull. The teeth spring out, and bite the rails.",
+   "\"All safe, gentlemen. All safe.\"",
+   "Without that bite, nobody lives on the fortieth floor. Every skyline you love... hangs on two iron teeth."
+  ],
+  "sections": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    6,
+    8
+   ]
+  ],
+  "say": {
+   "In 1854,": "In eighteen fifty-four,"
+  },
+  "holds": {
+   "2": 0.5,
+   "4": 0.4,
+   "6": 0.6,
+   "7": 0.6
+  }
+ }
+}

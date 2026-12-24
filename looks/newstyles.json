@@ -1,0 +1,50 @@
+{
+ "diogenes_engraving": {
+  "lead": "A masterful nineteenth-century wood engraving, in the grand manner of Gustave Dore's Bible and Dante plates.",
+  "style": "Everything is built only from fine engraved black ink lines and dense cross-hatching on warm ivory paper, lines following the form of every muscle, rock and fold, deep blacks, dramatic shafts of light, epic scale. The only colour in the picture is luminous gold in the light itself. Crisp, sharp, museum-quality print."
+ },
+ "diogenes_inkwash": {
+  "lead": "A masterful East Asian ink-wash painting on wet rice paper.",
+  "style": "Loose confident brushwork, wet charcoal-grey washes that bloom and bleed at the edges, dry-brush texture, ink splashes, a lot of empty white paper, soft mist. People are painted expressively with readable faces. One single accent of vermilion red in the whole picture. Poetic, silent, powerful."
+ },
+ "diogenes_ember": {
+  "lead": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master.",
+  "style": "Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental."
+ },
+ "diogenes_dreamfilm": {
+  "lead": "A still from a hand-painted animated feature film for adults, surreal and poetic.",
+  "style": "Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions in the spirit of Rene Magritte, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light."
+ },
+ "dionysus_gilded": {
+  "lead": "A breathtaking oil painting of the Vienna Secession, around 1905.",
+  "style": "Realistic, deeply expressive painted faces and hands emerge from flat ornamental clothing and backgrounds made of real gold leaf, spirals, eyes, mosaic squares and jewel colours. Burnished gold with visible leaf edges and small cracks, ultramarine, blood red, ivory. Sumptuous, dramatic, monumental."
+ },
+ "dionysus_noir": {
+  "lead": "A page-filling panel from a prestige European graphic novel for adults.",
+  "style": "Confident brush-and-ink drawing, heavy pools of black shadow, bone-coloured paper, dry-brush texture, cinematic camera angle, sharp expressive faces, one single colour: deep crimson red. Dramatic, tense, elegant."
+ },
+ "dionysus_paintedfilm": {
+  "lead": "A still from a lavish hand-painted animated feature film for adults.",
+  "style": "Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic low camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition."
+ },
+ "dionysus_nouveau": {
+  "lead": "An exquisite Art Nouveau colour lithograph poster, around 1898.",
+  "style": "Flowing dark outlines of varying thickness, flat soft areas of colour, an ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, ornate border."
+ },
+ "daedalus_crosssection": {
+  "lead": "A magnificent golden-age cross-section illustration from a 1950s encyclopaedia, the whole scene sliced open like a cake.",
+  "style": "Painted in crisp gouache and fine ink with incredible detail: every room, shaft, gear, cable and pipe visible inside, tiny lively people at work, warm lamp light glowing in every chamber, cream, brick red, teal and mustard, sharp edges, clean shading, clear and delightful."
+ },
+ "daedalus_glass": {
+  "lead": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass.",
+  "style": "Buildings, machines and walls are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit."
+ },
+ "daedalus_notebook": {
+  "lead": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper.",
+  "style": "Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. No readable writing."
+ },
+ "daedalus_clearline": {
+  "lead": "A stunning wide panel from a French science-fiction clear-line comic.",
+  "style": "Precise clean ink outlines of even weight, flat luminous colours with subtle gradients, tiny dots and fine contour lines, vast imaginative architecture and beautifully explained machinery, cutaway view into the mechanism, expressive people, palette of coral, turquoise, sand and lilac, bright clear daylight, great depth."
+ }
+}
