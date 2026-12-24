@@ -15,7 +15,10 @@ for j in sorted(J, key=lambda j: -cost(j)):
 J = mine
 def get(repo, want): return hf_hub_download(repo, next(x for w in want for x in list_repo_files(repo) if w.lower() in x.lower() and x.endswith((".gguf", ".safetensors"))))
 if not J: sys.exit()
-w = get("hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF", ["Q8_0"]); t5 = get("city96/umt5-xxl-encoder-gguf", ["Q4_K_M"]); vae = get("Comfy-Org/Wan_2.2_ComfyUI_Repackaged", ["wan2.2_vae"]); urllib.request.urlretrieve("https://github.com/madebyollin/taehv/raw/main/safetensors/taew2_2.safetensors", "/tmp/tae.safetensors")
+w = get("hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF", ["Q8_0"]); t5 = get("city96/umt5-xxl-encoder-gguf", ["Q4_K_M"]); vae = get("Comfy-Org/Wan_2.2_ComfyUI_Repackaged", ["wan2.2_vae"])
+for n in range(6):   # a busy server gets a few more tries
+    try: urllib.request.urlretrieve("https://github.com/madebyollin/taehv/raw/main/safetensors/taew2_2.safetensors", "/tmp/tae.safetensors"); break
+    except OSError as e: print(e, flush=True); time.sleep(20 * (n + 1))
 def larger(a, b):   # every frame drawn again at full phone width, so that lines stay crisp
     import cv2; from upscale import up; c = cv2.VideoCapture(a); p = None
     while True:
