@@ -1,1 +1,1 @@
-diogenes_dreamfilm:5,10 dionysus_nouveau:8,10 daedalus_glass:0
+diogenes_dreamfilm:3 dionysus_nouveau:4,6 daedalus_glass:8 daedalus_notebook:4,10

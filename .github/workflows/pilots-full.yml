@@ -39,7 +39,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1
           (cd engine/stage && npm install --no-audit --no-fund --silent)
           mkdir -p out pilots/img
-          case "${{ matrix.pilot }}" in davinci_blossom) mkdir -p /tmp/pics; for i in 0 1 2 3 4 5 6; do gh release download pilot-assets --pattern pics_blossom_$i.tgz --dir /tmp && tar xzf /tmp/pics_blossom_$i.tgz -C /tmp/pics; done; pip install -q opencv-python-headless onnx onnxruntime pillow numpy --break-system-packages; gh release download pilot-assets --pattern pic_x_museum.png --dir /tmp/pics || true; python3 pilots/blossom_pics.py /tmp/pics pilots/img;; davinci*) mkdir -p /tmp/pics pilots/img; gh release download pilot-assets --pattern pics.tgz --dir /tmp && tar xzf /tmp/pics.tgz -C /tmp/pics; for f in judith caravaggio pittura susanna rome catherine lute; do cp /tmp/pics/${f}_0.jpg pilots/img/art_$f.jpg; done;; esac
+          case "${{ matrix.pilot }}" in davinci_blossom) mkdir -p /tmp/pics; for i in 0 1 2 3 4 5 6; do gh release download pilot-assets --pattern pics_blossom_$i.tgz --dir /tmp && tar xzf /tmp/pics_blossom_$i.tgz -C /tmp/pics; done; pip install -q opencv-python-headless onnx onnxruntime pillow numpy --break-system-packages; python3 pilots/blossom_pics.py /tmp/pics pilots/img;; davinci*) mkdir -p /tmp/pics pilots/img; gh release download pilot-assets --pattern pics.tgz --dir /tmp && tar xzf /tmp/pics.tgz -C /tmp/pics; for f in judith caravaggio pittura susanna rome catherine lute; do cp /tmp/pics/${f}_0.jpg pilots/img/art_$f.jpg; done;; esac
       - run: node pilots/film.mjs ${{ matrix.pilot }} video out/${{ matrix.part }}.mp4 4 ${{ matrix.part }}/10
       - uses: actions/upload-artifact@v4
         with:

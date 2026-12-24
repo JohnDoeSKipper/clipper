@@ -1,22 +1,27 @@
-"""Prepares the pictures of the Almond Blossom film: crops, sharper small ones, the tree lifted off its sky, and three rooms the story needs.
+"""Prepares the pictures of the Almond Blossom film: the painting twice as sharp, its blue ground alone, and the four other pictures the story names.
 python pilots/blossom_pics.py <folder of fetched pictures> <pilots/img>"""
-import heapq, json, os, sys
+import os, sys
 import cv2, numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE + "/../looks"); raw, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True)
-from upscale import up
+from upscale import net, up
 rd = lambda n: cv2.imread(f"{raw}/{n}_0.jpg"); save = lambda n, im, q=93: cv2.imwrite(f"{out}/bl_{n}.jpg", im, [1, q])
 def crop(im, b): h, w = im.shape[:2]; return im[int(b[1] * h):int(b[3] * h), int(b[0] * w):int(b[2] * w)]
 def fit(im, w): return im if im.shape[1] <= w else cv2.resize(im, (w, round(im.shape[0] * w / im.shape[1])), interpolation=cv2.INTER_AREA)
 smooth = lambda x, a, b: (lambda q: q * q * (3 - 2 * q))(np.clip((x - a) / (b - a), 0, 1))
-CUT = dict(baby=(0, 0, 1, 1), self87=(.004, .004, .996, .996), self=(.004, .004, .996, .996), selfnga=(.004, .004, .99, .99), corridor=(.034, .032, .962, .972), mother=(.012, .012, .985, .985), cradle=(.014, .016, .984, .976), grief=(.004, .004, .985, .99), painter=(.006, .006, .99, .99), paris=(.006, .006, .99, .99), road=(.004, .004, .996, .996), crows=(.004, .006, .996, .994), steps=(.018, .018, .982, .982))
-for n, b in CUT.items(): save(n, fit(crop(rd(n), b), 2700 if n != "crows" else 3480))
+for n, b in dict(self=(.004, .004, .996, .996), grief=(.004, .004, .985, .99), crows=(.004, .006, .996, .994)).items(): save(n, fit(crop(rd(n), b), 2700 if n != "crows" else 3480))
 save("theo", up(crop(rd("theo"), (.014, .014, .985, .985)), 2200))
-o = crop(rd("onions"), (.004, .0, .972, .985)).astype(np.float32); o = 255 * np.clip((o - 6) / 158, 0, 1) ** .86; save("onions", np.clip(o * np.float32((.96, 1, 1.02)), 0, 255).astype(np.uint8))   # a dark photo of a bright picture
 j = up(crop(rd("jo"), (.03, .01, .97, .985)), 2200); g = cv2.cvtColor(j, cv2.COLOR_BGR2GRAY).astype(np.float32); lo, hi = np.percentile(g, (1, 99)); g = np.clip((g - lo) / (hi - lo), 0, 1) ** 1.25; save("jo", np.clip(np.dstack([24 + g * 172, 34 + g * 196, 46 + g * 200]), 0, 255).astype(np.uint8))   # the real baby, 1890
 
-# the tree lifted off its sky
-b = cv2.resize(rd("blossom"), (2800, 2212), interpolation=cv2.INTER_AREA); h, w = b.shape[:2]; save("blossom", b, 94); lab = cv2.cvtColor(b, cv2.COLOR_BGR2LAB).astype(np.float32); hsv = cv2.cvtColor(cv2.GaussianBlur(b, (0, 0), 1.6), cv2.COLOR_BGR2HSV)
+# the whole painting, twice as sharp, in overlapping tiles; a third of the plain enlargement keeps the real grain of the canvas
+im = rd("blossom"); H, W = im.shape[:2]; T, P = 768, 24; big = np.zeros((H * 2, W * 2, 3), np.uint8)
+for y in range(0, H, T):
+    for x in range(0, W, T):
+        a, b, c, d = max(0, y - P), min(H, y + T + P), max(0, x - P), min(W, x + T + P); z = net.run(None, {"x": im[a:b, c:d][..., ::-1].transpose(2, 0, 1)[None].astype(np.float32) / 255})[0][0].clip(0, 1).transpose(1, 2, 0)[..., ::-1]
+        z = cv2.resize(z, ((d - c) * 2, (b - a) * 2), interpolation=cv2.INTER_AREA); e, f = min(H, y + T), min(W, x + T); big[y * 2:e * 2, x * 2:f * 2] = (z[(y - a) * 2:(e - a) * 2, (x - c) * 2:(f - c) * 2] * 255 + .5).astype(np.uint8)
+save("whole", cv2.addWeighted(big, .7, cv2.resize(im, (W * 2, H * 2), interpolation=cv2.INTER_CUBIC), .3, 0), 92)
+
+# the blue ground alone, before the branches: the tree is found by its distance from the sky colour around it, and painted over with sky
+b = cv2.resize(rd("blossom"), (2800, 2212), interpolation=cv2.INTER_AREA); h, w = b.shape[:2]; lab = cv2.cvtColor(b, cv2.COLOR_BGR2LAB).astype(np.float32); hsv = cv2.cvtColor(cv2.GaussianBlur(b, (0, 0), 1.6), cv2.COLOR_BGR2HSV)
 m = cv2.inRange(hsv, (86, 48, 105), (112, 255, 225)); m = cv2.erode(m, np.ones((5, 5), np.uint8)); mf = (m > 0).astype(np.float32); small = lambda x: cv2.resize(x, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
 num, den = small(lab * mf[..., None]), small(mf); sky = np.zeros_like(num); got = np.zeros_like(den)
 for s in (6, 14, 34, 90): a, d = cv2.GaussianBlur(num, (0, 0), s), cv2.GaussianBlur(den, (0, 0), s); k = np.clip(d * 8, 0, 1) * (1 - got); sky += a / np.maximum(d, 1e-4)[..., None] * k[..., None]; got += k
@@ -24,36 +29,3 @@ sky = cv2.resize(sky / np.maximum(got, 1e-4)[..., None], (w, h), interpolation=c
 core = cv2.morphologyEx((a > .55).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))); q, lb, st, _ = cv2.connectedComponentsWithStats(core, connectivity=8); keep = np.isin(lb, [i for i in range(1, q) if st[i, 4] > 900]).astype(np.uint8); a = np.maximum(a, cv2.GaussianBlur(cv2.erode(keep, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.2)) * cv2.GaussianBlur(cv2.dilate(keep, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.2)
 tex = lab - cv2.GaussianBlur(lab, (0, 0), 16); y0, x0, n = int(.862 * h), int(.888 * w), 250; p = tex[y0:y0 + n, x0:x0 + n]; p = np.concatenate([np.concatenate([p, p[:, ::-1]], 1), np.concatenate([p[::-1], p[::-1, ::-1]], 1)], 0); t = np.tile(p, (h // p.shape[0] + 1, w // p.shape[1] + 1, 1))[:h, :w]
 f = cv2.dilate(a, np.ones((9, 9), np.uint8)); f = cv2.GaussianBlur(f, (0, 0), 3)[..., None]; save("sky", cv2.cvtColor(np.clip(lab * (1 - f) + (sky + t * .9) * f, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR))
-# blossoms: what is bright and pale on the tree, gathered into clusters that can open one by one
-bl = smooth(lab[..., 0], 176, 204) * smooth(-np.hypot(lab[..., 1] - 124, lab[..., 2] - 138), -34, -20) * a; c = cv2.morphologyEx((cv2.GaussianBlur(bl, (0, 0), 4) > .32).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))); c = cv2.morphologyEx(c, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))); q, lb, st, ce = cv2.connectedComponentsWithStats(c, connectivity=8); F = []; fm = np.zeros((h, w), np.uint8)
-pet = cv2.distanceTransform(c, cv2.DIST_L2, 5)
-for i in range(1, q):
-    if st[i, 4] < 1500: continue
-    fm[lb == i] = 1; r = lb == i; ys, xs = np.nonzero(r); k = max(1, round(st[i, 4] / 15000)); pts = np.float32(np.column_stack([xs, ys])); cen = cv2.kmeans(pts[::7], k, None, (3, 20, 1.), 3, cv2.KMEANS_PP_CENTERS)[2] if k > 1 else pts.mean(0)[None]
-    for x, y in cen: dd = np.hypot(pts[:, 0] - x, pts[:, 1] - y); near = dd if k == 1 else dd[np.argmin(np.hypot(pts[:, None, 0] - cen[None, :, 0], pts[:, None, 1] - cen[None, :, 1]) if len(pts) < 200000 else np.stack([np.hypot(pts[:, 0] - u, pts[:, 1] - v) for u, v in cen], 1), 1) == [tuple(z) for z in cen].index((x, y))]; F.append([round(float(x) / w, 4), round(float(y) / h, 4), round(float(np.percentile(near, 98) + 14) / w, 4)])
-fm = cv2.GaussianBlur(cv2.dilate(fm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))).astype(np.float32), (0, 0), 2.5) * a
-cv2.imwrite(f"{out}/bl_flowers.png", np.dstack([b, (fm * 255).astype(np.uint8)])); br = np.clip(a * (1 - .92 * fm), 0, 1); cv2.imwrite(f"{out}/bl_branches.png", np.dstack([b, (br * 255).astype(np.uint8)]))
-# when the growing tree reaches each spot, from the trunk up
-s = 5; H, W = h // s, w // s; A = cv2.resize(a, (W, H), interpolation=cv2.INTER_AREA); cost = 1 / (.04 + np.clip(A, 0, 1)); T = np.full((H, W), 1e9); hq = []
-for x in range(int(.44 * W), int(.80 * W)):
-    if A[H - 1, x] > .5: T[H - 1, x] = 0; hq.append((0., H - 1, x))
-heapq.heapify(hq)
-while hq:
-    d, y, x = heapq.heappop(hq)
-    if d > T[y, x]: continue
-    for dy, dx, z in ((0, 1, 1), (1, 0, 1), (0, -1, 1), (-1, 0, 1), (1, 1, 1.41), (1, -1, 1.41), (-1, 1, 1.41), (-1, -1, 1.41)):
-        v, u = y + dy, x + dx
-        if 0 <= v < H and 0 <= u < W and (e := d + z * cost[v, u]) < T[v, u]: T[v, u] = e; heapq.heappush(hq, (e, v, u))
-G = np.clip(T / np.percentile(T[A > .4], 99.5), 0, 1); G = cv2.GaussianBlur(G.astype(np.float32), (0, 0), 1.2); cv2.imwrite(f"{out}/bl_grow.png", (cv2.resize(G, (1400, 1106), interpolation=cv2.INTER_CUBIC).clip(0, 1) * 255).astype(np.uint8))
-for f_ in F: f_.append(round(float(G[min(H - 1, int(f_[1] * H)), min(W - 1, int(f_[0] * W))]), 3))
-json.dump(F, open(f"{out}/bl_flowers.json", "w")); print(len(F), "blossoms")
-# the macro of the opening, four times sharper
-z = rd("blossom"); H0, W0 = z.shape[:2]; box = (.16, .44, .50, .96); save("macro", up(z[int(box[1] * H0):int(box[3] * H0), int(box[0] * W0):int(box[2] * W0)], 3000)); 
-
-# his sons' bedroom, with the blossom on the wall
-r = fit(rd("bedroom"), 3000); H1, W1 = r.shape[:2]; P = lambda *p: np.float32([[x * W1, y * H1] for x, y in p]); hole = np.zeros((H1, W1), np.uint8); cv2.fillPoly(hole, [P((.602, 0), (.89, 0), (.89, .285), (.664, .285), (.604, .245)).astype(np.int32)], 255); k = 8; q = cv2.inpaint(cv2.resize(r, (W1 // k, H1 // k), interpolation=cv2.INTER_AREA), cv2.resize(hole, (W1 // k, H1 // k), interpolation=cv2.INTER_NEAREST), 9, cv2.INPAINT_TELEA); wall = cv2.resize(cv2.GaussianBlur(q, (0, 0), 3), (W1, H1), interpolation=cv2.INTER_CUBIC).astype(np.float32); hole = cv2.GaussianBlur(hole.astype(np.float32) / 255, (0, 0), 7)[..., None]
-pt = r[int(.205 * H1):int(.245 * H1), int(.592 * W1):int(.65 * W1)].astype(np.float32); pt = pt - cv2.GaussianBlur(pt, (0, 0), 12); pt = np.tile(np.concatenate([np.concatenate([pt, pt[:, ::-1]], 1), np.concatenate([pt[::-1], pt[::-1, ::-1]], 1)], 0), (H1 // (2 * pt.shape[0]) + 1, W1 // (2 * pt.shape[1]) + 1, 1))[:H1, :W1]; r = r * (1 - hole) + (wall + pt * .8) * hole
-fr = cv2.copyMakeBorder(cv2.resize(b, (1400, 1106)), 16, 16, 16, 16, cv2.BORDER_CONSTANT, value=(40, 60, 70)); fr = cv2.copyMakeBorder(fr, 62, 62, 62, 62, cv2.BORDER_CONSTANT, value=(120, 205, 235)); fr = cv2.copyMakeBorder(fr, 12, 12, 12, 12, cv2.BORDER_CONSTANT, value=(30, 70, 110)); hh, ww = fr.shape[:2]; M = cv2.getPerspectiveTransform(np.float32([[0, 0], [ww, 0], [ww, hh], [0, hh]]), P((.622, .034), (.868, .006), (.872, .256), (.626, .236))); hm = cv2.warpPerspective(np.ones((hh, ww), np.float32), M, (W1, H1), flags=cv2.INTER_AREA)[..., None]; hang = cv2.warpPerspective(fr, M, (W1, H1), flags=cv2.INTER_AREA); sh = cv2.GaussianBlur(np.roll(hm[..., 0], (16, -12), (0, 1)), (0, 0), 9)[..., None]; r = r * (1 - sh * .38); r = r * (1 - hm) + hang * hm; save("bedroom", np.clip(r, 0, 255).astype(np.uint8))
-
-# the museum: people drawn by a free picture model, in front of the real painting (made once, kept beside this file)
-save("gallery", cv2.imread(HERE + "/museum.jpg"))
