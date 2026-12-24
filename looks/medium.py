@@ -102,7 +102,8 @@ class Splash:   # brush-and-ink comics: black ink is thrown at the page and drie
         r = np.random.default_rng(1200 + i); d = np.full((H, W), 9., np.float32); ang = np.arctan2(YY - focus[1] * H, XX - focus[0] * W); rad = np.hypot(XX - focus[0] * W, YY - focus[1] * H) / 1100; sp = np.interp(((ang + np.pi) / 6.283 * 64) % 64, np.arange(65), np.r_[(q := r.uniform(.55, 1.5, 64)), q[0]]).astype(np.float32); d = rad / sp
         for _ in range(26): x, y, z = r.uniform(0, W), r.uniform(0, H), r.uniform(20, 120); d = np.minimum(d, np.hypot(XX - x, YY - y) / z * .16 + r.uniform(.1, .7))
         s.M = even(d + fbm(1300 + i, 24, 4) * .16)
-    def enter(s, prev, cur, p): ink = step(p * 2.3 - s.M, 0, .03); out = step(p * 2.0 - .9 - s.M, 0, .06); o = mix(prev, np.full_like(prev, (20, 16, 18)), ink); return mix(o, cur, out)
+    def enter(s, prev, cur, p):
+        q = p * 2.3 - s.M; o = mix(prev, np.full_like(prev, (20, 16, 18)), step(q, 0, .03)); o = mix(o, np.full_like(prev, (38, 20, 150)), np.exp(-((q - .05) / .035) ** 2) * .9); return mix(o, cur, step(p * 2.0 - .66 - s.M, 0, .06))
     def touch(s, img, t): return s.boil(img, t)
 
 class Ember:   # black paper burns through to the next picture, edges glowing

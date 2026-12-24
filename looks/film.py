@@ -97,9 +97,9 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = 1 - K.get("vig", .34) * np
 
 FRAME = None
 if K.get("frame"):   # a drawn border that stays put while the scenes change inside it, with the channel's name on its plate
-    q = cv2.imread(f"{HERE}/frame_{K['frame']}.jpg"); al = cv2.imread(f"{HERE}/frame_{K['frame']}_mask.png", 0); im = Image.fromarray(q[..., ::-1]); d = ImageDraw.Draw(im); y, a, b = K["plate"]; one, two = NAME.upper().split()
-    for tx, sz, yy_, gap in ((one, a, y, 2), (two, b, y + int(a * .92), 9)): [d.text((x, yy_), c, font=F, fill=col, anchor="ls") for x, yy_, c, F, col in row(tx, font(FN, sz), yy_, ACC, gap)]
-    q = np.asarray(im)[..., ::-1].copy(); h3 = cv2.cvtColor(q, cv2.COLOR_BGR2HSV); FRAME = q, cv2.merge([al] * 3), 255 - cv2.convertScaleAbs(cv2.merge([cv2.GaussianBlur(al, (0, 0), 15)] * 3), alpha=.42), (cv2.GaussianBlur(cv2.inRange(h3, (12, 90, 140), (30, 255, 255)), (0, 0), 1) / 255.).astype(np.float32), np.mgrid[0:H, 0:W].astype(np.float32).sum(0) / 1500
+    q = cv2.imread(f"{HERE}/frame_{K['frame']}.jpg"); al = cv2.imread(f"{HERE}/frame_{K['frame']}_mask.png", 0); im = Image.fromarray(q[..., ::-1]); d = ImageDraw.Draw(im); y, a, b = K["plate"]; one, two = NAME.upper().split(); NC = tuple(K.get("plate_ink", ACC))
+    for tx, sz, yy_, gap in ((one, a, y, 2), (two, b, y + int(a * .92), 9)) if b else ((NAME.upper(), a, y, 9),): [d.text((x, yy_), c, font=F, fill=col, anchor="ls") for x, yy_, c, F, col in row(tx, font(FN, sz), yy_, NC, gap)]
+    q = np.asarray(im)[..., ::-1].copy(); h3 = cv2.cvtColor(q, cv2.COLOR_BGR2HSV); FRAME = q, cv2.merge([al] * 3), 255 - cv2.convertScaleAbs(cv2.merge([cv2.GaussianBlur(al, (0, 0), 15)] * 3), alpha=K.get('frame_shadow', .42)), (cv2.GaussianBlur(cv2.inRange(h3, (12, 90, 140), (30, 255, 255)), (0, 0), 1) / 255.).astype(np.float32), np.mgrid[0:H, 0:W].astype(np.float32).sum(0) / 1500
 def border(f, t):   # its soft shadow falls on the picture, and light slides over its gold
     q, al, sh, gold, lane = FRAME; k = gold * np.exp(-(((lane - t * .34) % 1.5 - .75) / .07) ** 2); q = cv2.add(q, cv2.merge([cv2.convertScaleAbs(k, alpha=v) for v in (70, 110, 120)])); f = cv2.multiply(f, sh, scale=1 / 255); return cv2.add(cv2.multiply(f, 255 - al, scale=1 / 255), cv2.multiply(q, al, scale=1 / 255))
 
@@ -121,12 +121,13 @@ class Film:
         f = s.med.touch(s.pic(i, t), t)
         if u < 1 and (i or K.get("open")): f = s.med.enter((s.prev if eng else s.med.touch(s.pic(i - 1, t), t)) if i else np.full_like(f, K.get("blank", 12)), f, u if i else .3 + .7 * u)
         f = cv2.multiply(f, VIG, dtype=cv2.CV_8U)
+        k = 0
+        if HOOK: h = K.get("hook_until", L[1]["start"]); k = 1 - float(step(np.float32(t), h - .3, h))
+        if k > 0: f = cv2.multiply(f, TOP * k + (1 - k), dtype=cv2.CV_8U)   # a little shade behind the hook, on the picture only
         if FRAME: f = border(f, t)
         e = step(np.float32(t), endcard, endcard + .9)
         if e > 0: f = s.hang(f, float(e))
-        if HOOK:
-            k = 1 - float(step(np.float32(t), L[1]["start"] - .3, L[1]["start"])) if K.get("hook_until") is None else 1 - float(step(np.float32(t), K["hook_until"] - .3, K["hook_until"]))
-            if k > 0: f = cv2.multiply(f, TOP * k + (1 - k), dtype=cv2.CV_8U); lay(f, HOOK, k)
+        if k > 0: lay(f, HOOK, k)
         c = caption(t)
         if not FRAME: lay(f, MARK)
         if c: lay(f, c)

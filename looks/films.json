@@ -393,5 +393,80 @@
    112
   ],
   "open": 1
+ },
+ "dionysus_noir": {
+  "title": "Crimson ink",
+  "medium": "Splash",
+  "font": "cinzel",
+  "size": 68,
+  "accent": [
+   250,
+   226,
+   176
+  ],
+  "hook": [
+   "KIDNAPPED",
+   "BY PIRATES"
+  ],
+  "zoom": [
+   1.04,
+   1.12
+  ],
+  "wall": [
+   24,
+   26,
+   34
+  ],
+  "blank": [
+   206,
+   227,
+   238
+  ],
+  "vig": 0.2,
+  "music": -8,
+  "sounds": [
+   {
+    "line": 0,
+    "word": "kidnapped",
+    "kind": "thud",
+    "gain": 0.22
+   },
+   {
+    "line": 1,
+    "word": "silver",
+    "kind": "coins",
+    "gain": 0.09
+   },
+   {
+    "line": 6,
+    "word": "ships",
+    "kind": "thunder",
+    "gain": 0.3
+   },
+   {
+    "line": 7,
+    "word": "joking",
+    "kind": "thud",
+    "gain": 0.26
+   }
+  ],
+  "gold": [
+   206,
+   184,
+   140
+  ],
+  "open": 1,
+  "frame": "noir",
+  "plate": [
+   82,
+   34,
+   0
+  ],
+  "plate_ink": [
+   34,
+   22,
+   22
+  ],
+  "frame_shadow": 0
  }
 }
