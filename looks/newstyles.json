@@ -71,10 +71,17 @@
   "moves": {
    "2": "The silver coins pour from his hand and glitter, his grin widens, the crimson bandana flutters.",
    "5": "He lazily waves his hand and points, the pirates slowly fan him with the palm leaves, one holds the tray of fruit out to him, they roll their eyes and sulk.",
-   "9": "He slowly raises the golden cup and smiles, the pirates roar with laughter and bang the table, the black crosses sway behind them.",
+   "9": "He slowly raises the golden cup and smiles coldly, the pirates on both sides roar with laughter and bang the table.",
    "1": "The six pirates snarl, shout and jab their blades closer, the crimson sails flap in the wind and the black waves roll behind the ship; he stands completely still with folded arms and lifts his chin a little.",
    "4": "He speaks loudly and proudly and jabs his pointing finger toward us, his eyebrows rise, his toga moves with him.",
-   "11": "The wooden boat surges up and down on the black waves toward us, white foam sprays over the prow, his crimson cloak whips in the wind, lightning flashes in the clouds."
+   "11": "The wooden boat surges up and down on the black waves toward us, white foam sprays over the prow, his crimson cloak whips in the wind, lightning flashes in the clouds.",
+   "0": "He slowly raises one eyebrow and smiles a little, the two crossed blades tremble in front of him, the wind moves his dark hair, the black clouds drift behind him.",
+   "3": "He laughs with his whole body, his shoulders shake and his head rocks, the two pirates behind him glance at each other and frown.",
+   "6": "He holds his finger to his lips and glares sideways, the three pirates behind him freeze and glance at each other, clouds drift across the moon.",
+   "7": "He recites loudly and sweeps his arm wide, his toga swings, the pirates around the barrel groan, shout and shake their heads.",
+   "8": "He leans closer and whispers behind his hand, the pirate's eyes slide toward him and his grin widens, the candle flame flickers.",
+   "10": "He walks slowly toward us without looking back, his toga moves in the wind, behind him the pirates wave their arms and cheer.",
+   "12": "He stares straight at us without blinking and slowly lowers his chin, the fire glows in his eyes, thin smoke drifts between the black crosses behind him."
   },
   "use": {}
  },

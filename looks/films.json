@@ -122,7 +122,10 @@
    26,
    16,
    8
-  ]
+  ],
+  "keep": {
+   "2": 24
+  }
  },
  "dionysus_nouveau": {
   "title": "The golden poster",
@@ -209,6 +212,9 @@
     0.5,
     0
    ]
+  },
+  "keep": {
+   "3": 19
   }
  },
  "dionysus_paintedfilm": {
