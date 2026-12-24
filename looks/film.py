@@ -51,7 +51,7 @@ def frames(i):   # the shot's frames, all held to the colours of the first
         for k in range(1, len(f)):
             q = cv2.cvtColor(f[k], cv2.COLOR_BGR2LAB); m, d = (z.ravel() for z in cv2.meanStdDev(q)); g = np.clip(rs / np.maximum(d, 1), .6, 1.15) * .85 + .15; o = (rm - m) * .85 + m
             f[k] = cv2.cvtColor(cv2.merge([cv2.LUT(q[..., c], np.clip((np.arange(256) - m[c]) * g[c] + o[c], 0, 255).astype(np.uint8)) for c in range(3)]), cv2.COLOR_LAB2BGR)
-        return f
+        return f[::-1] if i in K.get("reverse", []) else f   # a clip that ends weaker than it begins can run backwards
     return [cv2.imread(p)]
 class Shot:
     def __init__(s, i): s.i = i; s.f = load(i); s.m = Smooth(s.f); s.D = max(.5, ends[i] - cut[i]); s.focus = K.get("focus", {}).get(str(i)) or SHOTS[i].get("focus", (.5, .36)); s.rate = min(22, max(7.5, (len(s.f) - 1) / (s.D + .35)))
