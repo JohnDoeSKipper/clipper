@@ -57,7 +57,8 @@
    }
   ],
   "open": 1,
-  "blank": 12
+  "blank": 12,
+  "hook_y": 196
  },
  "diogenes_dreamfilm": {
   "title": "The lantern film",
@@ -138,8 +139,8 @@
    "BY PIRATES"
   ],
   "zoom": [
-   1.0,
-   1.07
+   1.1,
+   1.17
   ],
   "wall": [
    30,
@@ -194,7 +195,15 @@
    196,
    120
   ],
-  "open": 1
+  "open": 1,
+  "hook_y": 1000,
+  "frame": "nouveau",
+  "plate": [
+   103,
+   36,
+   21
+  ],
+  "hook_w": 800
  },
  "dionysus_paintedfilm": {
   "title": "The painted epic",

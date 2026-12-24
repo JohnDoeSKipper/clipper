@@ -1,0 +1,84 @@
+[
+{
+"id": "daedalus_glass_4b",
+"w": 704,
+"h": 1280,
+"seed": 9815,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Dramatic close-up of a heavy steel axe with a long wooden handle chopping straight through one single thick taut rope, the fibres snapping and flying apart, bright glints on the blade, crystal glass towers with brass machinery softly out of focus behind. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_5b",
+"w": 704,
+"h": 1280,
+"seed": 9816,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Elisha Otis, a proud middle-aged inventor with a full dark beard and a black tail coat, his head bare, wobbles on a platform of clear crystal glass that has just dropped, arms out for balance, eyes wide, his one black top hat flying up into the air above him, the cut end of a rope whipping beside it, a shocked crowd in 1850s coats, bonnets and top hats below. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_6b",
+"w": 704,
+"h": 1280,
+"seed": 9817,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Close view of a safety mechanism, built exactly like the reference image, with the same parts in the same places: two tall vertical toothed rails of polished brass at the left and right edge; between them a platform of clear crystal glass; on it a bright steel bow spring that is pulled up into a high arch by one thick taut rope running straight up; at the two lower ends of the spring two dark iron teeth, held back, not touching the rails. Clear crystal glass walls behind, everything clean and easy to understand. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/ref_catch_held.jpg"
+]
+},
+{
+"id": "daedalus_glass_7b",
+"w": 704,
+"h": 1280,
+"seed": 9818,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Close view of a safety mechanism, built exactly like the reference image, with the same parts in the same places: the thick rope at the top is cut and its frayed end hangs loose in the air; below it the steel bow spring has sprung wide and flat and pushes two dark iron teeth outwards, deep into the notches of two tall vertical toothed rails of polished brass at the left and right edge, bright golden sparks where the teeth bite; a platform of clear crystal glass under the spring. Clear crystal glass walls behind, everything clean and easy to understand. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/ref_catch_bites.jpg"
+]
+},
+{
+"id": "daedalus_glass_8b",
+"w": 704,
+"h": 1280,
+"seed": 9819,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Elisha Otis, a proud smiling middle-aged inventor with a full dark beard, thick dark hair and a black tail coat, his head bare, stands on a platform of clear crystal glass, one hand on his heart and his one top hat held high in the other hand, a cheering crowd in 1850s coats, bonnets and top hats all around below him. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_4b",
+"w": 704,
+"h": 1280,
+"seed": 9815,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Large dramatic drawing of an axe blade with a wooden handle chopping from the right straight through one single thick vertical rope, the fibres snapping and flying apart, the upper and the lower half of the rope springing away from each other. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_6b",
+"w": 704,
+"h": 1280,
+"seed": 9817,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Large clear drawing of a safety mechanism, built exactly like the reference image, with the same parts in the same places: two tall vertical toothed iron rails at the left and right edge; between them a wooden lift platform; on it a steel bow spring that is pulled up into a high arch by one thick taut rope running straight up; at the two lower ends of the spring two dark iron teeth, held back, not touching the rails. Thin arrows show the pull of the rope. Easy to understand. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/ref_catch_held.jpg"
+]
+},
+{
+"id": "daedalus_notebook_7b",
+"w": 704,
+"h": 1280,
+"seed": 9818,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Large clear drawing of a safety mechanism, built exactly like the reference image, with the same parts in the same places: the thick rope at the top is cut and its frayed end hangs loose; below it the steel bow spring has sprung wide and flat and pushes two dark iron teeth outwards, deep into the notches of two tall vertical toothed iron rails at the left and right edge, small sparks where the teeth bite; a wooden lift platform under the spring. Thin arrows point outwards. Easy to understand. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/ref_catch_bites.jpg"
+]
+},
+{
+"id": "dionysus_paintedfilm_9b",
+"w": 704,
+"h": 1280,
+"seed": 9820,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. Julius Caesar at twenty-five, a tall lean adult Roman nobleman with a strong jaw, high cheekbones, a sharp nose, short dark hair, a golden laurel wreath and a white toga with a broad purple edge, a grown man with a cold, charming smile, raises a golden wine cup to us at the centre of a long table of roaring, laughing bearded ancient sea pirates, while behind them the masts throw huge black shadows in the shape of crosses on a red sail. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_10b",
+"w": 704,
+"h": 1280,
+"seed": 9821,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. Morning on a beach: Julius Caesar at twenty-five, a tall lean adult Roman nobleman with a strong jaw, high cheekbones, a sharp nose, short dark hair, a golden laurel wreath and a white toga with a broad purple edge, a grown man, walks away from the pirate ship toward us with a cold small smile and hard eyes, behind him ancient sea pirates with cloths tied around their heads cheer around an open chest full of silver. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+}
+]

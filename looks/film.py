@@ -90,16 +90,18 @@ MARK = plate(row(NAME.upper(), font(FN, 28), 60, (*ACC, 225), 8), 150, 90, .8)
 HOOK = None
 if K.get("hook"):
     a, b = K["hook"]; sz = 150; F = font(FN, sz)
-    while F.getlength(b) + 4 * len(b) > 960: sz -= 2; F = font(FN, sz)
-    HOOK = plate(row(a, font(FN, 70), 90, (*INK, 255), 6) + row(b, F, 110 + sz * .82, (*ACC, 255), 4), 262, int(200 + sz * .9))
+    while F.getlength(b) + 4 * len(b) > K.get("hook_w", 960): sz -= 2; F = font(FN, sz)
+    HOOK = plate(row(a, font(FN, 70), 90, (*INK, 255), 6) + row(b, F, 110 + sz * .82, (*ACC, 255), 4), K.get("hook_y", 262), int(200 + sz * .9))
 DONE = plate(row("decoded.", font("cormorant", 104), 130, (255, 255, 255, 255)), 1640, 200, 1., (0, 0, 0))
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = 1 - K.get("vig", .34) * np.clip(((xx / W - .5) * 1.55) ** 2 + ((yy / H - .46) * 1.35) ** 2, 0, 1) - .16 * np.clip((yy - 1230) / 500, 0, 1); VIG = cv2.merge([VIG.astype(np.float32)] * 3); TOP = cv2.merge([(1 - (.0 if 'halo' in K else .55) * np.clip(1 - yy / 620, 0, 1)).astype(np.float32)] * 3)
 
 FRAME = None
-if K.get("frame"):   # a drawn border that stays put while the scenes change inside it; it was drawn round a plain green middle
-    q = next(p for p in (f"{clips}/{K['frame']}", f"{HERE}/{K['frame']}") if os.path.exists(p)); q = cv2.resize(cv2.imread(q), (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32); gr = q[..., 1] - np.maximum(q[..., 0], q[..., 2]); al = 1 - np.clip((gr - 14) / 50, 0, 1); q[..., 1] = np.minimum(q[..., 1], np.maximum(q[..., 0], q[..., 2]) + 6); FRAME = (cv2.merge([(al * 255).astype(np.uint8)] * 3), np.clip(q, 0, 255).astype(np.uint8)); FSH = 255 - (cv2.GaussianBlur(FRAME[0], (0, 0), 16) // 9 * 4)   # its soft shadow on the picture
-def border(f):
-    a, q = FRAME; f = cv2.multiply(f, FSH, scale=1 / 255); return cv2.add(cv2.multiply(f, 255 - a, scale=1 / 255), cv2.multiply(q, a, scale=1 / 255))
+if K.get("frame"):   # a drawn border that stays put while the scenes change inside it, with the channel's name on its plate
+    q = cv2.imread(f"{HERE}/frame_{K['frame']}.jpg"); al = cv2.imread(f"{HERE}/frame_{K['frame']}_mask.png", 0); im = Image.fromarray(q[..., ::-1]); d = ImageDraw.Draw(im); y, a, b = K["plate"]; one, two = NAME.upper().split()
+    for tx, sz, yy_, gap in ((one, a, y, 2), (two, b, y + int(a * .92), 9)): [d.text((x, yy_), c, font=F, fill=col, anchor="ls") for x, yy_, c, F, col in row(tx, font(FN, sz), yy_, ACC, gap)]
+    q = np.asarray(im)[..., ::-1].copy(); h3 = cv2.cvtColor(q, cv2.COLOR_BGR2HSV); FRAME = q, cv2.merge([al] * 3), 255 - cv2.convertScaleAbs(cv2.merge([cv2.GaussianBlur(al, (0, 0), 15)] * 3), alpha=.42), (cv2.GaussianBlur(cv2.inRange(h3, (12, 90, 140), (30, 255, 255)), (0, 0), 1) / 255.).astype(np.float32), np.mgrid[0:H, 0:W].astype(np.float32).sum(0) / 1500
+def border(f, t):   # its soft shadow falls on the picture, and light slides over its gold
+    q, al, sh, gold, lane = FRAME; k = gold * np.exp(-(((lane - t * .34) % 1.5 - .75) / .07) ** 2); q = cv2.add(q, cv2.merge([cv2.convertScaleAbs(k, alpha=v) for v in (70, 110, 120)])); f = cv2.multiply(f, sh, scale=1 / 255); return cv2.add(cv2.multiply(f, 255 - al, scale=1 / 255), cv2.multiply(q, al, scale=1 / 255))
 
 class Film:
     def __init__(s): s.med = getattr(medium, K["medium"])(**K.get("args", {})); s.sh = {}; s.cur = None; s.wall = None
@@ -119,13 +121,14 @@ class Film:
         f = s.med.touch(s.pic(i, t), t)
         if u < 1 and (i or K.get("open")): f = s.med.enter((s.prev if eng else s.med.touch(s.pic(i - 1, t), t)) if i else np.full_like(f, K.get("blank", 12)), f, u if i else .3 + .7 * u)
         f = cv2.multiply(f, VIG, dtype=cv2.CV_8U)
-        if FRAME: f = border(f)
+        if FRAME: f = border(f, t)
         e = step(np.float32(t), endcard, endcard + .9)
         if e > 0: f = s.hang(f, float(e))
         if HOOK:
             k = 1 - float(step(np.float32(t), L[1]["start"] - .3, L[1]["start"])) if K.get("hook_until") is None else 1 - float(step(np.float32(t), K["hook_until"] - .3, K["hook_until"]))
             if k > 0: f = cv2.multiply(f, TOP * k + (1 - k), dtype=cv2.CV_8U); lay(f, HOOK, k)
-        lay(f, MARK, 1 - float(e) * .0); c = caption(t)
+        c = caption(t)
+        if not FRAME: lay(f, MARK)
         if c: lay(f, c)
         if e > 0: lay(f, DONE, float(e))
         if t > total - .4: f = cv2.convertScaleAbs(f, alpha=max(0., (total - t) / .4))

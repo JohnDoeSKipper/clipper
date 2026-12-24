@@ -7,5 +7,6 @@ for look in ids:
     look, only, again = (look.split(":") + ["", ""])[:3]; st = S[look]; o = O.get(look, {})
     for i, s in enumerate(Q[look.split("_")[0]]):
         if only and str(i) not in only.split(","): continue
-        J.append(dict(id=f"{look}_{i}{again}", w=704, h=1280, seed=st.get("seeds", {}).get(f"{i}{again}", 11 + i + 100 * sum(map(ord, again))), prompt=f"{st['lead']} {o.get(f'{i}{again}', o.get(str(i), s['img']))} {st['style']} Vertical composition, main subject in the upper two thirds, no text, no watermark."))
+        words = o.get(f"{i}{again}", o.get(str(i), s["img"])); words, *refs = words if isinstance(words, list) else [words]   # a list is the words and the pictures to follow
+        J.append(dict(id=f"{look}_{i}{again}", w=704, h=1280, seed=st.get("seeds", {}).get(f"{i}{again}", 11 + i + 100 * sum(map(ord, again))), prompt=f"{st['lead']} {words} {st['style']} Vertical composition, main subject in the upper two thirds, no text, no watermark.", **({"refs": refs} if refs else {})))
 json.dump(J, open(out, "w"), indent=0); print(len(J), "pictures")

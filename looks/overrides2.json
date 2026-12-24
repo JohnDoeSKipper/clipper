@@ -7,7 +7,18 @@
   "7": "Large clear close-up of a mechanism inside clear crystal glass: the thick rope in the centre is cut and hangs loose, the steel spring has snapped flat, and two big pointed iron teeth are jammed deep into two tall toothed brass rails on the left and right, bright sparks.",
   "9": "A woman in a dressing gown drinks her morning coffee behind a huge pane of clear glass on the fortieth floor of a crystal skyscraper, a sea of clouds and the tops of other glass towers below her, sunrise.",
   "10": "A glorious city skyline of tall crystal glass skyscrapers at dusk with hundreds of glowing rooms, small lit lift cars visible in the glass shafts inside every tower.",
-  "11": "Heroic close-up of two big pointed iron teeth gripping a tall toothed brass rail inside clear crystal glass, and behind them, out of focus, the glowing lights of a whole glass city at night."
+  "11": "Heroic close-up of two big pointed iron teeth gripping a tall toothed brass rail inside clear crystal glass, and behind them, out of focus, the glowing lights of a whole glass city at night.",
+  "4b": "Dramatic close-up of a heavy steel axe with a long wooden handle chopping straight through one single thick taut rope, the fibres snapping and flying apart, bright glints on the blade, crystal glass towers with brass machinery softly out of focus behind.",
+  "5b": "Elisha Otis, a proud middle-aged inventor with a full dark beard and a black tail coat, his head bare, wobbles on a platform of clear crystal glass that has just dropped, arms out for balance, eyes wide, his one black top hat flying up into the air above him, the cut end of a rope whipping beside it, a shocked crowd in 1850s coats, bonnets and top hats below.",
+  "6b": [
+   "Close view of a safety mechanism, built exactly like the reference image, with the same parts in the same places: two tall vertical toothed rails of polished brass at the left and right edge; between them a platform of clear crystal glass; on it a bright steel bow spring that is pulled up into a high arch by one thick taut rope running straight up; at the two lower ends of the spring two dark iron teeth, held back, not touching the rails. Clear crystal glass walls behind, everything clean and easy to understand.",
+   "looks/ref_catch_held.jpg"
+  ],
+  "7b": [
+   "Close view of a safety mechanism, built exactly like the reference image, with the same parts in the same places: the thick rope at the top is cut and its frayed end hangs loose in the air; below it the steel bow spring has sprung wide and flat and pushes two dark iron teeth outwards, deep into the notches of two tall vertical toothed rails of polished brass at the left and right edge, bright golden sparks where the teeth bite; a platform of clear crystal glass under the spring. Clear crystal glass walls behind, everything clean and easy to understand.",
+   "looks/ref_catch_bites.jpg"
+  ],
+  "8b": "Elisha Otis, a proud smiling middle-aged inventor with a full dark beard, thick dark hair and a black tail coat, his head bare, stands on a platform of clear crystal glass, one hand on his heart and his one top hat held high in the other hand, a cheering crowd in 1850s coats, bonnets and top hats all around below him."
  },
  "dionysus_nouveau": {
   "2": "A huge bearded pirate captain with a scarred face and a gold tooth grins greedily and lets a stream of silver coins run through his fingers, a halo of golden coins and skulls behind his head.",
@@ -27,5 +38,20 @@
  },
  "diogenes_ember": {
   "4b": "Extreme close-up of one man's two fists pulling an iron chain apart: the left fist at the left edge, the right fist at the right edge, the broken link bursting open in the middle in a blaze of orange sparks, thick black darkness behind. Only two hands in the whole picture."
+ },
+ "dionysus_paintedfilm": {
+  "9b": "Julius Caesar at twenty-five, a tall lean adult Roman nobleman with a strong jaw, high cheekbones, a sharp nose, short dark hair, a golden laurel wreath and a white toga with a broad purple edge, a grown man with a cold, charming smile, raises a golden wine cup to us at the centre of a long table of roaring, laughing bearded ancient sea pirates, while behind them the masts throw huge black shadows in the shape of crosses on a red sail.",
+  "10b": "Morning on a beach: Julius Caesar at twenty-five, a tall lean adult Roman nobleman with a strong jaw, high cheekbones, a sharp nose, short dark hair, a golden laurel wreath and a white toga with a broad purple edge, a grown man, walks away from the pirate ship toward us with a cold small smile and hard eyes, behind him ancient sea pirates with cloths tied around their heads cheer around an open chest full of silver."
+ },
+ "daedalus_notebook": {
+  "4b": "Large dramatic drawing of an axe blade with a wooden handle chopping from the right straight through one single thick vertical rope, the fibres snapping and flying apart, the upper and the lower half of the rope springing away from each other.",
+  "6b": [
+   "Large clear drawing of a safety mechanism, built exactly like the reference image, with the same parts in the same places: two tall vertical toothed iron rails at the left and right edge; between them a wooden lift platform; on it a steel bow spring that is pulled up into a high arch by one thick taut rope running straight up; at the two lower ends of the spring two dark iron teeth, held back, not touching the rails. Thin arrows show the pull of the rope. Easy to understand.",
+   "looks/ref_catch_held.jpg"
+  ],
+  "7b": [
+   "Large clear drawing of a safety mechanism, built exactly like the reference image, with the same parts in the same places: the thick rope at the top is cut and its frayed end hangs loose; below it the steel bow spring has sprung wide and flat and pushes two dark iron teeth outwards, deep into the notches of two tall vertical toothed iron rails at the left and right edge, small sparks where the teeth bite; a wooden lift platform under the spring. Thin arrows point outwards. Easy to understand.",
+   "looks/ref_catch_bites.jpg"
+  ]
  }
 }
