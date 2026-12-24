@@ -19,7 +19,13 @@
  "daedalus_brassmen": {
   "title": "The little brass crew",
   "hero": "the brass inventor",
-  "move": "The people are tiny brass clockwork men with stiff mechanical movements; gears turn in the background."
+  "move": "The people are tiny brass clockwork men with stiff mechanical movements; gears turn in the background.",
+  "use": {
+   "5": "5c"
+  },
+  "moves": {
+   "5": "The platform drops a little and stops with a jolt, bright sparks spray from the two steel wedges as they grip the toothed rails, the two brass workers wobble and then cheer."
+  }
  },
  "davinci_mannequin": {
   "title": "The painter's mannequins",
@@ -51,10 +57,12 @@
   "hero": "the tin inventor",
   "move": "The people are shiny wind-up tin toys that move in small clockwork jerks.",
   "use": {
-   "1": "1c"
+   "1": "1c",
+   "5": "5c"
   },
   "moves": {
-   "1": "The little tin lift car sways gently on its rope, one passenger lowers and raises the newspaper, another sips from the cup, they blink and look bored."
+   "1": "The little tin lift car sways gently on its rope, one passenger lowers and raises the newspaper, another sips from the cup, they blink and look bored.",
+   "5": "The red platform drops a little and stops with a jolt, bright sparks spray from the two steel wedges as they grip the toothed rails, the tin toy workers wobble and then cheer."
   }
  },
  "davinci_paint": {
