@@ -222,7 +222,7 @@ def resolve_spec_assets(spec):
         if ev.get("type") == "insert" and ev.get("kind") == "image" and not os.path.exists(os.path.join(ROOT, ev.get("file", "__none__"))):
             key, n = ev["pick"]
             src = meta["inserts"][key][n]
-            ev["file"] = os.path.relpath(get(sized(src["url"], 1920), os.path.join(CACHE, "img", f"{spec['id']}_{key}.jpg")), ROOT)
+            ev["file"] = os.path.relpath(get(sized(src["url"], 1920), os.path.join(CACHE, "img", f"{spec['id']}_{key}_{n}.jpg")), ROOT)
             if src.get("credit"):
                 ev.setdefault("credit", "Photo: " + src["credit"])
                 credits.append(f'{ev.get("caption", key)}: {src["credit"]} (Wikimedia Commons)')
