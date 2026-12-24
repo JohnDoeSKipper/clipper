@@ -45,7 +45,7 @@ def load(i):   # the shot's frames, all held to the colours of the first
         return f
     b = json.load(open(f"{HERE}/newstyles.json"))[look].get("use", {}).get(str(i), i); return [cv2.imread(next(q for q in (f"{clips}/pic_{look}_{b}.png", f"{clips}/pic_{look}_{i}.png") if os.path.exists(q)))]
 class Shot:
-    def __init__(s, i): s.i = i; s.f = load(i); s.m = Smooth(s.f); s.D = max(.5, ends[i] - cut[i]); s.focus = SHOTS[i].get("focus", (.5, .36)); s.rate = min(22, max(7.5, (len(s.f) - 1) / (s.D + .35)))
+    def __init__(s, i): s.i = i; s.f = load(i); s.m = Smooth(s.f); s.D = max(.5, ends[i] - cut[i]); s.focus = K.get("focus", {}).get(str(i)) or SHOTS[i].get("focus", (.5, .36)); s.rate = min(22, max(7.5, (len(s.f) - 1) / (s.D + .35)))
     def raw(s, t):   # sharp, full size, the camera easing slowly
         u = t - cut[s.i]; x = min(len(s.f) - 1.001, max(0, u) * s.rate) if len(s.f) > 1 else 0; im = s.m.at(x) if len(s.f) > 1 else s.f[0]
         h, w = im.shape[:2]; p = np.clip(u / (s.D + .8), 0, 1); p = p * p * (3 - 2 * p) * .5 + p * .5; a, b = K.get("zoom", (1.02, 1.10)); z = a + (b - a) * (p if s.i % 2 == 0 else 1 - p); z *= max(W / w, H / h); fx, fy = s.focus; cx = w * (.5 + (fx - .5) * .35 * (z / max(W / w, H / h) - 1) * 4); cy = h * (.5 + (fy - .5) * .35 * (z / max(W / w, H / h) - 1) * 4)

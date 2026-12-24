@@ -203,7 +203,13 @@
    36,
    21
   ],
-  "hook_w": 800
+  "hook_w": 800,
+  "focus": {
+   "4": [
+    0.5,
+    0
+   ]
+  }
  },
  "dionysus_paintedfilm": {
   "title": "The painted epic",
