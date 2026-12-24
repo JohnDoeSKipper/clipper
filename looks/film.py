@@ -7,7 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import medium
+import hand, medium
 from medium import W, H, step
 from smooth import Smooth
 FPS, SR = 30, 48000
@@ -35,8 +35,13 @@ TINT = np.uint8([[[round(v * q / 255) for q in K["tint"][::-1]] for v in range(2
 def few(f):   # every other colour turns to grey, white turns to paper
     if HUES is not None: w = cv2.merge([cv2.LUT(cv2.cvtColor(f, cv2.COLOR_BGR2HSV)[..., 0], HUES)] * 3); f = cv2.add(cv2.multiply(f, w, scale=1 / 255), cv2.multiply(cv2.merge([cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)] * 3), 255 - w, scale=1 / 255))
     return f if TINT is None else cv2.LUT(f, TINT)
+HAND = K.get("hand", {})   # shots moved by hand.py instead of by a film model
 def source(i):   # the clip of a shot, or the best drawing of it
-    b = json.load(open(f"{HERE}/newstyles.json"))[look].get("use", {}).get(str(i), i); return [p for p in (f"{clips}/clip_{look}_{i}.mp4", f"{clips}/pic_{look}_{b}.png", f"{clips}/pic_{look}_{i}.png") if os.path.exists(p)][:1]
+    b = json.load(open(f"{HERE}/newstyles.json"))[look].get("use", {}).get(str(i), i); return [p for p in ([] if str(i) in HAND else [f"{clips}/clip_{look}_{i}.mp4"]) + [f"{clips}/pic_{look}_{b}.png", f"{clips}/pic_{look}_{i}.png"] if os.path.exists(p)][:1]
+def big(p):   # a drawing at full phone width, enlarged once
+    q = f"{os.environ.get('FILM_CACHE', tempfile.gettempdir())}/big_{os.path.getsize(p)}_{os.path.basename(p)}"
+    if not os.path.exists(q): from upscale import up; os.makedirs(os.path.dirname(q), exist_ok=True); cv2.imwrite(f"{q}.{os.getpid()}.png", up(cv2.imread(p))); os.replace(f"{q}.{os.getpid()}.png", q)
+    return cv2.imread(q)
 def load(i): return [few(f) for f in frames(i)]
 def frames(i):   # the shot's frames, all held to the colours of the first
     p, = source(i); f = []
@@ -51,12 +56,13 @@ def frames(i):   # the shot's frames, all held to the colours of the first
         for k in range(1, len(f)):
             q = cv2.cvtColor(f[k], cv2.COLOR_BGR2LAB); m, d = (z.ravel() for z in cv2.meanStdDev(q)); g = np.clip(rs / np.maximum(d, 1), .6, 1.15) * .85 + .15; o = (rm - m) * .85 + m
             f[k] = cv2.cvtColor(cv2.merge([cv2.LUT(q[..., c], np.clip((np.arange(256) - m[c]) * g[c] + o[c], 0, 255).astype(np.uint8)) for c in range(3)]), cv2.COLOR_LAB2BGR)
+        if i in K.get("bounce", []): f = f + f[-2:0:-1]   # a short good stretch runs there and back, to fill a long shot
         return f[::-1] if i in K.get("reverse", []) else f   # a clip that ends weaker than it begins can run backwards
-    return [cv2.imread(p)]
+    return [big(p)]
 class Shot:
-    def __init__(s, i): s.i = i; s.f = load(i); s.m = Smooth(s.f); s.D = max(.5, ends[i] - cut[i]); s.focus = K.get("focus", {}).get(str(i)) or SHOTS[i].get("focus", (.5, .36)); s.rate = min(22, max(7.5, (len(s.f) - 1) / (s.D + .35)))
+    def __init__(s, i): s.i = i; s.f = load(i); s.m = Smooth(s.f); s.D = max(.5, ends[i] - cut[i]); s.focus = K.get("focus", {}).get(str(i)) or SHOTS[i].get("focus", (.5, .36)); s.rate = min(22, max(7.5, (len(s.f) - 1) / (s.D + .35))); s.d = hand.Drawing(s.f[0]) if str(i) in HAND else None; s.at = lambda w: next(q[1] for q in L[SHOTS[i]["line"]]["words"] if q[0].lower().startswith(w))
     def raw(s, t):   # sharp, full size, the camera easing slowly
-        u = t - cut[s.i]; x = min(len(s.f) - 1.001, max(0, u) * s.rate) if len(s.f) > 1 else 0; im = s.m.at(x) if len(s.f) > 1 else s.f[0]
+        u = t - cut[s.i]; x = min(len(s.f) - 1.001, max(0, u) * s.rate) if len(s.f) > 1 else 0; im = getattr(hand, HAND[str(s.i)])(s.d, t, s.at) if s.d else s.m.at(x) if len(s.f) > 1 else s.f[0]
         h, w = im.shape[:2]; p = np.clip(u / (s.D + .8), 0, 1); p = p * p * (3 - 2 * p) * .5 + p * .5; a, b = K.get("zoom", (1.02, 1.10)); z = a + (b - a) * (p if s.i % 2 == 0 else 1 - p); z *= max(W / w, H / h); fx, fy = s.focus; cx = w * (.5 + (fx - .5) * .35 * (z / max(W / w, H / h) - 1) * 4); cy = h * (.5 + (fy - .5) * .35 * (z / max(W / w, H / h) - 1) * 4)
         cx = np.clip(cx, W / 2 / z, w - W / 2 / z); cy = np.clip(cy, H / 2 / z, h - H / 2 / z); M = np.float32([[z, 0, W / 2 - z * cx], [0, z, H / 2 - z * cy]]); o = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
         k = K.get("sharp", .55); return cv2.addWeighted(o, 1 + k, cv2.GaussianBlur(o, (0, 0), 1.7), -k, 0)
@@ -156,7 +162,7 @@ def stretch(a):   # one worker films one shot
     ff.stdin.close(); assert not ff.wait(), path; os.replace(path + ".part.mp4", path); return path
 def mark(i):   # changes when anything seen in this shot has changed: its clip, the one before it, the words, the settings or this code
     seen = [i, *([i - 1] if i else [])]; own = {k: v for k, v in K.items() if k not in ("keep", "focus", "sounds", "music", "title")}
-    o = [json.dumps([own, [[K.get(k, {}).get(str(q)) for k in ("keep", "focus")] for q in seen], S, [SHOTS[q] for q in seen], cut, i])] + [open(f"{HERE}/{f}.py").read() for f in ("film", "medium", "smooth")]
+    o = [json.dumps([own, [[K.get(k, {}).get(str(q)) for k in ("keep", "focus")] for q in seen], S, [SHOTS[q] for q in seen], cut, i])] + [open(f"{HERE}/{f}.py").read() for f in ("film", "medium", "smooth") + (("hand",) if {str(q) for q in seen} & {*HAND} else ())]
     for q in seen: o += [f"{p} {os.path.getsize(p)} {os.path.getmtime(p)}" for p in source(q)]
     return hashlib.sha1("".join(o).encode()).hexdigest()[:16]
 if __name__ == "__main__":
