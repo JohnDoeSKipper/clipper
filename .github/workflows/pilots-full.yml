@@ -1,5 +1,5 @@
 name: Film the full pilots
-# Films the full-length pilots named in pilots/film-full.txt. Each film is cut into 6 stretches, one machine each. Never runs on main.
+# Films the full-length pilots named in pilots/film-full.txt. Each film is cut into 10 stretches, one machine each. Never runs on main.
 on:
   push:
     branches: ['claude/**']
@@ -26,7 +26,7 @@ jobs:
       max-parallel: 18
       matrix:
         pilot: ${{ fromJSON(needs.list.outputs.pilots) }}
-        part: [0, 1, 2, 3, 4, 5]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -39,8 +39,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1
           (cd engine/stage && npm install --no-audit --no-fund --silent)
           mkdir -p out pilots/img
-          case "${{ matrix.pilot }}" in davinci*) mkdir -p /tmp/pics pilots/img; gh release download pilot-assets --pattern pics.tgz --dir /tmp && tar xzf /tmp/pics.tgz -C /tmp/pics; for f in judith caravaggio pittura susanna rome catherine lute; do cp /tmp/pics/${f}_0.jpg pilots/img/art_$f.jpg; done;; esac
-      - run: node pilots/film.mjs ${{ matrix.pilot }} video out/${{ matrix.part }}.mp4 4 ${{ matrix.part }}/6
+          case "${{ matrix.pilot }}" in davinci_blossom) mkdir -p /tmp/pics; for i in 0 1 2 3 4 5 6; do gh release download pilot-assets --pattern pics_blossom_$i.tgz --dir /tmp && tar xzf /tmp/pics_blossom_$i.tgz -C /tmp/pics; done; pip install -q opencv-python-headless onnx onnxruntime pillow numpy --break-system-packages; gh release download pilot-assets --pattern pic_x_museum.png --dir /tmp/pics || true; python3 pilots/blossom_pics.py /tmp/pics pilots/img;; davinci*) mkdir -p /tmp/pics pilots/img; gh release download pilot-assets --pattern pics.tgz --dir /tmp && tar xzf /tmp/pics.tgz -C /tmp/pics; for f in judith caravaggio pittura susanna rome catherine lute; do cp /tmp/pics/${f}_0.jpg pilots/img/art_$f.jpg; done;; esac
+      - run: node pilots/film.mjs ${{ matrix.pilot }} video out/${{ matrix.part }}.mp4 4 ${{ matrix.part }}/10
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.pilot }}-${{ matrix.part }}
@@ -73,8 +73,8 @@ jobs:
           path: parts
           merge-multiple: true
       - run: |
-          test "$(ls parts/*.mp4 | wc -l)" = 6
-          for i in 0 1 2 3 4 5; do echo "file '$PWD/parts/$i.mp4'"; done > list.txt
+          test "$(ls parts/*.mp4 | wc -l)" = 10
+          for i in 0 1 2 3 4 5 6 7 8 9; do echo "file '$PWD/parts/$i.mp4'"; done > list.txt
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy silent.mp4
           case "${{ matrix.pilot }}" in universal*) cp silent.mp4 ${{ matrix.pilot }}.mp4;; *) python pilots/sound.py ${{ matrix.pilot }} silent.mp4 ${{ matrix.pilot }}.mp4;; esac
           gh release upload pilot-assets ${{ matrix.pilot }}.mp4 --clobber

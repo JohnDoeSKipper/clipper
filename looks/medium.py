@@ -115,3 +115,33 @@ class Ember:   # black paper burns through to the next picture, edges glowing
         o = s.boil(img, t); lay = np.zeros((H // 2, W // 2, 3), np.uint8)
         for x, y, v, d, ph, z in s.sp: Y = (y - v * t) % (H + 80) - 40; X = x + d * np.sin(t * 1.1 + ph); k = .5 + .5 * np.sin(t * 5 + ph * 3); cv2.circle(lay, (int(X / 2), int(Y / 2)), max(1, int(z / 2)), (int(60 * k), int(150 * k), int(255 * k)), -1, cv2.LINE_AA)
         g = cv2.GaussianBlur(lay, (0, 0), 5); return cv2.add(o, cv2.resize(cv2.add(lay, cv2.convertScaleAbs(g, alpha=2.2)), (W, H), interpolation=cv2.INTER_LINEAR))
+
+class Lantern:   # a lantern is lifted in the dark, and its light opens the next picture
+    name = "lantern"; time = 1.15
+    def __init__(s, seed=8, glow=(96, 176, 255), night=(46, 26, 10)): s.boil = Boil(seed + 50, .9, 9, 6); s.glow = np.float32(glow); s.night = np.float32(night); r = np.random.default_rng(seed); s.dust = [(r.uniform(0, W), r.uniform(0, H), r.uniform(8, 34), r.uniform(0, 9), r.uniform(2, 5)) for _ in range(38)]
+    def shot(s, i, focus): fx, fy = focus; s.d = (np.hypot(XX - fx * W, YY - fy * H) / W + (fbm(1500 + i, 7, 4) - .5) * .16).astype(np.float32); s.far = np.exp(-(s.d / .62) ** 2)
+    def enter(s, prev, cur, p):
+        dark = float(step(p, 0, .42)); r = float(2.25 * step(p, .16, 1.) ** 1.35); o = np.clip(prev * (1 - dark * (.94 - .10 * s.far))[..., None] + s.night * (dark * .55), 0, 255).astype(np.uint8)
+        a = step(r - s.d, -.02, .05); o = mix(o, cur, a); k = float(1 - step(p, .7, 1.)); rim = np.exp(-((s.d - r) / .055) ** 2) * .95 * k + np.exp(-(clamp(s.d - r, 0, 9) / .26) ** 1.4) * .34 * k * (1 - a); return np.clip(o + rim[..., None] * s.glow, 0, 255).astype(np.uint8)
+    def touch(s, img, t):   # the flame breathes, dust turns in its light
+        f = 1 + .018 * np.sin(t * 7.1) + .014 * np.sin(t * 11.7 + 1); o = cv2.convertScaleAbs(s.boil(img, t), alpha=f); lay = np.zeros((H // 2, W // 2, 3), np.uint8)
+        for x, y, v, ph, z in s.dust: Y = (y - v * t) % H; X = x + 26 * np.sin(t * .5 + ph); k = .5 + .5 * np.sin(t * 1.3 + ph * 2); cv2.circle(lay, (int(X / 2), int(Y / 2)), max(1, int(z / 2)), tuple(int(q * k * .55) for q in s.glow), -1, cv2.LINE_AA)
+        return cv2.add(o, cv2.resize(cv2.GaussianBlur(lay, (0, 0), 1.6), (W, H), interpolation=cv2.INTER_LINEAR))
+
+class Poster(Lines):   # an old lithograph: the pen first, then the inks, and gold that catches the light
+    name = "poster"; time = 1.35
+    def __init__(s, seed=9, base=(196, 222, 234), pen=(34, 40, 58), wash=5): super().__init__(seed, base, pen, wash); s.spark = fbm(seed + 9, 240, 2, .7); s.lane = (XX * .8 + YY * .5) / 1500
+    def touch(s, img, t):
+        o = s.boil(img, t); h = cv2.cvtColor(o, cv2.COLOR_BGR2HSV); m = cv2.GaussianBlur((cv2.inRange(h, (17, 105, 120), (30, 255, 255)) / 255.).astype(np.float32), (0, 0), 2); g = clamp(np.cos(6.283 * (s.spark * 3 + t * .2 + s.lane))) ** 24; sweep = np.exp(-(((s.lane - t * .2) % 1.3 - .65) / .09) ** 2); k = m * (g * .8 + sweep * .34); return np.clip(o + k[..., None] * np.float32((130, 215, 250)), 0, 255).astype(np.uint8)
+
+class Glass:   # tall panes of cut glass slide across, bending the light, and leave the next picture behind them
+    name = "glass"; time = 1.05
+    def __init__(s, seed=10):
+        s.n = 6; u = (XX + (YY - H / 2) * .16) / W; s.pane = np.clip(((u + .15) / 1.3 * s.n), 0, s.n - .001); s.k = np.floor(s.pane); s.v = (s.pane - s.k) * 2 - 1; s.edge = np.exp(-((1 - np.abs(s.v)) / .045) ** 2).astype(np.float32); s.spark = fbm(seed, 300, 2, .7); s.lane = (XX * .7 + YY * .35) / 1300
+    def shot(s, i, focus): r = np.random.default_rng(1600 + i); o = np.arange(s.n) if i % 2 else np.arange(s.n)[::-1]; s.late = (o * .085 + r.uniform(0, .05, s.n)).astype(np.float32)[s.k.astype(np.int64)]
+    def enter(s, prev, cur, p):
+        q = clamp((p * 1.52 - s.late) / .95); b = np.sin(np.pi * q).astype(np.float32); bend = b * (s.v * 74 + np.sign(s.v) * s.v ** 2 * 60); mx, my = (XX + bend).astype(np.float32), (YY + b * s.v * 16).astype(np.float32); a = step(q - (s.v * .5 + .5) * .18, .36, .52)
+        A = cv2.remap(prev, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); B = cv2.remap(cur, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); o = mix(A, B, a)
+        c = 5 * b; o[..., 2] = cv2.remap(o[..., 2], XX + c, YY, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); o[..., 0] = cv2.remap(o[..., 0], XX - c, YY, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); lit = b * (s.edge * .75 + .10 + .22 * clamp(-s.v)); return np.clip(o + lit[..., None] * np.float32((255, 236, 214)), 0, 255).astype(np.uint8)
+    def touch(s, img, t):   # light runs along the bright edges
+        g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY); hi = cv2.GaussianBlur(np.clip(g.astype(np.float32) - 176, 0, 79) / 79, (0, 0), 1.2); tw = clamp(np.cos(6.283 * (s.spark * 2.6 + t * .3 + s.lane))) ** 18; sweep = np.exp(-(((s.lane - t * .22) % 1.5 - .75) / .10) ** 2); k = hi * (tw * .8 + sweep * .5); o = np.clip(img + k[..., None] * np.float32((255, 244, 226)), 0, 255).astype(np.uint8); s_ = cv2.resize(np.clip(o.astype(np.int16) - 168, 0, 255).astype(np.uint8), (W // 4, H // 4), interpolation=cv2.INTER_AREA); return cv2.add(o, cv2.resize(cv2.convertScaleAbs(cv2.GaussianBlur(s_, (0, 0), 7), alpha=.55), (W, H), interpolation=cv2.INTER_LINEAR))

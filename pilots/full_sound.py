@@ -7,6 +7,24 @@ def score(ch, k):
     G = type("G", (), k); L, E, total, put, fx, SR, word = G.L, G.E, G.total, G.put, k["fx"], G.SR, G.word
     T, norm, swish, thud, knock, ting, click, pluck, cello, pad, band, noise, loop, rng = G.T, G.norm, G.swish, G.thud, G.knock, G.ting, G.click, G.pluck, G.cello, G.pad, G.band, G.noise, G.loop, G.rng
     bed = k["bed"]
+    if ch == "davinci_blossom":                                                                  # Schumann's "Dreaming", from his Scenes from Childhood
+        import fetch, piano
+        fetch.ensure_piano()
+        m = next(m for m in json.load(open(os.path.join(fetch.ROOT, "catalog/music.json"))) if m["id"] == "schumann-traumerei"); p = m["play"]
+        b = piano.render(fetch.ensure_score(m), total, eighth_bpm=p["bpm"] * .96, pickup=p["pickup"], bar=p["bar"])[:len(bed)]; bed[:len(b)] += b
+        strokes_ = lambda d=.8: norm(band(noise(d), 700, 5200) * np.abs(np.sin(np.pi * 6.5 * T(d))) ** 1.5 * np.sin(np.pi * T(d) / d))      # a brush working on canvas
+        for i, a in enumerate(L): put(fx, max(0, a - .14), strokes_(.85), .042, rng.uniform(-.4, .4))
+        for w_ in ((4, "it"), (5, "making"), (5, "determined"), (10, "hang"), (13, "cradle"), (14, "six"), (18, "his")): put(fx, word(*w_) - .25, strokes_(.8), .036, rng.uniform(-.4, .4))
+        put(fx, L[7] + .1, strokes_(2.6), .06); put(fx, L[4], swish(.7, 900, 6000), .05); put(fx, word(4, "letter"), norm(band(noise(.22), 1500, 7000) * np.exp(-T(.22) * 18)), .05)      # paper
+        for i in range(14): put(fx, L[7] + 1.1 + i * .15 + rng.uniform(0, .08), ting(rng.choice([1568, 1760, 2093, 2349, 2637]), .8), .013, rng.uniform(-.7, .7))      # blossoms open
+        loop(L[8] - .2, L[9], norm(band(noise(6), 250, 1400)), .012); loop(L[10] - .2, word(10, "hang"), norm(band(noise(5), 250, 1800)), .02)                      # air, wind over the roofs
+        for i in range(4): put(fx, word(10, "hang") + .1 + i * .82, G.creak(.55, 170), .016, .25 * (-1) ** i)                                                     # the cradle
+        for i, a in enumerate((.15, .75, 1.25, 1.9)):                                                                                                         # crows
+            d = .34; t = T(d); f = (720 - 180 * t / d) * (1 + .03 * np.sin(2 * np.pi * 34 * t)); x = norm(band(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (1 + .5 * rng.normal(0, 1, len(t))), 600, 2600) * np.minimum(1, t / .03) * np.exp(-t * 6)); put(fx, L[14] + a, x, (.032, .02, .026, .014)[i], (-.5, .2, .5, .7)[i])
+        put(fx, word(14, "dead"), thud(44, 1.4), .2); put(fx, word(14, "theo"), thud(41, 1.6), .22)
+        put(fx, word(16, "pillow") - .35, swish(.8, 200, 1500), .07, -.2); put(fx, word(16, "pillow") + .5, norm(band(noise(.4), 60, 500) * np.exp(-T(.4) * 14)), .16, .4)          # whump
+        loop(L[17], E[17] + .3, norm(band(noise(6), 220, 850) * (1 + .6 * np.sin(2 * np.pi * 2.9 * T(6)) * np.sin(2 * np.pi * 1.1 * T(6)))), .010)                    # a quiet museum
+        put(fx, E[19] + .5, ting(1568, 2.4), .05); return
     if ch == "davinci":
         import fetch, piano
         fetch.ensure_piano()

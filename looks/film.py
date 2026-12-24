@@ -13,7 +13,7 @@ from smooth import Smooth
 FPS, SR = 30, 48000
 look, ch, vp, clips, out, *moments = sys.argv[1:]
 K = json.load(open(f"{HERE}/films.json"))[look]; S = json.load(open(vp + ".json")); total = S["total"]; L = S["lines"]
-SHOTS = json.load(open(f"{HERE}/{K.get('shots', 'shots.json')}")); SHOTS = SHOTS.get(look) or SHOTS[ch]; NAME = json.load(open(f"{HERE}/stories.json"))[ch]["name"]
+SHOTS = json.load(open(f"{HERE}/{K.get('shots', 'shots2.json')}")); SHOTS = SHOTS.get(look) or SHOTS[ch]; NAME = json.load(open(f"{HERE}/stories.json"))[ch]["name"]
 FONTS = {"cinzel": ("pilots/fonts/Cinzel-var.ttf", 650), "fell": ("pilots/fonts/IMFeENrm28P.ttf", None), "barlow": ("pilots/fonts/Barlow-SemiBold.ttf", None), "barlowc": ("pilots/fonts/BarlowCondensed-SemiBold.ttf", None), "cormorant": ("assets/fonts/Cormorant-600.ttf", None), "playfair": ("assets/fonts/Playfair-700.ttf", None)}
 def font(name, sz):
     f, wght = FONTS[name]; F = ImageFont.truetype(f"{HERE}/../{f}", sz)
@@ -63,12 +63,13 @@ def phrases():   # three or four words at a time, lit as they are spoken
 CH = phrases(); FN, FS = K["font"], K.get("size", 80)
 def nice(x):
     x = x.replace("...", "…").replace("'", "’"); x = "“" + x[1:] if x[0] == '"' else x; return x.replace('"', "”")
-def plate(lines, y0, h, shade=1.):   # text drawn once: a soft shadow and the letters
+HALO = tuple(K.get('halo', (0, 0, 0)))[::-1]; INK = tuple(K.get('ink', (255, 255, 255)))   # light paper takes dark ink on a pale glow, dark pictures take white on shadow
+def plate(lines, y0, h, shade=1., halo=None):   # text drawn once: a soft shadow and the letters
     im = Image.new("RGBA", (W, h), (0, 0, 0, 0)); sh = Image.new("L", (W, h), 0); d, s = ImageDraw.Draw(im), ImageDraw.Draw(sh)
     for x, y, tx, F, col in lines: s.text((x, y + 3), tx, font=F, fill=255, anchor="ls", stroke_width=3); d.text((x, y), tx, font=F, fill=col, anchor="ls")
-    a = np.clip(np.asarray(sh.filter(ImageFilter.GaussianBlur(20)), np.float32) * 1.7 + np.asarray(sh.filter(ImageFilter.GaussianBlur(5)), np.float32), 0, 225) / 255 * shade; f = np.asarray(im, np.float32); return y0, a[..., None], f[..., :3][..., ::-1], f[..., 3:] / 255
+    a = np.clip(np.asarray(sh.filter(ImageFilter.GaussianBlur(20)), np.float32) * 1.7 + np.asarray(sh.filter(ImageFilter.GaussianBlur(5)), np.float32), 0, 225) / 255 * shade; f = np.asarray(im, np.float32); return y0, a[..., None], f[..., :3][..., ::-1], f[..., 3:] / 255, np.float32(HALO if halo is None else halo)
 def lay(f, pl, k=1.):
-    y, a, c, m = pl; h = a.shape[0]; b = f[y:y + h].astype(np.float32); f[y:y + h] = np.clip((b * (1 - a * k)) * (1 - m * k) + c * m * k, 0, 255).astype(np.uint8)
+    y, a, c, m, g = pl; h = a.shape[0]; b = f[y:y + h].astype(np.float32); f[y:y + h] = np.clip((b * (1 - a * k) + g * a * k) * (1 - m * k) + c * m * k, 0, 255).astype(np.uint8)
 def row(tx, F, y, col, gap=0):   # one centred line, letter-spaced if asked
     if gap: w = sum(F.getlength(q) + gap for q in tx) - gap; x = (W - w) / 2; o = []; [(o.append((x + sum(F.getlength(q) + gap for q in tx[:k]), y, q, F, col))) for k, q in enumerate(tx)]; return o
     return [((W - F.getlength(tx)) / 2, y, tx, F, col)]
@@ -81,7 +82,7 @@ def caption(t):
         tx = [nice(w[0]) for w in c["w"]]; sz = FS; F = font(FN, sz); sp = F.getlength(" ")
         while sum(F.getlength(x) for x in tx) + sp * (len(tx) - 1) > 930: sz -= 2; F = font(FN, sz); sp = F.getlength(" ")
         x = (W - sum(F.getlength(q) for q in tx) - sp * (len(tx) - 1)) / 2; o = []
-        for k, q in enumerate(tx): o.append((x, 130, q, F, (255, 255, 255, 255 if k < lit else 135))); x += F.getlength(q) + sp
+        for k, q in enumerate(tx): o.append((x, 130, q, F, (*INK, 255 if k < lit else 135))); x += F.getlength(q) + sp
         seen.clear(); seen[key] = plate(o, 1385, 260)
     return seen[key]
 ACC = tuple(K.get("accent", (246, 220, 152)))
@@ -90,9 +91,9 @@ HOOK = None
 if K.get("hook"):
     a, b = K["hook"]; sz = 150; F = font(FN, sz)
     while F.getlength(b) + 4 * len(b) > 960: sz -= 2; F = font(FN, sz)
-    HOOK = plate(row(a, font(FN, 70), 90, (255, 255, 255, 255), 6) + row(b, F, 110 + sz * .82, (*ACC, 255), 4), 262, int(200 + sz * .9))
-DONE = plate(row("decoded.", font("cormorant", 104), 130, (255, 255, 255, 255)), 1640, 200)
-yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = 1 - K.get("vig", .34) * np.clip(((xx / W - .5) * 1.55) ** 2 + ((yy / H - .46) * 1.35) ** 2, 0, 1) - .16 * np.clip((yy - 1230) / 500, 0, 1); VIG = cv2.merge([VIG.astype(np.float32)] * 3); TOP = cv2.merge([(1 - .55 * np.clip(1 - yy / 620, 0, 1)).astype(np.float32)] * 3)
+    HOOK = plate(row(a, font(FN, 70), 90, (*INK, 255), 6) + row(b, F, 110 + sz * .82, (*ACC, 255), 4), 262, int(200 + sz * .9))
+DONE = plate(row("decoded.", font("cormorant", 104), 130, (255, 255, 255, 255)), 1640, 200, 1., (0, 0, 0))
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = 1 - K.get("vig", .34) * np.clip(((xx / W - .5) * 1.55) ** 2 + ((yy / H - .46) * 1.35) ** 2, 0, 1) - .16 * np.clip((yy - 1230) / 500, 0, 1); VIG = cv2.merge([VIG.astype(np.float32)] * 3); TOP = cv2.merge([(1 - (.0 if 'halo' in K else .55) * np.clip(1 - yy / 620, 0, 1)).astype(np.float32)] * 3)
 
 class Film:
     def __init__(s): s.med = getattr(medium, K["medium"])(**K.get("args", {})); s.sh = {}; s.cur = None; s.wall = None
@@ -124,7 +125,7 @@ class Film:
         return f
     def hang(s, f, e):   # the last picture steps back and becomes a picture on the wall
         if s.wall is None: s.wall = medium.paper(77, K.get("wall", (16, 20, 28)), 2, 2)
-        z = 1 - .26 * e; w, h = int(W * z), int(H * z); y = int((H - h) * .36); x = (W - w) // 2; o = s.wall.copy(); r = cv2.resize(f, (w, h), interpolation=cv2.INTER_AREA); b = int(16 * e); a = ACC[::-1]
+        z = 1 - .26 * e; w, h = int(W * z), int(H * z); y = int((H - h) * .36); x = (W - w) // 2; o = s.wall.copy(); r = cv2.resize(f, (w, h), interpolation=cv2.INTER_AREA); b = int(16 * e); a = tuple(K.get('gold', ACC))[::-1]
         if b > 1: cv2.rectangle(o, (x - b - 6, y - b - 6), (x + w + b + 6, y + h + b + 6), tuple(int(q * .35) for q in a), -1); cv2.rectangle(o, (x - b, y - b), (x + w + b, y + h + b), tuple(int(q * .9) for q in a), max(2, b // 3), cv2.LINE_AA)
         o[y:y + h, x:x + w] = r; return o
 

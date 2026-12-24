@@ -9,7 +9,7 @@ SR = 48000
 rng = np.random.default_rng(4)
 pilot, video, out = sys.argv[1:4]
 ch, look = pilot.split("_")
-src = f"{ch}_full" if look == "full" else ch
+src = pilot if look in ("full", "blossom") else ch
 S = json.load(open(f"{HERE}/work/{src}.json"))
 L = [l["start"] for l in S["lines"]]; E = [l["end"] for l in S["lines"]]; total = S["total"]
 word = lambda li, w: next(x[1] for x in S["lines"][li]["words"] if w in x[0].lower())
@@ -78,9 +78,9 @@ def bell(f, d=2.2): return ting(f, d)
 def rice_boil(d): x = np.zeros(int(d * SR)); [x.__setitem__(slice(a, a + 1200), x[a:a + 1200] + np.sin(2 * np.pi * np.cumsum(np.linspace(f, f * 1.9, 1200)) / SR) * np.hanning(1200) * g) for a, f, g in zip(rng.integers(0, len(x) - 1300, int(d * 26)), rng.uniform(240, 900, int(d * 26)), rng.uniform(.2, 1, int(d * 26)))]; return norm(x)
 
 
-if look == "full":
+if look in ("full", "blossom"):
     import full_sound
-    full_sound.score(ch, globals())
+    full_sound.score(ch if look == "full" else pilot, globals())
 elif ch == "davinci":  # solo piano, as on the channel today
     import fetch, piano
     fetch.ensure_piano()

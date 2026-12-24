@@ -11,7 +11,7 @@ export const FY = 800;                                   // where the eye rests 
 export function canvasFilm({ S, out, pic, shots, dark = '#15100a', hook, finale, over, after, tool: ownTool, cut }) {
   const L = S.lines.map(l => l.start), E = S.lines.map(l => l.end), endcard = E.at(-1) + .55;
   shots.forEach((s, i) => { s.i = i; s.b = shots[i + 1]?.a ?? S.total; });
-  const cam = (s, t) => { const k = ease(seg(t, s.a - .3, s.b + .5)) * .7 + seg(t, s.a, s.b) * .3; return [0, 1, 2, 3].map(j => lerp(s.A[j] || 0, s.B[j] || 0, k)); };
+  const cam = (s, t) => { const k = ease(seg(t, s.a - .3, s.b + .5)) * .7 + seg(t, s.a, s.b) * .3, r = s.rock?.(t) || [0, 0, 0, 0]; return [0, 1, 2, 3].map(j => lerp(s.A[j] || 0, s.B[j] || 0, k) + r[j]); };
   const size = im => [im.naturalWidth || im.width, im.naturalHeight || im.height];
 
   // the part of the painting the camera crosses, rebuilt in brushstrokes
@@ -64,7 +64,8 @@ export function canvasFilm({ S, out, pic, shots, dark = '#15100a', hook, finale,
     out.globalAlpha = .1; out.globalCompositeOperation = 'overlay'; out.drawImage(linen, 0, 0); out.globalAlpha = 1; out.globalCompositeOperation = 'source-over';
     vignette(out, .5, .55, '8,6,3');
     { const q = out.createLinearGradient(0, 1290, 0, 1660); q.addColorStop(0, 'rgba(12,9,5,0)'); q.addColorStop(.5, 'rgba(12,9,5,.72)'); q.addColorStop(1, 'rgba(12,9,5,.82)'); out.globalAlpha = 1 - e; out.fillStyle = q; out.fillRect(0, 1290, W, H - 1290); out.globalAlpha = 1; }
-    if (hook) { const hk = 1 - ease(seg(t, hook.until - .3, hook.until)); if (hk > 0) { const q = out.createLinearGradient(0, 0, 0, 520); q.addColorStop(0, 'rgba(12,9,5,.75)'); q.addColorStop(1, 'rgba(12,9,5,0)'); out.globalAlpha = hk; out.fillStyle = q; out.fillRect(0, 0, W, 520); out.globalAlpha = 1; centered(out, hook.small, 338, { font: 'Cormorant', size: 84, a: hk, spacing: 6 }); centered(out, hook.big, 458, { font: 'Cormorant', size: hook.size || 136, a: hk, spacing: 4, color: '#f6dc98' }); } }
+    { const q = out.createLinearGradient(0, 0, 0, 330); q.addColorStop(0, 'rgba(12,9,5,.5)'); q.addColorStop(.62, 'rgba(12,9,5,.34)'); q.addColorStop(1, 'rgba(12,9,5,0)'); out.fillStyle = q; out.fillRect(0, 0, W, 330); }   // the channel's name stays readable on pale paint
+    if (hook) { const hk = 1 - ease(seg(t, hook.until - .3, hook.until)); if (hk > 0) { const q = out.createLinearGradient(0, 0, 0, 520); q.addColorStop(0, 'rgba(12,9,5,.75)'); q.addColorStop(1, 'rgba(12,9,5,0)'); out.globalAlpha = hk; out.fillStyle = q; out.fillRect(0, 0, W, 520); out.globalAlpha = 1; centered(out, hook.small, 326, { font: 'Cormorant', size: 84, a: hk, spacing: 6 }); centered(out, hook.big, 348 + (hook.size || 136) * .8, { font: 'Cormorant', size: hook.size || 136, a: hk, spacing: 4, color: '#f6dc98' }); } }
     if (e > 0) centered(out, 'decoded.', 1766, { font: 'Cormorant', size: 100, a: e });
     mark(out, 'davinci decode', { font: 'Cormorant', size: 32, color: 'rgba(240,212,142,.9)' });
     captions(out, S, t, { font: 'Cormorant', size: 88, y: 1500, until: endcard });

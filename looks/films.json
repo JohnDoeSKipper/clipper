@@ -1,0 +1,358 @@
+{
+ "diogenes_ember": {
+  "title": "Fire and charcoal",
+  "medium": "Ember",
+  "font": "cinzel",
+  "size": 68,
+  "accent": [
+   255,
+   176,
+   92
+  ],
+  "hook": [
+   "THEY HAVE NEVER",
+   "SEEN THE SUN"
+  ],
+  "zoom": [
+   1.02,
+   1.11
+  ],
+  "wall": [
+   14,
+   12,
+   12
+  ],
+  "vig": 0.3,
+  "music": -8,
+  "sounds": [
+   {
+    "line": 1,
+    "word": "chained",
+    "kind": "clang",
+    "gain": 0.1
+   },
+   {
+    "line": 3,
+    "word": "breaks",
+    "kind": "clang",
+    "gain": 0.22
+   },
+   {
+    "line": 3,
+    "word": "breaks",
+    "kind": "snap",
+    "gain": 0.16
+   },
+   {
+    "line": 4,
+    "word": "sees",
+    "kind": "wind",
+    "gain": 0.09
+   },
+   {
+    "line": 6,
+    "word": "kill",
+    "kind": "thud",
+    "gain": 0.3
+   }
+  ]
+ },
+ "diogenes_dreamfilm": {
+  "title": "The lantern film",
+  "medium": "Lantern",
+  "font": "cinzel",
+  "size": 68,
+  "accent": [
+   255,
+   206,
+   140
+  ],
+  "hook": [
+   "THEY HAVE NEVER",
+   "SEEN THE SUN"
+  ],
+  "zoom": [
+   1.02,
+   1.11
+  ],
+  "wall": [
+   44,
+   26,
+   12
+  ],
+  "vig": 0.28,
+  "music": -8,
+  "sounds": [
+   {
+    "line": 1,
+    "word": "chained",
+    "kind": "clang",
+    "gain": 0.1
+   },
+   {
+    "line": 3,
+    "word": "breaks",
+    "kind": "clang",
+    "gain": 0.22
+   },
+   {
+    "line": 3,
+    "word": "breaks",
+    "kind": "snap",
+    "gain": 0.16
+   },
+   {
+    "line": 4,
+    "word": "sees",
+    "kind": "wind",
+    "gain": 0.09
+   },
+   {
+    "line": 6,
+    "word": "kill",
+    "kind": "thud",
+    "gain": 0.3
+   }
+  ]
+ },
+ "dionysus_nouveau": {
+  "title": "The golden poster",
+  "medium": "Poster",
+  "font": "cinzel",
+  "size": 68,
+  "accent": [
+   134,
+   28,
+   36
+  ],
+  "hook": [
+   "KIDNAPPED",
+   "BY PIRATES"
+  ],
+  "zoom": [
+   1.0,
+   1.07
+  ],
+  "wall": [
+   30,
+   38,
+   58
+  ],
+  "blank": 226,
+  "vig": 0.22,
+  "music": -8,
+  "sounds": [
+   {
+    "line": 0,
+    "word": "kidnapped",
+    "kind": "thud",
+    "gain": 0.22
+   },
+   {
+    "line": 1,
+    "word": "silver",
+    "kind": "coins",
+    "gain": 0.09
+   },
+   {
+    "line": 6,
+    "word": "ships",
+    "kind": "thunder",
+    "gain": 0.3
+   },
+   {
+    "line": 7,
+    "word": "joking",
+    "kind": "thud",
+    "gain": 0.26
+   }
+  ],
+  "ink": [
+   46,
+   24,
+   22
+  ],
+  "halo": [
+   244,
+   232,
+   206
+  ],
+  "gold": [
+   232,
+   196,
+   120
+  ]
+ },
+ "dionysus_paintedfilm": {
+  "title": "The painted epic",
+  "medium": "Brush",
+  "font": "cinzel",
+  "size": 68,
+  "accent": [
+   255,
+   200,
+   110
+  ],
+  "hook": [
+   "KIDNAPPED",
+   "BY PIRATES"
+  ],
+  "zoom": [
+   1.02,
+   1.11
+  ],
+  "wall": [
+   30,
+   24,
+   12
+  ],
+  "vig": 0.28,
+  "music": -8,
+  "sounds": [
+   {
+    "line": 0,
+    "word": "kidnapped",
+    "kind": "thud",
+    "gain": 0.22
+   },
+   {
+    "line": 1,
+    "word": "silver",
+    "kind": "coins",
+    "gain": 0.09
+   },
+   {
+    "line": 6,
+    "word": "ships",
+    "kind": "thunder",
+    "gain": 0.3
+   },
+   {
+    "line": 7,
+    "word": "joking",
+    "kind": "thud",
+    "gain": 0.26
+   }
+  ]
+ },
+ "daedalus_glass": {
+  "title": "The world in glass",
+  "medium": "Glass",
+  "font": "barlow",
+  "size": 76,
+  "accent": [
+   255,
+   206,
+   120
+  ],
+  "hook": [
+   "WHY THE LIFT",
+   "DOESN'T FALL"
+  ],
+  "zoom": [
+   1.02,
+   1.11
+  ],
+  "wall": [
+   44,
+   20,
+   10
+  ],
+  "vig": 0.26,
+  "music": -9,
+  "sounds": [
+   {
+    "line": 2,
+    "word": "cut",
+    "kind": "snap",
+    "gain": 0.26
+   },
+   {
+    "line": 3,
+    "word": "dropped",
+    "kind": "thud",
+    "gain": 0.34
+   },
+   {
+    "line": 5,
+    "word": "bite",
+    "kind": "clang",
+    "gain": 0.2
+   },
+   {
+    "line": 5,
+    "word": "bite",
+    "kind": "thud",
+    "gain": 0.26
+   }
+  ]
+ },
+ "daedalus_notebook": {
+  "title": "The inventor's notebook",
+  "medium": "Lines",
+  "font": "fell",
+  "size": 88,
+  "accent": [
+   150,
+   62,
+   26
+  ],
+  "hook": [
+   "WHY THE LIFT",
+   "DOESN'T FALL"
+  ],
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "wall": [
+   48,
+   62,
+   82
+  ],
+  "blank": 226,
+  "vig": 0.22,
+  "music": -9,
+  "sounds": [
+   {
+    "line": 2,
+    "word": "cut",
+    "kind": "snap",
+    "gain": 0.26
+   },
+   {
+    "line": 3,
+    "word": "dropped",
+    "kind": "thud",
+    "gain": 0.34
+   },
+   {
+    "line": 5,
+    "word": "bite",
+    "kind": "clang",
+    "gain": 0.2
+   },
+   {
+    "line": 5,
+    "word": "bite",
+    "kind": "thud",
+    "gain": 0.26
+   }
+  ],
+  "ink": [
+   52,
+   32,
+   20
+  ],
+  "halo": [
+   243,
+   232,
+   208
+  ],
+  "gold": [
+   214,
+   176,
+   112
+  ]
+ }
+}

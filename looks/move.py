@@ -1,20 +1,29 @@
 """Makes pictures move with a free model on GitHub's processors. python looks/move.py <sd-cli> <shard/shards> <outdir> <look id> [look id ...]
-Each shot starts from its picture (pic_<look>_<n>.png on the pilot-assets release) and comes back as clip_<look>_<n>.mp4, 704 wide."""
+Each shot starts from its picture (pic_<look>_<n>.png on the pilot-assets release) and comes back as clip_<look>_<n>.mp4, 1080 wide.
+A look id may name single shots, as in diogenes_ember:3,5"""
 import json, os, subprocess, sys, time, urllib.request
 from huggingface_hub import hf_hub_download, list_repo_files
-HERE = os.path.dirname(os.path.abspath(__file__)); sd, shard, out, *ids = sys.argv[1:]; i, n = map(int, shard.split("/")); os.makedirs(out, exist_ok=True)
-S = json.load(open(f"{HERE}/shots.json")); K = json.load(open(f"{HERE}/looks.json"))
-# an id may name one shot, as in diogenes_jarhead:3
-J = [(l.split(":")[0], k, s) for l in ids for k, s in enumerate(S[l.split("_")[0]]) if ":" not in l or int(l.split(":")[1]) == k]
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sd, shard, out, *ids = sys.argv[1:]; i, n = map(int, shard.split("/")); os.makedirs(out, exist_ok=True)
+S = json.load(open(f"{HERE}/shots2.json")); K = json.load(open(f"{HERE}/newstyles.json"))
+J = [(l.split(":")[0], k, s) for l in ids for k, s in enumerate(S[l.split("_")[0]]) if ":" not in l or str(k) in l.split(":")[1].split(",")]
 J = sorted(J, key=lambda j: -j[2]["frames"])[i::n]   # long shots first, so that every machine gets a fair share
 def get(repo, want): return hf_hub_download(repo, next(x for w in want for x in list_repo_files(repo) if w.lower() in x.lower() and x.endswith((".gguf", ".safetensors"))))
 if not J: sys.exit()
 w = get("hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF", ["Q8_0"]); t5 = get("city96/umt5-xxl-encoder-gguf", ["Q4_K_M"]); vae = get("Comfy-Org/Wan_2.2_ComfyUI_Repackaged", ["wan2.2_vae"]); urllib.request.urlretrieve("https://github.com/madebyollin/taehv/raw/main/safetensors/taew2_2.safetensors", "/tmp/tae.safetensors")
+def larger(a, b):   # every frame drawn again at full phone width, so that lines stay crisp
+    import cv2; from upscale import up; c = cv2.VideoCapture(a); p = None
+    while True:
+        ok, f = c.read()
+        if not ok: break
+        g = up(f)
+        if p is None: p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{g.shape[1]}x{g.shape[0]}", "-r", "24", "-i", "-", "-c:v", "libx264", "-crf", "13", "-pix_fmt", "yuv420p", b], stdin=subprocess.PIPE)
+        p.stdin.write(g.tobytes())
+    p.stdin.close(); p.wait()
 for look, k, s in J:
-    t = time.time(); a = f"{look}_{k}"; src = f"pic_{look}_{K[look].get('use', {}).get(str(k), k)}.png"; pic = f"{out}/{src}"   # "use" names a better drawing of the same shot
+    t = time.time(); a = f"{look}_{k}"; h = K[look]; src = f"pic_{look}_{h.get('use', {}).get(str(k), k)}.png"; pic = f"{out}/{src}"   # "use" names a better drawing of the same shot
     while subprocess.run(["gh", "release", "download", "pilot-assets", "--pattern", src, "--dir", out, "--clobber"]).returncode and time.time() - t < 3600: time.sleep(60)
-    h = K[look]; hero = h.get("hero", "the man"); p = h.get("moves", {}).get(str(k), s["move"]).replace("HERO", hero); p = f"{p} {h['move']}"
-    r = subprocess.run([sd, "-M", "vid_gen", "--diffusion-model", w, "--t5xxl", t5, "--vae", vae, "--tae", "/tmp/tae.safetensors", "--sampling-method", "euler", "--steps", "4", "--cfg-scale", "1", "--flow-shift", "5", "-p", p, "-s", str(5 + k), "--fps", "24", "-i", pic, "--diffusion-fa", "-W", "704", "-H", "1280", "--video-frames", str(s["frames"]), "-t", str(os.cpu_count()), "-o", f"{out}/{a}.avi"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); t1 = time.time()
+    p = f"{h.get('moves', {}).get(str(k), s['move'])} {h['move']}"; seed = h.get("move_seeds", {}).get(str(k), 5 + k)
+    r = subprocess.run([sd, "-M", "vid_gen", "--diffusion-model", w, "--t5xxl", t5, "--vae", vae, "--tae", "/tmp/tae.safetensors", "--sampling-method", "euler", "--steps", "4", "--cfg-scale", "1", "--flow-shift", "5", "-p", p, "-s", str(seed), "--fps", "24", "-i", pic, "--diffusion-fa", "-W", "704", "-H", "1280", "--video-frames", str(s["frames"]), "-t", str(os.cpu_count()), "-o", f"{out}/{a}.avi"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); t1 = time.time()
     if r.returncode: print(a, "FAILED", r.stdout[-1500:], flush=True); continue
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{out}/{a}.avi", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", f"{out}/clip_{a}.mp4"], check=True); print(a, "moved in", round(t1 - t), "s", flush=True)
+    larger(f"{out}/{a}.avi", f"{out}/clip_{a}.mp4"); print(a, "moved in", round(t1 - t), "s, enlarged in", round(time.time() - t1), "s", flush=True)
     subprocess.run(["gh", "release", "upload", "pilot-assets", f"{out}/clip_{a}.mp4", "--clobber"])
