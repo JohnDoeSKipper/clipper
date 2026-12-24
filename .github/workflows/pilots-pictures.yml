@@ -1,5 +1,5 @@
 name: Style pilots, pictures
-# Public-domain pictures for a pilot: pilots/pictures.txt names the list, as in "blossom" (pilots/pictures-blossom.json -> pics_blossom.tgz). Never runs on main and never touches the daily videos.
+# Public-domain pictures for a pilot: pilots/pictures.txt names the list, as in "blossom" (pilots/pictures-blossom.json -> pics_blossom_0.tgz ...). Several machines share the list. Never runs on main and never touches the daily videos.
 on:
   push:
     branches: ['claude/**']
@@ -9,10 +9,16 @@ permissions:
 jobs:
   pictures:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6]
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v6
-      - run: N=$(cat pilots/pictures.txt); python3 pilots/pictures.py pics pictures-$N.json && tar czf pics_$N.tgz -C pics . && gh release upload pilot-assets pics_$N.tgz --clobber
+      - run: timeout 600 python3 pilots/pictures.py pics pictures-$(head -1 pilots/pictures.txt).json ${{ matrix.part }} 7 || true
+      - if: always()
+        run: N=$(head -1 pilots/pictures.txt); tar czf pics_${N}_${{ matrix.part }}.tgz -C pics . && gh release upload pilot-assets pics_${N}_${{ matrix.part }}.tgz --clobber
