@@ -33,11 +33,11 @@ def frames(i):
 def words():   # three or four words at a time, lit as they are spoken
     out = []
     for l in L:
-        cur = []
+        part = []
         for w in l["words"]:
-            cur.append(w)
-            if len(cur) >= 4 or w[0][-1] in ".,?!:" or w[0].endswith("..."): out.append(cur); cur = []
-        if cur: out.append(cur)
+            part.append(w)
+            if w[0][-1] in ".,?!:" or w is l["words"][-1]:   # a phrase is cut into even pieces, so that no word is left alone
+                n = -(-len(part) // 4); q = [round(k * len(part) / n) for k in range(n + 1)]; out += [part[x:y] for x, y in zip(q, q[1:])]; part = []
     return [dict(a=c[0][1] - .05, b=(out[k + 1][0][1] - .05 if k + 1 < len(out) and out[k + 1][0][1] - c[-1][2] < .5 else c[-1][2] + .25), w=c) for k, c in enumerate(out)]
 CH = words(); cache = {}
 def caption(t):
