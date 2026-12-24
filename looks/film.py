@@ -29,7 +29,13 @@ for i, s in enumerate(SHOTS):
     cut.append(a)
 endcard = L[-1]["end"] + .5; ends = cut[1:] + [total]
 
-def load(i):   # the shot's frames, all held to the colours of the first
+HUES = np.interp(np.arange(256), *K["hues"]).astype(np.uint8) if "hues" in K else None   # how much of each hue (0-179) a look keeps, for looks drawn in only a few colours
+TINT = np.uint8([[[round(v * q / 255) for q in K["tint"][::-1]] for v in range(256)]]) if "tint" in K else None   # the colour of the paper it is printed on
+def few(f):   # every other colour turns to grey, white turns to paper
+    if HUES is not None: w = cv2.merge([cv2.LUT(cv2.cvtColor(f, cv2.COLOR_BGR2HSV)[..., 0], HUES)] * 3); f = cv2.add(cv2.multiply(f, w, scale=1 / 255), cv2.multiply(cv2.merge([cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)] * 3), 255 - w, scale=1 / 255))
+    return f if TINT is None else cv2.LUT(f, TINT)
+def load(i): return [few(f) for f in frames(i)]
+def frames(i):   # the shot's frames, all held to the colours of the first
     p = f"{clips}/clip_{look}_{i}.mp4"; f = []
     if os.path.exists(p):
         c = cv2.VideoCapture(p)
