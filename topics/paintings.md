@@ -50,4 +50,4 @@ Story-first ideas (added 2026-12-22, each with its lead character and shape; lea
 - todo | olympia | Olympia, Manet | trial | the 1865 Salon crowd, the guards, the picture moved up out of reach; the model Victorine Meurent, herself a painter
 - todo | lady-with-ermine | Lady with an Ermine, Leonardo | secret | hidden, found, taken and brought home; layers under the paint show the ermine came later
 - todo | dr-gachet | Portrait of Dr Gachet, Van Gogh | obsession | the 1990 sale, the buyer who loved it too much, and nobody sure where it is now
-- requested | potato-eaters | The Potato Eaters, Van Gogh | trial | his friend Van Rappard tears it apart in a letter; Vincent answers
+- todo | potato-eaters | The Potato Eaters, Van Gogh | trial | his friend Van Rappard tears it apart in a letter; Vincent answers
