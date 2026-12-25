@@ -1,6 +1,39 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## tower-of-babel (paintings, 2026-12-26, shape: reversal)
+
+Angle: Why did Bruegel paint the Tower of Babel with nothing going wrong?
+Logline: A king builds a tower no flood can reach, but God will take away the one language that makes it possible, so we look for the disaster, but Bruegel shows everyone still working together, therefore this is the last day they understood each other.
+
+[hook] Everyone in this painting is about to stop understanding each other.
+[question / so] Take a good look.
+[question / so] Can you see it coming?
+[reveal1 / answer] There's a tower, so tall it wears a cloud.
+[reveal1 / detail] A harbour, full of ships.
+[reveal1 / detail] A whole city, as small as toys.
+[reveal1 / but] And down here... a king.
+[reveal1 / so] That's Nimrod.
+[reveal1 / because] The old legend says he's angry with God, for the flood.
+[reveal1 / so] So he wants a tower no water can ever reach.
+[reveal2 / but] But in the Bible, God looks down.
+[reveal2 / detail] They all speak one language.
+[reveal2 / so] "Nothing they plan to do will be impossible for them."
+[reveal2 / so] So he mixes up their words.
+[reveal2 / so] And the building stops.
+[reveal2 / because] Bruegel had been to Rome. He knew how a giant ends.
+[reveal3 / but] But look what he painted.
+[reveal3 / detail] Three men are walking inside a wheel, to lift one stone.
+[reveal3 / detail] Somebody has moved in, and put plants under the window.
+[reveal3 / detail] A mason drops to his knees.
+[reveal3 / but] Nobody is arguing.
+[reveal3 / but] Only the tower looks wrong.
+[reveal3 / detail] It leans, as if it's sinking on this side.
+[turn / so] So this isn't the day they were punished.
+[turn / but] It's the last day they understood each other.
+[payoff / but] Nobody down there knows it.
+[payoff / so] We never do.
+
 ## socrates-escape (philosophy, 2026-12-25, shape: choice)
 
 Angle: If your friend can get you out of prison before your execution, why would you stay?
@@ -297,28 +330,4 @@ On-screen hook: EVERYONE NOTICED. RIGHT?
 [mirror / detail] Video calls make it worse: one researcher compared self-view to someone following you with a mirror.
 [payoff / so] So about three in four never noticed; the one staring at that shirt was you.
 [payoff / so] If almost nobody is watching, who are you really dressing for?
-
-## calling-matthew (paintings, 2026-12-20)
-
-Angle: Which of the men at the table is Matthew, and why can't anyone agree?
-Logline: A hand comes for a tax collector, but nobody agrees which man is Matthew, because Caravaggio, handed a chapel stalled for thirty years while its money earned interest, aimed a beam of light and Adam's borrowed hand at the table, but the light lands on two men, so Matthew may not even have looked up yet, but a pope answered 'that's me', so Matthew is whoever the hand finds.
-On-screen hook: 5 MEN. 1 FUTURE SAINT.
-
-[hook] This hand has come for a tax collector.
-[hook / detail] Five men sit counting money.
-[question / but] But which one is Matthew? Even a pope had an answer.
-[reveal1 / answer] It begins with a Roman chapel stalled for thirty years.
-[reveal1 / detail] The priests claimed the heirs were living off its interest.
-[reveal1 / so] So in 1599, the walls went to Caravaggio, 27, a painter of card cheats.
-[reveal1 / detail] He sets it in a Roman backroom: feathered hats, swords, coins.
-[reveal2 / but] But he aims two things at Matthew: light, and a hand.
-[reveal2 / detail] The light enters from the right, where the chapel's real window is.
-[reveal2 / detail] The hand is Adam's, from Michelangelo's Sistine ceiling.
-[reveal2 / but] Adam's hand waits for life; this one gives it.
-[reveal3 / but] But follow the light: it lands on two men.
-[reveal3 / detail] The bearded one points at himself: me?
-[reveal3 / but] Or at the young man beside him, head down, still counting coins?
-[reveal3 / so] If so, Matthew hasn't even looked up yet.
-[turn / but] But Pope Francis answered: That finger of Jesus, pointing at Matthew. That's me.
-[payoff / so] So Matthew is whoever this hand finds, even the man still counting.
 
