@@ -7,8 +7,9 @@ What moves is written in alive.json, in points of the 1080 wide picture:
   lift   box, by, up, when, long     one part, such as an eyebrow, a pupil or a toy ship, moves to a new place (up is negative) and stays there
   slide  box, by, up, when, long     the same as lift, but for things that stand in the scene, after the figures have moved
   turn   box, at, by, when, long, rock, every     a head or a foot turns round the point at: by degrees from when on, and rocks by that many degrees all the time
-  part   poly, at, by, up, when, long, keys, rock, every, keep, wide     the same for a head in front of something: it is cut out along its own edge (poly is a rough line around it) and the wall behind it is painted in, except in the box keep. keys: [when, degrees] one after the other
+  part   poly, at, by, up, when, long, keys, nod, rock, every, keep, wide     the same for a head in front of something: it is cut out along its own edge (poly is a rough line around it) and the wall behind it is painted in, except in the box keep. nod: [when, down], for yes. keys: [when, degrees] one after the other
   lids   eyes [x, y, half width, half height], skin box, line, half, open (seconds, or null for an eye that stays shut), or blink (seconds), or close (the second they fall shut), tilt, flat (in a drawing: no wool, no shadow)     round puppet eyes behind felt lids: they open in two steps, like a real puppet's, or blink
+  rain   things [x, y, half width, half height], speed, patch, low     small round things, such as buttons, fall behind whatever stands below the line low; patch is a clean piece of the wall
   glint  box, how many     small stars of light that come and go on the brightest spots
   view   at, turn, zoom     the finished picture, turned and larger
   glow   at, wide, by, when, every     sunlight: grows from when on, and breathes
@@ -40,6 +41,7 @@ def turned(j, t, src):
     k = np.clip((t - j.get("when", 0)) / j.get("long", .8), 0, 1); k = k * k * (3 - 2 * k); d = 0.
     for a0, a1 in zip([[0, 0]] + j.get("keys", []), j.get("keys", [[j.get("when", 0), j.get("by", 0)]])): q = np.clip((t - a1[0]) / j.get("long", .8), 0, 1); d += (a1[1] - a0[1]) * q * q * (3 - 2 * q)
     d += j.get("rock", 0) * np.sin(tau * t / j.get("every", 1.) + j.get("from", 0)); x, y = j["at"]; V = cv2.getRotationMatrix2D((x, y), -d, 1); V[1, 2] += j.get("up", 0) * k; V[0, 2] += j.get("side", 0) * k
+    for a0, a1 in zip([[0, 0]] + j.get("nod", []), j.get("nod", [])): q = np.clip((t - a1[0]) / j.get("long", .8), 0, 1); V[1, 2] += (a1[1] - a0[1]) * q * q * (3 - 2 * q)
     al = cv2.warpAffine(j["alpha"], V, (W, H), flags=cv2.INTER_LINEAR)[..., None]; return ((src * j["rest"] + j["wall"]) * (1 - al) + cv2.warpAffine(src, V, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) * al).astype(np.uint8)
 def lids(im, j, t):
     if j.get("tilt"):      # a head that lies on its side: the picture is turned for a moment, and only the eye comes back
@@ -91,7 +93,29 @@ def fly(im, j, t, n):
         if k + 1 < len(st) and t1 < t < st[k + 1][0]:
             u = (t - t1) / (st[k + 1][0] - t1); e = u * u * (3 - 2 * u); x2, y2 = st[k + 1][2:]; X_ = x + (x2 - x) * e; Y_ = y + (y2 - y) * e - j.get("arc", 150) * np.sin(np.pi * u) + 16 * np.sin(tau * u * 2.2); return paste(im, wings(a, (1., .5, .24, .6)[n % 4], (14 if x2 < x else -14) * np.sin(np.pi * u) + j.get("tilt", 14) * (1 - np.sin(np.pi * u)), z), X_, Y_ - a.shape[0] * z * .32)
     return im
+def rain_ready(j):   # each thing is lifted off the wall, the wall behind it is painted in, and what stands in front is remembered
+    hs = cv2.cvtColor(a, cv2.COLOR_BGR2HSV); gold = np.zeros((H, W), np.uint8); hide = gold.copy(); j["sprites"] = []
+    for x, y, rx, ry in j["things"]:
+        cv2.ellipse(gold, (x, y), (rx + 3, ry + 3), 0, 0, 360, 255, -1, cv2.LINE_AA); cv2.ellipse(hide, (x + 8, y + 9), (rx + 22, ry + 22), 0, 0, 360, 255, -1); d = max(rx, ry) + 8; al = np.zeros((2 * d, 2 * d), np.uint8); cv2.ellipse(al, (d * 16, d * 16), (rx * 16, ry * 16), 0, 0, 360, 255, -1, cv2.LINE_AA, 4)
+        q = cv2.copyMakeBorder(a, d, d, d, d, cv2.BORDER_REPLICATE)[y:y + 2 * d, x:x + 2 * d]; j["sprites"].append((q, cv2.GaussianBlur(al, (0, 0), .8), d, rx, ry))
+    h_, s_ = hs[..., 0], hs[..., 1]; front = (((s_ > 112) | ((s_ > 45) & ((h_ < 78) | (h_ > 128)))) & ((gold < 100) | (h_ < 18) | (h_ > 38)) & (Y > j["low"])).astype(np.uint8) * 255; k = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n)); front = cv2.morphologyEx(cv2.morphologyEx(front, cv2.MORPH_OPEN, k(7)), cv2.MORPH_CLOSE, k(11))
+    for x0, y0, x1, y1 in j.get("not front", []): front[y0:y1, x0:x1] = 0
+    n, lab, st, _ = cv2.connectedComponentsWithStats(front); front = np.isin(lab, [i for i in range(1, n) if st[i, 4] > 9000]).astype(np.uint8) * 255; hide[front > 0] = 0
+    sm = cv2.inpaint(cv2.resize(a, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), cv2.dilate((cv2.resize(cv2.max(hide, front), None, fx=.25, fy=.25) > 20).astype(np.uint8), k(3)), 5, cv2.INPAINT_TELEA); low = cv2.resize(cv2.GaussianBlur(sm, (0, 0), 2), (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    x0, y0, x1, y1 = j["patch"]; q = a[y0:y1, x0:x1].astype(np.float32); q -= cv2.GaussianBlur(q, (0, 0), 9); w_, v_ = x1 - x0, y1 - y0; low += np.vstack([np.hstack([q[::1 if i % 2 == 0 else -1, ::1 if n % 2 == 0 else -1] for n in range(W // w_ + 1)]) for i in range(H // v_ + 1)])[:H, :W]
+    m = cv2.GaussianBlur(hide, (0, 0), 5).astype(np.float32)[..., None] / 255; j["clean"] = np.clip(a * (1 - m) + low * m, 0, 255).astype(np.uint8); j["front"] = cv2.GaussianBlur(front, (0, 0), 1.2).astype(np.float32) / 255; j["clean"] = (j["clean"] * (1 - j["front"][..., None]) + a * j["front"][..., None]).astype(np.uint8)
+def rain(im, j, t, dx, dy):
+    o = im.copy(); front = cv2.remap(j["front"], (X - dx).astype(np.float32), (Y - dy).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[..., None]; g_ = np.zeros((H // 4 + 1, W // 4 + 1), np.float32); P = []; top, end = -70, j.get("end", 1640)
+    for n in range(2 * len(j["things"])):      # every lane has two of them, half a fall apart
+        i = n % len(j["things"]); x, y = j["things"][i][:2]; q, al, d, rx, ry = j["sprites"][j.get("use", {}).get(str(i), i)]; v = j["speed"] * (.94 + .12 * ((i * 7) % 5) / 4); half = n >= len(j["things"])
+        Y_ = top + (y - top + v * t + half * (end - top) / 2) % (end - top); X_ = x + half * (70 if i % 2 else -70) + 9 * np.sin(t * 3 + n * 1.7); P.append((X_, Y_, q, al, d, (22 if n % 2 else -22) * t + 40 * half)); cv2.ellipse(g_, (int((X_ + 16) / 4), int((Y_ + 20) / 4)), (rx // 4, ry // 4), 0, 0, 360, 1., -1)
+    o = (o * (1 - .30 * cv2.resize(cv2.GaussianBlur(g_, (0, 0), 3), None, fx=4, fy=4)[:H, :W, None] * (1 - front))).astype(np.uint8)
+    for X_, Y_, q, al, d, w_ in P:
+        V = cv2.getRotationMatrix2D((d, d), w_, 1); V[0, 2] += X_ % 1; V[1, 2] += Y_ % 1; q = cv2.warpAffine(q, V, (2 * d, 2 * d), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); al = cv2.warpAffine(al, V, (2 * d, 2 * d)); x, y = int(X_) - d, int(Y_) - d; y0, y1 = max(0, y), min(H, y + 2 * d); x0, x1 = max(0, x), min(W, x + 2 * d)
+        if y1 > y0 and x1 > x0: m = al[y0 - y:y1 - y, x0 - x:x1 - x, None].astype(np.float32) / 255 * (1 - front[y0:y1, x0:x1]); o[y0:y1, x0:x1] = (o[y0:y1, x0:x1] * (1 - m) + q[y0 - y:y1 - y, x0 - x:x1 - x] * m).astype(np.uint8)
+    return o
 for j in J:
+    if j["do"] == "rain": rain_ready(j)
     if j["do"] == "part": j["alpha"], j["wall"], j["rest"] = cutout(j)
     if j["do"] == "glint": j["pts"] = glints(j)
     if j["do"] == "fly": j["img"] = cv2.imread(f"{HERE}/{j['picture']}", cv2.IMREAD_UNCHANGED)
@@ -101,6 +125,7 @@ for n in range(round(float(sec) * FPS)):
     for j, m, h in M:      # first what sits on a face, then the head, then the rest
         if j["do"] == "lift": k = np.clip((t - j["when"]) / j.get("long", .17), 0, 1); k = k * k * (3 - 2 * k); p = p if k == 0 else cv2.remap(p, (X - m * j.get("by", 0) * k).astype(np.float32), (Y - m * j.get("up", 0) * k).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     for j in J:
+        if j["do"] == "rain": p = j["clean"]
         if j["do"] == "lids": p = lids(p, j, t)
     for j in J:
         if j["do"] == "part": p = turned(j, t, p)
@@ -115,6 +140,8 @@ for n in range(round(float(sec) * FPS)):
         if j["do"] == "glow": k = np.clip((t - j.get("when", -1)) / j.get("long", .8), 0, 1); light = light * (1 + j["by"] * k * (1 + .25 * np.sin(tau * t / j.get("every", 2.6))) * m * np.float32((.55, .95, 1.1)))
         if j["do"] == "candle": flick = .55 * flick + r.normal(0, 1) * .5; light = light * (1 + j["by"] * (np.tanh(flick) - .25) * (.35 + .65 * m) * np.float32((.7, .9, 1.1)))
     im = cv2.remap(p, (X - dx).astype(np.float32), (Y - dy).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    for j in J:
+        if j["do"] == "rain": im = rain(im, j, t, dx, dy)
     if not isinstance(light, float): im = np.clip(im * light, 0, 255).astype(np.uint8)
     for j in J:
         if j["do"] == "fly": im = fly(im, j, t, n)
