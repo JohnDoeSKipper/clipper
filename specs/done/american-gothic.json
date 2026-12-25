@@ -1,20 +1,19 @@
 {
  "id": "american-gothic",
  "channel": "paintings",
- "angle": "How long could the man in American Gothic keep his face a secret?",
- "logline": "A dentist refuses to pose, but the painter promises to disguise his face, so he puts on overalls, but the picture becomes famous and the face is plainly his, so he denies it to everybody until, five years later, he gives up and tells the truth.",
+ "angle": "Which of the two people in American Gothic is lying, and about what?",
+ "logline": "A dentist lets a painter friend use his face on one condition, that nobody will ever know it, but the painting becomes famous and the face is plainly his, so he tells everyone it isn't him, for five years.",
  "story": {
-  "who": "Byron McKeeby, dentist",
-  "wants": "that nobody ever knows he posed",
-  "moment": "his dental office in Cedar Rapids, 1930, in borrowed overalls",
-  "obstacle": "a painter friend who breaks his promise, and a picture everybody sees",
-  "change": "after five years of denying it, he admits it to the whole country",
+  "who": "Byron McKeeby, a dentist in Cedar Rapids, Iowa",
+  "wants": "that nobody ever knows it is his face",
+  "moment": "the painting wins a prize and newspapers print his face",
+  "obstacle": "everyone who knows him recognises him",
+  "change": "the stern farmer's stare becomes a dentist's lie",
   "shape": "secret"
  },
- "hook_text": "HE MADE THE PAINTER PROMISE",
  "hooks": [
-  "That farmer has never been a farmer.",
-  "This man spent five years saying this wasn't him."
+  "This farmer is a dentist.",
+  "This man is hoping you don't know his face."
  ],
  "painting": {
   "title": "American Gothic",
@@ -24,107 +23,163 @@
  },
  "script": [
   {
-   "text": "This farmer is a dentist, and nobody was supposed to know.",
-   "beat": "hook"
+   "text": "One of these two is a liar.",
+   "beat": "hook",
+   "gap": 0.5
   },
   {
-   "text": "How do you hide a face like that?",
+   "text": "Look at their faces.",
    "beat": "question",
-   "link": "so"
+   "link": "so",
+   "gap": 0.4
   },
   {
-   "text": "Cedar Rapids, Iowa, 1930. Grant Wood asks his dentist to pose.",
+   "text": "Which one is it?",
+   "beat": "question",
+   "link": "so",
+   "gap": 1.6
+  },
+  {
+   "text": "A small wooden house, with a church window.",
+   "beat": "reveal1",
+   "link": "answer"
+  },
+  {
+   "text": "A woman who won't look at you.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "One curl that got away.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.6
+  },
+  {
+   "text": "And a farmer, with his pitchfork.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.8
+  },
+  {
+   "text": "Except... he isn't a farmer.",
+   "beat": "reveal1",
+   "link": "but",
+   "gap": 0.5
+  },
+  {
+   "text": "He's a dentist.",
    "beat": "reveal1",
    "link": "answer",
-   "say": "Cedar Rapids, Iowa, nineteen thirty. Grant Wood asks his dentist to pose."
+   "gap": 0.8
   },
   {
-   "text": "The dentist says no.",
-   "beat": "reveal1",
-   "link": "but"
+   "text": "And she isn't his wife.",
+   "beat": "reveal2",
+   "link": "but",
+   "gap": 0.4
   },
   {
-   "text": "Wood promises to exaggerate his face, so nobody will know it.",
-   "beat": "reveal1",
-   "link": "so"
+   "text": "She's Nan, the painter's sister.",
+   "beat": "reveal2",
+   "link": "answer",
+   "gap": 0.6
   },
   {
-   "text": "Byron McKeeby gives in.",
-   "beat": "reveal1",
+   "text": "They were never even in the room together.",
+   "beat": "reveal2",
+   "link": "detail",
+   "gap": 0.6
+  },
+  {
+   "text": "When Grant Wood asked the dentist to pose, he said no.",
+   "beat": "reveal2",
+   "link": "because",
+   "gap": 0.5
+  },
+  {
+   "text": "So Wood promised to change his face.",
+   "beat": "reveal2",
    "link": "so",
-   "say": "Byron Mick-KEE-bee gives in."
+   "gap": 0.4
   },
   {
-   "text": "In his dental office, he puts on overalls, and holds a prop pitchfork.",
-   "beat": "reveal1",
-   "link": "detail"
-  },
-  {
-   "text": "But the woman beside him was never in the room.",
+   "text": "Nobody would ever know it was him.",
    "beat": "reveal2",
-   "link": "but"
+   "link": "so",
+   "gap": 0.8
   },
   {
-   "text": "She's Nan, the artist's sister, and she poses on her own.",
-   "beat": "reveal2",
-   "link": "because"
-  },
-  {
-   "text": "It's the perfect disguise.",
-   "beat": "reveal2",
-   "link": "so"
-  },
-  {
-   "text": "Then Chicago gives the picture a medal, and newspapers print that face.",
-   "beat": "reveal3",
-   "link": "but"
-  },
-  {
-   "text": "One Iowa woman writes that Nan's face \"would positively sour milk.\"",
-   "beat": "reveal3",
-   "link": "so"
-  },
-  {
-   "text": "And the dentist's? His friends know exactly who it is.",
-   "beat": "reveal3",
-   "link": "but"
-  },
-  {
-   "text": "They tease him about that pitchfork and his patients.",
-   "beat": "reveal3",
-   "link": "so"
-  },
-  {
-   "text": "McKeeby says it isn't him.",
+   "text": "Then the painting won a prize in Chicago.",
    "beat": "reveal3",
    "link": "but",
-   "say": "Mick-KEE-bee says it isn't him."
+   "gap": 0.4
   },
   {
-   "text": "He keeps saying it.",
+   "text": "Newspapers everywhere printed those two faces.",
    "beat": "reveal3",
-   "link": "detail"
-  },
-  {
-   "text": "Wood never kept his promise.",
-   "beat": "turn",
-   "link": "because"
-  },
-  {
-   "text": "In 1935, McKeeby finally admits it.",
-   "beat": "payoff",
    "link": "so",
-   "say": "In nineteen thirty-five, Mick-KEE-bee finally admits it."
+   "gap": 0.5
   },
   {
-   "text": "Later, on live radio, he says: \"Nobody could really be mad at Grant Wood.\"",
-   "beat": "payoff",
-   "link": "but"
+   "text": "One woman wrote that hers would \"positively sour milk.\"",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.6
+  },
+  {
+   "text": "And his... all his friends knew at once.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.5
+  },
+  {
+   "text": "He told them it wasn't him.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.9
+  },
+  {
+   "text": "Now look at the seams of his overalls.",
+   "beat": "reveal3",
+   "link": "because",
+   "gap": 0.7
+  },
+  {
+   "text": "It's the pitchfork again.",
+   "beat": "reveal3",
+   "link": "answer",
+   "gap": 0.8
+  },
+  {
+   "text": "Wood could hide a pitchfork in a man's clothes.",
+   "beat": "reveal3",
+   "link": "detail",
+   "gap": 0.5
+  },
+  {
+   "text": "He just couldn't hide the man.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.9
+  },
+  {
+   "text": "So that isn't a farmer, guarding his home.",
+   "beat": "turn",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "It's a dentist, guarding a secret.",
+   "beat": "turn",
+   "link": "but",
+   "gap": 1.2
   },
   {
    "text": "Look at that mouth.",
    "beat": "payoff",
-   "link": "detail"
+   "link": "so",
+   "gap": 0.6
   },
   {
    "text": "It lied for five years.",
@@ -133,276 +188,251 @@
   }
  ],
  "music": {
-  "piece": "field-nocturne-5"
+  "piece": "mussorgsky-old-castle"
  },
  "timeline": [
   {
-   "type": "reveal",
-   "from": [
-    0.705,
-    0.28,
-    2.6
-   ],
-   "until": "1-0.3"
-  },
-  {
-   "type": "highlight",
+   "type": "look",
+   "at": "3:church-0.1",
+   "to": "3:window+0.5",
    "region": [
-    0.705,
-    0.28,
-    0.15,
-    0.17
+    0.442,
+    0.185,
+    0.075,
+    0.095
    ],
-   "ring": "1",
-   "zoom": "1:hide",
-   "out": "2-0.3"
+   "pan": [
+    0.442,
+    0.18
+   ]
   },
   {
-   "type": "insert",
-   "kind": "image",
-   "pick": [
-    "wood",
-    0
-   ],
-   "caption": "One of Grant Wood's own paintings, January",
-   "at": "2:Grant",
-   "to": "2:dentist-0.1"
+   "type": "title",
+   "at": "3+0.3",
+   "to": "4-0.2"
   },
   {
-   "type": "insert",
-   "kind": "image",
-   "pick": [
-    "dentist",
-    1
-   ],
-   "caption": "A dentist's office, early 1930s",
-   "at": "2:dentist",
-   "to": "3-0.2"
-  },
-  {
-   "type": "highlight",
-   "region": [
-    0.705,
-    0.28,
-    0.15,
-    0.17
-   ],
-   "ring": "3",
-   "zoom": "3:no",
-   "out": "4-0.2"
-  },
-  {
-   "type": "highlight",
-   "region": [
-    0.705,
-    0.28,
-    0.15,
-    0.17
-   ],
-   "ring": "4",
-   "zoom": "4:exaggerate",
-   "out": "6-0.2",
-   "label": "TO BE CHANGED",
-   "labelAt": "4:exaggerate"
-  },
-  {
-   "type": "insert",
-   "kind": "image",
-   "pick": [
-    "dentist",
-    1
-   ],
-   "caption": "The kind of room he posed in",
-   "at": "6",
-   "to": "6:overalls-0.2"
-  },
-  {
-   "type": "highlight",
-   "region": [
-    0.54,
-    0.62,
-    0.13,
-    0.21
-   ],
-   "ring": "6:overalls",
-   "zoom": "6:holds",
-   "out": "7-0.3",
-   "label": "A PROP",
-   "labelAt": "6:prop"
-  },
-  {
-   "type": "highlight",
+   "type": "look",
+   "at": "4:woman+0.2",
+   "to": "4:you+0.5",
    "region": [
     0.25,
-    0.35,
-    0.13,
-    0.17
+    0.335,
+    0.125,
+    0.145
    ],
-   "ring": "7",
-   "zoom": "7:woman+0.3",
-   "out": "8-0.3"
+   "pan": [
+    0.255,
+    0.33
+   ]
   },
   {
-   "type": "insert",
-   "kind": "image",
+   "type": "look",
+   "at": "5:curl",
+   "to": "6-0.4",
+   "region": [
+    0.17,
+    0.43,
+    0.055,
+    0.075
+   ],
+   "pan": [
+    0.168,
+    0.445
+   ]
+  },
+  {
+   "type": "look",
+   "at": "6:pitchfork-0.1",
+   "to": "6:pitchfork+0.9",
+   "region": [
+    0.54,
+    0.6,
+    0.135,
+    0.19
+   ],
+   "pan": [
+    0.545,
+    0.56
+   ]
+  },
+  {
+   "type": "look",
+   "at": "7:he+0.1",
+   "to": "8:dentist+0.6",
+   "region": [
+    0.705,
+    0.27,
+    0.13,
+    0.15
+   ],
+   "pan": [
+    0.705,
+    0.265
+   ]
+  },
+  {
+   "type": "look",
+   "at": "9:she+0.1",
+   "to": "10+0.6",
+   "region": [
+    0.25,
+    0.335,
+    0.115,
+    0.135
+   ],
+   "pan": [
+    0.255,
+    0.33
+   ]
+  },
+  {
+   "type": "picture",
+   "at": "10",
+   "to": "11-0.1",
    "pick": [
     "nan",
     1
    ],
-   "caption": "Nan, painted by her brother",
-   "at": "8",
-   "to": "9-0.2"
+   "title": "Portrait of Nan",
+   "by": "Grant Wood · 1931"
   },
   {
-   "type": "insert",
-   "kind": "image",
-   "pick": [
-    "house",
-    0
-   ],
-   "caption": "The real house, in Eldon, Iowa",
-   "at": "9",
-   "to": "10-0.2"
+   "type": "whole",
+   "at": "11:never",
+   "to": "12-0.3"
   },
   {
-   "type": "insert",
-   "kind": "image",
-   "pick": [
-    "artic",
-    0
-   ],
-   "caption": "The Art Institute of Chicago",
-   "at": "10",
-   "to": "10:newspapers-0.1"
-  },
-  {
-   "type": "highlight",
+   "type": "look",
+   "at": "12:dentist",
+   "to": "12:no+0.4",
    "region": [
     0.705,
-    0.28,
-    0.15,
-    0.17
-   ],
-   "ring": "10:newspapers",
-   "zoom": "10:print",
-   "out": "11-0.3"
+    0.27,
+    0.12,
+    0.14
+   ]
   },
   {
-   "type": "highlight",
+   "type": "look",
+   "at": "13:face-0.1",
+   "to": "15-0.7",
    "region": [
+    0.705,
     0.25,
-    0.35,
-    0.13,
-    0.17
+    0.1,
+    0.075
    ],
-   "ring": "11",
-   "zoom": "11:face",
-   "out": "12-0.3",
-   "label": "\"SOUR MILK\"",
-   "labelAt": "11:sour"
+   "pan": [
+    0.705,
+    0.3
+   ]
   },
   {
-   "type": "highlight",
+   "type": "whole",
+   "at": "15:painting",
+   "to": "16:faces+0.3"
+  },
+  {
+   "type": "look",
+   "at": "17:hers",
+   "to": "17:milk+0.4",
+   "region": [
+    0.265,
+    0.375,
+    0.09,
+    0.075
+   ],
+   "pan": [
+    0.268,
+    0.395
+   ]
+  },
+  {
+   "type": "look",
+   "at": "18:his#1-0.2",
+   "to": "20-0.7",
    "region": [
     0.705,
-    0.28,
-    0.15,
-    0.17
+    0.27,
+    0.13,
+    0.15
    ],
-   "ring": "12",
-   "zoom": "12:friends",
-   "out": "13-0.3"
+   "pan": [
+    0.705,
+    0.262
+   ]
   },
   {
-   "type": "highlight",
+   "type": "look",
+   "at": "20:overalls-0.2",
+   "to": "22-0.4",
+   "region": [
+    0.703,
+    0.665,
+    0.062,
+    0.105
+   ],
+   "pan": [
+    0.703,
+    0.7
+   ]
+  },
+  {
+   "type": "look",
+   "at": "22:pitchfork-0.1",
+   "to": "23-0.6",
    "region": [
     0.54,
     0.62,
+    0.12,
+    0.17
+   ],
+   "pan": [
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "type": "look",
+   "at": "23:man",
+   "to": "24-0.9",
+   "region": [
+    0.705,
+    0.27,
     0.13,
-    0.21
+    0.15
    ],
-   "ring": "13",
-   "zoom": "13:pitchfork",
-   "out": "14-0.3"
-  },
-  {
-   "type": "highlight",
-   "region": [
+   "pan": [
     0.705,
-    0.28,
-    0.15,
-    0.17
-   ],
-   "ring": "14",
-   "zoom": "14:isn't",
-   "out": "16-0.4",
-   "label": "NOT HIM",
-   "labelAt": "15"
+    0.26
+   ]
   },
   {
-   "type": "highlight",
-   "region": [
-    0.705,
-    0.28,
-    0.15,
-    0.17
-   ],
-   "ring": "16",
-   "zoom": "16:kept",
-   "out": "17-0.2",
-   "label": "STILL HIS FACE",
-   "labelAt": "16:promise"
+   "type": "whole",
+   "at": "24:farmer",
+   "to": "25:secret+0.5"
   },
   {
-   "type": "highlight",
+   "type": "look",
+   "at": "26:mouth-0.1",
+   "to": "end",
    "region": [
-    0.705,
-    0.28,
-    0.15,
-    0.17
-   ],
-   "ring": "17",
-   "zoom": "17:finally",
-   "out": "18-0.2",
-   "label": "IT'S HIM",
-   "labelAt": "17:admits"
-  },
-  {
-   "type": "highlight",
-   "region": [
-    0.765,
-    0.97,
-    0.06,
-    0.028
-   ],
-   "ring": "18",
-   "zoom": "18:mad",
-   "out": "19-0.2",
-   "label": "SIGNED BY A FRIEND",
-   "labelAt": "18:mad"
-  },
-  {
-   "type": "highlight",
-   "region": [
-    0.71,
+    0.708,
     0.345,
-    0.07,
-    0.03
-   ],
-   "ring": "19",
-   "zoom": "19:mouth",
-   "out": "end"
+    0.075,
+    0.035
+   ]
   }
  ],
  "sources": [
   "https://www.thegazette.com/?p=94016",
   "https://issuu.com/brownst303/docs/nysda_news_feb_24_final/s/43835291",
-  "https://www.ebsco.com/articles/history/af401b3f-b480-552e-9966-12ffffa23b62/american-gothic-dr-byron-h-mckeeby-dentist-and-reluctant-subject-of-american-art",
   "https://artic.edu/articles/781/american-gothic-the-top-five-faqs",
-  "https://lucascountyan.blogspot.com/2018/07/iowas-1930-tempest-in-american-gothic.html"
+  "https://www.ebsco.com/articles/history/af401b3f-b480-552e-9966-12ffffa23b62/american-gothic-dr-byron-h-mckeeby-dentist-and-reluctant-subject-of-american-art"
  ],
  "post": {
-  "caption": "The farmer in American Gothic was a dentist who posed on one condition: nobody must ever recognise him.\nWould you have owned up, or kept denying it?",
+  "caption": "He let a painter use his face on one condition: nobody must ever know. In 1935 he finally admitted it.\nBe honest, which of the two did you pick?",
   "tags": [
    "#arthistory",
    "#americangothic",
@@ -410,6 +440,6 @@
    "#paintings",
    "#iowa"
   ],
-  "youtube_title": "The American Gothic farmer denied it for five years"
+  "youtube_title": "One of the two people in American Gothic is lying"
  }
 }

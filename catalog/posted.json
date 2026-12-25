@@ -169,6 +169,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-25",
    "at": "2026-12-25T05:20+08:00"
+  },
+  "american-gothic": {
+   "channel": "paintings",
+   "handed_out": "2026-12-26",
+   "at": "2026-12-26T02:50+08:00"
   }
  },
  "philosophy": {
@@ -341,6 +346,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-25",
    "at": "2026-12-25T05:20+08:00"
+  },
+  "clever-hans": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-26",
+   "at": "2026-12-26T02:50+08:00"
   }
  }
 }

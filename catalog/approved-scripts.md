@@ -1,6 +1,70 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## simulation-argument (philosophy, 2026-12-26, shape: reversal)
+
+Angle: How could switching on a simulated world prove that you are in one yourself?
+Logline: You are about to switch on a world full of people who think they're real, but they will build a machine and a world of their own, so there are many made worlds and one real one, therefore pressing the button almost certainly means that somebody pressed yours.
+On-screen hook: DON'T PRESS IT YET
+
+[hook] You're about to switch on a world.
+[hook / detail] The people inside will be sure they're real.
+[question / so] So how could one button prove that you aren't?
+[reveal1 / answer] It's the far future. Worlds on a screen once looked like this.
+[reveal1 / but] Your computer is as big as a planet.
+[reveal1 / so] It could replay every thought anyone ever had, in one second.
+[reveal1 / detail] On a millionth of its power.
+[reveal2 / but] But you've cut a few corners.
+[reveal2 / detail] The far stars aren't there, until somebody looks up.
+[reveal2 / but] And if they spot a mistake?
+[reveal2 / answer] You skip back a few seconds, and run it again.
+[reveal2 / so] They'll never know.
+[reveal3 / but] But give them time, and they'll build a computer too.
+[reveal3 / so] One of them will stand like you, with a hand over a button.
+[reveal3 / so] Worlds inside worlds, and in every one, somebody says: "I'm real."
+[reveal3 / so] In Oxford, in 2003, the philosopher Nick Bostrom works out what that means.
+[reveal3 / answer] Either nobody survives long enough to build your machine, or almost nobody uses it.
+[reveal3 / but] Or "we are almost certainly living in a computer simulation."
+[turn / so] You look up.
+[mirror / because] You see, the fridge light is on every time you open the door.
+[mirror / detail] So are the stars.
+[payoff / so] Leave the button alone, and you may still be real.
+[payoff / but] Press it, and you almost certainly aren't.
+[payoff / so] Your hand is on the button. Do you press it?
+
+## tower-of-babel (paintings, 2026-12-26, shape: reversal)
+
+Angle: Why did Bruegel paint the Tower of Babel with nothing going wrong?
+Logline: A king builds a tower no flood can reach, but God will take away the one language that makes it possible, so we look for the disaster, but Bruegel shows everyone still working together, therefore this is the last day they understood each other.
+
+[hook] Everyone in this painting is about to stop understanding each other.
+[question / so] Take a good look.
+[question / so] Can you see it coming?
+[reveal1 / answer] There's a tower, so tall it wears a cloud.
+[reveal1 / detail] A harbour, full of ships.
+[reveal1 / detail] A whole city, as small as toys.
+[reveal1 / but] And down here... a king.
+[reveal1 / so] That's Nimrod.
+[reveal1 / because] The old legend says he's angry with God, for the flood.
+[reveal1 / so] So he wants a tower no water can ever reach.
+[reveal2 / but] But in the Bible, God looks down.
+[reveal2 / detail] They all speak one language.
+[reveal2 / so] "Nothing they plan to do will be impossible for them."
+[reveal2 / so] So he mixes up their words.
+[reveal2 / so] And the building stops.
+[reveal2 / because] Bruegel had been to Rome. He knew how a giant ends.
+[reveal3 / but] But look what he painted.
+[reveal3 / detail] Three men are walking inside a wheel, to lift one stone.
+[reveal3 / detail] Somebody has moved in, and put plants under the window.
+[reveal3 / detail] A mason drops to his knees.
+[reveal3 / but] Nobody is arguing.
+[reveal3 / but] Only the tower looks wrong.
+[reveal3 / detail] It leans, as if it's sinking on this side.
+[turn / so] So this isn't the day they were punished.
+[turn / but] It's the last day they understood each other.
+[payoff / but] Nobody down there knows it.
+[payoff / so] We never do.
+
 ## socrates-escape (philosophy, 2026-12-25, shape: choice)
 
 Angle: If your friend can get you out of prison before your execution, why would you stay?
@@ -271,54 +335,4 @@ On-screen hook: HIS FINAL PAINTING?
 [reveal3 / detail] In 2020, a 1905 postcard pinned down its spot, 150 metres from his inn.
 [turn / but] But Theo's brother-in-law remembered it as "full of sun and life."
 [payoff / so] So the crows were never his goodbye; we painted that ending for him.
-
-## spotlight-effect (philosophy, 2026-12-20)
-
-Angle: When you feel everyone staring at your embarrassing shirt, how many people actually noticed?
-Logline: You walk in wearing an embarrassing shirt and feel every eye, but at Cornell only one in four noticed, not the half wearers guessed, and it isn't shame, because flattering shirts fooled people just the same, so the spotlight is inside us, as a 1980 study proved when people felt stared at over a scar that had been secretly wiped off, so the one watching is you.
-On-screen hook: EVERYONE NOTICED. RIGHT?
-
-[hook] You walk into a room wearing a Barry Manilow T-shirt.
-[hook / so] Heads turn. Your face burns.
-[question / so] So how many people actually noticed?
-[reveal1 / answer] In 2000, Cornell psychologists made students do exactly that.
-[reveal1 / detail] Afterwards, wearers guessed about half the room had noticed.
-[reveal1 / but] But the real number was about one in four.
-[reveal1 / so] The researchers named it the spotlight effect.
-[reveal2 / but] But it isn't only about shame.
-[reveal2 / detail] Students in flattering shirts overestimated just as much.
-[reveal2 / because] As one researcher put it: we're just not as interesting to other people as we are to ourselves.
-[reveal3 / but] But the strangest proof came in 1980, with a fake scar.
-[reveal3 / detail] Volunteers got a realistic scar on one cheek, and checked it in a mirror.
-[reveal3 / but] But then a dab of moisturiser secretly wiped it off.
-[reveal3 / so] Each then chatted with a stranger, and later said her partner seemed tense, and kept staring.
-[turn / but] But there was no scar.
-[mirror / so] You see, we carry our own mirror into every room.
-[mirror / detail] Video calls make it worse: one researcher compared self-view to someone following you with a mirror.
-[payoff / so] So about three in four never noticed; the one staring at that shirt was you.
-[payoff / so] If almost nobody is watching, who are you really dressing for?
-
-## calling-matthew (paintings, 2026-12-20)
-
-Angle: Which of the men at the table is Matthew, and why can't anyone agree?
-Logline: A hand comes for a tax collector, but nobody agrees which man is Matthew, because Caravaggio, handed a chapel stalled for thirty years while its money earned interest, aimed a beam of light and Adam's borrowed hand at the table, but the light lands on two men, so Matthew may not even have looked up yet, but a pope answered 'that's me', so Matthew is whoever the hand finds.
-On-screen hook: 5 MEN. 1 FUTURE SAINT.
-
-[hook] This hand has come for a tax collector.
-[hook / detail] Five men sit counting money.
-[question / but] But which one is Matthew? Even a pope had an answer.
-[reveal1 / answer] It begins with a Roman chapel stalled for thirty years.
-[reveal1 / detail] The priests claimed the heirs were living off its interest.
-[reveal1 / so] So in 1599, the walls went to Caravaggio, 27, a painter of card cheats.
-[reveal1 / detail] He sets it in a Roman backroom: feathered hats, swords, coins.
-[reveal2 / but] But he aims two things at Matthew: light, and a hand.
-[reveal2 / detail] The light enters from the right, where the chapel's real window is.
-[reveal2 / detail] The hand is Adam's, from Michelangelo's Sistine ceiling.
-[reveal2 / but] Adam's hand waits for life; this one gives it.
-[reveal3 / but] But follow the light: it lands on two men.
-[reveal3 / detail] The bearded one points at himself: me?
-[reveal3 / but] Or at the young man beside him, head down, still counting coins?
-[reveal3 / so] If so, Matthew hasn't even looked up yet.
-[turn / but] But Pope Francis answered: That finger of Jesus, pointing at Matthew. That's me.
-[payoff / so] So Matthew is whoever this hand finds, even the man still counting.
 

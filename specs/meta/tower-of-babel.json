@@ -1,0 +1,64 @@
+{
+ "id": "tower-of-babel",
+ "painting": {
+  "title": "File:Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_%28Vienna%29_-_Google_Art_Project_-_edited.jpg/3840px-Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_%28Vienna%29_-_Google_Art_Project_-_edited.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_%28Vienna%29_-_Google_Art_Project_-_edited.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 30000,
+  "height": 21952,
+  "licence": "Public domain",
+  "artist": "Pieter Bruegel the Elder",
+  "credit": "",
+  "desc": "Tower of Babel"
+ },
+ "inserts": {
+  "colosseum": [
+   {
+    "title": "File:Colosseo 2020.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/3840px-Colosseo_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/de/Colosseo_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 12051,
+    "height": 8442,
+    "licence": "CC BY-SA 4.0",
+    "artist": "FeaturedPics",
+    "credit": "FeaturedPics / CC BY-SA 4.0",
+    "desc": "Colosseo 2020"
+   },
+   {
+    "title": "File:Colosseum - Rome.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Colosseum_-_Rome.jpg/1920px-Colosseum_-_Rome.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/32/Colosseum_-_Rome.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3024,
+    "height": 4032,
+    "licence": "CC0",
+    "artist": "Mattia.masala",
+    "credit": "",
+    "desc": "Exterior view of the Colosseum in Rome with the sun shining behind the structure, illuminating its upper section. The image captures the iconic side of the Roma"
+   },
+   {
+    "title": "File:Colosseum exterior.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Colosseum_exterior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Colosseum_exterior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1536,
+    "height": 1024,
+    "licence": "CC BY-SA 3.0",
+    "artist": "",
+    "credit": " / CC BY-SA 3.0",
+    "desc": ""
+   }
+  ],
+  "rotterdam": [
+   {
+    "title": "File:Pieter Bruegel the Elder - The Tower of Babel (Rotterdam) - Google Art Project - edited.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_%28Rotterdam%29_-_Google_Art_Project_-_edited.jpg/3840px-Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_%28Rotterdam%29_-_Google_Art_Project_-_edited.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_%28Rotterdam%29_-_Google_Art_Project_-_edited.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4943,
+    "height": 3959,
+    "licence": "Public domain",
+    "artist": "Pieter Bruegel the Elder",
+    "credit": "",
+    "desc": "Bruegel painted three versions of the Tower of Babel. This \"Little\" version (60 cm \u00d7 74.5 cm) is kept in the Museum Boijmans Van Beuningen in Rotterdam, the sec"
+   }
+  ]
+ }
+}

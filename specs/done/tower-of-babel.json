@@ -1,0 +1,450 @@
+{
+ "id": "tower-of-babel",
+ "channel": "paintings",
+ "angle": "Why did Bruegel paint the Tower of Babel with nothing going wrong?",
+ "logline": "A king builds a tower no flood can reach, but God will take away the one language that makes it possible, so we look for the disaster, but Bruegel shows everyone still working together, therefore this is the last day they understood each other.",
+ "story": {
+  "who": "King Nimrod and his builders",
+  "wants": "a tower no flood can reach",
+  "moment": "one busy working day at the tower",
+  "obstacle": "God is about to take away the language they share",
+  "change": "the viewer sees that it is the last good day, and nobody there knows",
+  "shape": "reversal"
+ },
+ "hooks": [
+  "Nobody in this painting knows what happens tomorrow.",
+  "Something is about to go very wrong in this painting."
+ ],
+ "painting": {
+  "title": "The Tower of Babel",
+  "artist": "Pieter Bruegel the Elder",
+  "year": "1563",
+  "museum": "Kunsthistorisches Museum, Vienna"
+ },
+ "script": [
+  {
+   "text": "Everyone in this painting is about to stop understanding each other.",
+   "beat": "hook",
+   "gap": 0.6
+  },
+  {
+   "text": "Take a good look.",
+   "beat": "question",
+   "link": "so",
+   "gap": 0.3
+  },
+  {
+   "text": "Can you see it coming?",
+   "beat": "question",
+   "link": "so",
+   "gap": 1.6
+  },
+  {
+   "text": "There's a tower, so tall it wears a cloud.",
+   "beat": "reveal1",
+   "link": "answer",
+   "gap": 0.5
+  },
+  {
+   "text": "A harbour, full of ships.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.5
+  },
+  {
+   "text": "A whole city, as small as toys.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.8
+  },
+  {
+   "text": "And down here... a king.",
+   "beat": "reveal1",
+   "link": "but",
+   "gap": 0.8
+  },
+  {
+   "text": "That's Nimrod.",
+   "beat": "reveal1",
+   "link": "so",
+   "gap": 0.5,
+   "say": "That's Nim-rod."
+  },
+  {
+   "text": "The old legend says he's angry with God, for the flood.",
+   "beat": "reveal1",
+   "link": "because",
+   "gap": 0.5
+  },
+  {
+   "text": "So he wants a tower no water can ever reach.",
+   "beat": "reveal1",
+   "link": "so",
+   "gap": 0.8
+  },
+  {
+   "text": "But in the Bible, God looks down.",
+   "beat": "reveal2",
+   "link": "but",
+   "gap": 0.4
+  },
+  {
+   "text": "They all speak one language.",
+   "beat": "reveal2",
+   "link": "detail",
+   "gap": 0.4
+  },
+  {
+   "text": "\"Nothing they plan to do will be impossible for them.\"",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.7
+  },
+  {
+   "text": "So he mixes up their words.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.4
+  },
+  {
+   "text": "And the building stops.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.8
+  },
+  {
+   "text": "Bruegel had been to Rome. He knew how a giant ends.",
+   "beat": "reveal2",
+   "link": "because",
+   "gap": 0.6,
+   "say": "Broygel had been to Rome. He knew how a giant ends."
+  },
+  {
+   "text": "But look what he painted.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.7
+  },
+  {
+   "text": "Three men are walking inside a wheel, to lift one stone.",
+   "beat": "reveal3",
+   "link": "detail",
+   "gap": 0.6
+  },
+  {
+   "text": "Somebody has moved in, and put plants under the window.",
+   "beat": "reveal3",
+   "link": "detail",
+   "gap": 0.6
+  },
+  {
+   "text": "A mason drops to his knees.",
+   "beat": "reveal3",
+   "link": "detail",
+   "gap": 0.5
+  },
+  {
+   "text": "Nobody is arguing.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.7
+  },
+  {
+   "text": "Only the tower looks wrong.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.5
+  },
+  {
+   "text": "It leans, as if it's sinking on this side.",
+   "beat": "reveal3",
+   "link": "detail",
+   "gap": 0.9
+  },
+  {
+   "text": "So this isn't the day they were punished.",
+   "beat": "turn",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "It's the last day they understood each other.",
+   "beat": "turn",
+   "link": "but",
+   "gap": 1.3
+  },
+  {
+   "text": "Nobody down there knows it.",
+   "beat": "payoff",
+   "link": "but",
+   "gap": 1.0
+  },
+  {
+   "text": "We never do.",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "music": {
+  "piece": "mussorgsky-old-castle"
+ },
+ "timeline": [
+  {
+   "type": "look",
+   "at": "3:tower+0.2",
+   "to": "4-0.4",
+   "region": [
+    0.52,
+    0.13,
+    0.16,
+    0.14
+   ],
+   "pan": [
+    0.54,
+    0.1
+   ]
+  },
+  {
+   "type": "look",
+   "at": "4:harbour+0.1",
+   "to": "5-0.4",
+   "region": [
+    0.9,
+    0.7,
+    0.11,
+    0.16
+   ],
+   "pan": [
+    0.9,
+    0.67
+   ]
+  },
+  {
+   "type": "look",
+   "at": "5:city+0.1",
+   "to": "6-0.5",
+   "region": [
+    0.11,
+    0.51,
+    0.11,
+    0.12
+   ],
+   "pan": [
+    0.13,
+    0.54
+   ]
+  },
+  {
+   "type": "look",
+   "at": "6:king",
+   "to": "8:God-0.1",
+   "region": [
+    0.21,
+    0.85,
+    0.08,
+    0.13
+   ],
+   "pan": [
+    0.205,
+    0.83
+   ]
+  },
+  {
+   "type": "title",
+   "at": "7+0.4",
+   "to": "9-0.3"
+  },
+  {
+   "type": "whole",
+   "at": "9:wants",
+   "to": "9:reach+0.4"
+  },
+  {
+   "type": "look",
+   "at": "10:down",
+   "to": "11:all",
+   "region": [
+    0.57,
+    0.1,
+    0.16,
+    0.12
+   ],
+   "pan": [
+    0.57,
+    0.16
+   ]
+  },
+  {
+   "type": "look",
+   "at": "11:language",
+   "to": "13-0.4",
+   "region": [
+    0.13,
+    0.9,
+    0.13,
+    0.1
+   ],
+   "pan": [
+    0.17,
+    0.89
+   ]
+  },
+  {
+   "type": "look",
+   "at": "13:mixes",
+   "to": "14-0.2",
+   "region": [
+    0.745,
+    0.68,
+    0.05,
+    0.09
+   ]
+  },
+  {
+   "type": "look",
+   "at": "14:building",
+   "to": "15-0.35",
+   "region": [
+    0.315,
+    0.7,
+    0.07,
+    0.1
+   ],
+   "pan": [
+    0.32,
+    0.69
+   ]
+  },
+  {
+   "type": "picture",
+   "at": "15:Rome-0.1",
+   "to": "16-0.1",
+   "pick": [
+    "colosseum",
+    0
+   ],
+   "title": "The Colosseum",
+   "by": "Rome"
+  },
+  {
+   "type": "whole",
+   "at": "16:look",
+   "to": "17-0.5"
+  },
+  {
+   "type": "look",
+   "at": "17:walking-0.2",
+   "to": "18-0.35",
+   "region": [
+    0.705,
+    0.485,
+    0.045,
+    0.05
+   ],
+   "pan": [
+    0.7,
+    0.485
+   ]
+  },
+  {
+   "type": "look",
+   "at": "18:moved",
+   "to": "19-0.35",
+   "region": [
+    0.375,
+    0.52,
+    0.055,
+    0.055
+   ],
+   "pan": [
+    0.385,
+    0.51
+   ]
+  },
+  {
+   "type": "look",
+   "at": "19:mason",
+   "to": "20-0.2",
+   "region": [
+    0.26,
+    0.9,
+    0.055,
+    0.08
+   ]
+  },
+  {
+   "type": "look",
+   "at": "20:arguing",
+   "to": "21-0.4",
+   "region": [
+    0.72,
+    0.62,
+    0.11,
+    0.09
+   ],
+   "pan": [
+    0.75,
+    0.63
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "21:wrong",
+   "to": "22:leans+0.3"
+  },
+  {
+   "type": "look",
+   "at": "22:sinking",
+   "to": "23-0.4",
+   "region": [
+    0.26,
+    0.62,
+    0.1,
+    0.16
+   ],
+   "pan": [
+    0.25,
+    0.66
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "23:punished",
+   "to": "25-0.4"
+  },
+  {
+   "type": "look",
+   "at": "25:knows",
+   "to": "end",
+   "region": [
+    0.37,
+    0.49,
+    0.09,
+    0.085
+   ],
+   "pan": [
+    0.38,
+    0.505
+   ]
+  }
+ ],
+ "sources": [
+  "https://artsandculture.google.com/asset/the-tower-of-babel/bAGKOdJfvfAhYQ",
+  "https://brewminate.com/pieter-bruegels-tower-of-babel-and-the-creation-of-a-harmonious-community-in-antwerp/",
+  "https://www.artinsociety.com/lost-in-translation-bruegelrsquos-tower-of-babel",
+  "https://smarthistory.org/pieter-bruegel-the-elder-the-tower-of-babel",
+  "https://ccel.org/ccel/josephus/complete.ii.ii.iv.html",
+  "https://en.wikipedia.org/wiki/The_Tower_of_Babel_(Bruegel)"
+ ],
+ "post": {
+  "caption": "This is the Tower of Babel, but look closely: nothing has gone wrong yet.\nWhich tiny builder did you spot first?",
+  "tags": [
+   "#arthistory",
+   "#bruegel",
+   "#towerofbabel",
+   "#painting",
+   "#arttok"
+  ],
+  "youtube_title": "Everyone in This Painting Is About to Lose Something"
+ }
+}
