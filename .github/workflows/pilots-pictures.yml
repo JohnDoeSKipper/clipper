@@ -1,5 +1,5 @@
 name: Style pilots, pictures
-# Public-domain pictures for a pilot: pilots/pictures.txt names the list, as in "blossom" (pilots/pictures-blossom.json -> pics_blossom_0.tgz ...). Several machines share the list. Never runs on main and never touches the daily videos.
+# pilots/pictures.txt: a list name, as in "blossom" (pilots/pictures-blossom.json -> pics_blossom_0.tgz ...), or "big <name> <how many> <pattern>" and one search per line: the largest Commons originals. Never runs on main and never touches the daily videos.
 on:
   push:
     branches: ['claude/**']
@@ -19,6 +19,13 @@ jobs:
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v6
-      - run: timeout 600 python3 pilots/pictures.py pics pictures-$(head -1 pilots/pictures.txt).json ${{ matrix.part }} 7 || true
-      - if: always()
-        run: N=$(head -1 pilots/pictures.txt); tar czf pics_${N}_${{ matrix.part }}.tgz -C pics . && gh release upload pilot-assets pics_${N}_${{ matrix.part }}.tgz --clobber
+      - run: |
+          read a N keep want < pilots/pictures.txt
+          if [ "$a" = big ]; then
+            [ "${{ matrix.part }}" = 0 ] || exit 0
+            mapfile -t Q < <(tail -n +2 pilots/pictures.txt); WANT="$want" timeout 700 python3 pilots/find_big.py pics "$keep" "${Q[@]}" || true
+            tar cf big_$N.tar -C pics . && gh release upload pilot-assets big_$N.tar --clobber
+          else
+            timeout 600 python3 pilots/pictures.py pics pictures-$a.json ${{ matrix.part }} 7 || true
+            tar czf pics_${a}_${{ matrix.part }}.tgz -C pics . && gh release upload pilot-assets pics_${a}_${{ matrix.part }}.tgz --clobber
+          fi

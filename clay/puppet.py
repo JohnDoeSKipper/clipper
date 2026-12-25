@@ -1,64 +1,84 @@
-"""A clay person: egg head, long nose, big ivory eyes with real lids. Faces -Y. Everything that acts is a separate piece, like in stop motion."""
+"""A clay person: egg head, long nose, big ivory eyes with real lids. Faces -Y, stands on z = 0. Everything that acts is a separate piece, like in stop motion.
+The film sets a pose for every picture with Puppet.act(state); nothing is keyframed."""
 from kit import *
 
 def surface(ob):
-    dg = bpy.context.evaluated_depsgraph_get(); return BVHTree.FromObject(ob, dg)
+    me = ob.data; return BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+
+def hand(kind, mat, name, side=1, s=1.0, parent=None):
+    """fingers point -Z, palm faces +Y (towards the body side turns with side)"""
+    W = .20 * s; P = []
+    P.append(ball(.21 * s, (0, 0, -.16 * s), (1.0, .62, 1.12), sub=3)); P.append(ball(.13 * s, (0, 0, .02 * s), (1, .85, 1.3), sub=3))
+    fx = [-.135, -.045, .045, .135]; ln = [.20, .25, .25, .19]
+    curl = dict(open=[.05] * 4, rest=[.55, .62, .68, .72], fist=[1.9] * 4, point=[.02, 1.8, 1.9, 1.9], grip=[1.25] * 4, stop=[-.12] * 4)[kind]; spread = dict(open=.30, stop=.34).get(kind, .08)
+    for k in range(4):
+        a = curl[k]; x = fx[k] * s; z = -.32 * s; sx = (k - 1.5) * spread * .42
+        l = ln[k] * s; p0 = Vector((x, 0, z + .06 * s)); d1 = Vector((sx, math.sin(a * .5), -math.cos(a * .5))); p1 = p0 + d1 * l * .62; d2 = Vector((sx, math.sin(a * 1.35), -math.cos(a * 1.35))); p2 = p1 + d2 * l * .62
+        P.append(tube([p0, p1, p2], [.074 * s, .073 * s, .064 * s], seg=12, n=5))
+    t = dict(open=(-.42, .02, -.30), stop=(-.44, .0, -.26), rest=(-.22, .14, -.36), fist=(-.12, .24, -.30), point=(-.10, .24, -.30), grip=(-.16, .28, -.28))[kind]
+    P.append(tube([(-.13 * s, .02 * s, -.10 * s), ((-.13 + t[0]) * .55 * s, t[1] * .6 * s, -.22 * s), (t[0] * s, t[1] * s, t[2] * s)], [.085 * s, .080 * s, .066 * s], seg=12, n=5))
+    o = fuse(P, .022 * s, 3, name, mat, parent, .010 * s, .16, side + 3)
+    if side > 0: shape(o, lambda x, y, z: (-x, y, z)); o.data.flip_normals()
+    return o
 
 class Puppet:
-    """opts: skin, hair colour, head (sx, sy, sz, egg), nose (len, droop, width), brow, beard, ears"""
-    def __init__(s, name, skin="#c98a63", hair="#6b6a66", head=(1.0, .95, 1.22, .10), nose=(.46, .30, .17), eye=.31, eye_x=.36, eye_z=.16, brow="#5a4a3e", brow_r=.075, seed=1, mouth_z=-.62, lids=None, ear=1.0, chin=0.0, jowl=0.0):
-        s.name = name; s.seed = seed; s.root = empty(name); s.neck = empty(name + "_neck", (0, 0, 0), s.root); s.skin = clay(skin); s.hairm = clay(hair, prints=.6, size=.7); s.o = {}
-        s.hd = head; s.eye_r = eye; s.ex = eye_x; s.ez = eye_z
+    def __init__(s, name, skin="#c98a63", head=(1.0, .95, 1.22, .10), nose=(.46, .30, .17), eye=.31, eye_x=.36, eye_z=.16, brow="#5a4a3e", brow_r=.075, seed=1, mouth_z=-.62, ear=1.0, chin=0.0, jowl=0.0, neck_z=4.0, shoulders=(.78, 3.45), arm=(1.05, 1.0, .20, .155), size=1.0, lid_col=None, old=0.0):
+        s.name = name; s.seed = seed; s.root = empty(name); s.body = empty(name + "_body", (0, 0, 0), s.root); s.neck = empty(name + "_neck", (0, 0, neck_z), s.body); s.skull = empty(name + "_skull", (0, -.06, .95), s.neck)
+        s.skin = clay(skin); s.hd = head; s.eye_r = eye; s.ex = eye_x; s.ez = eye_z; s.sh = shoulders; s.arm = arm; s.old = old; s.parts = []
+        s.root.scale = (size,) * 3
         sx, sy, sz, egg = head
         b = ball(1, sub=5)
         def f(x, y, z):
-            k = 1 - egg * z - .10 * np.clip(z, 0, 1) ** 2 + jowl * np.exp(-((z + .55) / .32) ** 2)
+            k = 1 - egg * z - .08 * np.clip(z, 0, 1) ** 2 + jowl * np.exp(-((z + .55) / .32) ** 2)
             return x * sx * k, y * sy * k - chin * np.exp(-((z + .8) / .3) ** 2) * (y < 0), z * sz
         shape(b, f)
         L, D, W = nose; ny = -sy * .93
         parts = [b, tube([(0, ny + .06, eye_z + .14), (0, ny - L * .42, eye_z - D * .30), (0, ny - L, eye_z - D * .95)], [W * .62, W * .82, W * 1.12], seg=20)]
         parts.append(ball(W * 1.02, (0, ny - L * .93, eye_z - D * 1.02), sub=4))
         for q in (-1, 1): parts.append(ball(W * .52, (q * W * .78, ny - L * .60, eye_z - D * 1.06), sub=3))
-        for q in (-1, 1):   # brow ridge + cheek
+        for q in (-1, 1):
             parts.append(ball(.20, (q * eye_x * 1.02, -sy * .78, eye_z + eye * .82), (1.35, .8, .62), sub=3)); parts.append(ball(.24, (q * .46, -sy * .70, -.40), (1.1, .7, .9), sub=3))
             if ear: parts.append(ball(.25 * ear, (q * sx * 1.0, .02, .02), (.42, .82, 1.12), (0, 0, q * .35), sub=4))
-        s.head = fuse(parts, .028, 5, name + "_head", s.skin, s.neck, .022, .6, seed)
-        if ear:    # hollow of the ear
+        parts.append(tube([(0, .05, -.75), (0, .06, -1.25), (0, .04, -1.7)], [.42, .36, .42], seg=20))
+        s.head = fuse(parts, .026, 4, name + "_head", s.skin, s.skull, .026, .5, seed)
+        if ear:
             def g(x, y, z):
                 for q in (-1, 1):
                     d = np.exp(-(((x - q * sx * 1.10) / .10) ** 2 + ((y + .06) / .12) ** 2 + ((z - .03) / .17) ** 2)); x = x - q * d * .09
                 return x, y, z
             shape(s.head, g)
+        if old:   # wrinkles on the forehead and beside the eyes
+            def g(x, y, z):
+                for k, zz in enumerate((.62, .76, .90)):
+                    w = np.exp(-((z - zz - .03 * np.sin(x * 5 + k)) / .022) ** 2) * np.exp(-(x / .5) ** 4) * (y < 0); y = y + w * .030 * old
+                return x, y, z
+            shape(s.head, g)
         s.bvh = surface(s.head)
-        # eyes
-        white = clay("#efe6d2", prints=.35, rough=.34, sss=.25, size=.6, wear=.18, shine=.5); black = plain("#0c0a0a", .22, spec=.6); lidm = s.skin
+        white = clay("#f1e8d4", prints=.35, rough=.36, sss=.12, size=.6, wear=.16, shine=.5); black = plain("#0b0909", .25, spec=.6); lidm = clay(lid_col) if lid_col else s.skin
         s.eyes = []
         for q in (-1, 1):
-            e = empty(f"{name}_eye{q}", (q * eye_x, -sy * .74, eye_z), s.neck); ball(eye, mat=white, name=f"{name}_white{q}", parent=e, sub=5)
-            gaze = empty(f"{name}_gaze{q}", (0, 0, 0), e); p = ball(eye * .36, (0, -eye * .925, 0), (1, .34, 1), mat=black, name=f"{name}_pupil{q}", parent=gaze, sub=4)
+            e = empty(f"{name}_eye{q}", (q * eye_x, -sy * .74, eye_z), s.skull); ball(eye, mat=white, name=f"{name}_white{q}", parent=e, sub=5)
+            gaze = empty(f"{name}_gaze{q}", (0, 0, 0), e); pu = empty(f"{name}_pu{q}", (0, -eye * .925, 0), gaze); ball(eye * .36, (0, 0, 0), (1, .34, 1), mat=black, name=f"{name}_pupil{q}", parent=pu, sub=4)
             up = empty(f"{name}_up{q}", (0, 0, 0), e); lo = empty(f"{name}_lo{q}", (0, 0, 0), e)
             u = cap_shell(eye * 1.035, eye * .17, 96, lidm, f"{name}_lidu{q}", up); d = cap_shell(eye * 1.03, eye * .14, 88, lidm, f"{name}_lidl{q}", lo); d.rotation_euler = (math.pi, 0, 0)
-            for o in (u, d): dent(o, .010, .22, seed + q)
-            br = tube([(-.27, .03, -.03), (-.10, -.05, .035), (.10, -.05, .03), (.27, .04, -.05)], [brow_r * .8, brow_r * 1.1, brow_r * 1.05, brow_r * .6], mat=clay(brow, prints=.4, size=.6), name=f"{name}_brow{q}", seg=12); dent(br, .014, .13, seed + 5 * q)
-            bh = empty(f"{name}_browh{q}", (q * eye_x * 1.04, -sy * .74 - eye * .98, eye_z + eye * 1.42), s.neck); br.parent = bh; br.scale = (q, 1, 1)
-            s.eyes.append(dict(q=q, gaze=gaze, up=up, lo=lo, brow=bh, brow0=bh.location.copy()))
-        s.mz = mouth_z; s.mouths = {}
-        s.face(0)
+            for o in (u, d): dent(o, .012, .20, seed + q)
+            br = tube([(-.27, .03, -.03), (-.10, -.05, .035), (.10, -.05, .03), (.27, .04, -.05)], [brow_r * .8, brow_r * 1.1, brow_r * 1.05, brow_r * .6], mat=clay(brow, prints=.4, size=.6), name=f"{name}_brow{q}", seg=12); dent(br, .016, .11, seed + 5 * q)
+            bh = empty(f"{name}_browh{q}", (q * eye_x * 1.04, -sy * .74 - eye * .98, eye_z + eye * 1.42), s.skull); br.parent = bh; br.scale = (q, 1, 1)
+            s.eyes.append(dict(q=q, gaze=gaze, pu=pu, up=up, lo=lo, brow=bh, brow0=bh.location.copy()))
+        s.mz = mouth_z; s.mouths = {}; s.hands = {-1: {}, 1: {}}; s.wrist = {q: empty(f"{name}_wrist{q}", (0, 0, 0), s.body) for q in (-1, 1)}; s.sleeve = None; s.arms = {}
+        s.held = {}
 
+    # ---------- making ----------
     def on_face(s, x, z, out=0.0):
         h = s.bvh.ray_cast(Vector((x, -4, z)), Vector((0, 1, 0)))
         return Vector((x, -s.hd[1], z)) if h[0] is None else h[0] + h[1] * out
 
-    def mouth(s, key, w=.26, bend=.0, tilt=0.0, open=0.0, r=.022, teeth=False):
-        """bend > 0 smiles. open > 0 makes a hole of that height."""
-        if key in s.mouths: return
-        h = empty(f"{s.name}_m_{key}", (0, 0, 0), s.neck); dark = clay("#4a1f1a", prints=0, rough=.6, size=.4)
+    def mouth(s, key, w=.26, bend=.0, tilt=0.0, open=0.0, r=.022, teeth=False, tongue=True, dark="#4a1f1a"):
+        if key in s.mouths: return s
+        h = empty(f"{s.name}_m_{key}", (0, 0, 0), s.skull); darkm = clay(dark, prints=0, rough=.6, size=.4)
         if open <= 0:
-            P = [];
-            for i in range(9):
-                t = i / 4 - 1; P.append(s.on_face(t * w, s.mz + bend * (t * t - .35) + tilt * t, -.004))
-            tube(P, [r * .5, r * .9, r, r, r, r, r, r * .9, r * .5], seg=10, n=4, mat=dark, parent=h, name=f"{s.name}_ml_{key}")
-            # soft lower lip
+            P = [s.on_face(t * w, s.mz + bend * (t * t - .35) + tilt * t, -.004) for t in np.linspace(-1, 1, 9)]
+            tube(P, [r * .5, r * .9, r, r, r, r, r, r * .9, r * .5], seg=10, n=4, mat=darkm, parent=h, name=f"{s.name}_ml_{key}")
             P = [s.on_face(t * w * .55, s.mz + bend * (t * t - .35) - .062, -.030) for t in (-1, -.5, 0, .5, 1)]
             tube(P, [.02, .042, .05, .042, .02], seg=12, n=6, mat=s.skin, parent=h, name=f"{s.name}_lip_{key}")
         else:
@@ -72,23 +92,86 @@ class Puppet:
                 for i in range(n): a = ring * n + i; b = ring * n + (i + 1) % n; F.append((a, a + n, b + n, b))
             obj(f"{s.name}_hole_{key}", V, F, clay("#2a0d0d", prints=0, rough=.8, size=.4), True, h)
             rim2 = [s.on_face(p.x, p.z, .004) for p in rim[::2]]; rim2.append(rim2[0]); tube(rim2, .034, seg=12, n=3, mat=s.skin, parent=h, name=f"{s.name}_rim_{key}", cap=False)
-            tz = s.mz - open * .52; tube([s.on_face(-w * .45, tz, .02), s.on_face(0, tz + open * .18, .035), s.on_face(w * .45, tz, .02)], [.03, open * .34, .03], mat=clay("#c45a52", prints=.2, size=.4), parent=h, name=f"{s.name}_tongue_{key}")
+            if tongue:
+                tz = s.mz - open * .52; tube([s.on_face(-w * .45, tz, .02), s.on_face(0, tz + open * .18, .035), s.on_face(w * .45, tz, .02)], [.03, open * .34, .03], mat=clay("#c45a52", prints=.2, size=.4), parent=h, name=f"{s.name}_tongue_{key}")
             if teeth:
-                tz = s.mz + open * .72 - bend * .3; tube([s.on_face(-w * .62, tz, .012), s.on_face(0, tz, .02), s.on_face(w * .62, tz, .012)], [open * .22, open * .26, open * .22], mat=clay("#efe6d2", prints=.1, size=.4), parent=h, name=f"{s.name}_teeth_{key}", flat=.5)
-        s.mouths[key] = h
+                tz = s.mz + open * .66 - bend * .3; tube([s.on_face(-w * .62, tz + bend * .3, .012), s.on_face(0, tz, .02), s.on_face(w * .62, tz + bend * .3, .012)], [open * .22, open * .26, open * .22], mat=clay("#efe6d2", prints=.1, size=.4), parent=h, name=f"{s.name}_teeth_{key}", flat=.5)
+        s.mouths[key] = h; return s
+
+    def grow(s, where, lift=.06, groove=.03, waves=16, mat=None, name="hair", voxel=.024, along="z", seed=0):
+        """a cap of clay pressed on the skull wherever where(x,y,z) > 0, with combed grooves"""
+        me = s.head.data; co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3); no = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("normal", no); no = no.reshape(-1, 3)
+        w = where(co[:, 0], co[:, 1], co[:, 2]); keep = w > 0; idx = -np.ones(len(co), int); idx[keep] = np.arange(keep.sum())
+        a = np.arctan2(co[:, 0], co[:, 1] if along == "z" else -co[:, 2]); g = np.sin(a * waves + 3 * np.sin(co[:, 2] * 2.3 + seed)) * groove
+        t = np.clip(w * 6, .25, 1) * lift + g * np.clip(w * 5, 0, 1)
+        V = np.concatenate([(co + no * t[:, None])[keep], (co - no * .05)[keep]]); n = int(keep.sum()); F = []; edge = {}
+        for p in me.polygons:
+            v = [int(idx[i]) for i in p.vertices]
+            if min(v) < 0: continue
+            F.append(tuple(v)); F.append(tuple(i + n for i in reversed(v)))
+            for i in range(len(v)): e = (v[i], v[(i + 1) % len(v)]); edge[e] = 1
+        for a_, b_ in list(edge):
+            if (b_, a_) not in edge: F.append((b_, a_, a_ + n, b_ + n))
+        o = obj(name, V, F); return fuse([o], voxel, 2, f"{s.name}_{name}", mat, s.skull, .012, .2, seed)
+
+    def tufts(s, roots, mat, name="tufts", voxel=.022, n=5, smooth=2, seed=0, parent=None):
+        """rolled strands: roots = [(points, radii)], pressed together"""
+        return fuse([tube(P, R, seg=12, n=n) for P, R in roots], voxel, smooth, f"{s.name}_{name}", mat, parent or s.skull, .012, .18, seed)
+
+    def beard(s, mat, length=1.2, width=.95, clumps=17, wave=.10, seed=2, top=-.42, gap=.20, r=.15):
+        """locks hanging from the jaw, a moustache on top"""
+        rnd = random.Random(seed); R = []
+        for row, (zz, ln) in enumerate(((-.95, 1.0), (-.72, .80), (-.52, .52))):
+            m = clumps - row * 4
+            for i in range(m):
+                t = i / (m - 1) * 2 - 1; ang = t * 1.42; x = math.sin(ang) * width * .92; y = -math.cos(ang) * s.hd[1] * .86; z = zz + .34 * abs(t) ** 2.2 + rnd.uniform(-.03, .03)
+                if row == 2 and abs(t) < gap * 2.4: continue
+                h = s.bvh.find_nearest(Vector((x, y, z)))[0]; l = length * ln * (1 - .50 * abs(t) ** 1.7) * rnd.uniform(.88, 1.1); d = Vector((x * .30, y * .42, 0)); w = rnd.uniform(-1, 1) * wave
+                P = [h + Vector((0, 0, .06)), h + d * .34 + Vector((w, 0, -l * .34)), h + d * .46 + Vector((-w, 0, -l * .70)), h + d * .36 + Vector((w * .8 - x * .16, 0, -l))]
+                rr = r * rnd.uniform(.85, 1.12); R.append((P, [rr * .8, rr, rr * .78, rr * .22]))
+        s.tufts(R, mat, "beard", .024, seed=seed)
+        M = []
+        for q in (-1, 1):
+            for k in range(3):
+                z = s.mz + .19 - k * .03; P = [s.on_face(q * .03, z + .02, .05 - k * .01), s.on_face(q * .22, z + .01, .07 - k * .01), s.on_face(q * .42, z - .13 - k * .05, .06), s.on_face(q * .56, z - .30 - k * .08, .04) + Vector((q * .04, 0, 0))]
+                M.append((P, [.05, .085, .07, .02]))
+        s.tufts(M, mat, "moustache", .02, seed=seed + 1); return s
+
+    def give(s, kinds=("rest", "open"), skin=None, size=1.0):
+        for q in (-1, 1):
+            for k in kinds: s.hands[q][k] = hand(k, skin or s.skin, f"{s.name}_hand{q}_{k}", q, size, s.wrist[q])
+        return s
+
+    def attach(s, ob, to="skull"):
+        ob.parent = dict(skull=s.skull, body=s.body, root=s.root, neck=s.neck)[to]; return ob
 
     # ---------- acting ----------
-    def key(s, ob, f, **kw):
-        for k, v in kw.items(): setattr(ob, k, v); ob.keyframe_insert(k, frame=f)
+    REST = dict(x=0, y=0, z=0, turn=0, lean=0, bow=0, bob=0, nod=0, yaw=0, tip=0, lx=0, ly=0, lid=.38, lidr=None, low=.14, brow=0, browr=None, angry=0, mouth="line", pupil=1.0,
+                hlx=-1.05, hly=-.30, hlz=1.75, hlk="rest", hl=(0, 0, 0), hrx=1.05, hry=-.30, hrz=1.75, hrk="rest", hr=(0, 0, 0), sq=0, neck=0)
 
-    def face(s, f, look=(0, 0), lid=.42, low=.16, brow=0.0, angry=0.0, mouth=None, lidr=None, browr=None):
-        """look x,y -1..1 · lid 0 wide open .. 1 shut · low = lower lid · brow up/down · angry > 0 frown, < 0 worried"""
+    def act(s, st, jitter=None):
+        st = {**s.REST, **st}; j = jitter or (lambda a: 0); R = math.radians
+        s.root.location = (st["x"], st["y"], st["z"]); s.root.rotation_euler = (0, 0, R(st["turn"])); s.body.rotation_euler = (R(st["bow"]) + j(.25), R(st["lean"]) + j(.25), 0); s.body.location = (0, 0, st["bob"]); s.body.scale = (1 + st["sq"] * .5, 1 + st["sq"] * .5, 1 - st["sq"])
+        s.neck.rotation_euler = (R(st["nod"]) + j(.35), R(st["tip"]) + j(.35), R(st["yaw"]) + j(.3)); s.skull.location = (0, -.06, .95 + st["neck"])
         for e in s.eyes:
-            q = e["q"]; l = lid if (lidr is None or q < 0) else lidr; b = brow if (browr is None or q < 0) else browr
-            s.key(e["gaze"], f, rotation_euler=(math.radians(-look[1] * 30), 0, math.radians(look[0] * 38)))
-            # hemisphere opening starts pointing down; turn it back to open
-            s.key(e["up"], f, rotation_euler=(math.radians(-62 + 74 * l), math.radians(q * angry * 14), 0)); s.key(e["lo"], f, rotation_euler=(math.radians(58 - 62 * low), 0, 0))
-            s.key(e["brow"], f, location=e["brow0"] + Vector((0, 0, b * .16 - max(0, l - .45) * .10 - angry * .04)), rotation_euler=(0, math.radians(q * angry * 24), 0))
-        if mouth is not None:
-            for k, h in s.mouths.items():
-                for c in h.children: c.hide_render = k != mouth; c.hide_viewport = k != mouth; c.keyframe_insert("hide_render", frame=f)
+            q = e["q"]; l = st["lid"] if st["lidr"] is None or q < 0 else st["lidr"]; b = st["brow"] if st["browr"] is None or q < 0 else st["browr"]; a = st["angry"]
+            e["gaze"].rotation_euler = (R(-st["ly"] * 30), 0, R(st["lx"] * 38)); e["pu"].scale = (st["pupil"],) * 3
+            e["up"].rotation_euler = (R(-62 + 78 * l), R(q * a * 14), 0); e["lo"].rotation_euler = (R(58 - 62 * st["low"]), 0, 0)
+            e["brow"].location = e["brow0"] + Vector((0, 0, b * .17 - max(0, l - .45) * .12 - a * .04)); e["brow"].rotation_euler = (0, R(q * a * 24), 0)
+        m = st["mouth"] if st["mouth"] in s.mouths else next(iter(s.mouths), None)
+        for k, h in s.mouths.items():
+            for c in h.children: c.hide_render = k != m
+        for q, L in ((-1, "l"), (1, "r")):
+            if not s.hands[q]: continue
+            H = Vector((st[f"h{L}x"], st[f"h{L}y"], st[f"h{L}z"])); S = Vector((q * s.sh[0], 0, s.sh[1])); l1, l2, r1, r2 = s.arm; d = (H - S).length; mx = (l1 + l2) * .995
+            if d > mx: H = S + (H - S) * (mx / d); d = mx
+            a = (l1 * l1 - l2 * l2 + d * d) / (2 * d); hh = math.sqrt(max(0, l1 * l1 - a * a)); dr = (H - S).normalized(); pole = Vector((q * .75, .55, -.6)); pole = (pole - dr * pole.dot(dr)).normalized(); E = S + dr * a + pole * hh
+            for key, mat, k0, k1, grow_, cut in (s.sleeve or [("arm", s.skin, 0, 1, 1.0, 1.0)]):   # which part of the arm each piece covers
+                P = catmull([S, S.lerp(E, .55) + pole * .03, E, E.lerp(H, .5) - pole * .02, H], 6); P = P[int(k0 * (len(P) - 1)):max(int(k0 * (len(P) - 1)) + 2, int(k1 * (len(P) - 1)) + 1)]
+                t = np.linspace(k0, k1, len(P)); rad = np.interp(t, [0, .5, 1], [r1, (r1 + r2) / 2, r2]) * grow_ * np.interp(np.linspace(0, 1, len(P)), [0, 1], [1, cut])
+                ob = s.arms.get((q, key)); tmp = tube(P, list(rad), seg=16, n=2, mat=mat, name=f"{s.name}_{key}{q}")
+                if ob is None: s.arms[(q, key)] = tmp; tmp.parent = s.body
+                else: old = ob.data; ob.data = tmp.data; bpy.data.objects.remove(tmp); bpy.data.meshes.remove(old)
+            w = s.wrist[q]; w.location = H; f = (H - E).normalized(); rot = f.to_track_quat("-Z", "Y").to_matrix().to_4x4() @ Euler([R(v) for v in st[f"h{L}"]]).to_matrix().to_4x4(); w.rotation_euler = rot.to_euler()
+            k = st[f"h{L}k"] if st[f"h{L}k"] in s.hands[q] else next(iter(s.hands[q]))
+            for kk, o in s.hands[q].items(): o.hide_render = kk != k
