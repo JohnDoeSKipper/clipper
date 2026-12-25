@@ -30,6 +30,7 @@ def frames(i):
         ok, x = c.read()
         if not ok: break
         f.append(x)
+    if "/own_" in p: return f
     f = f[o.get("at", 0):o.get("keep", len(f))]; rm, rs = (q.ravel() for q in cv2.meanStdDev(cv2.cvtColor(f[0], cv2.COLOR_BGR2LAB)))
     for k in range(1, len(f)):
         q = cv2.cvtColor(f[k], cv2.COLOR_BGR2LAB); m, d = (z.ravel() for z in cv2.meanStdDev(q)); g = np.clip(rs / np.maximum(d, 1), .6, 1.15) * .85 + .15; b = (rm - m) * .85 + m
@@ -74,8 +75,9 @@ class Page:
         e = np.zeros((h, w), np.float32); e[14:-14, 14:-14] = 1; e = cv2.GaussianBlur(e, (0, 0), 7); top = dy < -10
         if top: e[:60] = np.maximum(e[:60], np.clip(cv2.GaussianBlur(np.pad(np.ones((60, w - 28), np.float32), ((0, 0), (14, 14))), (0, 0), 7), 0, 1))
         s.mask = (cv2.warpAffine(e, s.M, (W, H), flags=cv2.INTER_LINEAR) * s.foot)[..., None]
-    def __call__(s, im):
-        o = cv2.warpAffine(im, s.M, (W, H), flags=cv2.INTER_CUBIC if s.z > 1.01 else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) * (1 / s.own); o = np.minimum(o, 1) * s.mask + (1 - s.mask); return (o * s.paper).astype(np.uint8)   # the colours lie on the paper like a glaze
+    def __call__(s, im):   # the paper of each single picture becomes the same white, or the page would flicker
+        q = im[::5, ::5].reshape(-1, 3).astype(np.float32); m = np.median(q[q.min(1) > 232], 0) if (q.min(1) > 232).mean() > .04 else s.own; q = q[np.abs(q - m).max(1) < 7]; own = q.mean(0) if len(q) > 900 else m
+        o = cv2.warpAffine(im, s.M, (W, H), flags=cv2.INTER_CUBIC if s.z > 1.01 else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) * (1.012 / own); o = np.minimum(o, 1) * s.mask + (1 - s.mask); return (o * s.paper).astype(np.uint8)   # the colours lie on the paper like a glaze
 
 class Bloom:
     """a picture arrives on the white paper the way it was painted: first the ink line, then the colour runs out from the middle"""
