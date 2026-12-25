@@ -1,0 +1,43 @@
+{
+ "id": "heinz-dilemma",
+ "painting": null,
+ "inserts": {
+  "pharmacy": [
+   {
+    "title": "File:Apothecary Shop, Interior 2.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Apothecary_Shop%2C_Interior_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Apothecary_Shop%2C_Interior_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3600,
+    "height": 2700,
+    "licence": "CC0",
+    "artist": "Storylanding",
+    "credit": "",
+    "desc": "Interior of the Apothecary Shop located at the Shelburne Museum in Shelburne, Vermont. Left side of building interior."
+   }
+  ],
+  "bottles": [
+   {
+    "title": "File:Patent medicine bottles - Skagit County Historical Museum.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Patent_medicine_bottles_-_Skagit_County_Historical_Museum.jpg/3840px-Patent_medicine_bottles_-_Skagit_County_Historical_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Patent_medicine_bottles_-_Skagit_County_Historical_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 6000,
+    "height": 4000,
+    "licence": "CC BY-SA 3.0",
+    "artist": "Joe Mabel",
+    "credit": "Joe Mabel / CC BY-SA 3.0",
+    "desc": "Patent medicine bottles, Skagit County Historical Museum, La Conner, Washington, U.S."
+   },
+   {
+    "title": "File:Three early medicine bottles.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Three_early_medicine_bottles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Three_early_medicine_bottles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1302,
+    "height": 957,
+    "licence": "Public domain",
+    "artist": "The original uploader was Deepestbluesea at English Wikipedia.",
+    "credit": "",
+    "desc": "Photograph of three antique patent medicine bottles in my own (username deepestbluesea) collection. These three medicine bottles (Daffy\u2019s Elixir, Dalby\u2019s Carmin"
+   }
+  ]
+ }
+}
