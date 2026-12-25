@@ -1,5 +1,5 @@
 # Engineering backlog (daedalus decode, not live yet)
-**Be brave (Jared, 2026-12-25): complex, underrated, often overlooked mechanisms and ideas; never the ones everybody has seen explained.** He found a pin lock too simple. The test for a new line: nobody at the table can say how it works, it is within arm's reach, and the answer has at least one real turn ("so the loose part is loose on purpose"). One mechanism per video, taken apart step by step so that it stays easy to follow. Every video opens "Every time you <everyday action>, ...".
+**Be brave (the owner, 2026-12-25): complex, underrated, often overlooked mechanisms and ideas; never the ones everybody has seen explained.** The pin lock was found too simple. The test for a new line: nobody at the table can say how it works, it is within arm's reach, and the answer has at least one real turn ("so the loose part is loose on purpose"). One mechanism per video, taken apart step by step so that it stays easy to follow. Every video opens "Every time you <everyday action>, ...".
 Status as in the other lists. One line each: status | id | thing | the riddle, and the idea that solves it. Leads from memory: check every one before it goes into a script.
 
 - pilot | lock | The pin lock | film made 2026-12-25; the look was perfect, the idea too simple

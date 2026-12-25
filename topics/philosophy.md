@@ -1,6 +1,6 @@
 # Thought-experiment backlog (diogenes decode)
-**This channel is for thought experiments (Jared, 2026-12-25).** Take only those: a line marked `parked` is a study, a life or an anecdote and stays out.
-Status: `todo` → `drafted` (script waiting for Jared's review; once approved it is made automatically). `queued` = made before the review step existed. Work top to bottom. Add new ideas at the end. One line each: status | id | idea | style hint | staging idea.
+**This channel is for thought experiments (the owner, 2026-12-25).** Take only those: a line marked `parked` is a study, a life or an anecdote and stays out.
+Status: `todo` → `drafted` (script waiting for the owner's review; once approved it is made automatically). `queued` = made before the review step existed. Work top to bottom. Add new ideas at the end. One line each: status | id | idea | style hint | staging idea.
 Check what the original experiment or argument actually says (and whether later studies upheld it) before scripting.
 
 - queued | trolley-problem | The Trolley Problem | clay | lever, then bridge (sample video, already made)

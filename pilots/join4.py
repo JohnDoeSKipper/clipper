@@ -47,16 +47,24 @@ def finish(im):
     """clay: brighter, warmer, a little more colour, as if the lamp was turned up"""
     k = .12 if im.shape[1] == W else .45; im = im if im.shape[1] == W else cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); im = cv2.addWeighted(im, 1 + k, cv2.GaussianBlur(im, (0, 0), 1.6), -k, 0); im = LUT[im]; g = cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB); return cv2.addWeighted(im, 1.22, g, -.22, 0)
 
+INK = {}
+def ink(look, folder, t, y):
+    """the colour of one caption, the same from its first picture to its last: dark words, white ones only where they can be read better (contrast as in WCAG)"""
+    k = LOOKS[look]
+    if look != "lock": return k["fill"]
+    if (t, y) not in INK:
+        n = round(t * k["fps"]); f = next((f for f in (f"{folder}/f_{m:05d}.jpg" for m in range(n, -1, -1)) if os.path.exists(f)), None); im = cv2.imread(f); im = im if im.shape[1] == W else cv2.resize(im, (W, H)); a = (im[int(y) - 50:int(y) + 50, 240:840] / 255.0) ** 2.2; L = float((a * (.0722, .7152, .2126)).sum(-1).mean()); INK[t, y] = "#ffffff" if 1.05 / (L + .05) > (L + .05) / .075 else k["fill"]
+    return INK[t, y]
+
 def frame(look, channel, folder, n, tx, caps, total):
     k = LOOKS[look]; im = cv2.imread(f"{folder}/f_{n:05d}.jpg"); im = im[:, :, ::-1].copy(); t = n / k["fps"]
     if look == "clay": im = finish(im)
     elif im.shape[1] != W: im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); im = cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 1.4), -.45, 0)
     c, a, y, q = k["brand"]; name = [f"{channel} decode"]; end = caps[-1][1] + .10
-    ink = lambda y, own: "#ffffff" if look == "lock" and im[int(y) - 50:int(y) + 50, 240:840].mean() < 160 else own      # dark words on a light ground, white words on a dark one
-    if t < end: lay(im, tx.draw(name, 1, a, q, y, ink(y, c), False))
+    if t < end: lay(im, tx.draw(name, 1, a, q, y, c, False))
     for t0, t1, lines in caps:
-        if t0 <= t < t1: p = min(1, (t - t0 + 1 / k["fps"]) / .125); e = 1 - (1 - p) ** 3; dx, dy = k.get("move", {}).get(lines[0], (0, 0)); top, col, see = tx.draw(lines, .88 + .12 * e, min(1, .35 + .65 * p), y=k["y"] + dy, fill=ink(k["y"] + dy, k["fill"])); lay(im, (top, np.roll(col, dx, 1), np.roll(see, dx, 1)))
-    if t >= end: p = min(1, (t - end) / .4); e = 1 - (1 - p) ** 3; lay(im, tx.draw(name, .9 + .1 * e, p, k["size"] * 1.12, fill=ink(k["y"], k["fill"])))
+        if t0 <= t < t1: p = min(1, (t - t0 + 1 / k["fps"]) / .125); e = 1 - (1 - p) ** 3; dx, dy = k.get("move", {}).get(lines[0], (0, 0)); top, col, see = tx.draw(lines, .88 + .12 * e, min(1, .35 + .65 * p), y=k["y"] + dy, fill=ink(look, folder, (t0 + min(t1, end)) / 2, k["y"] + dy)); lay(im, (top, np.roll(col, dx, 1), np.roll(see, dx, 1)))
+    if t >= end: p = min(1, (t - end) / .4); e = 1 - (1 - p) ** 3; lay(im, tx.draw(name, .9 + .1 * e, p, k["size"] * 1.12, fill=ink(look, folder, end + .6, k["y"])))
     return im
 
 if __name__ == "__main__":

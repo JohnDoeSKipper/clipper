@@ -1,5 +1,5 @@
 # History backlog (dionysus decode, not live yet)
-**This channel introduces historical figures and tells famous stories from history (Jared, 2026-12-25).** Every video opens "This is <Name>." and tells one moment that shows who they were. Status as in the other lists. One line each: status | id | who | the moment, and why it surprises.
+**This channel introduces historical figures and tells famous stories from history (the owner, 2026-12-25).** Every video opens "This is <Name>." and tells one moment that shows who they were. Status as in the other lists. One line each: status | id | who | the moment, and why it surprises.
 Leads from memory: check every one before it goes into a script; say "the story goes" where nobody can know.
 
 - pilot | napoleon-rabbits | Napoleon Bonaparte | July 1807, a rabbit hunt: hundreds of tame rabbits run at him, not away (film made 2026-12-25)
