@@ -41,7 +41,7 @@ def one(q):
     cv2.imwrite(out % k, im, [1, 96]); return k
 if __name__ == "__main__":
     src, dst, cuts, fps = sys.argv[1], sys.argv[2], [float(x) for x in sys.argv[3].split(",")], float(sys.argv[4]); near = {int(x) for x in sys.argv[5].split(",") if x} if len(sys.argv) > 5 else set(); only = {int(x) for x in sys.argv[6].split(",")} if len(sys.argv) > 6 and sys.argv[6] else None
-    os.makedirs(dst, exist_ok=True); N = len(glob.glob(src + "/f_*.jpg")); T = [round(c * fps) for c in cuts[:-1]] + [N]; pick = [int(x) for x in os.environ.get("PICK", "").split(",") if x]
+    os.makedirs(dst, exist_ok=True); N = 1 + max(int(f[-9:-4]) for f in glob.glob(src + "/f_*.jpg")); T = [round(c * fps) for c in cuts[:-1]] + [N]; pick = [int(x) for x in os.environ.get("PICK", "").split(",") if x]
     J = [(src + "/f_%05d.jpg", dst + "/f_%05d.jpg", k, a, b, i in near) for i, (a, b) in enumerate(zip(T, T[1:])) if only is None or i in only for k in range(a, b) if not pick or k in pick]
     with Pool(4) as P:
         for i, k in enumerate(P.imap_unordered(one, J, 4)): pass
