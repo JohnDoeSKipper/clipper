@@ -12,8 +12,9 @@ LOOKS.update(diogenes_water=dict(font="PlaypenSans-800", size=80, fill="#3a2a20"
              diogenes_felt=dict(font="Baloo2-800", size=98, fill="#fff6e2", y=1480, line=1.0, shade=("#2a1a10", .80, 15, 6), brand=("#fff6e2", .85, 128, 38)),
              dionysus_cinema=dict(font="LibreCaslon-700", size=78, fill="#ffffff", y=1500, line=1.18, shade=("#000000", .75, 18, 4), brand=("#ffffff", .75, 128, 32)))
 # hold: poses are held for this many frames, like drawings and puppets. zoom: how far the camera eases in. bloom: the seconds a picture takes to arrive on the paper. page: how large and how low each picture stands on the page. wash: scenes in the shadow, with the second it arrives and the second it leaves.
+# shade: the same for the wool puppets, as a real shadow.
 # shots, for single scenes: keep = only the first frames are good, at = where in the clip it begins, back = played backwards, loop = there and back again, rate = pictures a second
-SET = dict(diogenes_water=dict(hold=2, zoom=.0, bloom=.5, wash={3: (.62,), 10: (-9,), 11: (-9,), 17: (.95,), 18: (-9, 1.35)}, page={3: (.95, -110), 4: (.86, -10), 5: (.92, -190), 8: (.86, -73), 10: (.93, -20), 13: (.90, -20), 14: (.90, -290), 17: (.86, -60)}, shots={12: dict(keep=13, loop=1), 17: dict(keep=24)}), diogenes_felt=dict(hold=2, zoom=.0, sewn=True), dionysus_cinema=dict(hold=1, zoom=.05, film=True))
+SET = dict(diogenes_water=dict(hold=2, zoom=.0, bloom=.5, wash={3: (.62,), 10: (-9,), 11: (-9,), 17: (.95,), 18: (-9, 1.35)}, page={3: (.95, -110), 4: (.86, -10), 5: (.92, -190), 8: (.86, -73), 10: (.93, -20), 12: (1.0, -322), 13: (.90, -20), 14: (.90, -290), 17: (.86, -60)}, shots={12: dict(keep=13, loop=1), 17: dict(keep=24)}), diogenes_felt=dict(hold=2, zoom=.0, sewn=True, shade={3: (.62,), 10: (-9,), 11: (-9,), 17: (.95,), 18: (-9, 1.35)}), dionysus_cinema=dict(hold=1, zoom=.05, film=True))
 look, clips, out, *ts = sys.argv[1:]; K = SET[look]; ch = look.split("_")[0]; S = json.load(open(f"{HERE}/work/{ch}_four.json")); SHOTS = json.load(open(f"{HERE}/../looks/shots4.json"))[look]; USE = json.load(open(f"{HERE}/../looks/newstyles.json"))[look].get("use", {}); OPT = K.get("shots", {}); total = S["total"]
 cut = []
 for i, s in enumerate(SHOTS):   # a hair before its sentence, or before a word in it
@@ -101,12 +102,22 @@ class Wash:
         if off and u > off: m = m * (1 - s.front(u - off)[0])
         return (im.astype(np.float32) * (1 - (m * s.in_)[..., None] * np.float32((.16, .34, .46)))).astype(np.uint8)
 
+class Shade:
+    """a real shadow: somebody steps between the sun and the puppets, and it slides over everything with a soft edge"""
+    def __init__(s): y, x = np.mgrid[0:H, 0:W].astype(np.float32); s.pos = (W - x) + (y - 700) * .22 + 46 * np.sin(y / 170) + 22 * np.sin(y / 71 + 1)
+    def front(s, u): e = min(1, max(0, u / .6)); f = -420 + (e * e * (3 - 2 * e)) * (W + 1000); return np.clip((f - s.pos) / 150, 0, 1)
+    def __call__(s, im, u, on, off=None):
+        if u <= on: return im
+        m = s.front(u - on)
+        if off and u > off: m = m * (1 - s.front(u - off))
+        return (im.astype(np.float32) * (1 - m[..., None] * np.float32((.22, .37, .46)))).astype(np.uint8)
+
 X = np.linspace(0, 1, 256); TONE = X - .036 * np.sin(2 * np.pi * X); TONE = np.stack([np.clip(q, 0, 1) for q in (TONE * .93 + .02, TONE * .985 + .004, TONE * 1.02)], 1); TONE = (TONE * 255).astype(np.uint8)[None]   # blue, green, red: deeper shadows, warm light
 GRAIN = [cv2.merge([cv2.GaussianBlur(np.random.default_rng(k).normal(0, 4.4, (H, W)).astype(np.float32), (0, 0), .8).round().astype(np.int16)] * 3) for k in range(4)] if K.get("film") else None
 def cinema(im, n): return np.clip(cv2.LUT(im, TONE).astype(np.int16) + GRAIN[n % 4], 0, 255).astype(np.uint8)
 
 class Film:
-    def __init__(s): s.tx = (Patch if K.get("sewn") else Text)(look); s.caps, _ = captions(ch); s.i = None; s.page = Page() if "page" in K else None; s.bloom = Bloom(s.page.paper) if K.get("bloom") else None; s.wash = Wash(s.page) if K.get("wash") else None
+    def __init__(s): s.tx = (Patch if K.get("sewn") else Text)(look); s.caps, _ = captions(ch); s.i = None; s.page = Page() if "page" in K else None; s.bloom = Bloom(s.page.paper) if K.get("bloom") else None; s.wash = Wash(s.page) if K.get("wash") else None; s.shade = Shade() if K.get("shade") else None
     def frame(s, n):
         n -= n % K["hold"]; t = n / FPS; i = max(k for k in range(len(cut)) if cut[k] <= t + 1e-6); D = ends[i] - cut[i]; u = t - cut[i]
         if i != s.i: s.i = i; s.f = frames(i); s.m = Smooth(s.f); s.page and s.page.set(i, s.f[0])
@@ -115,6 +126,7 @@ class Film:
         if i in K.get("wash", {}): im = s.wash(im, u, *K["wash"][i])
         h, w = im.shape[:2]; p = u / D; z = 1 + K["zoom"] * (p if i % 2 == 0 else 1 - p) if K["zoom"] else 1; z *= max(W / w, H / h); fx, fy = SHOTS[i].get("focus", (.5, .4)); cx = np.clip(w * fx, W / 2 / z, w - W / 2 / z); cy = np.clip(h * fy, H / 2 / z, h - H / 2 / z)
         im = im[(h - H) // 2:(h - H) // 2 + H].copy() if z == 1 and w == W else cv2.warpAffine(im, np.float32([[z, 0, W / 2 - z * cx], [0, z, H / 2 - z * cy]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+        if i in K.get("shade", {}): im = s.shade(im, u, *K["shade"][i])
         if K.get("film"): im = cinema(im, n)
         if s.bloom: im = s.bloom(im, u / min(K["bloom"], .45 * D))
         im = im[:, :, ::-1].copy(); k = LOOKS[look]; c, a, y, q = k["brand"]; name = [f"{ch} decode"]; end = s.caps[-1][1] + .10
