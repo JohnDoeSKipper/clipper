@@ -4,7 +4,7 @@ import json, os, subprocess, sys
 import cv2, numpy as np, skia
 HERE = os.path.dirname(os.path.abspath(__file__)); W, H = 1080, 1920
 LOOKS = dict(clay=dict(fps=12, font="Caprasimo", size=88, fill="#ffd149", y=1450, line=1.10, shade=("#24130a", .80, 15, 6), brand=("#fff3d6", .80, 128, 34)),
-             planet=dict(fps=24, font="Fredoka-700", size=98, fill="#27325f", y=372, line=1.06, shade=None, brand=("#27325f", .55, 196, 36)),
+             planet=dict(fps=24, font="Fredoka-700", size=98, fill="#27325f", y=372, line=1.06, shade=None, brand=("#27325f", .55, 196, 36), move={"Dinner.": (-50, -76)}),      # move: a caption that would stand in front of something dark goes there instead
              lock=dict(fps=24, font="Nunito-900", size=88, fill="#232a3d", y=1500, line=1.12, shade=None, brand=("#232a3d", .55, 150, 34)))
 # one line of the voice = one line here; | is where the next caption comes, / is a new line in the same caption
 WORDS = dict(diogenes=["An old man|is sleeping|in the sun.", "He owns a cloak,|a stick,|and a big/clay jar.|The jar/is his house.", "Then a shadow|falls across|his face.", "It’s Alexander.|Twenty years old,|already a king,|and about to take|the rest/of the world.", "The whole city|has come out|to bow to him.|Only this old man|stayed in bed.", "Alexander smiles.|“Ask me for|anything/you want.”", "He could ask|for a palace.", "“Yes,”|says Diogenes.|“Move.|You’re/in my sun.”", "The soldiers|burst out laughing.|Alexander doesn’t.", "“If I were not|Alexander,”|he says,|“I’d want to be|Diogenes.”", "He could buy|anyone/in the world.|Except the man|who already|had enough.", "So when somebody|offers you|everything…|check what|they’re standing|in front of."],
@@ -51,7 +51,7 @@ def frame(look, channel, folder, n, tx, caps, total):
     ink = lambda y, own: "#ffffff" if look == "lock" and im[int(y) - 50:int(y) + 50, 240:840].mean() < 160 else own      # dark words on a light ground, white words on a dark one
     if t < end: lay(im, tx.draw(name, 1, a, q, y, ink(y, c), False))
     for t0, t1, lines in caps:
-        if t0 <= t < t1: p = min(1, (t - t0 + 1 / k["fps"]) / .125); e = 1 - (1 - p) ** 3; lay(im, tx.draw(lines, .88 + .12 * e, min(1, .35 + .65 * p), fill=ink(k["y"], k["fill"])))
+        if t0 <= t < t1: p = min(1, (t - t0 + 1 / k["fps"]) / .125); e = 1 - (1 - p) ** 3; dx, dy = k.get("move", {}).get(lines[0], (0, 0)); top, col, see = tx.draw(lines, .88 + .12 * e, min(1, .35 + .65 * p), y=k["y"] + dy, fill=ink(k["y"] + dy, k["fill"])); lay(im, (top, np.roll(col, dx, 1), np.roll(see, dx, 1)))
     if t >= end: p = min(1, (t - end) / .4); e = 1 - (1 - p) ** 3; lay(im, tx.draw(name, .9 + .1 * e, p, k["size"] * 1.12, fill=ink(k["y"], k["fill"])))
     return im
 
