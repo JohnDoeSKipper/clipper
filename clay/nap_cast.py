@@ -137,7 +137,7 @@ def rabbit_body(pose, voxel=.058):
     """head radius = 1; faces -Y; returns the fused body (no paint)"""
     T, tr, H, L, lr, A, ar, W, _ = rabbit_numbers(pose)[0]; m = lambda P, q: [(q * x, y, z) for x, y, z in P]; P = [tube(T, tr, seg=24)]
     for q in (-1, 1): P += [ball(1, (q * H[0][0], *H[0][1:]), H[1], sub=3), tube(m(L, q), lr, seg=12), tube(m(A, q), ar, seg=12), ball(1, (q * W[0][0], *W[0][1:]), W[1], sub=3)]
-    return fuse(P, voxel, 5, "rb", None, None, .035, .5, 7)
+    return fuse(P, voxel, 5, "rb", None, None, .022, .7, 7)
 
 def ear(q, fur, pink, back=0.0, parent=None, n=8):
     """one ear, its root at the origin"""
@@ -146,7 +146,7 @@ def ear(q, fur, pink, back=0.0, parent=None, n=8):
 def rabbit_head(voxel=.05):
     P = [ball(1, (0, 0, 0), (.92, 1.0, .90), sub=4), ball(1, (0, -.66, -.20), (.60, .56, .50), sub=4)]
     for q in (-1, 1): P += [ball(1, (q * .48, -.40, -.30), (.42, .45, .42), sub=3), ball(1, (q * .50, -.62, .50), (.30, .24, .16), (0, q * .2, 0), sub=3)]
-    return fuse(P, voxel, 4, "rh", None, None, .025, .4, 5)
+    return fuse(P, voxel, 5, "rh", None, None, .018, .6, 5)
 
 def bundle(obs, name):
     """one mesh out of many pieces; every piece keeps its colour"""
@@ -167,7 +167,7 @@ def rabbit_kit(cols=("tan", "brown", "grey", "cream", "rust")):
     """what every rabbit is made of; bodies and heads are made when a pose first asks for them"""
     if RB: return RB
     white = clay("#f3ead6", prints=.2, rough=.36, size=.6, wear=.2, shine=.5); black = plain("#0b0909", .22, spec=.6); pink = clay("#e79a92", size=.5, prints=.2); tooth = clay("#fbf5e6", size=.4, prints=.1)
-    H = rabbit_head(); RB["hb"] = surface(H); RB["mats"] = (white, black, pink, tooth); RB["fur"] = {c: (clay(FUR[c][0], size=.9, prints=.2, wear=.75), clay(FUR[c][1], size=.7, prints=.2, wear=.6)) for c in cols}
+    H = rabbit_head(); RB["hb"] = surface(H); RB["mats"] = (white, black, pink, tooth); RB["fur"] = {c: (clay(FUR[c][0], size=1.1, prints=.2, wear=.26), clay(FUR[c][1], size=.8, prints=.2, wear=.2)) for c in cols}
     RB["src"] = {"rh": H.data}; bpy.data.objects.remove(H); RB["parts"] = {}; return RB
 def _paint(me, fur, lt):
     """the same shape in another colour: first and second clay of a mesh are the fur and the pale fur"""

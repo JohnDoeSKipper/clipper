@@ -184,7 +184,7 @@ class Puppet:
         if st.get("gait") is not None:      # walking or running: gait = how many double steps so far
             g, A, up, arm = st["gait"] * 2 * math.pi, st.get("stride", .8), st.get("lift", .55), st.get("pump", .55)
             for q, k in ((0, "l"), (math.pi, "r")): a = g + q; st[f"f{k}y"] += -math.cos(a) * A; st[f"f{k}z"] += max(0, -math.sin(a)) ** 1.4 * up; st[f"f{k}p"] += math.sin(a) * 34 * min(1, A); st[f"h{k}y"] += math.cos(a) * arm; st[f"h{k}z"] += math.cos(a) ** 2 * arm * .35
-            st["bob"] += math.sin(g) ** 2 * .22 * min(1, up * 2) - .06; st["lean"] += math.sin(g) * 3
+            st["bob"] += math.sin(g) ** 2 * .22 * min(1, up * 2) - .06; st["lean"] += math.sin(g) * 3; st["tip"] -= math.sin(g - .5) * 4 * min(1, A); st["nod"] += math.cos(2 * g - .6) * 1.6 * min(1, A)
         s.root.location = (st["x"], st["y"], st["z"]); s.root.rotation_euler = (Matrix.Rotation(R(st["turn"]), 3, "Z") @ Matrix.Rotation(R(st["pitch"]), 3, "X") @ Matrix.Rotation(R(st["roll"]), 3, "Y")).to_euler(); s.body.rotation_euler = (R(st["bow"]), R(st["lean"]), 0); s.body.location = (0, 0, st["bob"]); s.body.scale = (1 + st["sq"] * .5, 1 + st["sq"] * .5, 1 - st["sq"])
         s.neck.rotation_euler = (R(st["nod"]), R(st["tip"]), R(st["yaw"])); s.skull.location = (0, -.06, .95 + st["neck"])
         for e in s.eyes:

@@ -86,7 +86,7 @@ class Film:
     def total(s): return s.T[-1]
     def pose(s, k):
         """sets up picture number k"""
-        i = max(j for j in range(len(s.shots)) if s.T[j] <= k); sh = s.shots[i]; t = (k - s.T[i]) / FPS; at0 = s.T[i] / FPS; D = (s.T[i + 1] - s.T[i]) / FPS; clock = s.clock
+        i = max(j for j in range(len(s.shots)) if s.T[j] <= k); sh = s.shots[i]; t = (k - s.T[i]) / FPS; at0 = s.at0 = s.T[i] / FPS; D = (s.T[i + 1] - s.T[i]) / FPS; clock = s.clock
         cast = sh.get("act", {}); sets = sh.get("sets", ["street"])
         for n, p in s.actors.items():
             if n in cast:
