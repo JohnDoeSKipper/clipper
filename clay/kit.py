@@ -4,6 +4,11 @@ import numpy as np
 from mathutils import Vector, Matrix, Euler, Quaternion, noise
 from mathutils.bvhtree import BVHTree
 
+def ease(p, kind="snap"):
+    if kind == "lin": return p
+    if kind == "soft": return p * p * (3 - 2 * p)
+    q = p - 1; return 1 + 2.2 * q ** 3 + 1.2 * q ** 2
+
 # ---------- colours ----------
 def rgb(h):
     """#rrggbb -> linear"""
@@ -14,38 +19,41 @@ def rgb(h):
 _mats = {}
 BOIL = []        # mapping nodes that shift a little with every pose
 
-def clay(col, prints=1.0, rough=.55, sss=.18, size=1.0, wear=.5, shine=.35, name=None):
-    """Modelling clay: thumb marks, finger prints, a soft waxy shine. size = how big the object is in head units."""
+def clay(col, prints=1.0, rough=.55, sss=0.0, size=1.0, wear=.5, shine=.35, name=None):
+    """Modelling clay: thumb marks, finger prints, a soft waxy shine. size = how big the object is in head units. sss (light inside the clay) is slow: only for skin."""
     key = (col, prints, rough, sss, size, wear, shine)
     if key in _mats: return _mats[key]
     m = bpy.data.materials.new(name or "clay" + col); m.use_nodes = True
     nt = m.node_tree; N = nt.nodes; L = nt.links; bs = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); L.new(tc.outputs["Object"], mp.inputs[0]); BOIL.append(mp)
     c = Vector(rgb(col))
-    def noise_(scale, detail=3, rough_=.55, dist=0.0):
+    def noise_(scale, detail=1, rough_=.55):
         n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = scale / size; n.inputs["Detail"].default_value = detail
-        n.inputs["Roughness"].default_value = rough_; n.inputs["Distortion"].default_value = dist; L.new(mp.outputs[0], n.inputs["Vector"]); return n
+        n.inputs["Roughness"].default_value = rough_; L.new(mp.outputs[0], n.inputs["Vector"]); return n
     def ramp(src, a, b, lo=0., hi=1.):
         r = N.new("ShaderNodeMapRange"); r.inputs[1].default_value = a; r.inputs[2].default_value = b; r.inputs[3].default_value = lo; r.inputs[4].default_value = hi
         r.interpolation_type = "SMOOTHSTEP"; L.new(src, r.inputs[0]); return r.outputs[0]
-    # colour: kneaded clay is never quite even
-    big = noise_(1.6, 4); mix = N.new("ShaderNodeMix"); mix.data_type = "RGBA"
-    mix.inputs[6].default_value = (*(c * .80), 1); mix.inputs[7].default_value = (*[min(1, x * 1.14 + .004) for x in c], 1)
-    L.new(ramp(big.outputs["Fac"], .3, .7), mix.inputs[0]); L.new(mix.outputs[2], bs.inputs["Base Color"])
-    bs.inputs["Subsurface Weight"].default_value = sss; bs.inputs["Subsurface Radius"].default_value = (1.0, .42, .25); bs.inputs["Subsurface Scale"].default_value = .09 * size
-    bs.inputs["Specular IOR Level"].default_value = shine
-    ro = noise_(5, 3); L.new(ramp(ro.outputs["Fac"], .3, .7, rough - .12, rough + .14), bs.inputs["Roughness"])
-    # thumb marks: wide shallow dents
-    vo = N.new("ShaderNodeTexVoronoi"); vo.feature = "SMOOTH_F1"; vo.inputs["Scale"].default_value = 3.6 / size; vo.inputs["Smoothness"].default_value = .7
-    wob = noise_(2.2, 2); mv = N.new("ShaderNodeVectorMath"); mv.operation = "MULTIPLY_ADD"; mv.inputs[1].default_value = (.35, .35, .35); L.new(wob.outputs["Color"], mv.inputs[0]); L.new(mp.outputs[0], mv.inputs[2]); L.new(mv.outputs[0], vo.inputs["Vector"])
-    b1 = N.new("ShaderNodeBump"); b1.inputs["Strength"].default_value = .55 * wear; b1.inputs["Distance"].default_value = .10 * size; L.new(ramp(vo.outputs["Distance"], .05, .62), b1.inputs["Height"])
-    n2 = noise_(9, 4, .6); b2 = N.new("ShaderNodeBump"); b2.inputs["Strength"].default_value = .55 * wear; b2.inputs["Distance"].default_value = .035 * size; L.new(n2.outputs["Fac"], b2.inputs["Height"]); L.new(b1.outputs[0], b2.inputs["Normal"])
-    # finger prints: fine rings, only in patches
-    wv = N.new("ShaderNodeTexWave"); wv.wave_type = "RINGS"; wv.rings_direction = "SPHERICAL"; wv.inputs["Scale"].default_value = 11 / size; wv.inputs["Distortion"].default_value = 7; wv.inputs["Detail"].default_value = 1.2; wv.inputs["Detail Scale"].default_value = .55
-    L.new(mp.outputs[0], wv.inputs["Vector"]); pat = noise_(2.7, 2); mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; L.new(wv.outputs["Fac"], mu.inputs[0]); L.new(ramp(pat.outputs["Fac"], .52, .64), mu.inputs[1])
-    b3 = N.new("ShaderNodeBump"); b3.inputs["Strength"].default_value = .22 * prints; b3.inputs["Distance"].default_value = .012 * size; L.new(mu.outputs[0], b3.inputs["Height"]); L.new(b2.outputs[0], b3.inputs["Normal"])
-    n4 = noise_(55, 3, .7); b4 = N.new("ShaderNodeBump"); b4.inputs["Strength"].default_value = .16; b4.inputs["Distance"].default_value = .01 * size; L.new(n4.outputs["Fac"], b4.inputs["Height"]); L.new(b3.outputs[0], b4.inputs["Normal"])
-    L.new(b4.outputs[0], bs.inputs["Normal"])
+    def math_(op, a, b):
+        n = N.new("ShaderNodeMath"); n.operation = op
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)): n.inputs[i].default_value = v
+            else: L.new(v, n.inputs[i])
+        return n.outputs[0]
+    big = noise_(1.9, 2); f = ramp(big.outputs["Fac"], .3, .7)          # kneaded clay is never quite even
+    mix = N.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.inputs[6].default_value = (*(c * .80), 1); mix.inputs[7].default_value = (*[min(1, x * 1.14 + .004) for x in c], 1)
+    L.new(f, mix.inputs[0]); L.new(mix.outputs[2], bs.inputs["Base Color"])
+    if sss: bs.inputs["Subsurface Weight"].default_value = sss; bs.inputs["Subsurface Radius"].default_value = (1.0, .42, .25); bs.inputs["Subsurface Scale"].default_value = .05 * size
+    bs.inputs["Specular IOR Level"].default_value = shine; L.new(math_("ADD", math_("MULTIPLY", f, .24), rough - .12), bs.inputs["Roughness"])
+    # thumb dents
+    vo = N.new("ShaderNodeTexVoronoi"); vo.feature = "SMOOTH_F1"; vo.inputs["Scale"].default_value = 4.2 / size; vo.inputs["Smoothness"].default_value = .55; vo.inputs["Randomness"].default_value = 1
+    mv = N.new("ShaderNodeVectorMath"); mv.operation = "MULTIPLY_ADD"; mv.inputs[1].default_value = (.4 * size,) * 3; L.new(big.outputs["Color"], mv.inputs[0]); L.new(mp.outputs[0], mv.inputs[2]); L.new(mv.outputs[0], vo.inputs["Vector"])
+    b1 = N.new("ShaderNodeBump"); b1.inputs["Strength"].default_value = .75 * wear; b1.inputs["Distance"].default_value = .12 * size; L.new(ramp(vo.outputs["Distance"], .08, .55), b1.inputs["Height"])
+    # small unevenness, and finger prints: fine rings, only in patches
+    n2 = noise_(10, 2, .6); h = math_("MULTIPLY", n2.outputs["Fac"], .030 * size * wear * 2)
+    if prints:
+        wv = N.new("ShaderNodeTexWave"); wv.wave_type = "RINGS"; wv.rings_direction = "SPHERICAL"; wv.inputs["Scale"].default_value = 12 / size; wv.inputs["Distortion"].default_value = 7; wv.inputs["Detail"].default_value = 0; wv.inputs["Detail Scale"].default_value = .55
+        L.new(mp.outputs[0], wv.inputs["Vector"]); h = math_("ADD", h, math_("MULTIPLY", math_("MULTIPLY", wv.outputs["Fac"], ramp(big.outputs["Fac"], .52, .60)), .0045 * size * prints))
+    b2 = N.new("ShaderNodeBump"); b2.inputs["Strength"].default_value = .6; b2.inputs["Distance"].default_value = 1; L.new(h, b2.inputs["Height"]); L.new(b1.outputs[0], b2.inputs["Normal"]); L.new(b2.outputs[0], bs.inputs["Normal"])
     _mats[key] = m; return m
 
 def plain(col, rough=.5, name=None, emit=0, metal=0, spec=.5, coat=0):

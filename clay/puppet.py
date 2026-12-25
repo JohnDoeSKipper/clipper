@@ -24,7 +24,7 @@ def hand(kind, mat, name, side=1, s=1.0, parent=None):
 class Puppet:
     def __init__(s, name, skin="#c98a63", head=(1.0, .95, 1.22, .10), nose=(.46, .30, .17), eye=.31, eye_x=.36, eye_z=.16, brow="#5a4a3e", brow_r=.075, seed=1, mouth_z=-.62, ear=1.0, chin=0.0, jowl=0.0, neck_z=4.0, shoulders=(.78, 3.45), arm=(1.05, 1.0, .20, .155), size=1.0, lid_col=None, old=0.0):
         s.name = name; s.seed = seed; s.root = empty(name); s.body = empty(name + "_body", (0, 0, 0), s.root); s.neck = empty(name + "_neck", (0, 0, neck_z), s.body); s.skull = empty(name + "_skull", (0, -.06, .95), s.neck)
-        s.skin = clay(skin); s.hd = head; s.eye_r = eye; s.ex = eye_x; s.ez = eye_z; s.sh = shoulders; s.arm = arm; s.old = old; s.parts = []
+        s.skin = clay(skin, sss=.12); s.hd = head; s.eye_r = eye; s.ex = eye_x; s.ez = eye_z; s.sh = shoulders; s.arm = arm; s.old = old; s.parts = []
         s.root.scale = (size,) * 3
         sx, sy, sz, egg = head
         b = ball(1, sub=5)
@@ -54,7 +54,7 @@ class Puppet:
                 return x, y, z
             shape(s.head, g)
         s.bvh = surface(s.head)
-        white = clay("#f1e8d4", prints=.35, rough=.36, sss=.12, size=.6, wear=.16, shine=.5); black = plain("#0b0909", .25, spec=.6); lidm = clay(lid_col) if lid_col else s.skin
+        white = clay("#f1e8d4", prints=.35, rough=.36, size=.6, wear=.16, shine=.5); black = plain("#0b0909", .25, spec=.6); lidm = clay(lid_col, sss=.12) if lid_col else s.skin
         s.eyes = []
         for q in (-1, 1):
             e = empty(f"{name}_eye{q}", (q * eye_x, -sy * .74, eye_z), s.skull); ball(eye, mat=white, name=f"{name}_white{q}", parent=e, sub=5)
@@ -65,13 +65,17 @@ class Puppet:
             br = tube([(-.27, .03, -.03), (-.10, -.05, .035), (.10, -.05, .03), (.27, .04, -.05)], [brow_r * .8, brow_r * 1.1, brow_r * 1.05, brow_r * .6], mat=clay(brow, prints=.4, size=.6), name=f"{name}_brow{q}", seg=12); dent(br, .016, .11, seed + 5 * q)
             bh = empty(f"{name}_browh{q}", (q * eye_x * 1.04, -sy * .74 - eye * .98, eye_z + eye * 1.42), s.skull); br.parent = bh; br.scale = (q, 1, 1)
             s.eyes.append(dict(q=q, gaze=gaze, pu=pu, up=up, lo=lo, brow=bh, brow0=bh.location.copy()))
-        s.mz = mouth_z; s.mouths = {}; s.hands = {-1: {}, 1: {}}; s.wrist = {q: empty(f"{name}_wrist{q}", (0, 0, 0), s.body) for q in (-1, 1)}; s.sleeve = None; s.arms = {}
+        s.mz = mouth_z; s.mouths = {}; s.hands = {-1: {}, 1: {}}; s.wrist = {q: empty(f"{name}_wrist{q}", (0, 0, 0), s.body) for q in (-1, 1)}; s.sleeve = None; s.arms = {}; s.legs = None; s.moving = []
         s.held = {}
 
     # ---------- making ----------
     def on_face(s, x, z, out=0.0):
         h = s.bvh.ray_cast(Vector((x, -4, z)), Vector((0, 1, 0)))
         return Vector((x, -s.hd[1], z)) if h[0] is None else h[0] + h[1] * out
+
+    def on_skin(s, x, z, out=0.0):
+        """like on_face, but the nose does not count"""
+        p = s.on_face(x, z, out); a, b, c, _ = s.hd; q = 1 - min(.96, (x / a) ** 2 + (z / c) ** 2); y = -b * math.sqrt(q) - out; return Vector((p.x, max(p.y, y - .05), p.z))
 
     def mouth(s, key, w=.26, bend=.0, tilt=0.0, open=0.0, r=.022, teeth=False, tongue=True, dark="#4a1f1a"):
         if key in s.mouths: return s
@@ -146,17 +150,17 @@ class Puppet:
         ob.parent = dict(skull=s.skull, body=s.body, root=s.root, neck=s.neck)[to]; return ob
 
     # ---------- acting ----------
-    REST = dict(x=0, y=0, z=0, turn=0, lean=0, bow=0, bob=0, nod=0, yaw=0, tip=0, lx=0, ly=0, lid=.38, lidr=None, low=.14, brow=0, browr=None, angry=0, mouth="line", pupil=1.0,
-                hlx=-1.05, hly=-.30, hlz=1.75, hlk="rest", hl=(0, 0, 0), hrx=1.05, hry=-.30, hrz=1.75, hrk="rest", hr=(0, 0, 0), sq=0, neck=0)
+    REST = dict(x=0, y=0, z=0, turn=0, pitch=0, roll=0, lean=0, bow=0, bob=0, nod=0, yaw=0, tip=0, lx=0, ly=0, lid=.38, lidr=None, low=.14, brow=0, browr=None, angry=0, mouth="line", pupil=1.0,
+                hlx=-1.05, hly=-.30, hlz=1.75, hlk="rest", hl=(0, 0, 0), hrx=1.05, hry=-.30, hrz=1.75, hrk="rest", hr=(0, 0, 0), sq=0, neck=0, flx=0, fly=0, flz=0, flp=0, frx=0, fry=0, frz=0, frp=0)
 
     def act(s, st, jitter=None):
         st = {**s.REST, **st}; j = jitter or (lambda a: 0); R = math.radians
-        s.root.location = (st["x"], st["y"], st["z"]); s.root.rotation_euler = (0, 0, R(st["turn"])); s.body.rotation_euler = (R(st["bow"]) + j(.25), R(st["lean"]) + j(.25), 0); s.body.location = (0, 0, st["bob"]); s.body.scale = (1 + st["sq"] * .5, 1 + st["sq"] * .5, 1 - st["sq"])
+        s.root.location = (st["x"], st["y"], st["z"]); s.root.rotation_euler = (Matrix.Rotation(R(st["turn"]), 3, "Z") @ Matrix.Rotation(R(st["pitch"]), 3, "X") @ Matrix.Rotation(R(st["roll"]), 3, "Y")).to_euler(); s.body.rotation_euler = (R(st["bow"]) + j(.25), R(st["lean"]) + j(.25), 0); s.body.location = (0, 0, st["bob"]); s.body.scale = (1 + st["sq"] * .5, 1 + st["sq"] * .5, 1 - st["sq"])
         s.neck.rotation_euler = (R(st["nod"]) + j(.35), R(st["tip"]) + j(.35), R(st["yaw"]) + j(.3)); s.skull.location = (0, -.06, .95 + st["neck"])
         for e in s.eyes:
             q = e["q"]; l = st["lid"] if st["lidr"] is None or q < 0 else st["lidr"]; b = st["brow"] if st["browr"] is None or q < 0 else st["browr"]; a = st["angry"]
             e["gaze"].rotation_euler = (R(-st["ly"] * 30), 0, R(st["lx"] * 38)); e["pu"].scale = (st["pupil"],) * 3
-            e["up"].rotation_euler = (R(-62 + 78 * l), R(q * a * 14), 0); e["lo"].rotation_euler = (R(58 - 62 * st["low"]), 0, 0)
+            e["up"].rotation_euler = (R(-62 + 78 * l + 112 * max(0, l - .75)), R(q * a * 14 * (l < .9)), 0); e["lo"].rotation_euler = (R(58 - 62 * st["low"]), 0, 0)
             e["brow"].location = e["brow0"] + Vector((0, 0, b * .17 - max(0, l - .45) * .12 - a * .04)); e["brow"].rotation_euler = (0, R(q * a * 24), 0)
         m = st["mouth"] if st["mouth"] in s.mouths else next(iter(s.mouths), None)
         for k, h in s.mouths.items():
@@ -175,3 +179,22 @@ class Puppet:
             w = s.wrist[q]; w.location = H; f = (H - E).normalized(); rot = f.to_track_quat("-Z", "Y").to_matrix().to_4x4() @ Euler([R(v) for v in st[f"h{L}"]]).to_matrix().to_4x4(); w.rotation_euler = rot.to_euler()
             k = st[f"h{L}k"] if st[f"h{L}k"] in s.hands[q] else next(iter(s.hands[q]))
             for kk, o in s.hands[q].items(): o.hide_render = kk != k
+
+        if s.legs: s.step(st)
+        for fn in s.moving: fn(st)
+
+    def walk(s, hip=(.30, 1.55), foot=(.30, .32), r=(.24, .17), mat=None, make=None, knee=1.0):
+        """legs that bend: make(q) builds a foot whose ankle is at its origin and whose toes point to -Y"""
+        s.legs = dict(hip=hip, foot=foot, r=r, mat=mat or s.skin, ob={}, knee=knee, ankle={q: empty(f"{s.name}_ankle{q}", (q * foot[0], 0, foot[1]), s.root) for q in (-1, 1)})
+        for q in (-1, 1):
+            for o in make(q): o.parent = s.legs["ankle"][q]
+        return s
+
+    def step(s, st):
+        g = s.legs; hz = g["hip"][1] + st["bob"]; L = g["hip"][1] - g["foot"][1]
+        for q, k in ((-1, "l"), (1, "r")):
+            H = Vector((q * g["hip"][0], 0, hz)); A = Vector((q * g["foot"][0] + st[f"f{k}x"], st[f"f{k}y"], g["foot"][1] + st[f"f{k}z"])); d = max(.05, (A - H).length); half = max(L * .53, d * .5001); dr = (A - H).normalized(); pole = Vector((q * .12, -1, .15)); pole = (pole - dr * pole.dot(dr)).normalized(); E = (H + A) / 2 + pole * math.sqrt(max(0, half * half - d * d / 4)) * g["knee"]
+            tmp = tube([H + Vector((0, 0, .15)), E, A], [g["r"][0], (g["r"][0] + g["r"][1]) / 2, g["r"][1]], seg=16, n=6, mat=g["mat"], name=f"{s.name}_leg{q}"); ob = g["ob"].get(q)
+            if ob is None: g["ob"][q] = tmp; tmp.parent = s.root
+            else: old = ob.data; ob.data = tmp.data; bpy.data.objects.remove(tmp); bpy.data.meshes.remove(old)
+            an = g["ankle"][q]; an.location = A; an.rotation_euler = (math.radians(st[f"f{k}p"]), 0, math.radians(q * 8))

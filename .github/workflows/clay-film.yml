@@ -1,0 +1,41 @@
+name: Film a clay story
+# clay/film.txt: "<story> <machines> <width> <samples> [only shots, as 3,4,9]". Blender (free) films 12 pictures a second on GitHub's processors. Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['clay/film.txt']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: p
+        run: |
+          J='[]'; while read s n w q only; do [ -z "$s" ] && continue; for i in $(seq 0 $((n-1))); do J=$(jq -c --arg s "$s" --arg i "$i" --arg n "$n" --arg w "$w" --arg q "$q" --arg o "$only" '. + [{s:$s,i:$i,n:$n,w:$w,q:$q,o:$o}]' <<< "$J"); done; done < clay/film.txt; echo "parts=$J" >> $GITHUB_OUTPUT
+  film:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 36
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 > /dev/null
+          pip install -q bpy==5.3.1 numpy pillow
+      - run: cd clay && ONLY=${{ matrix.part.o }} python film3d.py ${{ matrix.part.s }} frames ${{ matrix.part.i }}/${{ matrix.part.n }} /tmp/out ${{ matrix.part.w }} ${{ matrix.part.q }} 2>&1 | grep -vE "Fra:|Saved|^$"
+      - if: always()
+        run: F=frames_${{ matrix.part.s }}_${{ matrix.part.i }}.tar; tar cf $F -C /tmp/out . && gh release upload pilot-assets $F --clobber
