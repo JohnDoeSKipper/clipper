@@ -42,7 +42,7 @@ The leads are starting points from memory, not facts: check each one before it g
 
 Story-first ideas (added 2026-12-22, each with its lead character and shape; leads from memory, check everything):
 - made | van-meegeren | The Supper at Emmaus, Han van Meegeren (died 1947) | trial | accused of selling a Vermeer to the Nazis, he must prove in custody that he is "only" a forger, by painting another one | made 2026-12-25. Spares: Göring traded 137 looted paintings for his fake; a 1947 poll ranked the forger second only to the prime minister; cobalt blue in the Göring picture gave it away; he stopped the proof painting once people started believing him; he cultivated Nazi links and signed a book for Hitler, so he was no hero
-- requested | adele-bloch-bauer | Portrait of Adele Bloch-Bauer I, Klimt | trial | Maria Altmann, in her eighties, takes Austria to court for her aunt's portrait
+- inbox | adele-bloch-bauer | Portrait of Adele Bloch-Bauer I, Klimt | trial | Maria Altmann, in her eighties, takes Austria to court for her aunt's portrait
 - requested | madame-x | Portrait of Madame X, Sargent | trial | the 1884 Salon, one fallen strap, the sitter's mother begging him to take it down
 - todo | water-lilies | Water Lilies, Monet | obsession | going blind, he keeps painting the same pond; what changes after the eye operation
 - todo | rokeby-venus | The Rokeby Venus, Velazquez | choice | London, 1914: Mary Richardson walks into the National Gallery with a blade under her coat
