@@ -56,5 +56,5 @@ Everything is free and runs on GitHub's machines; the filming takes about an hou
 - [ ] Watch it from start to end, then every shot as three stills at full size.
 - [ ] Nobody trembles, nothing jumps (`clay/check.py`), no hand floats beside the thing it holds, no teeth outside a mouth, nothing passes through anything else and nothing ends in the air (a sash runs all the way round, a hat has a real brim; look for hands that come out of somebody's chest and shoes that come through a skirt: somebody in a long dress runs with `stride=.46, lift=.20`).
 - [ ] Every caption can be read on its background and stands at the right moment.
-- [ ] The voice says every word of the script; music never covers it.
+- [ ] The voice says every word of the script; music never covers it: `SET=five python pilots/clear.py <channel> <film>` gives every line .90 or more, .95 on average.
 - [ ] Loudness -15 LUFS, peak below -1.5 dB, 1080 x 1920, 30 pictures a second.

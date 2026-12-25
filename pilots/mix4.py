@@ -190,13 +190,16 @@ def dionysus():
 MUSIC = dict(davinci=davinci, daedalus=daedalus, diogenes=diogenes, dionysus=dionysus)
 if SET != "four": exec(compile(open(f"{HERE}/tunes_{SET}.py").read(), f"tunes_{SET}.py", "exec"))      # other stories, other music: SET=five
 
+DUCK, DUCKFX = [float(x) for x in os.environ.get("DUCK", ".60,.25" if SET == "four" else ".68,.50").split(",")]      # how far music and sounds step back while somebody speaks
 def track():
     v, sr = sf.read(f"{HERE}/work/{ch}_{SET}.flac", dtype="float32"); v = v if v.ndim == 1 else v.mean(1)
     if sr != SR: a, b = tempfile.mktemp(".wav"), tempfile.mktemp(".wav"); sf.write(a, v, sr); subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-ar", str(SR), "-c:a", "pcm_f32le", b]); v, _ = sf.read(b, dtype="float32")
     v = np.pad(v, (0, max(0, M - len(v))))[:M]; loud = lambda x: np.sqrt((x[np.abs(x) > .02] ** 2).mean()); v = v * .125 / loud(v)
     e = np.convolve(np.abs(v), np.ones(4800) / 4800, "same")[::480]; q = np.hanning(61); e = np.convolve(e, q / q.sum(), "same"); e = np.interp(np.arange(M), np.arange(len(e)) * 480, np.clip(e / np.percentile(e, 80), 0, 1))      # where the voice is
-    m, db = MUSIC[ch](); m = m / np.sqrt((m ** 2).mean()) * .125 * 10 ** (db / 20) * 2.2; m = m * (1 - .60 * e)[:, None]; wet = hall(np.stack([v, v], 1), .55, 260, 5200)
-    x = v[:, None] + .045 * wet + m + fx * (1 - .25 * e)[:, None] + .9 * hall(far, 1.9) * .5 + far * .5; t = np.arange(M) / SR; return np.tanh(x * np.minimum(1, (total - t) / .9)[:, None] * 1.0) * .98
+    if SET != "four":      # it steps back for whole sentences, not word by word, and comes forward again in every pause
+        g = np.convolve(np.abs(v), np.ones(4800) / 4800, "same")[::480]; g = (g > .13 * np.percentile(g, 80)).astype(float); g = np.array([g[max(0, i - 16):i + 17].max() for i in range(len(g))]); q = np.hanning(61); e = np.interp(np.arange(M), np.arange(len(g)) * 480, np.convolve(g, q / q.sum(), "same"))
+    m, db = MUSIC[ch](); m = m / np.sqrt((m ** 2).mean()) * .125 * 10 ** (db / 20) * 2.2; m = m * (1 - DUCK * e)[:, None]; wet = hall(np.stack([v, v], 1), .55, 260, 5200)
+    x = v[:, None] + .045 * wet + m + fx * (1 - DUCKFX * e)[:, None] + .9 * hall(far, 1.9) * .5 + far * .5; t = np.arange(M) / SR; return np.tanh(x * np.minimum(1, (total - t) / .9)[:, None] * 1.0) * .98
 def loudness(w): o = subprocess.run(["ffmpeg", "-hide_banner", "-i", w, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; k = o[o.rindex("Summary:"):]; g = lambda n: float(k[k.index(n) + len(n):].split()[0]); return g("I:"), g("Peak:")
 if __name__ == "__main__":
     w = tempfile.mktemp(".wav") if film else arg[0]; raw = tempfile.mktemp(".wav"); sf.write(raw, track(), SR, subtype="FLOAT"); i, _ = loudness(raw); subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", f"volume={-15 - i:.2f}dB,alimiter=limit=0.80:level=false:attack=3:release=80", "-ar", str(SR), w]); print("loudness %.1f LUFS, peak %.1f dB" % loudness(w), flush=True)
