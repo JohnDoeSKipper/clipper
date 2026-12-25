@@ -1,0 +1,91 @@
+{
+ "id": "murderer-at-the-door",
+ "painting": null,
+ "inserts": {
+  "kant": [
+   {
+    "title": "File:Immanuel Kant portrait c1790.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Immanuel_Kant_portrait_c1790.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Immanuel_Kant_portrait_c1790.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1617,
+    "height": 1802,
+    "licence": "Public domain",
+    "artist": "Unknown, possibly Elisabeth von St\u00e4gemann (Anton Graff school)",
+    "credit": "",
+    "desc": "Immanuel Kant, painted portrait, c1790. Kant (1724-1804) was a German philosopher and one of the central Enlightenment thinkers."
+   },
+   {
+    "title": "File:Kant gemaelde 1.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Kant_gemaelde_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Kant_gemaelde_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2067,
+    "height": 2433,
+    "licence": "Public domain",
+    "artist": "Gottlieb Doebler",
+    "credit": "",
+    "desc": "Description Immanuel Kant Zweite Ausf\u00fchrung f\u00fcr Johann Gottfried Carl Christian Kiesewetter Die Totenkopfloge zu K\u00f6nigsberg bewahrt als kostbares Besitztum ein "
+   }
+  ],
+  "constant": [
+   {
+    "title": "File:Benjamin Constant.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Benjamin_Constant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/1/15/Benjamin_Constant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1105,
+    "height": 1233,
+    "licence": "Public domain",
+    "artist": "Laderer (graveur)",
+    "credit": "",
+    "desc": "Portrait de Benjamin Constant (1767-1830), dessin\u00e9 et grav\u00e9 par Laderer et publi\u00e9 par Pagnerre, XIXe si\u00e8cle."
+   },
+   {
+    "title": "File:Benjamin Constant (1767-1830), \u00e9crivain et homme politique, 1827, ND503.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Benjamin_Constant_%281767-1830%29%2C_%C3%A9crivain_et_homme_politique%2C_1827%2C_ND503.jpg/3840px-Benjamin_Constant_%281767-1830%29%2C_%C3%A9crivain_et_homme_politique%2C_1827%2C_ND503.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Benjamin_Constant_%281767-1830%29%2C_%C3%A9crivain_et_homme_politique%2C_1827%2C_ND503.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5546,
+    "height": 4147,
+    "licence": "CC0",
+    "artist": "Fran\u00e7ois Augustin Caunois",
+    "credit": "",
+    "desc": "Auteur(s): Caunois, Fran\u00e7ois-Augustin (Bar-le-Duc, 13\u201306\u20131787 - Paris, 24\u201307\u20131859), graveur en m\u00e9dailles - M\u00e9dailleur Date de production: En 1827 Type(s) d'obje"
+   }
+  ],
+  "house": [
+   {
+    "title": "File:K\u00f6nigsberg Kants Wohnhaus 1844 (IZ 03-121).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/K%C3%B6nigsberg_Kants_Wohnhaus_1844_%28IZ_03-121%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/6e/K%C3%B6nigsberg_Kants_Wohnhaus_1844_%28IZ_03-121%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1656,
+    "height": 1280,
+    "licence": "Public domain",
+    "artist": "Unbekannter Graphiker der Epoche.",
+    "credit": "",
+    "desc": "Das Wohnhaus des Philosophen Immanuel Kant in K\u00f6nigsberg, 1844."
+   }
+  ],
+  "konigsberg": [
+   {
+    "title": "File:K\u00f6nigsberg Castle.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/K%C3%B6nigsberg_Castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/ba/K%C3%B6nigsberg_Castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1503,
+    "height": 2047,
+    "licence": "Public domain",
+    "artist": "Unknown authorUnknown author",
+    "credit": "",
+    "desc": "K\u00f6nigsberg Castle and Monument for the german Emperor William I. in K\u00f6nigsberg (Preu\u00dfen) (nowadays Kaliningrad, Russia)"
+   },
+   {
+    "title": "File:K\u00f6nigsberg in Preu\u00dfen - Karl Kaufmann.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/K%C3%B6nigsberg_in_Preu%C3%9Fen_-_Karl_Kaufmann.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/01/K%C3%B6nigsberg_in_Preu%C3%9Fen_-_Karl_Kaufmann.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1329,
+    "height": 981,
+    "licence": "Public domain",
+    "artist": "Karl Kaufmann",
+    "credit": "",
+    "desc": ""
+   }
+  ]
+ }
+}
