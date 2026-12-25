@@ -48,6 +48,8 @@ def diogenes(name="diogenes"):
             if row == 2 and abs(t) < .55: continue
             a = p.bvh.find_nearest(Vector((x, y, z)))[0]; l = 1.30 * ln * (1 - .52 * abs(t) ** 1.6) * rnd.uniform(.9, 1.1); d = Vector((x * .34, y * .44, 0)); w = .11 * (1 if (i + row) % 2 else -1)
             R.append(([a + Vector((0, 0, .08)), a + d * .42 + Vector((w, 0, -l * .30)), a + d * .52 + Vector((-w, 0, -l * .62)), a + d * .40 + Vector((w * .9 - x * .12, 0, -l * .92)), a + d * .30 + Vector((w * .2 - x * .16, 0, -l * 1.02))], [.13, .165, .145, .085, .03]))
+    # a bed of clay under the locks, so that nobody sees through the beard
+    B = [ball(1, (0, -.52, -1.12), (.80, .40, .62), sub=4), ball(1, (0, -.60, -1.62), (.60, .34, .58), sub=4), ball(1, (0, -.62, -2.05), (.34, .24, .40), sub=4)] + [ball(1, (q * .66, -.34, -.86), (.34, .44, .50), sub=4) for q in (-1, 1)]; fuse(B, .04, 6, name + "_beardbed", h, p.skull, .02, .3, 5)
     p.tufts(R, h, "beard", .021, n=6, smooth=1, seed=2)
     M = []
     for q in (-1, 1):

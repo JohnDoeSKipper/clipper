@@ -121,7 +121,7 @@ def blocker():
     return S
 def block(target, sun, off):
     """off 0 = the shadow covers the target, 1 = gone"""
-    o = SETS["shadow"].ob; d = Vector(sun).normalized(); side = d.cross(Vector((0, 0, 1))).normalized(); o.location = Vector(target) - d * 7 + side * off * 7.5 + Vector((0, 0, -.6))
+    o = SETS["shadow"].ob; d = Vector(sun).normalized(); side = d.cross(Vector((0, 0, 1))).normalized(); o.location = Vector(target) - d * 12 + side * off * 7.5 + Vector((0, 0, -.6))
 
 def second_sky():
     """what is behind the camera: sky, hills and the clay sun on the other side of the street"""
