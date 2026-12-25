@@ -1,5 +1,5 @@
 name: Fetch pictures
-# Runs whenever a request lands in requests/. Finds the painting and the photos on Wikimedia Commons (free licences only)
+# Runs whenever a request lands in requests/. Finds the painting and the photos on Wikimedia Commons and three museums' open collections (free licences only)
 # and saves small previews under inbox/ for the writer to look at.
 on:
   push:
