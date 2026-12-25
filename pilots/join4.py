@@ -48,9 +48,10 @@ def frame(look, channel, folder, n, tx, caps, total):
     if look == "clay": im = finish(im)
     elif im.shape[1] != W: im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4)
     c, a, y, q = k["brand"]; name = [f"{channel} decode"]; end = caps[-1][1] + .10
-    if t < end: lay(im, tx.draw(name, 1, a, q, y, c, False))
+    ink = lambda y, own: "#ffffff" if look == "lock" and im[int(y) - 50:int(y) + 50, 240:840].mean() < 160 else own      # dark words on a light ground, white words on a dark one
+    if t < end: lay(im, tx.draw(name, 1, a, q, y, ink(y, c), False))
     for t0, t1, lines in caps:
-        if t0 <= t < t1: p = min(1, (t - t0 + 1 / k["fps"]) / .125); e = 1 - (1 - p) ** 3; lay(im, tx.draw(lines, .88 + .12 * e, min(1, .35 + .65 * p)))
+        if t0 <= t < t1: p = min(1, (t - t0 + 1 / k["fps"]) / .125); e = 1 - (1 - p) ** 3; lay(im, tx.draw(lines, .88 + .12 * e, min(1, .35 + .65 * p), fill=ink(k["y"], k["fill"])))
     if t >= end: p = min(1, (t - end) / .4); e = 1 - (1 - p) ** 3; lay(im, tx.draw(name, .9 + .1 * e, p, k["size"] * 1.12))
     return im
 
