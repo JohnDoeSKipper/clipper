@@ -124,6 +124,17 @@ def cap(p, mat, front=.52, side=.10, back=-.75, lift=.10, waves=20, groove=.03, 
         a = np.arctan2(np.abs(x), -y); lim = np.interp(a, [0, .9, 1.5, 2.2, 3.15], [front, front - .06, side, back * .6, back]); ear = np.exp(-(((np.abs(x) - 1.02) / .16) ** 2 + ((y - .0) / .16) ** 2 + ((z - .02) / .24) ** 2)); return (z - lim) - ear * 2
     return p.grow(w, lift=lift, groove=groove, waves=waves, mat=mat, name=name, seed=seed, voxel=voxel)
 
+def sash(p, prof, depth, fold_top, mat, name, low=1.95, width=.21, thick=.055):
+    """a band of cloth that runs all the way round: over one shoulder, across the chest, under the other arm and up the back. prof, depth, fold_top: those of the robe it lies on"""
+    z0, z1 = prof[0][0], prof[-1][0] - .05; mid, amp = (z1 - .10 + z1 - low) / 2, (low - .10) / 2; seg, n = 16, 96; C = []; U = []; V = []
+    for k in range(n):
+        a = 2 * math.pi * k / n; z = mid - amp * math.cos(a - math.radians(95)); r = float(np.interp(z, [q[0] for q in prof], [q[1] for q in prof])) * (1 + depth * .42 * max(0, 1 - (z - z0) / (z1 + .05 - z0) / fold_top) ** .7) + .03; u = min(1, max(0, (z - z1 + .62) / .42)); u = u * u * (3 - 2 * u); r = r * (1 - u) + max(r, .60) * u
+        C.append(Vector((math.sin(a) * r, -math.cos(a) * r * .80, z))); U.append(Vector((math.sin(a) * .8, -math.cos(a), 0)).normalized().lerp(Vector((0, 0, 1)), u * .85).normalized())
+    for k in range(n):
+        t = (C[(k + 1) % n] - C[k - 1]).normalized(); u = (U[k] - t * U[k].dot(t)).normalized(); b = t.cross(u)
+        for j in range(seg): w = 2 * math.pi * j / seg; V.append(C[k] + b * math.copysign(abs(math.cos(w)) ** .7, math.cos(w)) * width + u * math.sin(w) * thick)
+    o = obj(name, V, [(k * seg + j, k * seg + (j + 1) % seg, (k + 1) % n * seg + (j + 1) % seg, (k + 1) % n * seg + j) for k in range(n) for j in range(seg)], mat, True, p.body); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free(); dent(o, .03, .5, 3); return o
+
 def citizen(i, name=None):
     """one of the townspeople; i picks face, hair and clothes"""
     skin, hair, cloth, nose, head = [("#b87450", "#2c2320", "#c9572f", (.52, .30, .16), (.92, .92, 1.25, .08)), ("#d8a27a", "#8a8178", "#3f8f86", (.40, .34, .20), (1.05, .95, 1.10, -.04)), ("#8f5a3c", "#1f1b1a", "#e2b13c", (.36, .24, .19), (.95, .93, 1.20, .02)), ("#cf8f68", "#7a3e22", "#7a5a9a", (.60, .44, .15), (.90, .90, 1.32, .12)), ("#c88460", "#d9d2c4", "#c98f8a", (.44, .40, .21), (1.0, .95, 1.15, .05))][i % 5]
@@ -135,7 +146,7 @@ def citizen(i, name=None):
     else: cap(p, hm, front=.56, side=.05, back=-.7, lift=.10)
     if i % 5 in (0, 4): p.beard(hm, length=.62 if i % 5 == 0 else .95, clumps=13, r=.13)
     c = clay(cloth, size=.9, prints=.7); lathe([(.40, 1.02), (1.3, .92), (2.2, .84), (z1 - .75, .88), (z1 - .32, .80), (z1 - .08, .52), (z1 + .05, .36)], c, n + "_robe", folds=14 + i % 4, depth=.24, fold_top=1.05, seed=i, parent=p.body, twist=.5)
-    b = tube([(-.62, -.42, z1 - .25), (-.10, -.76, z1 - .95), (.55, -.70, z1 - 1.7), (.86, -.10, z1 - 2.1)], [.20, .24, .22, .16], flat=.35, mat=clay("#efe6d2" if i % 2 else "#3a4a5c", size=.8), name=n + "_sash", up=(0, -1, 0), seg=18); p.attach(b, "body")
+    sash(p, [(.40, 1.02), (1.3, .92), (2.2, .84), (z1 - .75, .88), (z1 - .32, .80), (z1 - .08, .52), (z1 + .05, .36)], .24, 1.05, clay("#efe6d2" if i % 2 else "#3a4a5c", size=.8), n + "_sash")
     p.sleeve = [("sleeve", c, 0, .62, 1.45, 1.05), ("arm", p.skin, .4, 1, 1.0, 1.0)]; p.give(("rest", "open", "grip")); p.walk(hip=(.34, 1.3), foot=(.34, .30), r=(.17, .14), make=lambda q: sandal(p, q, p.skin)); return p
 
 def soldier(i, name=None):
