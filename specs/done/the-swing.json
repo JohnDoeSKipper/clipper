@@ -1,0 +1,371 @@
+{
+ "id": "the-swing",
+ "channel": "paintings",
+ "angle": "Who said yes to painting this scandalous swing, and who said no?",
+ "logline": "A courtier asks the serious painter Doyen for a picture of his mistress on a swing pushed by a bishop, but Doyen is appalled, so he sends him to Fragonard, but not before adding one idea of his own, the flying shoe, so the most famous thing in the picture belongs to the man who refused it.",
+ "story": {
+  "who": "Gabriel-François Doyen, painter of altarpieces",
+  "wants": "to be known for serious pictures",
+  "moment": "a rich man's pleasure house near Paris, 1767",
+  "obstacle": "a gentleman of the court with an indecent order",
+  "change": "he walks away from the job, but his idea stays in the picture",
+  "shape": "choice"
+ },
+ "hook_text": "HE ORDERED THIS VIEW",
+ "hooks": [
+  "This shoe was somebody else's idea.",
+  "That man on the bench was supposed to be a bishop."
+ ],
+ "painting": {
+  "title": "The Swing",
+  "artist": "Jean-Honoré Fragonard",
+  "year": "c. 1767-68",
+  "museum": "Wallace Collection, London"
+ },
+ "script": [
+  {
+   "text": "This man is lying exactly where he asked to be.",
+   "beat": "hook"
+  },
+  {
+   "text": "Look where he's looking.",
+   "beat": "hook",
+   "link": "detail"
+  },
+  {
+   "text": "What respectable painter says yes to that?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "Paris, 1767. Gabriel-François Doyen has just shown the altarpiece that makes his name.",
+   "beat": "reveal1",
+   "link": "answer",
+   "say": "Paris, seventeen sixty-seven. Gabriel Fronswah Dwah-YEN has just shown the altarpiece that makes his name."
+  },
+  {
+   "text": "A gentleman of the court sends for him.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "Doyen finds him with his mistress.",
+   "beat": "reveal1",
+   "link": "but",
+   "say": "Dwah-YEN finds him with his mistress."
+  },
+  {
+   "text": "He wants her painted on a swing, \"that a bishop would set going.\"",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "A bishop.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "And him? Somewhere low, where he can \"see the legs of the lovely girl.\"",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "Doyen is speechless.",
+   "beat": "reveal2",
+   "link": "so",
+   "say": "Dwah-YEN is speechless."
+  },
+  {
+   "text": "Then he makes it worse.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "\"Ah, Monsieur,\" he says, make Madame's shoes fly, and let cupids catch them.",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "Paint it himself? Never. He sends the man to Jean-Honoré Fragonard.",
+   "beat": "reveal3",
+   "link": "but",
+   "say": "Paint it himself? Never. He sends the man to Zhon Onoray Frah-goh-NAR."
+  },
+  {
+   "text": "Fragonard says yes.",
+   "beat": "reveal3",
+   "link": "so",
+   "say": "Frah-goh-NAR says yes."
+  },
+  {
+   "text": "He loses the bishop. An ordinary man pulls the ropes.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "The cupid is stone, with a finger to his lips.",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "But he keeps the shoe.",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "Doyen's altarpiece still hangs in its Paris church.",
+   "beat": "payoff",
+   "link": "so",
+   "say": "Dwah-YEN's altarpiece still hangs in its Paris church."
+  },
+  {
+   "text": "The world knows the picture he refused.",
+   "beat": "payoff",
+   "link": "but"
+  },
+  {
+   "text": "And there, in mid-air, is his idea.",
+   "beat": "payoff",
+   "link": "detail"
+  },
+  {
+   "text": "Nobody has caught it yet.",
+   "beat": "payoff",
+   "link": "but"
+  }
+ ],
+ "music": {
+  "piece": "mozart-k545-andante"
+ },
+ "timeline": [
+  {
+   "type": "reveal",
+   "from": [
+    0.2,
+    0.8,
+    2.6
+   ],
+   "until": "1-0.2"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.37,
+    0.69,
+    0.08,
+    0.09
+   ],
+   "ring": "1",
+   "zoom": "1:where+0.3",
+   "out": "2-0.1"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.18,
+    0.83,
+    0.15,
+    0.1
+   ],
+   "ring": "2",
+   "zoom": "2:painter",
+   "out": "3-0.4"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "doyen",
+    0
+   ],
+   "caption": "Doyen's altarpiece for Saint-Roch, Paris, 1767",
+   "at": "3",
+   "to": "4-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.18,
+    0.83,
+    0.15,
+    0.1
+   ],
+   "ring": "4",
+   "zoom": "4:court",
+   "out": "5-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "paris",
+    0
+   ],
+   "caption": "Paris in Doyen's day",
+   "at": "5",
+   "to": "6-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.48,
+    0.6,
+    0.22,
+    0.15
+   ],
+   "ring": "6",
+   "zoom": "6:swing",
+   "label": "MADAME",
+   "labelAt": "6:swing",
+   "out": "7-0.2"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "bishop",
+    1
+   ],
+   "caption": "A French bishop of the time",
+   "at": "7",
+   "to": "8-0.2"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.18,
+    0.83,
+    0.15,
+    0.1
+   ],
+   "ring": "8",
+   "zoom": "8:low",
+   "out": "9-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "doyenman",
+    0
+   ],
+   "caption": "Gabriel-François Doyen",
+   "at": "9",
+   "to": "11-0.2"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.233,
+    0.54,
+    0.05,
+    0.04
+   ],
+   "ring": "11:make",
+   "zoom": "11:fly",
+   "label": "DOYEN'S IDEA",
+   "labelAt": "11:fly",
+   "out": "12-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "fragonard",
+    0
+   ],
+   "caption": "A portrait by Fragonard, c. 1768-70",
+   "at": "12",
+   "to": "14-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.835,
+    0.8,
+    0.1,
+    0.12
+   ],
+   "ring": "14",
+   "zoom": "14:ordinary",
+   "label": "NOT A BISHOP",
+   "labelAt": "14:ordinary",
+   "out": "15-0.4"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.075,
+    0.53,
+    0.075,
+    0.09
+   ],
+   "ring": "15",
+   "zoom": "15:stone",
+   "out": "16-0.4"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.233,
+    0.54,
+    0.05,
+    0.04
+   ],
+   "ring": "16",
+   "zoom": "16:keeps",
+   "out": "17-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "saint",
+    1
+   ],
+   "caption": "Church of Saint-Roch, Paris",
+   "at": "17",
+   "to": "18-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "wallace",
+    0
+   ],
+   "caption": "The Wallace Collection, London",
+   "at": "18",
+   "to": "19-0.3"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.233,
+    0.54,
+    0.05,
+    0.04
+   ],
+   "ring": "19",
+   "zoom": "19:mid-air",
+   "out": "end"
+  }
+ ],
+ "sources": [
+  "https://www.wallacecollection.org/explore/explore-in-depth/fragonards-the-swing/origins-of-the-swing/the-commission/",
+  "http://employees.oneonta.edu/farberas/arth/ARTH200/gender/fragonard_swing.html",
+  "https://www.academia.edu/127417363/The_swing_by_Jean_Honor%C3%A9_Fragonard_new_hypotheses",
+  "https://www.theartnewspaper.com/2021/10/28/fragonards-the-swing-has-been-restoredand-its-saucier-than-ever"
+ ],
+ "post": {
+  "caption": "The most famous flying shoe in art was the idea of the painter who refused the job. The original order also asked for a bishop.\nWould you have said yes to this commission?",
+  "tags": [
+   "#arthistory",
+   "#fragonard",
+   "#theswing",
+   "#rococo",
+   "#wallacecollection"
+  ],
+  "youtube_title": "The painter who refused The Swing left one idea in it"
+ }
+}

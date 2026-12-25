@@ -1,0 +1,392 @@
+{
+ "id": "van-meegeren",
+ "channel": "paintings",
+ "angle": "How do you prove that your masterpiece is a fake?",
+ "logline": "A painter is arrested for selling a Vermeer to the Nazis, but he says he forged it, but nobody believes him, so he must paint another one under guard, so the first charge falls, but now he has proved himself a criminal.",
+ "story": {
+  "who": "Han van Meegeren, painter",
+  "wants": "to be believed when he says he is a forger",
+  "moment": "in custody in Amsterdam, 1945",
+  "obstacle": "experts who swear his fakes are real",
+  "change": "the proof that frees him also convicts him",
+  "shape": "trial"
+ },
+ "hook_text": "THE FORGER NOBODY BELIEVED",
+ "hooks": [
+  "This man needs the world to know he's a liar.",
+  "These sleepy eyes saved a man's life."
+ ],
+ "painting": {
+  "title": "The Supper at Emmaus",
+  "artist": "Han van Meegeren",
+  "year": "1937",
+  "museum": "Museum Boijmans Van Beuningen, Rotterdam"
+ },
+ "script": [
+  {
+   "text": "This is a fake, and a man's life depends on proving it.",
+   "beat": "hook"
+  },
+  {
+   "text": "How do you prove you're a liar?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "Amsterdam, 1945. Han van Meegeren is under arrest.",
+   "beat": "reveal1",
+   "link": "answer",
+   "say": "Amsterdam, nineteen forty-five. Hahn van May-ger-en is under arrest."
+  },
+  {
+   "text": "A Vermeer he sold has turned up with Hermann Göring.",
+   "beat": "reveal1",
+   "link": "because",
+   "say": "A Vermeer he sold has turned up with Hermann Gur-ing."
+  },
+  {
+   "text": "Helping the enemy can mean death.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "That's no Vermeer, he says. \"I painted the picture!\"",
+   "beat": "reveal1",
+   "link": "but"
+  },
+  {
+   "text": "And he painted this one too.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "Nobody believes him.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "An expert has called it \"the masterpiece of Johannes Vermeer.\"",
+   "beat": "reveal2",
+   "link": "because"
+  },
+  {
+   "text": "A restorer points at the cracks. Only age does that.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "Or an oven.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "He mixed his paint with plastic, and baked it.",
+   "beat": "reveal2",
+   "link": "because"
+  },
+  {
+   "text": "Then prove it. He must forge one more Vermeer, under guard.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "Week after week, a young Jesus appears, with heavy, sleepy eyes.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "These eyes.",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "The charge of helping the enemy is dropped.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "But now he's on trial for forgery.",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "The judge asks about his prices.",
+   "beat": "payoff",
+   "link": "so"
+  },
+  {
+   "text": "\"Had I sold them for low prices, it would have been obvious they were fake.\"",
+   "beat": "payoff",
+   "link": "answer"
+  },
+  {
+   "text": "He gets a year, and dies before serving it.",
+   "beat": "payoff",
+   "link": "so"
+  },
+  {
+   "text": "The museum kept this picture. It just changed the name.",
+   "beat": "payoff",
+   "link": "but"
+  }
+ ],
+ "music": {
+  "piece": "satie-gnossienne-1"
+ },
+ "timeline": [
+  {
+   "type": "reveal",
+   "from": [
+    0.45,
+    0.29,
+    2.8
+   ],
+   "until": "0:life"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.45,
+    0.31,
+    0.13,
+    0.15
+   ],
+   "ring": "1",
+   "zoom": "1:prove",
+   "out": "2-0.35"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "house",
+    0
+   ],
+   "caption": "His house on the Keizersgracht, Amsterdam",
+   "at": "2",
+   "to": "2:Han-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "atelier",
+    1
+   ],
+   "caption": "Han van Meegeren in 1945",
+   "at": "2:Han",
+   "to": "3-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "vermeer",
+    1
+   ],
+   "caption": "A real Vermeer: The Milkmaid",
+   "at": "3",
+   "to": "3:turned-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "goering",
+    0
+   ],
+   "caption": "Göring, front row left, on trial at Nuremberg",
+   "at": "3:turned",
+   "to": "5-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "atelier",
+    0
+   ],
+   "caption": "Van Meegeren at the easel, 1945",
+   "at": "5",
+   "to": "6-0.2"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.45,
+    0.45,
+    0.24,
+    0.3
+   ],
+   "ring": "6",
+   "zoom": "6:painted",
+   "out": "7-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "boijmans",
+    0
+   ],
+   "caption": "Its owner: Museum Boijmans, Rotterdam",
+   "at": "7",
+   "to": "8-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "vermeer",
+    0
+   ],
+   "caption": "What a real Vermeer looks like",
+   "at": "8",
+   "to": "9-0.4"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.71,
+    0.21,
+    0.08,
+    0.11
+   ],
+   "ring": "9",
+   "zoom": "9:cracks",
+   "label": "CRACKED, LIKE OLD PAINT",
+   "labelAt": "9:cracks+0.4",
+   "out": "10-0.3"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "atelier",
+    1
+   ],
+   "caption": "His jars, oils and powders",
+   "at": "10",
+   "to": "12-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "proof",
+    0
+   ],
+   "caption": "Painting to prove he is a forger, 1945",
+   "at": "12",
+   "to": "13-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "doctors",
+    0
+   ],
+   "caption": "Jesus among the Doctors, painted in custody",
+   "at": "13",
+   "to": "14-0.45"
+  },
+  {
+   "type": "highlight",
+   "region": [
+    0.45,
+    0.28,
+    0.09,
+    0.06
+   ],
+   "ring": "14-0.1",
+   "zoom": "14+0.25",
+   "out": "15-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "proof",
+    0
+   ],
+   "caption": "The proof that saved him",
+   "at": "15+0.2",
+   "to": "16-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "doctors",
+    0
+   ],
+   "caption": "The painting that proved it",
+   "at": "16",
+   "to": "17-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "goering",
+    0
+   ],
+   "caption": "Göring, left, ended up with one of them",
+   "at": "17",
+   "to": "18-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "atelier",
+    1
+   ],
+   "caption": "Han van Meegeren, 1889-1947",
+   "at": "18",
+   "to": "19-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "auction",
+    0
+   ],
+   "caption": "After his death, his estate is auctioned",
+   "at": "19",
+   "to": "20-0.1"
+  },
+  {
+   "type": "insert",
+   "kind": "image",
+   "pick": [
+    "boijmans",
+    1
+   ],
+   "caption": "Museum Boijmans Van Beuningen, Rotterdam",
+   "at": "20",
+   "to": "20:picture"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Han_van_Meegeren",
+  "https://www.essentialvermeer.com/misc/van_meegeren.html",
+  "https://nos.nl/bevrijdingsjaar/bericht/2340937",
+  "https://www.boijmans.nl/en/collection/artworks/101464/the-men-at-emmaus",
+  "https://www.nybooks.com/articles/2008/11/06/victims-of-vermeermania/",
+  "https://bheater.substack.com/p/i-could-hardly-have-done-otherwise"
+ ],
+ "post": {
+  "caption": "He had to convince the experts that his masterpiece was a fake. They didn't believe him, so he painted another one under guard.\nWould you have spotted it?",
+  "tags": [
+   "#vermeer",
+   "#vanmeegeren",
+   "#artforgery",
+   "#arthistory",
+   "#arttok"
+  ],
+  "youtube_title": "The Forger Who Had to Prove His Vermeer Was Fake"
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "id": "wittgenstein-poker",
+ "painting": null,
+ "inserts": {
+  "wittgenstein": [
+   {
+    "title": "File:Ludwig Wittgenstein.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Ludwig_Wittgenstein.jpg/3840px-Ludwig_Wittgenstein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Ludwig_Wittgenstein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4984,
+    "height": 7286,
+    "licence": "Public domain",
+    "artist": "Moritz N\u00e4hr",
+    "credit": "",
+    "desc": "Ludwig Wittgenstein (1889\u20131951)"
+   }
+  ],
+  "popper": [],
+  "russell": [],
+  "kings": [
+   {
+    "title": "File:King's College - Gibbs' Building.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/King%27s_College_-_Gibbs%27_Building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/0d/King%27s_College_-_Gibbs%27_Building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2268,
+    "height": 1512,
+    "licence": "CC BY-SA 3.0",
+    "artist": "ed g2s",
+    "credit": "ed g2s / CC BY-SA 3.0",
+    "desc": "Gibbs' Building. King's College's Gibbs' Building. Fellows' Building, King's College, Cambridge."
+   },
+   {
+    "title": "File:The Gibbs' Building, King's College, Cambridge - geograph.org.uk - 5684489.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/The_Gibbs%27_Building%2C_King%27s_College%2C_Cambridge_-_geograph.org.uk_-_5684489.jpg/3840px-The_Gibbs%27_Building%2C_King%27s_College%2C_Cambridge_-_geograph.org.uk_-_5684489.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/7/70/The_Gibbs%27_Building%2C_King%27s_College%2C_Cambridge_-_geograph.org.uk_-_5684489.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 6784,
+    "height": 4496,
+    "licence": "CC BY-SA 2.0",
+    "artist": "Jeff Buck",
+    "credit": "Jeff Buck / CC BY-SA 2.0",
+    "desc": "The Gibbs' Building, King's College, Cambridge"
+   },
+   {
+    "title": "File:University of Cambridge - King's College - Gibbs Building - geograph.org.uk - 6886375.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/University_of_Cambridge_-_King%27s_College_-_Gibbs_Building_-_geograph.org.uk_-_6886375.jpg/3840px-University_of_Cambridge_-_King%27s_College_-_Gibbs_Building_-_geograph.org.uk_-_6886375.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/21/University_of_Cambridge_-_King%27s_College_-_Gibbs_Building_-_geograph.org.uk_-_6886375.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5152,
+    "height": 3864,
+    "licence": "CC BY-SA 2.0",
+    "artist": "Colin Smith",
+    "credit": "Colin Smith / CC BY-SA 2.0",
+    "desc": "University of Cambridge - King's College - Gibbs Building"
+   }
+  ],
+  "poker": [
+   {
+    "title": "File:Jahreszeiten-Kamin im Pellerhaus, S\u00f6ller im 1.OG an der s\u00fcdlichen Wand, Hans Werner um 1606.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Jahreszeiten-Kamin_im_Pellerhaus%2C_S%C3%B6ller_im_1.OG_an_der_s%C3%BCdlichen_Wand%2C_Hans_Werner_um_1606.jpg/3840px-Jahreszeiten-Kamin_im_Pellerhaus%2C_S%C3%B6ller_im_1.OG_an_der_s%C3%BCdlichen_Wand%2C_Hans_Werner_um_1606.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Jahreszeiten-Kamin_im_Pellerhaus%2C_S%C3%B6ller_im_1.OG_an_der_s%C3%BCdlichen_Wand%2C_Hans_Werner_um_1606.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5699,
+    "height": 7891,
+    "licence": "CC0",
+    "artist": "Unknown authorUnknown author",
+    "credit": "",
+    "desc": "Oberhalb des Kaminsimses Allegorien der vier Jahreszeiten: Links an der Seite der Fr\u00fchling mit einem Kind. Vorne links der Sommer mit F\u00fcllhorn, daneben der Herb"
+   },
+   {
+    "title": "File:\u041a\u043e\u0447\u0435\u0440\u0433\u0430.\u0420\u043e\u0441\u0441\u0438\u044f,19 \u0432\u0435\u043a.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%D0%9A%D0%BE%D1%87%D0%B5%D1%80%D0%B3%D0%B0.%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F%2C19_%D0%B2%D0%B5%D0%BA.jpg/3840px-%D0%9A%D0%BE%D1%87%D0%B5%D1%80%D0%B3%D0%B0.%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F%2C19_%D0%B2%D0%B5%D0%BA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c7/%D0%9A%D0%BE%D1%87%D0%B5%D1%80%D0%B3%D0%B0.%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F%2C19_%D0%B2%D0%B5%D0%BA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4748,
+    "height": 2976,
+    "licence": "CC BY-SA 4.0",
+    "artist": "\u041c\u0430\u043a\u0441\u0438\u043c \u0428\u0430\u043d\u0438\u043d",
+    "credit": "\u041c\u0430\u043a\u0441\u0438\u043c \u0428\u0430\u043d\u0438\u043d / CC BY-SA 4.0",
+    "desc": "\u041a\u043e\u0447\u0435\u0440\u0433\u0430,\u0420\u043e\u0441\u0441\u0438\u044f,19 \u0432\u0435\u043a."
+   },
+   {
+    "title": "File:T\u00fczel\u0151 piszkavassal.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/T%C3%BCzel%C5%91_piszkavassal.jpg/3840px-T%C3%BCzel%C5%91_piszkavassal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/60/T%C3%BCzel%C5%91_piszkavassal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5286,
+    "height": 3524,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Pasztilla aka Attila Terb\u00f3cs",
+    "credit": "Pasztilla aka Attila Terb\u00f3cs / CC BY-SA 4.0",
+    "desc": "Fireplace with fire poker"
+   }
+  ]
+ }
+}

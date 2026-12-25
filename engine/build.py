@@ -205,7 +205,7 @@ def draft_assets(spec):
             if n >= len(found):
                 raise ValueError(f'insert pick ["{key}", {n}] does not exist in inbox/{spec["id"]}/meta.json (have: ' + ", ".join(f"{k}:{len(v)}" for k, v in meta["inserts"].items()) + ")")
             w, h = found[n]["width"], found[n]["height"]
-            ph = os.path.join(ROOT, "cache", "tmp", f'{spec["id"]}_{key}_ph.jpg')
+            ph = os.path.join(ROOT, "cache", "tmp", f'{spec["id"]}_{key}_{n}_ph.jpg')
             Image.new("RGB", (800, max(200, round(800 * h / w))), "#6C7689").save(ph)
             ev["file"] = os.path.relpath(ph, ROOT)
             if found[n].get("credit"):

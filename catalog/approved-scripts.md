@@ -1,6 +1,179 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## socrates-escape (philosophy, 2026-12-25, shape: choice)
+
+Angle: If your friend can get you out of prison before your execution, why would you stay?
+Logline: You are days from execution and a friend can get you out, but you ask him whether a wrong may be answered with a wrong, so you imagine the laws themselves blocking the door, therefore he has nothing left to say and you stay, but you once swore to break one law yourself.
+On-screen hook: HE CAN GET YOU OUT TONIGHT
+
+[hook] You wake up in prison, and an old friend is watching you.
+[hook / detail] He's been here in the dark, letting you sleep.
+[question / because] In days, you'll be put to death, and he can get you out.
+[question / so] Why would you stay?
+[reveal1 / answer] Athens, 399 BC. You're Socrates, condemned for the way you think.
+[reveal1 / so] Crito has the money, and friends waiting in Thessaly.
+[reveal1 / because] If you die, he says, people will think he was too cheap to save you.
+[reveal1 / but] You don't move.
+[reveal1 / so] He aims lower. You'd be "betraying your children."
+[reveal2 / but] You ask him one question. May you do wrong, because someone wronged you?
+[reveal2 / answer] No, says Crito.
+[reveal2 / so] Then imagine the laws of Athens, you say, standing in that doorway.
+[reveal3 / so] For seventy years, they say, you were free to leave. You stayed.
+[reveal3 / detail] At your trial, you could have asked for exile. You said you preferred death.
+[reveal3 / but] And now you'd run, wrapped in a goatskin?
+[reveal3 / because] Men wronged you, they say. We didn't.
+[reveal3 / so] You ask Crito for his answer.
+[turn / but] "I have nothing to say, Socrates."
+[mirror / so] You see, you've stood at that door too. The rule you liked, until it landed on you.
+[payoff / so] So you stay. You drink the poison. Crito closes your eyes.
+[payoff / but] But you once told the jury you'd never obey an order to stop asking questions.
+[payoff / so] So which laws would you die for, and which would you break?
+
+## van-meegeren (paintings, 2026-12-25, shape: trial)
+
+Angle: How do you prove that your masterpiece is a fake?
+Logline: A painter is arrested for selling a Vermeer to the Nazis, but he says he forged it, but nobody believes him, so he must paint another one under guard, so the first charge falls, but now he has proved himself a criminal.
+On-screen hook: THE FORGER NOBODY BELIEVED
+
+[hook] This is a fake, and a man's life depends on proving it.
+[question / so] How do you prove you're a liar?
+[reveal1 / answer] Amsterdam, 1945. Han van Meegeren is under arrest.
+[reveal1 / because] A Vermeer he sold has turned up with Hermann Göring.
+[reveal1 / so] Helping the enemy can mean death.
+[reveal1 / but] That's no Vermeer, he says. "I painted the picture!"
+[reveal1 / detail] And he painted this one too.
+[reveal2 / but] Nobody believes him.
+[reveal2 / because] An expert has called it "the masterpiece of Johannes Vermeer."
+[reveal2 / detail] A restorer points at the cracks. Only age does that.
+[reveal2 / but] Or an oven.
+[reveal2 / because] He mixed his paint with plastic, and baked it.
+[reveal3 / so] Then prove it. He must forge one more Vermeer, under guard.
+[reveal3 / so] Week after week, a young Jesus appears, with heavy, sleepy eyes.
+[reveal3 / detail] These eyes.
+[reveal3 / so] The charge of helping the enemy is dropped.
+[turn / but] But now he's on trial for forgery.
+[payoff / so] The judge asks about his prices.
+[payoff / answer] "Had I sold them for low prices, it would have been obvious they were fake."
+[payoff / so] He gets a year, and dies before serving it.
+[payoff / but] The museum kept this picture. It just changed the name.
+
+## clever-hans (philosophy, 2026-12-24, shape: secret)
+
+Angle: If the horse isn't doing the sums, who is?
+Logline: You ask a horse sums and he gets them right, but he fails when you don't know the answer or he can't see you, so you watch his owner and spot a tiny movement of the head that tells the horse when to stop, but then you catch your own head doing it too.
+On-screen hook: THIS HORSE DOES MATHS
+
+[hook] You're asking a horse to do sums.
+[hook / detail] He gets them right.
+[question / so] So who's doing the thinking?
+[reveal1 / answer] Berlin, 1904. Your name is Oskar Pfungst. His is Clever Hans.
+[reveal1 / because] His owner, Wilhelm von Osten, has taught him like a schoolboy.
+[reveal1 / so] Hans taps out each answer with his hoof.
+[reveal1 / but] Thirteen experts came looking for a trick. They found none.
+[reveal2 / but] But what if you don't know the answer either?
+[reveal2 / answer] You test it. Three right, out of thirty-one.
+[reveal2 / so] You put big blinders on him, so he can't see you.
+[reveal2 / but] He strains to get a look at you.
+[reveal2 / so] He's lost. Von Osten rages at the horse.
+[reveal2 / but] By the next day, he believes in him again.
+[reveal3 / so] Why does a horse need to see you to count?
+[reveal3 / so] You stop watching Hans, and watch his owner.
+[reveal3 / answer] Von Osten asks, and leans forward, just a little. The hoof starts.
+[reveal3 / so] At the right number, his head lifts. The hoof stops.
+[reveal3 / so] A fraud, or a genius? "In truth he probably was neither," your professor writes.
+[turn / but] Then you check yourself. Your head moves too.
+[mirror / so] Next, you play the horse. Twenty-five people think of a number, and you tap.
+[mirror / but] Nearly all give it away.
+[payoff / so] Hans never read a number. He read you.
+[payoff / so] What did you tell someone today, without saying a word?
+
+## american-gothic (paintings, 2026-12-24, shape: secret)
+
+Angle: How long could the man in American Gothic keep his face a secret?
+Logline: A dentist refuses to pose, but the painter promises to disguise his face, so he puts on overalls, but the picture becomes famous and the face is plainly his, so he denies it to everybody until, five years later, he gives up and tells the truth.
+On-screen hook: HE MADE THE PAINTER PROMISE
+
+[hook] This farmer is a dentist, and nobody was supposed to know.
+[question / so] How do you hide a face like that?
+[reveal1 / answer] Cedar Rapids, Iowa, 1930. Grant Wood asks his dentist to pose.
+[reveal1 / but] The dentist says no.
+[reveal1 / so] Wood promises to exaggerate his face, so nobody will know it.
+[reveal1 / so] Byron McKeeby gives in.
+[reveal1 / detail] In his dental office, he puts on overalls, and holds a prop pitchfork.
+[reveal2 / but] But the woman beside him was never in the room.
+[reveal2 / because] She's Nan, the artist's sister, and she poses on her own.
+[reveal2 / so] It's the perfect disguise.
+[reveal3 / but] Then Chicago gives the picture a medal, and newspapers print that face.
+[reveal3 / so] One Iowa woman writes that Nan's face "would positively sour milk."
+[reveal3 / but] And the dentist's? His friends know exactly who it is.
+[reveal3 / so] They tease him about that pitchfork and his patients.
+[reveal3 / but] McKeeby says it isn't him.
+[reveal3 / detail] He keeps saying it.
+[turn / because] Wood never kept his promise.
+[payoff / so] In 1935, McKeeby finally admits it.
+[payoff / but] Later, on live radio, he says: "Nobody could really be mad at Grant Wood."
+[payoff / detail] Look at that mouth.
+[payoff / because] It lied for five years.
+
+## dunning-kruger (philosophy, 2026-12-23, shape: reversal)
+
+Angle: Why was a bank robber so sure that lemon juice made him invisible?
+Logline: You rob two banks wearing lemon juice because a photo test told you it hides your face, but the news shows your face to the whole city, so a psychologist asks why you were so sure, and finds that the skill you lacked was the one you needed to check, therefore the test itself was the mistake.
+On-screen hook: DISGUISE: LEMON JUICE
+
+[hook] You're robbing a bank with lemon juice on your face.
+[hook / detail] No mask. Just juice.
+[question / so] Why are you so sure nobody can see you?
+[reveal1 / answer] Pittsburgh, January 1995. Your name is McArthur Wheeler.
+[reveal1 / because] Your partner has told you a secret: lemon juice is invisible ink, so cameras can't see it.
+[reveal1 / but] You don't just believe him. You test it.
+[reveal1 / detail] You rub it on. It burns your eyes.
+[reveal1 / so] You squint, and take a Polaroid of yourself.
+[reveal1 / detail] You're not in the picture.
+[reveal2 / so] Two banks, one day. You walk out with thousands.
+[reveal2 / but] But in April, your face is on the eleven o'clock news.
+[reveal2 / so] Within an hour, the police have you.
+[reveal2 / detail] They show you the photos, and you stare.
+[reveal2 / but] "But I wore the lemon juice," you say.
+[reveal3 / so] A psychologist, David Dunning, reads your story and can't let it go.
+[reveal3 / so] With a student, Justin Kruger, he tests people on logic.
+[reveal3 / detail] The worst scorers beat twelve people in a hundred. They think they beat sixty-two.
+[reveal3 / but] Critics say some of that gap is a trick of the numbers.
+[turn / but] But remember your Polaroid? You probably missed your own face.
+[mirror / so] You did check. You checked with the same head that had the idea.
+[mirror / but] And before anyone laughs, Dunning says: "The effect is about us, not them."
+[payoff / so] So take the thing you're surest of today.
+[payoff / but] Who was holding the camera?
+
+## the-swing (paintings, 2026-12-23, shape: choice)
+
+Angle: Who said yes to painting this scandalous swing, and who said no?
+Logline: A courtier asks the serious painter Doyen for a picture of his mistress on a swing pushed by a bishop, but Doyen is appalled, so he sends him to Fragonard, but not before adding one idea of his own, the flying shoe, so the most famous thing in the picture belongs to the man who refused it.
+On-screen hook: HE ORDERED THIS VIEW
+
+[hook] This man is lying exactly where he asked to be.
+[hook / detail] Look where he's looking.
+[question / so] What respectable painter says yes to that?
+[reveal1 / answer] Paris, 1767. Gabriel-François Doyen has just shown the altarpiece that makes his name.
+[reveal1 / so] A gentleman of the court sends for him.
+[reveal1 / but] Doyen finds him with his mistress.
+[reveal2 / so] He wants her painted on a swing, "that a bishop would set going."
+[reveal2 / detail] A bishop.
+[reveal2 / detail] And him? Somewhere low, where he can "see the legs of the lovely girl."
+[reveal2 / so] Doyen is speechless.
+[reveal3 / but] Then he makes it worse.
+[reveal3 / detail] "Ah, Monsieur," he says, make Madame's shoes fly, and let cupids catch them.
+[reveal3 / but] Paint it himself? Never. He sends the man to Jean-Honoré Fragonard.
+[reveal3 / so] Fragonard says yes.
+[reveal3 / but] He loses the bishop. An ordinary man pulls the ropes.
+[reveal3 / detail] The cupid is stone, with a finger to his lips.
+[turn / but] But he keeps the shoe.
+[payoff / so] Doyen's altarpiece still hangs in its Paris church.
+[payoff / but] The world knows the picture he refused.
+[payoff / detail] And there, in mid-air, is his idea.
+[payoff / but] Nobody has caught it yet.
+
 ## hedonic-treadmill (philosophy, 2026-12-22)
 
 Angle: If you won a million dollars tomorrow, how long would the happiness last?
@@ -149,138 +322,3 @@ On-screen hook: 5 MEN. 1 FUTURE SAINT.
 [turn / but] But Pope Francis answered: That finger of Jesus, pointing at Matthew. That's me.
 [payoff / so] So Matthew is whoever this hand finds, even the man still counting.
 
-## grandfather-paradox (philosophy, 2026-11-27)
-
-Angle: If you travelled back and stopped your own grandparents meeting, what would happen?
-Logline: Hawking threw a party for time travellers and nobody came, so is the past off limits? Stop your grandparents meeting and you're never born, so you never go, but physics didn't rule it out: Einstein's equations allow loops, but maybe nature won't let you, because only consistent histories happen, as billiard balls through wormholes showed, but Hawking bet physics forbids the loop, so either the past can't be changed or can't be reached.
-On-screen hook: A PARTY NOBODY CAME TO
-
-[hook] In 2009, Stephen Hawking threw a party, and sent the invitations afterwards.
-[hook / so] Nobody came: no time travellers.
-[question / so] So is travel into the past impossible, or just paradoxical?
-[reveal1 / answer] The classic problem: go back and stop your grandfather meeting your grandmother.
-[reveal1 / so] Then you're never born, so you never go back, so they do meet after all.
-[reveal1 / detail] A French novelist, René Barjavel, put this trap in a story in 1943.
-[reveal2 / but] But physics never ruled it out.
-[reveal2 / detail] In 1949, a logician gave Einstein a 70th birthday present: a solution of his own equations that loops back in time.
-[reveal2 / so] Einstein admitted the problem had troubled him for years.
-[reveal3 / but] But maybe nature simply won't let you.
-[reveal3 / detail] Igor Novikov proposed that only consistent histories can happen: you'd slip, miss, or change your mind.
-[reveal3 / detail] In 1991, physicists modelled a billiard ball sent through a wormhole to knock its younger self away.
-[reveal3 / so] Every time, they found a consistent path: a glancing blow that still sends it in.
-[turn / but] But Hawking bet on a stricter rule: physics protects history and forbids the loop entirely.
-[payoff / so] So either the past can't be changed, or it can't be reached.
-[payoff / so] If you could go back but change nothing, would you still go?
-
-## creation-of-adam (paintings, 2026-11-27)
-
-Angle: What are we really looking at in the most famous gap in art?
-Logline: Part of Adam's famous finger isn't Michelangelo's, so what are we looking at? A pope ordered a sculptor to paint a ceiling, but he didn't lie on his back, he stood craning for four years and mocked his own pain, but the gap is the subject: God surging, Adam not yet alive, but in 1990 a doctor saw a brain in God's cloak, from an artist who dissected corpses, but for centuries no one saw these colours, so the gap belongs to Michelangelo, a repairer, a restorer and us.
-On-screen hook: REPAINTED IN THE 1560s
-
-[hook] Part of the world's most famous finger isn't Michelangelo's.
-[hook / detail] After the plaster cracked, Adam's fingers were repainted.
-[question / so] So what are we really looking at in this famous gap?
-[reveal1 / answer] In 1508, Pope Julius the Second ordered a sculptor to paint a ceiling.
-[reveal1 / detail] Michelangelo protested he was no painter, then spent four years up there.
-[reveal1 / but] He didn't lie on his back: he stood, head bent back, on his own scaffold.
-[reveal1 / so] In a poem he mocked the pain: my beard points at heaven.
-[reveal2 / but] But the gap is the real subject.
-[reveal2 / detail] God surges forward on his angels; Adam lies limp, not yet alive.
-[reveal2 / detail] The fingers almost touch: the instant before the spark.
-[reveal3 / but] But in 1990, a doctor claimed something stranger: God's cloak is shaped like a human brain.
-[reveal3 / because] Michelangelo dissected corpses; did he hide the seat of thought behind God?
-[turn / but] But until a cleaning in the 1980s lifted the soot, no one had seen these colours for centuries.
-[payoff / so] So the gap belongs to many hands: Michelangelo's, a repairer's, a restorer's, and yours.
-
-## milgram (philosophy, 2026-11-27)
-
-Angle: Would you hurt someone just because an authority told you to?
-Logline: Two in three pressed the 450-volt switch, so would you hurt someone on command? Milgram's 1961 Yale study used an actor and fake shocks, asking the Eichmann question, but obedience wasn't fixed: a shabby office, a phone, rebel peers all cut it, but the strongest clue was the words, because people stopped when told they had no choice, so they were serving science, not orders, but Milgram's files show many doubted the shocks, so it shows how far we go for something we trust.
-On-screen hook: THE MAN NEXT DOOR WENT QUIET
-
-[hook] Two out of three people pressed the switch marked 450 volts.
-[hook / detail] The man screaming next door had already gone silent.
-[question / so] So would you hurt someone just because an authority told you to?
-[reveal1 / answer] In 1961, Yale psychologist Stanley Milgram recruited 40 men for a memory study.
-[reveal1 / detail] Each shocked a learner for wrong answers, 15 volts higher each time.
-[reveal1 / but] The learner was an actor and the shocks were fake, but the volunteers didn't know.
-[reveal1 / because] Milgram was testing a question from the Eichmann trial, then under way in Jerusalem.
-[reveal2 / but] But obedience wasn't fixed.
-[reveal2 / detail] In a shabby office in Bridgeport instead of Yale, it fell to 48 percent.
-[reveal2 / detail] With orders by phone, about 20; with two fellow teachers refusing, just 10.
-[reveal3 / but] But the strongest clue was in the words.
-[reveal3 / detail] The scientist's prods ran from please continue, to you have no other choice.
-[reveal3 / but] Later analysis found that when told they had no choice, people stopped.
-[reveal3 / so] So they weren't simply obeying; they were serving a cause they believed in: science.
-[turn / but] But in 2012, a researcher reading Milgram's files found many volunteers doubted the shocks were real.
-[payoff / so] So it shows less blind obedience than how far we'll go for something we trust.
-[payoff / so] What cause would get you to press that switch?
-
-## laplaces-demon (philosophy, 2026-11-27)
-
-Angle: If a mind knew every particle in the universe, could it predict what you'll do next?
-Logline: In 1814 Laplace imagined a mind that foresees everything, so is your future written? He said an intellect knowing every particle would see the future like the past, but in 1961 a rounded weather simulation diverged completely, so tiny errors explode, but the demon would need perfect data, and Heisenberg showed physics forbids it, but the strangest limit is logical: no predictor can predict itself, so the future may be fixed but no mind inside it can read it all.
-On-screen hook: A MIND THAT KNOWS EVERYTHING
-
-[hook] In 1814, a mathematician imagined a mind that could foresee everything.
-[hook / detail] Including what you'll do next.
-[question / so] So if the universe runs like clockwork, is your future already written?
-[reveal1 / answer] Pierre-Simon Laplace wrote that a mind knowing every particle and force would see the future like the past.
-[reveal1 / detail] Later writers called it Laplace's demon.
-[reveal1 / detail] Asked by Napoleon where God fitted in, he reportedly said: I had no need of that hypothesis.
-[reveal2 / but] But in 1961, a weather simulation broke the dream.
-[reveal2 / detail] To save time, a meteorologist re-ran it with numbers rounded from six decimals to three.
-[reveal2 / so] Within simulated weeks, the weather was completely different.
-[reveal2 / so] Tiny errors explode: the famous butterfly in Brazil that sets off a tornado in Texas.
-[reveal3 / but] But the demon would also need perfect measurements, and physics forbids them.
-[reveal3 / because] In 1927, Werner Heisenberg showed you can't know a particle's position and momentum exactly at once.
-[reveal3 / so] So even a perfect mind would start from a blur.
-[turn / but] But the strangest limit is pure logic: in 2008, a physicist proved no predictor can predict everything.
-[turn / because] Inside the universe, it would have to predict its own predictions, forever.
-[payoff / so] So the future might be fixed, but no mind inside it can ever read all of it.
-[payoff / so] If no one could ever predict your choice, would it matter whether it was written?
-
-## hunters-in-snow (paintings, 2026-11-27)
-
-Angle: Why did Bruegel paint a failed hunt in a frozen village, and put the Alps behind it?
-Logline: The hunters bring home one skinny fox, so why paint failure? It was 1565, after one of the harshest winters, as Europe slid into the Little Ice Age, so the village is ice, but on the horizon rise Alps that Flanders doesn't have, because Bruegel had crossed them years before, so it's a whole world, but it was made for a merchant's dining room as a series of months, but debt sent the set to a Habsburg archduke, so a failed hunt ended in one of Europe's great collections.
-On-screen hook: ALL DAY. ONE FOX.
-
-[hook] After a day's hunting, these men bring home one skinny fox.
-[hook / detail] Their dogs trudge behind them, heads down.
-[question / so] So why did Bruegel paint a winter of failure?
-[reveal1 / answer] He painted it in 1565, after one of the harshest winters in memory.
-[reveal1 / because] Europe was sliding into the Little Ice Age, when even London's Thames froze.
-[reveal1 / so] So the valley is locked in ice: skaters, a frozen mill, a fire for warmth.
-[reveal2 / but] But look at the horizon: jagged Alpine peaks.
-[reveal2 / because] Flanders is flat; Bruegel had crossed the Alps on his journey to Italy.
-[reveal2 / so] So this isn't one real place; it's a whole world seen from a hilltop.
-[reveal3 / but] But it was made for a dining room.
-[reveal3 / detail] An Antwerp merchant ordered a series of the months; five survive.
-[reveal3 / detail] Even the inn sign is a joke: a hunting saint, dangling from one hook.
-[turn / but] But the merchant fell into debt, and pledged his paintings.
-[turn / so] In 1594, Antwerp gave the set to a Habsburg archduke; that's why it's in Vienna.
-[payoff / so] So a hunt that caught almost nothing ended in one of Europe's richest collections.
-
-## ophelia (paintings, 2026-11-27)
-
-Angle: Why did painting a drowning nearly make its model seriously ill?
-Logline: Millais kept his model in a cold bath, so why such lengths? The Pre-Raphaelites swore to paint nature exactly, so he painted the riverbank outdoors for five months, but Ophelia had to be painted indoors in winter, so Siddal floated in a bath warmed by lamps that went out, so she fell ill and he paid the doctor, but the real story is the flowers, exact, symbolic and impossible together, but Siddal herself died young ten years later, so every petal is real and the drowning was nearly real too.
-On-screen hook: A MODEL IN A COLD BATH
-
-[hook] Millais kept his model in a cold bath to paint this drowning.
-[hook / so] She fell seriously ill, and her father threatened to sue.
-[question / so] So why go to such lengths for a scene from Hamlet?
-[reveal1 / answer] Millais, 22, was a Pre-Raphaelite, sworn to paint nature exactly as it is.
-[reveal1 / so] So he painted this riverbank outdoors for five months, eleven hours a day.
-[reveal2 / but] But Ophelia herself was painted indoors, in winter.
-[reveal2 / detail] Elizabeth Siddal, 19, floated in a bath, warmed by oil lamps underneath.
-[reveal2 / but] One day the lamps went out, and Millais didn't notice.
-[reveal2 / so] She caught a severe cold, and he paid her doctor's bills.
-[reveal3 / but] But the real story is in the flowers.
-[reveal3 / detail] Poppies for death, violets for faithfulness, pansies for love in vain.
-[reveal3 / but] They bloom in different seasons: no real riverbank holds them all at once.
-[reveal3 / detail] Even the robin echoes her song: bonny sweet Robin is all my joy.
-[turn / but] But Siddal's own story ended young: she died of a laudanum overdose at 32.
-[payoff / so] So every petal is real, and the drowning came close to real too.

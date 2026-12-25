@@ -1,0 +1,67 @@
+{
+ "id": "madame-x",
+ "painting": {
+  "title": "File:Madame X (Madame Pierre Gautreau) MET DT278076.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Madame_X_%28Madame_Pierre_Gautreau%29_MET_DT278076.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/0/06/Madame_X_%28Madame_Pierre_Gautreau%29_MET_DT278076.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 2194,
+  "height": 3722,
+  "licence": "Public domain",
+  "artist": "John Singer Sargent",
+  "credit": "",
+  "desc": ""
+ },
+ "inserts": {
+  "study": [],
+  "strap": [
+   {
+    "title": "File:Madame X (Madame Pierre Gautreau) MET 192614.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Madame_X_%28Madame_Pierre_Gautreau%29_MET_192614.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Madame_X_%28Madame_Pierre_Gautreau%29_MET_192614.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2393,
+    "height": 1925,
+    "licence": "CC0",
+    "artist": "John Singer Sargent",
+    "credit": "",
+    "desc": "Drawing; Drawings"
+   }
+  ],
+  "studio": [
+   {
+    "title": "File:John Singer Sargent in atelier.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/John_Singer_Sargent_in_atelier.jpg/3840px-John_Singer_Sargent_in_atelier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/9/95/John_Singer_Sargent_in_atelier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4141,
+    "height": 3148,
+    "licence": "Public domain",
+    "artist": "Adolphe Giraudon",
+    "credit": "",
+    "desc": "John Singer Sargent in his studio, with Portrait of Madame X, c. 1885"
+   },
+   {
+    "title": "File:Lady and Child asleep in a punter under the willows (1887) - John Singer Sargent (1886 - 1925) (30462902862).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Lady_and_Child_asleep_in_a_punter_under_the_willows_%281887%29_-_John_Singer_Sargent_%281886_-_1925%29_%2830462902862%29.jpg/3840px-Lady_and_Child_asleep_in_a_punter_under_the_willows_%281887%29_-_John_Singer_Sargent_%281886_-_1925%29_%2830462902862%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/85/Lady_and_Child_asleep_in_a_punter_under_the_willows_%281887%29_-_John_Singer_Sargent_%281886_-_1925%29_%2830462902862%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3913,
+    "height": 3173,
+    "licence": "CC BY 2.0",
+    "artist": "Pedro Ribeiro Sim\u00f5es from Lisboa, Portugal",
+    "credit": "Pedro Ribeiro Sim\u00f5es from Lisboa, Portugal / CC BY 2.0",
+    "desc": "Calouste Gulbenkian Museum, Lisbon, Portugal Material :Oil on canvas Collection: Mrs Seymour Trower Collection, acquired by Calouste Gulbenkian, trough Colnaghi"
+   },
+   {
+    "title": "File:Henry Grant Plumb - 21a47889e1.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Henry_Grant_Plumb_-_21a47889e1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Henry_Grant_Plumb_-_21a47889e1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1455,
+    "height": 1200,
+    "licence": "Public domain",
+    "artist": "Henry Grant Plumb",
+    "credit": "",
+    "desc": "1884 C.H. Zink congressional dated. The artist and teacher Henry Grant Plumb was born in Sherburne, New York, located in a rural and beautiful area of central N"
+   }
+  ],
+  "sargent": [],
+  "salon": []
+ }
+}

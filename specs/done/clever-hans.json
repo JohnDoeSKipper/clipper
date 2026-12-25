@@ -1,0 +1,1612 @@
+{
+ "id": "clever-hans",
+ "channel": "philosophy",
+ "style": "clay",
+ "title": "CLEVER HANS",
+ "angle": "If the horse isn't doing the sums, who is?",
+ "logline": "You ask a horse sums and he gets them right, but he fails when you don't know the answer or he can't see you, so you watch his owner and spot a tiny movement of the head that tells the horse when to stop, but then you catch your own head doing it too.",
+ "story": {
+  "who": "you, as Oskar Pfungst, a volunteer in a Berlin laboratory",
+  "wants": "to find out how the horse does it",
+  "moment": "a tent in a Berlin courtyard, 1904",
+  "obstacle": "thirteen experts found no trick, and the owner truly believes",
+  "change": "the secret signal turns out to come from you as well",
+  "shape": "secret"
+ },
+ "hook_text": "THIS HORSE DOES MATHS",
+ "hooks": [
+  "You're about to be outsmarted by a horse.",
+  "You're giving away a secret, and only a horse has noticed."
+ ],
+ "world": {
+  "scenery": "default"
+ },
+ "script": [
+  {
+   "text": "You're asking a horse to do sums.",
+   "beat": "hook"
+  },
+  {
+   "text": "He gets them right.",
+   "beat": "hook",
+   "link": "detail"
+  },
+  {
+   "text": "So who's doing the thinking?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "Berlin, 1904. Your name is Oskar Pfungst. His is Clever Hans.",
+   "beat": "reveal1",
+   "link": "answer",
+   "say": "Berlin, nineteen oh four. Your name is Oskar Pfoongst. His is Clever Hahns."
+  },
+  {
+   "text": "His owner, Wilhelm von Osten, has taught him like a schoolboy.",
+   "beat": "reveal1",
+   "link": "because",
+   "say": "His owner, Vilhelm fon Osten, has taught him like a schoolboy."
+  },
+  {
+   "text": "Hans taps out each answer with his hoof.",
+   "beat": "reveal1",
+   "link": "so",
+   "say": "Hahns taps out each answer with his hoof."
+  },
+  {
+   "text": "Thirteen experts came looking for a trick. They found none.",
+   "beat": "reveal1",
+   "link": "but"
+  },
+  {
+   "text": "But what if you don't know the answer either?",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "You test it. Three right, out of thirty-one.",
+   "beat": "reveal2",
+   "link": "answer"
+  },
+  {
+   "text": "You put big blinders on him, so he can't see you.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "He strains to get a look at you.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "He's lost. Von Osten rages at the horse.",
+   "beat": "reveal2",
+   "link": "so",
+   "say": "He's lost. Fon Osten rages at the horse."
+  },
+  {
+   "text": "By the next day, he believes in him again.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "Why does a horse need to see you to count?",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "You stop watching Hans, and watch his owner.",
+   "beat": "reveal3",
+   "link": "so",
+   "say": "You stop watching Hahns, and watch his owner."
+  },
+  {
+   "text": "Von Osten asks, and leans forward, just a little. The hoof starts.",
+   "beat": "reveal3",
+   "link": "answer",
+   "say": "Fon Osten asks, and leans forward, just a little. The hoof starts."
+  },
+  {
+   "text": "At the right number, his head lifts. The hoof stops.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "A fraud, or a genius? \"In truth he probably was neither,\" your professor writes.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "Then you check yourself. Your head moves too.",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "Next, you play the horse. Twenty-five people think of a number, and you tap.",
+   "beat": "mirror",
+   "link": "so"
+  },
+  {
+   "text": "Nearly all give it away.",
+   "beat": "mirror",
+   "link": "but"
+  },
+  {
+   "text": "Hans never read a number. He read you.",
+   "beat": "payoff",
+   "link": "so",
+   "say": "Hahns never read a number. He read you."
+  },
+  {
+   "text": "What did you tell someone today, without saying a word?",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "objects": [
+  {
+   "id": "hans",
+   "kind": "horse",
+   "at": [
+    -1.2,
+    0,
+    0
+   ],
+   "face": 90
+  },
+  {
+   "id": "blinkers",
+   "kind": "blinkerhorse",
+   "at": [
+    -1.2,
+    0,
+    0
+   ],
+   "face": 90,
+   "show": false
+  },
+  {
+   "id": "you",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    1.9,
+    0,
+    0.5
+   ],
+   "face": "hans",
+   "pose": "stand"
+  },
+  {
+   "id": "osten",
+   "kind": "person",
+   "look": "elder",
+   "at": [
+    1.9,
+    0,
+    -1.6
+   ],
+   "face": "hans",
+   "show": false
+  },
+  {
+   "id": "e0",
+   "kind": "person",
+   "look": "a",
+   "at": [
+    -3.0,
+    0,
+    2.6
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "e1",
+   "kind": "person",
+   "look": "b",
+   "at": [
+    -1.65,
+    0,
+    2.6
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "e2",
+   "kind": "person",
+   "look": "c",
+   "at": [
+    -0.2999999999999998,
+    0,
+    2.6
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "e3",
+   "kind": "person",
+   "look": "d",
+   "at": [
+    1.0500000000000007,
+    0,
+    2.6
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "e4",
+   "kind": "person",
+   "look": "e",
+   "at": [
+    2.4000000000000004,
+    0,
+    2.6
+   ],
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "t0",
+   "kind": "person",
+   "look": "b",
+   "at": [
+    1.0,
+    0,
+    5.0
+   ],
+   "face": -60,
+   "show": false
+  },
+  {
+   "id": "t1",
+   "kind": "person",
+   "look": "d",
+   "at": [
+    2.5,
+    0,
+    5.0
+   ],
+   "face": -60,
+   "show": false
+  },
+  {
+   "id": "t2",
+   "kind": "person",
+   "look": "e",
+   "at": [
+    4.0,
+    0,
+    5.0
+   ],
+   "face": -60,
+   "show": false
+  },
+  {
+   "id": "prof",
+   "kind": "person",
+   "look": "a",
+   "at": [
+    5.6,
+    0,
+    1.6
+   ],
+   "face": 10,
+   "show": false
+  },
+  {
+   "id": "desk",
+   "kind": "table",
+   "at": [
+    -1.4,
+    0,
+    5.9
+   ],
+   "show": false
+  }
+ ],
+ "groups": {
+  "experts": [
+   "e0",
+   "e1",
+   "e2",
+   "e3",
+   "e4"
+  ],
+  "people": [
+   "t0",
+   "t1",
+   "t2"
+  ]
+ },
+ "shots": [
+  {
+   "at": 0,
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "hans"
+    ],
+    "azimuth": 10,
+    "dist": 0.72
+   },
+   "focus": [
+    "you",
+    "hans"
+   ]
+  },
+  {
+   "at": "1",
+   "cam": {
+    "preset": "close",
+    "on": "hans",
+    "azimuth": 35,
+    "dist": 1.35
+   },
+   "focus": [
+    "hans"
+   ]
+  },
+  {
+   "at": "2",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "3",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "hans"
+    ],
+    "azimuth": -15,
+    "dist": 0.72
+   },
+   "focus": [
+    "you",
+    "hans"
+   ]
+  },
+  {
+   "at": "4",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "osten",
+     "hans"
+    ],
+    "azimuth": 10,
+    "dist": 0.72
+   },
+   "focus": [
+    "osten",
+    "hans"
+   ]
+  },
+  {
+   "at": "5",
+   "cam": {
+    "preset": "close",
+    "on": "hans",
+    "azimuth": 20,
+    "dist": 1.35
+   },
+   "focus": [
+    "hans"
+   ]
+  },
+  {
+   "at": "6",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "e0",
+     "e2",
+     "e4"
+    ],
+    "azimuth": 0,
+    "dist": 0.95
+   },
+   "focus": [
+    "hans",
+    "e0",
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ]
+  },
+  {
+   "at": "7",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "8",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "hans"
+    ],
+    "azimuth": 20,
+    "dist": 0.72
+   },
+   "focus": [
+    "you",
+    "hans"
+   ]
+  },
+  {
+   "at": "9",
+   "cam": {
+    "preset": "close",
+    "on": "hans",
+    "azimuth": 40,
+    "dist": 1.35
+   },
+   "focus": [
+    "hans",
+    "blinkers"
+   ]
+  },
+  {
+   "at": "10",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "blinkers"
+    ],
+    "azimuth": 5,
+    "dist": 0.72
+   },
+   "focus": [
+    "you",
+    "blinkers"
+   ]
+  },
+  {
+   "at": "11",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "osten",
+     "blinkers"
+    ],
+    "azimuth": 10,
+    "dist": 0.72
+   },
+   "focus": [
+    "osten",
+    "blinkers"
+   ]
+  },
+  {
+   "at": "12",
+   "cam": {
+    "preset": "close",
+    "on": "osten"
+   },
+   "focus": [
+    "osten"
+   ]
+  },
+  {
+   "at": "13",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "hans"
+    ],
+    "azimuth": 25,
+    "dist": 0.72
+   },
+   "focus": [
+    "you",
+    "hans"
+   ]
+  },
+  {
+   "at": "14",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "osten"
+    ]
+   },
+   "focus": [
+    "you",
+    "osten"
+   ]
+  },
+  {
+   "at": "15",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "osten",
+     "hans"
+    ],
+    "azimuth": 0,
+    "dist": 0.72
+   },
+   "focus": [
+    "osten",
+    "hans"
+   ]
+  },
+  {
+   "at": "15:hoof",
+   "cam": {
+    "preset": "close",
+    "on": "hans",
+    "azimuth": 20,
+    "dist": 1.35
+   },
+   "focus": [
+    "hans"
+   ]
+  },
+  {
+   "at": "16",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "osten",
+     "hans"
+    ],
+    "azimuth": 0,
+    "dist": 0.72
+   },
+   "focus": [
+    "osten",
+    "hans"
+   ]
+  },
+  {
+   "at": "17",
+   "cam": {
+    "preset": "close",
+    "on": "osten"
+   },
+   "focus": [
+    "osten"
+   ]
+  },
+  {
+   "at": "17:truth",
+   "cam": {
+    "preset": "close",
+    "on": "prof"
+   },
+   "focus": [
+    "prof"
+   ]
+  },
+  {
+   "at": "18",
+   "cam": {
+    "preset": "close",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  },
+  {
+   "at": "19",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "people"
+    ],
+    "azimuth": 0
+   },
+   "focus": [
+    "you",
+    "t0",
+    "t1",
+    "t2",
+    "desk"
+   ]
+  },
+  {
+   "at": "20",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "t0",
+     "t1",
+     "t2"
+    ],
+    "azimuth": 0
+   },
+   "focus": [
+    "t0",
+    "t1",
+    "t2"
+   ]
+  },
+  {
+   "at": "21",
+   "cam": {
+    "preset": "mid",
+    "on": [
+     "you",
+     "hans"
+    ],
+    "azimuth": 10,
+    "dist": 0.72
+   },
+   "focus": [
+    "you",
+    "hans"
+   ]
+  },
+  {
+   "at": "22",
+   "cam": {
+    "preset": "tight",
+    "on": "you"
+   },
+   "focus": [
+    "you"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "you",
+   "at": "0:asking",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "hans",
+   "at": "1+0.05",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "1+0.30",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "1+0.60",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "1+0.85",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "1+1.15",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "1+1.40",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "you",
+   "at": "2:thinking",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "you",
+   "at": "3",
+   "dur": 0.4,
+   "pose": "stand"
+  },
+  {
+   "id": "osten",
+   "at": "4-0.05",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "4-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "osten",
+   "at": "4:taught",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "hans",
+   "at": "5:taps+0.05",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "5:taps+0.30",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "5:taps+0.60",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "5:taps+0.85",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "5:taps+1.15",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "5:taps+1.40",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "5:taps+1.70",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "5:taps+1.95",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "osten",
+   "at": "5-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "osten",
+   "at": "6-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": [
+    "e0",
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "at": "6-0.05",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": [
+    "e0",
+    "e2",
+    "e4"
+   ],
+   "at": "6:trick",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": [
+    "e1",
+    "e3"
+   ],
+   "at": "6:none",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": [
+    "e0",
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "at": "7-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "you",
+   "at": "7-0.05",
+   "dur": 0.01,
+   "show": true,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "7:know",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "hans",
+   "at": "8:test+0.05",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "8:test+0.30",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "8:test+0.60",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "8:test+0.85",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "8:test+1.15",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "8:test+1.40",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "blinkers",
+   "at": "9:blinders",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": "hans",
+   "at": "9:blinders",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "you",
+   "at": "9-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "blinkers",
+   "at": "10:strains",
+   "dur": 0.6,
+   "face": 68
+  },
+  {
+   "id": "blinkers",
+   "at": "10:look",
+   "dur": 0.6,
+   "face": 108
+  },
+  {
+   "id": "you",
+   "at": "11-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "osten",
+   "at": "11-0.05",
+   "dur": 0.01,
+   "show": true,
+   "pose": "shock"
+  },
+  {
+   "id": "blinkers",
+   "at": "11-0.05",
+   "dur": 0.01,
+   "face": 90
+  },
+  {
+   "id": "osten",
+   "at": "11:rages",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "osten",
+   "at": "11:rages",
+   "dur": 0.8,
+   "wobble": true
+  },
+  {
+   "id": "osten",
+   "at": "12:believes",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": "blinkers",
+   "at": "13-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "hans",
+   "at": "13-0.05",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": "osten",
+   "at": "13-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "you",
+   "at": "13-0.05",
+   "dur": 0.01,
+   "show": true,
+   "pose": "think"
+  },
+  {
+   "id": "osten",
+   "at": "14-0.05",
+   "dur": 0.01,
+   "show": true,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "14:watch",
+   "dur": 0.5,
+   "face": "osten",
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "15-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "osten",
+   "at": "15:leans",
+   "dur": 0.5,
+   "tip": 14
+  },
+  {
+   "id": "hans",
+   "at": "15:hoof+0.05",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "15:hoof+0.30",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "15:hoof+0.60",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "15:hoof+0.85",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "15:hoof+1.15",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "15:hoof+1.40",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "15:hoof+1.70",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    -38,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hans",
+   "at": "15:hoof+1.95",
+   "dur": 0.22,
+   "part": "hoof",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "osten",
+   "at": "16:lifts",
+   "dur": 0.25,
+   "tip": 0
+  },
+  {
+   "id": "osten",
+   "at": "17:genius",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "prof",
+   "at": "17-0.05",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": "prof",
+   "at": "17:neither",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": [
+    "prof",
+    "osten"
+   ],
+   "at": "18-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "you",
+   "at": "18-0.05",
+   "dur": 0.01,
+   "show": true,
+   "pose": "stand",
+   "face": 20
+  },
+  {
+   "id": "you",
+   "at": "18:head",
+   "dur": 0.4,
+   "tip": 10
+  },
+  {
+   "id": "you",
+   "at": "18:moves",
+   "dur": 0.3,
+   "tip": 0,
+   "pose": "shock"
+  },
+  {
+   "id": [
+    "hans",
+    "osten"
+   ],
+   "at": "19-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": [
+    "t0",
+    "t1",
+    "t2",
+    "desk"
+   ],
+   "at": "19-0.05",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "19-0.05",
+   "dur": 0.01,
+   "pos": [
+    -1.4,
+    0,
+    4.4
+   ],
+   "face": 40,
+   "pose": "reach"
+  },
+  {
+   "id": [
+    "t0",
+    "t1",
+    "t2"
+   ],
+   "at": "19:think",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": [
+    "t0",
+    "t1"
+   ],
+   "at": "20:give",
+   "dur": 0.4,
+   "tip": 12
+  },
+  {
+   "id": [
+    "t0",
+    "t1"
+   ],
+   "at": "20:away",
+   "dur": 0.3,
+   "tip": 0
+  },
+  {
+   "id": [
+    "t0",
+    "t1",
+    "t2",
+    "desk"
+   ],
+   "at": "21-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "hans",
+   "at": "21-0.05",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "21-0.05",
+   "dur": 0.01,
+   "pos": [
+    1.9,
+    0,
+    0.5
+   ],
+   "face": "hans",
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "21:you",
+   "dur": 0.4,
+   "pose": "shock"
+  },
+  {
+   "id": "you",
+   "at": "22-0.05",
+   "dur": 0.01,
+   "face": 20,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "22:word",
+   "dur": 0.4,
+   "pose": "think"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "label",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "you",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "type": "check",
+   "on": "hans",
+   "from": "1:right",
+   "to": "2-0.1"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "2:thinking",
+   "to": "3-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "berlin",
+    0
+   ],
+   "caption": "Berlin around 1900",
+   "from": "3",
+   "to": "3:name-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "hans",
+    0
+   ],
+   "caption": "The real Clever Hans, photographed in 1910",
+   "from": "3:Clever",
+   "to": "4-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "hans",
+    1
+   ],
+   "caption": "Wilhelm von Osten shows Hans a photograph",
+   "from": "4",
+   "to": "4:schoolboy-0.2"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "adds",
+    0
+   ],
+   "caption": "Hans at his arithmetic lesson",
+   "from": "5",
+   "to": "5:hoof-0.3"
+  },
+  {
+   "type": "number",
+   "text": "13",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "6",
+   "to": "6:none"
+  },
+  {
+   "type": "cross",
+   "from": "6:none",
+   "to": "7"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "7:answer",
+   "to": "8"
+  },
+  {
+   "type": "label",
+   "text": "3 OUT OF 31",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "8:Three",
+   "to": "9"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "on": "blinkers",
+   "from": "10:look",
+   "to": "11"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "shapes",
+    0
+   ],
+   "caption": "Von Osten teaching Hans",
+   "from": "12:believes",
+   "to": "13-0.1"
+  },
+  {
+   "type": "question",
+   "on": "hans",
+   "from": "13:see",
+   "to": "14"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "on": "osten",
+   "from": "14:watch",
+   "to": "15"
+  },
+  {
+   "type": "stop",
+   "on": "hans",
+   "from": "16:stops",
+   "to": "17"
+  },
+  {
+   "type": "label",
+   "text": "YOUR PROFESSOR",
+   "on": "prof",
+   "from": "17:truth",
+   "to": "18"
+  },
+  {
+   "type": "icon",
+   "icon": "bolt",
+   "on": "you",
+   "from": "18:moves",
+   "to": "19"
+  },
+  {
+   "type": "number",
+   "text": "25",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "19:Twenty-five",
+   "to": "20"
+  },
+  {
+   "type": "number",
+   "text": "23",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "20:all",
+   "to": "21"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "adds",
+    1
+   ],
+   "caption": "Hans choosing a number",
+   "from": "21",
+   "to": "21:read#2-0.2"
+  },
+  {
+   "type": "pill",
+   "text": "What did you give away today?",
+   "from": "22:saying"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "1",
+   "s": "clank",
+   "gain": 0.2,
+   "every": 0.55,
+   "until": "2-0.3"
+  },
+  {
+   "at": "5:taps",
+   "s": "clank",
+   "gain": 0.2,
+   "every": 0.55,
+   "until": "6-0.3"
+  },
+  {
+   "at": "9:blinders",
+   "s": "drop",
+   "gain": 0.35
+  },
+  {
+   "at": "11:rages",
+   "s": "thud",
+   "gain": 0.3
+  },
+  {
+   "at": "15:hoof",
+   "s": "clank",
+   "gain": 0.25,
+   "every": 0.55,
+   "until": "16:lifts"
+  },
+  {
+   "at": "18:moves",
+   "s": "select",
+   "gain": 0.3
+  },
+  {
+   "at": "19:tap",
+   "s": "tick",
+   "gain": 0.35
+  }
+ ],
+ "music": {
+  "mood": "wonder"
+ },
+ "sources": [
+  "https://gutenberg.org/files/33936/33936-h/33936-h.htm",
+  "https://www.historicmysteries.com/history/clever-hans-counting-horse/40360/",
+  "https://en.wikipedia.org/wiki/Clever_Hans",
+  "https://en.wikipedia.org/wiki/Oskar_Pfungst"
+ ],
+ "post": {
+  "caption": "In 1904 thirteen experts could not explain how a horse did arithmetic. The answer was on the face of everyone who asked him.\nWho reads you best: a person or an animal?",
+  "tags": [
+   "#philosophy",
+   "#psychology",
+   "#cleverhans",
+   "#bodylanguage",
+   "#truestory"
+  ],
+  "youtube_title": "The horse that could do maths was reading you"
+ }
+}

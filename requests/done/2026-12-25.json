@@ -1,0 +1,13 @@
+{"items": [
+ {"id": "madame-x", "painting": "File:Madame X (Madame Pierre Gautreau) MET DT278076.jpg",
+  "look_for": {"study": "File:Study of Mme Gautreau by John Singer Sargent c1884.jpg",
+   "strap": "File:Madame X (Madame Pierre Gautreau) MET 192614.jpg",
+   "studio": "John Singer Sargent in his studio Paris photograph 1884",
+   "sargent": "John Singer Sargent self-portrait",
+   "salon": "Salon Paris 1880s Palais de l'Industrie painting exhibition"}},
+ {"id": "wittgenstein-poker",
+  "look_for": {"wittgenstein": "File:36. Portrait of Ludwig Wittgenstein, 1930.jpg|File:Ludwig Wittgenstein.jpg",
+   "popper": "File:Photo of Karl Popper.jpg|File:Karl Popper2.jpg",
+   "russell": "File:Bertrand Russell photo.jpg|File:Portrait of Bertrand Russell in 1893.jpg",
+   "kings": "King's College Cambridge Gibbs Building",
+   "poker": "fireplace poker iron"}}]}

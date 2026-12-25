@@ -1,0 +1,127 @@
+{
+ "id": "socrates-escape",
+ "painting": null,
+ "inserts": {
+  "death": [
+   {
+    "title": "File:David - The Death of Socrates.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/David_-_The_Death_of_Socrates.jpg/3840px-David_-_The_Death_of_Socrates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/8c/David_-_The_Death_of_Socrates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3896,
+    "height": 2559,
+    "licence": "Public domain",
+    "artist": "Jacques-Louis David",
+    "credit": "",
+    "desc": ""
+   }
+  ],
+  "socrates": [
+   {
+    "title": "File:Socrate du Louvre.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Socrate_du_Louvre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Socrate_du_Louvre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1500,
+    "height": 2000,
+    "licence": "CC BY-SA 2.5",
+    "artist": "Copy of Lysippos (?)",
+    "credit": "Copy of Lysippos (?) / CC BY-SA 2.5",
+    "desc": "Portrait of Socrates. Marble, Roman artwork (1st century), perhaps a copy of a lost bronze statue made by Lysippos."
+   },
+   {
+    "title": "File:Socrates Louvre.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Socrates_Louvre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Socrates_Louvre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1944,
+    "height": 2592,
+    "licence": "Public domain",
+    "artist": "Copy of Lysippos (?)",
+    "credit": "",
+    "desc": "Portrait of Socrates. Marble, Roman artwork (1st century), perhaps a copy of a lost bronze statue made by Lysippos."
+   }
+  ],
+  "prison": [
+   {
+    "title": "File:Athens Socrates' prison 02.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Athens_Socrates%27_prison_02.jpg/3840px-Athens_Socrates%27_prison_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Athens_Socrates%27_prison_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 5032,
+    "height": 3537,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Ad Meskens You are free to use this picture for any purpose as long as you credi",
+    "credit": "Ad Meskens You are free to use this picture for any purpose as long as you credi / CC BY-SA 4.0",
+    "desc": "Socrates' prison on Philopappos Hill, Athens."
+   },
+   {
+    "title": "File:Fylakes Sokratous 7234124.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Fylakes_Sokratous_7234124.JPG/3840px-Fylakes_Sokratous_7234124.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Fylakes_Sokratous_7234124.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4608,
+    "height": 3456,
+    "licence": "CC0",
+    "artist": "C messier",
+    "credit": "",
+    "desc": "Socrates prison, Pnyx. The use of the building, despite its name, is still unknown."
+   },
+   {
+    "title": "File:Prisi\u00f3n de S\u00f3crates.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Prisi%C3%B3n_de_S%C3%B3crates.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Prisi%C3%B3n_de_S%C3%B3crates.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2469,
+    "height": 1925,
+    "licence": "CC BY-SA 2.5",
+    "artist": "Pentaskosiomedimnoi",
+    "credit": "Pentaskosiomedimnoi / CC BY-SA 2.5",
+    "desc": "Place commonly called \"Prison of Socrates\". Pnyx Hill, Athens. The real prison of Socrates, the Ancient Athenian state prison (Desmotherion), was situated in th"
+   }
+  ],
+  "crito": [
+   {
+    "title": "File:Antonio canova, critone chiude gli occhi a socrate, 1790-92, 01.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Antonio_canova%2C_critone_chiude_gli_occhi_a_socrate%2C_1790-92%2C_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/21/Antonio_canova%2C_critone_chiude_gli_occhi_a_socrate%2C_1790-92%2C_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3156,
+    "height": 1548,
+    "licence": "CC BY 3.0",
+    "artist": "Sailko",
+    "credit": "Sailko / CC BY 3.0",
+    "desc": "Gallerie di Piazza Scala (Milan)"
+   }
+  ],
+  "hemlock": [],
+  "acropolis": [
+   {
+    "title": "File:Acropolis of Athens 01361.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Acropolis_of_Athens_01361.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/37/Acropolis_of_Athens_01361.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1740,
+    "height": 1062,
+    "licence": "Public domain",
+    "artist": "Glen Larson at en.wikipedia",
+    "credit": "",
+    "desc": "Parthenon, the former temple on the Acropolis of Athens, Greece."
+   },
+   {
+    "title": "File:The Acropolis of Athens viewed from the Hill of the Muses (14220794964).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/The_Acropolis_of_Athens_viewed_from_the_Hill_of_the_Muses_%2814220794964%29.jpg/3840px-The_Acropolis_of_Athens_viewed_from_the_Hill_of_the_Muses_%2814220794964%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a7/The_Acropolis_of_Athens_viewed_from_the_Hill_of_the_Muses_%2814220794964%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4928,
+    "height": 3264,
+    "licence": "CC BY-SA 2.0",
+    "artist": "Carole Raddato from FRANKFURT, Germany",
+    "credit": "Carole Raddato from FRANKFURT, Germany / CC BY-SA 2.0",
+    "desc": "The Acropolis of Athens viewed from the Hill of the Muses"
+   },
+   {
+    "title": "File:The Parthenon in Athens.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/The_Parthenon_in_Athens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/da/The_Parthenon_in_Athens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1144,
+    "height": 804,
+    "licence": "CC BY 2.0",
+    "artist": "Steve Swayne",
+    "credit": "Steve Swayne / CC BY 2.0",
+    "desc": "Parthenon, Athens Greece. Photo taken in 1978."
+   }
+  ]
+ }
+}

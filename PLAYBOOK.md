@@ -202,6 +202,8 @@ Staging the structure: the hook over the opening pull-back from a detail → con
 ```
 `painting` is an exact Wikimedia Commons file title if you are sure of it, otherwise search words ("Girl with a Pearl Earring Vermeer Mauritshuis"). `look_for` holds 3-5 searches; each returns up to 3 candidates. Ask for real photos and period images; prefer the artist's own works and museum photographs. Only public-domain and CC-licensed files are returned, and credits are added automatically.
 
+**When Wikimedia's search is busy** (a request takes over 5 minutes, or `status/fetch.txt` says cancelled: the job stops at 20 minutes and saves nothing): find exact file names with a web search limited to commons.wikimedia.org and request those, several joined by `|` (`"lemon": "File:Lemon juice.jpg|File:Limonu.jpg"`). That skips the search and takes under a minute. Files under 1000 px wide are dropped. Never put more than two ids in one push.
+
 ### Step 2: write the spec (when the inbox has arrived)
 
 Look once at `inbox/<id>/painting_preview.jpg` (to place highlights) and once at `inbox/<id>/inserts_preview.jpg` (tiles labelled `key #n`). `meta.json` lists titles and descriptions if you need to tell candidates apart. If the painting preview is the wrong picture, re-request with a better title and take the next inbox instead.
