@@ -22,7 +22,7 @@ ends = cut[1:] + [total]
 
 def frames(i):
     """the pictures of a scene, all held to the colours of the first one"""
-    o = OPT.get(i, {}); p = f"{clips}/clip_{look}_{i}.mp4"; f = []
+    o = OPT.get(i, {}); p = next((q for q in (f"{clips}/own_{look}_{i}.mp4", f"{clips}/clip_{look}_{i}.mp4") if os.path.exists(q)), ""); f = []   # own = moved by code (looks/sway.py)
     if not os.path.exists(p):
         q = next((q for q in (f"{clips}/pic_{look}_{USE.get(str(i), i)}.png", f"{clips}/pic_{look}_{i}.png") if os.path.exists(q)), None); a = cv2.imread(q) if q else np.full((1280, 704, 3), 200, np.uint8); return [cv2.resize(a, (W, round(a.shape[0] * W / a.shape[1])), interpolation=cv2.INTER_CUBIC)]
     c = cv2.VideoCapture(p)
