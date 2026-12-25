@@ -1,7 +1,7 @@
 """davinci decode, the look the owner locked on 2026-12-25 for every video ("One long look"): the whole painting first,
 then one camera that never cuts and never hurries, a warm voice, a quiet piano. The painting is the main attention.
 Everything about the look is fixed here; a spec only says where to look and when (PLAYBOOK, Paintings channel)."""
-import math, os, subprocess, sys
+import math, os, re, subprocess, sys
 import multiprocessing as mp
 
 import cv2
@@ -170,7 +170,7 @@ def phrases(TL, most=5):
             r[-1] = r[-1] + p
         else:
             r.append(p)
-    nice = lambda x: x.replace("...", "…").replace("'", "’")
+    nice = lambda x: re.sub(r'(^|[\s(])"', r"\1“", x.replace("...", "…").replace("'", "’")).replace('"', "”")
     return [dict(a=c[0][1] - .08, s=nice(" ".join(x[0] for x in c)),
                  b=r[k + 1][0][1] - .08 if k + 1 < len(r) and r[k + 1][0][1] - c[-1][2] < .7 else c[-1][2] + .55) for k, c in enumerate(r)]
 
