@@ -1,1 +1,1 @@
-dio_clay 32 810 24
+nap_clay 20 810 24

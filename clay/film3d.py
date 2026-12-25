@@ -22,9 +22,9 @@ class Clock:
         hits = [x[1] for x in L["words"] if x[0].strip(".,!?\"'").lower() == w.lower()]
         return hits[n] + off
 
-def state(keys, t, at0, clock):
+def state(keys, t, at0, clock, rest=None):
     """keys: [dict(start values), (when, how long, {changes}[, ease]) ...]; when may be a word"""
-    cur = {**Puppet.REST, **keys[0]}; blinks = []
+    cur = {**(rest or Puppet.REST), **keys[0]}; blinks = []
     for k in keys[1:]:
         if k[0] == "blink": blinks += [clock(x) - at0 if isinstance(x, str) else x for x in k[1:]]; continue
         tk, dur, ch, *kind = k; tk = clock(tk) - at0 if isinstance(tk, str) else tk
@@ -65,7 +65,7 @@ class Film:
         cast = sh.get("act", {}); sets = sh.get("sets", ["street"])
         for n, p in s.actors.items():
             if n in cast:
-                rnd = random.Random(f"{n}{k}"); st = state(cast[n], t, at0, clock); st.setdefault("t", k / FPS); live = cast[n][0].get("alive", 1); st["yaw"] += math.sin(k / FPS * 1.7 + p.seed) * .9 * live; st["nod"] += math.sin(k / FPS * 1.3 + p.seed * 2) * .7 * live; st["bob"] += math.sin(k / FPS * 2.2 + p.seed) * .012 * live
+                rnd = random.Random(f"{n}{k}"); st = state(cast[n], t, at0, clock, p.REST); st.setdefault("t", k / FPS); live = cast[n][0].get("alive", 1); st["yaw"] += math.sin(k / FPS * 1.7 + p.seed) * .9 * live; st["nod"] += math.sin(k / FPS * 1.3 + p.seed * 2) * .7 * live; st["bob"] += math.sin(k / FPS * 2.2 + p.seed) * .012 * live
                 p.act(st, lambda a: math.radians(rnd.uniform(-a, a)))
         if s.last != i:
             for o in bpy.data.objects:

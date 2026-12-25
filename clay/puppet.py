@@ -155,6 +155,10 @@ class Puppet:
 
     def act(s, st, jitter=None):
         st = {**s.REST, **st}; j = jitter or (lambda a: 0); R = math.radians
+        if st.get("gait") is not None:      # walking or running: gait = how many double steps so far
+            g, A, up, arm = st["gait"] * 2 * math.pi, st.get("stride", .8), st.get("lift", .55), st.get("pump", .55)
+            for q, k in ((0, "l"), (math.pi, "r")): a = g + q; st[f"f{k}y"] += -math.cos(a) * A; st[f"f{k}z"] += max(0, -math.sin(a)) * up; st[f"f{k}p"] += math.sin(a) * 34 * min(1, A); st[f"h{k}y"] += math.cos(a) * arm; st[f"h{k}z"] += abs(math.cos(a)) * arm * .35
+            st["bob"] += abs(math.sin(g)) * .22 * min(1, up * 2) - .06; st["lean"] += math.sin(g) * 3
         s.root.location = (st["x"], st["y"], st["z"]); s.root.rotation_euler = (Matrix.Rotation(R(st["turn"]), 3, "Z") @ Matrix.Rotation(R(st["pitch"]), 3, "X") @ Matrix.Rotation(R(st["roll"]), 3, "Y")).to_euler(); s.body.rotation_euler = (R(st["bow"]) + j(.25), R(st["lean"]) + j(.25), 0); s.body.location = (0, 0, st["bob"]); s.body.scale = (1 + st["sq"] * .5, 1 + st["sq"] * .5, 1 - st["sq"])
         s.neck.rotation_euler = (R(st["nod"]) + j(.35), R(st["tip"]) + j(.35), R(st["yaw"]) + j(.3)); s.skull.location = (0, -.06, .95 + st["neck"])
         for e in s.eyes:
@@ -183,9 +187,9 @@ class Puppet:
         if s.legs: s.step(st)
         for fn in s.moving: fn(st)
 
-    def walk(s, hip=(.30, 1.55), foot=(.30, .32), r=(.24, .17), mat=None, make=None, knee=1.0):
-        """legs that bend: make(q) builds a foot whose ankle is at its origin and whose toes point to -Y"""
-        s.legs = dict(hip=hip, foot=foot, r=r, mat=mat or s.skin, ob={}, knee=knee, ankle={q: empty(f"{s.name}_ankle{q}", (q * foot[0], 0, foot[1]), s.root) for q in (-1, 1)})
+    def walk(s, hip=(.30, 1.55), foot=(.30, .32), r=(.24, .17), mat=None, make=None, knee=1.0, shaft=None):
+        """legs that bend: make(q) builds a foot whose ankle is at its origin and whose toes point to -Y; shaft = (clay, how much of the leg) for high boots"""
+        s.legs = dict(hip=hip, foot=foot, r=r, mat=mat or s.skin, ob={}, knee=knee, shaft=shaft, ankle={q: empty(f"{s.name}_ankle{q}", (q * foot[0], 0, foot[1]), s.root) for q in (-1, 1)})
         for q in (-1, 1):
             for o in make(q): o.parent = s.legs["ankle"][q]
         return s
@@ -197,4 +201,8 @@ class Puppet:
             tmp = tube([H + Vector((0, 0, .15)), E, A], [g["r"][0], (g["r"][0] + g["r"][1]) / 2, g["r"][1]], seg=16, n=6, mat=g["mat"], name=f"{s.name}_leg{q}"); ob = g["ob"].get(q)
             if ob is None: g["ob"][q] = tmp; tmp.parent = s.root
             else: old = ob.data; ob.data = tmp.data; bpy.data.objects.remove(tmp); bpy.data.meshes.remove(old)
+            if g["shaft"]:
+                sm, part = g["shaft"]; C = catmull([H + Vector((0, 0, .15)), E, A], 6); n = max(2, int(len(C) * part)); C = C[-n:]; r1 = g["r"][1] * 1.16; tmp = tube([C[0], C[0].lerp(C[-1], .12), C[len(C) // 2], C[-1]], [r1 * 1.42, r1 * 1.22, r1 * 1.10, r1], seg=18, n=4, mat=sm, name=f"{s.name}_shaft{q}"); ob = g["ob"].get((q, "s"))
+                if ob is None: g["ob"][(q, "s")] = tmp; tmp.parent = s.root
+                else: old = ob.data; ob.data = tmp.data; bpy.data.objects.remove(tmp); bpy.data.meshes.remove(old)
             an = g["ankle"][q]; an.location = A; an.rotation_euler = (math.radians(st[f"f{k}p"]), 0, math.radians(q * 8))
