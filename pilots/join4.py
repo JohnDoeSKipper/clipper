@@ -52,7 +52,7 @@ def frame(look, channel, folder, n, tx, caps, total):
     if t < end: lay(im, tx.draw(name, 1, a, q, y, ink(y, c), False))
     for t0, t1, lines in caps:
         if t0 <= t < t1: p = min(1, (t - t0 + 1 / k["fps"]) / .125); e = 1 - (1 - p) ** 3; lay(im, tx.draw(lines, .88 + .12 * e, min(1, .35 + .65 * p), fill=ink(k["y"], k["fill"])))
-    if t >= end: p = min(1, (t - end) / .4); e = 1 - (1 - p) ** 3; lay(im, tx.draw(name, .9 + .1 * e, p, k["size"] * 1.12))
+    if t >= end: p = min(1, (t - end) / .4); e = 1 - (1 - p) ** 3; lay(im, tx.draw(name, .9 + .1 * e, p, k["size"] * 1.12, fill=ink(k["y"], k["fill"])))
     return im
 
 if __name__ == "__main__":
