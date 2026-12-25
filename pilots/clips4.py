@@ -1,0 +1,92 @@
+"""Turns the moving AI scenes of a look into a silent film: plain cuts, captions, mark and end name. Sound comes after that, from mix4.py.
+python pilots/clips4.py <diogenes_water|diogenes_felt|dionysus_cinema> <folder with clip_<look>_<n>.mp4 or pic_<look>_<n>.png> <out.mp4>
+python pilots/clips4.py ... <out.jpg> <seconds ...>"""
+import json, os, subprocess, sys, tempfile
+from concurrent.futures import ProcessPoolExecutor
+import cv2, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, f"{HERE}/../looks"]
+from join4 import H, LOOKS, W, Text, captions, lay
+from smooth import Smooth
+FPS = 24
+LOOKS.update(diogenes_water=dict(font="PlaypenSans-800", size=80, fill="#3a2a20", y=1476, line=1.12, shade=None, brand=("#5a4636", .8, 112, 36)),
+             diogenes_felt=dict(font="Baloo2-800", size=94, fill="#fff6e2", y=1500, line=1.0, shade=("#2a1a10", .80, 15, 6), brand=("#fff6e2", .85, 128, 38)),
+             dionysus_cinema=dict(font="LibreCaslon-700", size=74, fill="#ffffff", y=1500, line=1.18, shade=("#000000", .75, 18, 4), brand=("#ffffff", .75, 128, 32)))
+# hold: poses are held for this many frames, like drawings and puppets. zoom: how far the camera eases in. bloom: the seconds a picture takes to arrive on the paper. page: how large and how low each picture stands on the page.
+# shots, for single scenes: keep = only the first frames are good, at = where in the clip it begins, back = played backwards, rate = pictures a second
+SET = dict(diogenes_water=dict(hold=2, zoom=.0, bloom=.5, page={}), diogenes_felt=dict(hold=2, zoom=.0), dionysus_cinema=dict(hold=1, zoom=.05))
+look, clips, out, *ts = sys.argv[1:]; K = SET[look]; ch = look.split("_")[0]; S = json.load(open(f"{HERE}/work/{ch}_four.json")); SHOTS = json.load(open(f"{HERE}/../looks/shots4.json"))[look]; USE = json.load(open(f"{HERE}/../looks/newstyles.json"))[look].get("use", {}); OPT = K.get("shots", {}); total = S["total"]
+cut = []
+for i, s in enumerate(SHOTS):   # a hair before its sentence, or before a word in it
+    l = S["lines"][s["line"]]; cut.append(0 if i == 0 else next(w[1] for w in l["words"] if s["word"].lower() in w[0].lower()) - .2 if s.get("word") else l["start"] - .22)
+ends = cut[1:] + [total]
+
+def frames(i):
+    """the pictures of a scene, all held to the colours of the first one"""
+    o = OPT.get(i, {}); p = f"{clips}/clip_{look}_{i}.mp4"; f = []
+    if not os.path.exists(p):
+        q = next((q for q in (f"{clips}/pic_{look}_{USE.get(str(i), i)}.png", f"{clips}/pic_{look}_{i}.png") if os.path.exists(q)), None); a = cv2.imread(q) if q else np.full((1280, 704, 3), 200, np.uint8); return [cv2.resize(a, (W, round(a.shape[0] * W / a.shape[1])), interpolation=cv2.INTER_CUBIC)]
+    c = cv2.VideoCapture(p)
+    while True:
+        ok, x = c.read()
+        if not ok: break
+        f.append(x)
+    f = f[o.get("at", 0):o.get("keep", len(f))]; rm, rs = (q.ravel() for q in cv2.meanStdDev(cv2.cvtColor(f[0], cv2.COLOR_BGR2LAB)))
+    for k in range(1, len(f)):
+        q = cv2.cvtColor(f[k], cv2.COLOR_BGR2LAB); m, d = (z.ravel() for z in cv2.meanStdDev(q)); g = np.clip(rs / np.maximum(d, 1), .6, 1.15) * .85 + .15; b = (rm - m) * .85 + m
+        f[k] = cv2.cvtColor(cv2.merge([cv2.LUT(q[..., c], np.clip((np.arange(256) - m[c]) * g[c] + b[c], 0, 255).astype(np.uint8)) for c in range(3)]), cv2.COLOR_LAB2BGR)
+    return f[::-1] if o.get("back") else f
+
+FOOT = 1372   # below this line the page is empty paper, for the words
+class Page:
+    """every picture stands on one and the same sheet of paper, and ends in a painted edge above the words"""
+    def __init__(s):
+        r = np.random.default_rng(3); g = cv2.GaussianBlur(r.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 1.6); big = cv2.resize(r.normal(0, 1, (24, 14)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC); s.paper = np.clip(np.float32((244, 250, 253)) + (g * 5 + big * .8)[..., None], 0, 255)
+        n = sum(cv2.resize(r.normal(0, 1, (H // q, W // q)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC) * a for q, a in ((160, 20), (46, 9), (12, 3))); y, x = np.mgrid[0:H, 0:W].astype(np.float32); s.foot = np.clip((FOOT + n - y) / 26, 0, 1)
+    def set(s, i, im):   # measured once for each scene
+        f = im.astype(np.float32); lo = f.min(2); a = f[lo > 232]; s.own = np.median(a, 0) if len(a) > 20000 else np.float32((250, 252, 254)); h, w = im.shape[:2]
+        col = np.abs(cv2.GaussianBlur(f, (0, 0), 6) - s.own).max(2) > 14; rows = np.where(col[:, 20:-20].mean(1) > .02)[0]; b = rows[-1] if len(rows) else h; z, dy = K["page"].get(i) or (1., min(0, FOOT - 6 - b * W / w)); s.z = z * W / w; s.M = np.float32([[s.z, 0, (W - w * s.z) / 2], [0, s.z, dy]])
+        e = np.zeros((h, w), np.float32); e[14:-14, 14:-14] = 1; e = cv2.GaussianBlur(e, (0, 0), 7); top = dy < -10
+        if top: e[:60] = np.maximum(e[:60], np.clip(cv2.GaussianBlur(np.pad(np.ones((60, w - 28), np.float32), ((0, 0), (14, 14))), (0, 0), 7), 0, 1))
+        s.mask = (cv2.warpAffine(e, s.M, (W, H), flags=cv2.INTER_LINEAR) * s.foot)[..., None]
+    def __call__(s, im):
+        o = cv2.warpAffine(im, s.M, (W, H), flags=cv2.INTER_CUBIC if s.z > 1.01 else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) * (1 / s.own); o = np.minimum(o, 1) * s.mask + (1 - s.mask); return (o * s.paper).astype(np.uint8)   # the colours lie on the paper like a glaze
+
+class Bloom:
+    """a picture arrives on the white paper the way it was painted: first the ink line, then the colour runs out from the middle"""
+    def __init__(s, paper):
+        s.p = paper; r = np.random.default_rng(5); n = sum(cv2.resize(r.random((H // q, W // q)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC) * a for q, a in ((240, .5), (90, .3), (30, .2))); y, x = np.mgrid[0:H, 0:W].astype(np.float32); s.when = .62 * np.clip(np.hypot((x - W / 2) / W, (y - H * .42) / H * 1.3) / .95, 0, 1) + .38 * n
+    def __call__(s, im, u):
+        if u >= 1: return im
+        g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32); ink = np.clip((cv2.GaussianBlur(g, (0, 0), 9) - g - 14) / 40, 0, 1) * min(1, u * 3.2); m = np.clip((u * 1.25 - s.when) / .22, 0, 1); m = np.maximum(m * m * (3 - 2 * m), ink)[..., None]; return (s.p + (im.astype(np.float32) - s.p) * m).astype(np.uint8)
+
+class Film:
+    def __init__(s): s.tx = Text(look); s.caps, _ = captions(ch); s.i = None; s.page = Page() if "page" in K else None; s.bloom = Bloom(s.page.paper) if K.get("bloom") else None
+    def frame(s, n):
+        n -= n % K["hold"]; t = n / FPS; i = max(k for k in range(len(cut)) if cut[k] <= t + 1e-6); D = ends[i] - cut[i]; u = t - cut[i]
+        if i != s.i: s.i = i; s.f = frames(i); s.m = Smooth(s.f); s.page and s.page.set(i, s.f[0])
+        N = len(s.f) - 1; top = 24 / K["hold"]; r = OPT.get(i, {}).get("rate") or min(top, max(4., N / max(D, .1))); x = u * r; im = (s.f[min(N, round(x))] if r >= top * .97 else s.m.at(x)) if N else s.f[0]
+        if s.page: im = s.page(im)
+        h, w = im.shape[:2]; p = u / D; z = 1 + K["zoom"] * (p if i % 2 == 0 else 1 - p) if K["zoom"] else 1; z *= max(W / w, H / h); fx, fy = SHOTS[i].get("focus", (.5, .4)); cx = np.clip(w * fx, W / 2 / z, w - W / 2 / z); cy = np.clip(h * fy, H / 2 / z, h - H / 2 / z)
+        im = im[(h - H) // 2:(h - H) // 2 + H].copy() if z == 1 and w == W else cv2.warpAffine(im, np.float32([[z, 0, W / 2 - z * cx], [0, z, H / 2 - z * cy]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+        if s.bloom: im = s.bloom(im, u / min(K["bloom"], .45 * D))
+        im = im[:, :, ::-1].copy(); k = LOOKS[look]; c, a, y, q = k["brand"]; name = [f"{ch} decode"]; end = s.caps[-1][1] + .10
+        if t < end: lay(im, s.tx.draw(name, 1, a, q, y, c))
+        for t0, t1, lines in s.caps:
+            if t0 <= t < t1: p = min(1, (t - t0 + 1 / FPS) / .125); e = 1 - (1 - p) ** 3; lay(im, s.tx.draw(lines, .90 + .10 * e, min(1, .35 + .65 * p)))
+        if t >= end: p = min(1, (t - end) / .4); e = 1 - (1 - p) ** 3; lay(im, s.tx.draw(name, .9 + .1 * e, p, k["size"] * 1.12))
+        return im
+
+def piece(a):
+    n0, n1, p = a; cv2.setNumThreads(1); F = Film(); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-framerate", str(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-threads", "1", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", p], stdin=subprocess.PIPE); last = None
+    for n in range(n0, n1):
+        if last is None or n % K["hold"] == 0: last = F.frame(n).tobytes()
+        ff.stdin.write(last)
+    ff.stdin.close(); assert not ff.wait(), p
+
+if __name__ == "__main__":
+    if ts:
+        F = Film(); I = [cv2.resize(F.frame(round(float(t) * FPS)), (W // 3, H // 3) if len(ts) > 1 else (W, H), interpolation=cv2.INTER_AREA) for t in ts]; c = min(8, len(I)); I += [np.zeros_like(I[0])] * (-len(I) % c); cv2.imwrite(out, np.vstack([np.hstack(I[i:i + c]) for i in range(0, len(I), c)])[:, :, ::-1], [1, 90])
+    else:
+        N = round(total * FPS); d = tempfile.mkdtemp(); e = [0] + [int(np.ceil(c * FPS - 1e-6)) for c in cut[1:]] + [N]; P = [(a, b, f"{d}/{i:02d}.mp4") for i, (a, b) in enumerate(zip(e, e[1:]))]
+        with ProcessPoolExecutor(4) as ex: list(ex.map(piece, sorted(P, key=lambda q: q[0] - q[1])))
+        open(f"{d}/l.txt", "w").write("".join(f"file '{p}'\n" for _, _, p in P)); subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{d}/l.txt", "-c", "copy", out]); print(out, N, "frames")

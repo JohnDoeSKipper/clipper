@@ -192,7 +192,10 @@
   "lead": "An illustration from a beautiful modern European picture book: loose lively brown ink line and luminous transparent watercolour washes on white textured paper, with plenty of white paper left empty.",
   "style": "Warm ochre and terracotta, clear sky blue, soft yellow sunlight. Expressive, charming, simple shapes, tender humour, hand-made edges.",
   "move": "It stays a watercolour and ink picture-book illustration on white paper, only the drawn figures move, the white paper stays still. The camera is still.",
-  "moves": {},
+  "moves": {
+   "0": "He slowly closes his eyes and sleeps, his belly and his white beard rise and fall, the small yellow butterfly on his hair opens and closes its wings.",
+   "12": "The three soldiers rock with laughter, their round bellies shake, their heads bob up and down."
+  },
   "refs": {
    "0": [
     "looks/ref_wdio.jpg"
