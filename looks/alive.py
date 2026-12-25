@@ -4,8 +4,9 @@ What moves is written in alive.json, in points of the 1080 wide picture:
   bob    box, by, up, every     something that floats: the whole box goes slowly sideways (by) and up and down (up)
   fly    picture, size, stops     a butterfly with two wings that flies from stop to stop: [lands, leaves, x, y], and closes and opens its wings slowly while it sits
   lift   box, by, up, when, long     one part, such as an eyebrow, a pupil or a toy ship, moves to a new place (up is negative) and stays there
+  slide  box, by, up, when, long     the same as lift, but for things that stand in the scene, after the figures have moved
   turn   box, at, by, when, long, rock, every     a head or a foot turns round the point at: by degrees from when on, and rocks by that many degrees all the time
-  part   poly, at, by, up, when, long, rock, every, keep, wide     the same for a head in front of something: it is cut out along its own edge (poly is a rough line around it) and the wall behind it is painted in, except in the box keep
+  part   poly, at, by, up, when, long, keys, rock, every, keep, wide     the same for a head in front of something: it is cut out along its own edge (poly is a rough line around it) and the wall behind it is painted in, except in the box keep. keys: [when, degrees] one after the other
   lids   eyes [x, y, half width, half height], skin box, line, half, open (seconds, or null for an eye that stays shut), or blink (seconds), tilt, flat (in a drawing: no wool, no shadow)     round puppet eyes behind felt lids: they open in two steps, like a real puppet's, or blink
   glint  box, how many     small stars of light that come and go on the brightest spots
   view   at, turn, zoom     the finished picture, turned and larger
@@ -25,7 +26,7 @@ M = []
 for j in J:
     if j["do"] == "sway": x0, y0, x1, y1 = j["box"]; M.append((j, soft(j["box"], j.get("soft", 34)), np.clip((Y - y0) / (y1 - y0), 0, 1.05)))
     if j["do"] == "bob": M.append((j, soft(j["box"], j.get("soft", 90)), None))
-    if j["do"] == "lift": M.append((j, soft(j["box"], j.get("soft", 20)), None))
+    if j["do"] in ("lift", "slide"): M.append((j, soft(j["box"], j.get("soft", 20)), None))
     if j["do"] == "turn": M.append((j, soft(j["box"], j.get("soft", 40)), None))
     if j["do"] in ("candle", "glow"): x, y = j["at"]; M.append((j, np.exp(-((X - x) ** 2 + (Y - y) ** 2) / (2 * j["wide"] ** 2))[..., None], None))
 def cutout(j):   # the part on its own, with a clean edge, and the picture without it
@@ -35,7 +36,9 @@ def cutout(j):   # the part on its own, with a clean edge, and the picture witho
     if j.get("keep"): x0, y0, x1, y1 = j["keep"]; h_[y0:y1, x0:x1] = 0      # what stands in front of the part stays as it is, such as a collar
     return al, wall * h_, 1 - h_
 def turned(j, t, src):
-    k = np.clip((t - j.get("when", 0)) / j.get("long", .8), 0, 1); k = k * k * (3 - 2 * k); d = j.get("by", 0) * k + j.get("rock", 0) * np.sin(tau * t / j.get("every", 1.) + j.get("from", 0)); x, y = j["at"]; V = cv2.getRotationMatrix2D((x, y), -d, 1); V[1, 2] += j.get("up", 0) * k; V[0, 2] += j.get("side", 0) * k
+    k = np.clip((t - j.get("when", 0)) / j.get("long", .8), 0, 1); k = k * k * (3 - 2 * k); d = 0.
+    for a0, a1 in zip([[0, 0]] + j.get("keys", []), j.get("keys", [[j.get("when", 0), j.get("by", 0)]])): q = np.clip((t - a1[0]) / j.get("long", .8), 0, 1); d += (a1[1] - a0[1]) * q * q * (3 - 2 * q)
+    d += j.get("rock", 0) * np.sin(tau * t / j.get("every", 1.) + j.get("from", 0)); x, y = j["at"]; V = cv2.getRotationMatrix2D((x, y), -d, 1); V[1, 2] += j.get("up", 0) * k; V[0, 2] += j.get("side", 0) * k
     al = cv2.warpAffine(j["alpha"], V, (W, H), flags=cv2.INTER_LINEAR)[..., None]; return ((src * j["rest"] + j["wall"]) * (1 - al) + cv2.warpAffine(src, V, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) * al).astype(np.uint8)
 def lids(im, j, t):
     if j.get("tilt"):      # a head that lies on its side: the picture is turned for a moment, and only the eye comes back
@@ -101,6 +104,7 @@ for n in range(round(float(sec) * FPS)):
         if j["do"] == "sway":
             q = j["by"] * (.75 + .25 * np.sin(t * .9 + .6)) * m * h ** 1.5 * (np.sin(tau * (t / 2.3) - 1.5 * h + i) + .28 * np.sin(tau * (t / 1.1) - 4.2 * h + i)) * g; dx += q; dy -= .16 * np.abs(q) * h
         if j["do"] == "bob": e = j.get("every", 4.); dx += j.get("by", 0) * m * np.sin(tau * t / e + 1.7 * i) * g; dy += j.get("up", 0) * m * np.sin(tau * t / e * 1.0 + 1.1 * i + .5) * g
+        if j["do"] == "slide": k = np.clip((t - j["when"]) / j.get("long", 1.), 0, 1); k = k * k * (3 - 2 * k); dx += m * j.get("by", 0) * k; dy += m * j.get("up", 0) * k
         if j["do"] == "turn":
             k = np.clip((t - j.get("when", 0)) / j.get("long", .8), 0, 1); w_ = np.deg2rad(j.get("by", 0) * k * k * (3 - 2 * k) + j.get("rock", 0) * np.sin(tau * t / j.get("every", 1.) + j.get("from", 0)) * g); x, y = j["at"]; dx += m * ((X - x) - ((X - x) * np.cos(w_) + (Y - y) * np.sin(w_))); dy += m * ((Y - y) - (-(X - x) * np.sin(w_) + (Y - y) * np.cos(w_)))
         if j["do"] == "glow": k = np.clip((t - j.get("when", -1)) / j.get("long", .8), 0, 1); light = light * (1 + j["by"] * k * (1 + .25 * np.sin(tau * t / j.get("every", 2.6))) * m * np.float32((.55, .95, 1.1)))
