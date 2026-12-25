@@ -123,7 +123,7 @@ def hopin(s, t, D, k):
         else: h.away(i); bump += math.exp(-(q - 1) * 6) * min(1, (q - 1) / .12)
     coach(s, t, D, k, 0, -.05 * min(1.6, bump))
 def ride(s, t, D, k):
-    S = SETS["inside"]; h = S.h; j = lambda u: .035 * math.sin(u * 4.6) + .02 * math.sin(u * 7.3 + 1); S.hold.location = (0, 0, j(t) * .6); sp = [(-1.9, -.7, 1.28, 40), (1.95, -.8, 1.28, -40), (-3.0, -.2, 1.28, 30), (3.1, -.3, 1.28, -30), (-2.4, .6, 1.28, 30), (2.5, .5, 1.28, -30), (-.1, -.3, 5.92, 5), (-1.25, .2, 2.95, 20), (3.9, .7, 1.28, -30), (-3.9, .6, 1.28, 30), (.9, -2.3, .1, 170), (-.9, -2.4, .1, 190)]
+    S = SETS["inside"]; h = S.h; j = lambda u: .035 * math.sin(u * 4.6) + .02 * math.sin(u * 7.3 + 1); S.hold.location = (0, 0, j(t) * .6); sp = [(-1.9, -.7, 1.28, 40), (1.95, -.8, 1.28, -40), (-3.0, -.2, 1.28, 30), (3.1, -.3, 1.28, -30), (-2.4, .6, 1.28, 30), (2.5, .5, 1.28, -30), (-.1, -.3, 5.92, 5), (-1.25, .2, 2.95, 20), (3.9, .7, 1.28, -30), (-3.9, .6, 1.28, 30), (1.15, -2.85, .1, 168), (-1.15, -2.95, .1, 192)]
     for i, r in enumerate(h.r): x, y, z, tr = sp[i]; e = 1 - ease(min(1, max(0, (t - .95 - .06 * i) / .5)), "soft"); h.put(i, x, y, z + j(t - .05 * (i % 4)), tr, "sit", yaw=(48 if x < 0 else -48) * e if abs(x) > 1 else 0, nod=(-6 if z < 3 else 10) + 2 * sway(t, i))
 def feeding(s, t, D, k):
     h = H(s, FW)
@@ -178,14 +178,17 @@ SHOTS = [
  dict(at="10:only", act={"saladman": [dict(y=9.4, gait=.2, stride=.62, lift=.35, sq=-.12), (0, .5, dict(sq=0)), (0, 2.1, dict(y=5.3, gait=2.6), "lin")]}, cam=((0, -19.0, 1.0), (0, 8, 3.7), 46, 1.4, 27), to=((0, -18.0, 1.0), (0, 6, 3.7), 52), sets=[M, "blades"]),
  dict(at="11", act={"r1": [dict(turn=0, lid=0, low=0, earl=-8, earr=-8, pupil=1.0), (.05, .28, dict(pupil=1.75, nod=-4, earl=-14, earr=-14)), (.08, 0, dict(mouth="open")), (.60, 0, dict(mouth="shut")), (.86, 0, dict(mouth="open")), (1.12, 0, dict(mouth="shut")), (1.36, 0, dict(mouth="open")), *nose(.45, 2)]}, cam=((0, -4.0, 1.15), (0, -.1, 1.22), 50, .9), to=((0, -3.1, 1.1), (0, -.1, 1.16)), ease="soft", sets=[M]),
  dict(at="12", cam=((3.2, -17, 6.8), (-.6, 5, 3.4), 38, 2.8), fx=driveoff, sets=[M, "carriage", HD]),
- dict(at="12:He", act={N: [dict(SIT, turn=6, mouth="line", lid=.38, low=.1, brow=.3, lx=-.1, ly=-.6, nod=12, hrk="grip", hrx=1.30, hry=-1.70, hrz=3.05, hlk="rest", hlx=-1.0, hly=-1.0, hlz=1.75), (.9, .5, dict(hrx=.95, hry=-1.90, hrz=2.75)), (1.9, .5, dict(mouth="smile", low=.35)), (2.55, .45, dict(ly=.05, lx=0, nod=2, brow=.7)), (3.4, .45, dict(lid=.55, tip=5)), ("blink", 1.5, 3.1, 4.3)], "r1": [dict(x=-.62, y=-2.10, z=.62, turn=52, nod=-8, ly=.3), *[(1.1 + .24 * j, .22, dict(nod=-6 + 3 * (j % 2)), "soft") for j in range(16)], *[(1.1 + .24 * j, 0, dict(mouth="open" if j % 2 else "shut")) for j in range(16)], ("blink", .8, 2.4)]}, cam=((-1.0, -12.4, 3.1), (.15, -.5, 2.15), 42, 1.7), to=((-1.8, -17.0, 5.0), (.3, 0, 2.7)), fx=picnic, sets=[M, FW, "salad", "leaf"]),
+ dict(at="12:He", act={N: [dict(SIT, turn=6, mouth="line", lid=.38, low=.1, brow=.3, lx=-.1, ly=-.6, nod=12, hrk="grip", hrout=1, hrx=1.35, hry=-1.05, hrz=3.45, hlk="rest", hlx=-1.0, hly=-1.0, hlz=1.75), (.9, .5, dict(hrx=1.02, hry=-1.28, hrz=3.10)), (1.9, .5, dict(mouth="smile", low=.35)), (2.55, .45, dict(ly=.05, lx=0, nod=2, brow=.7)), (3.4, .45, dict(lid=.55, tip=5)), ("blink", 1.5, 3.1, 4.3)], "r1": [dict(x=-.80, y=-1.85, z=.62, turn=52, nod=-8, ly=.3), *[(1.1 + .24 * j, .22, dict(nod=-6 + 3 * (j % 2)), "soft") for j in range(16)], *[(1.1 + .24 * j, 0, dict(mouth="open" if j % 2 else "shut")) for j in range(16)], ("blink", .8, 2.4)]}, cam=((-1.0, -12.4, 3.1), (.15, -.5, 2.15), 42, 1.7), to=((-1.8, -17.0, 5.0), (.3, 0, 2.7)), fx=picnic, sets=[M, FW, "salad", "leaf"]),
 ]
 def armful():
     with Set("armful") as S: S.ob = leafy(.85, 4); S.ob.location = (.1, 1.95, 2.35)
 def leafset():
-    with Set("leaf") as S: S.ob = leaf(1.25)
+    with Set("leaf") as S: S.ob = leaf(1.0, stalk=.72)
 PLACES.update(armful=armful, leaf=leafset)
 _picnic = picnic
 def picnic2(s, t, D, k):
-    _picnic(s, t, D, k); w = s.actors[N].wrist[1]; bpy.context.view_layer.update(); m = w.matrix_world; o = SETS["leaf"].ob; o.location = m.translation + Vector((-.10, .22, .12)); o.rotation_euler = (.25, -1.30, 0)
+    """the leaf's stalk runs through the fist, its tip reaches the rabbit's mouth, its face is turned to us"""
+    _picnic(s, t, D, k); p = s.actors[N]; w = p.wrist[1]; bpy.context.view_layer.update(); B = p.body.matrix_world.to_3x3(); W = w.matrix_world; f = -W.to_3x3().col[2].normalized(); m = s.actors["r1"].skull.matrix_world @ Vector((0, -1.35, -.75)); d = (m - (W.translation + f * .3)).normalized()
+    up = (f - d * f.dot(d)).normalized(); palm = d.cross(up); palm = palm if palm.z < 0 else -palm; w.rotation_euler = (B.inverted() @ Matrix((palm.cross(-up), palm, -up)).transposed()).to_euler(); w.scale = (-1, 1, 1); bpy.context.view_layer.update()
+    o = SETS["leaf"].ob; o.location = w.matrix_world @ Vector((0, .20, -.215)) + d * .50; c = (s.cam.location - o.location).normalized() + Vector((0, 0, .7)); n = -(c - d * c.dot(d)).normalized(); o.rotation_euler = Matrix((n.cross(d), n, d)).transposed().to_euler()
 SHOTS[-1]["fx"] = picnic2

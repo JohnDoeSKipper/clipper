@@ -110,11 +110,17 @@ def berthier(name="berthier"):
     tube([(math.sin(a) * .52, -math.cos(a) * .48 + .02, 3.80 - .10 * math.cos(a)) for a in np.linspace(.3, 2 * math.pi - .3, 24)], .16, flat=.8, mat=clay(RED, size=.6), name=name + "_collar", parent=p.body); epaulettes(p, g, .92, 3.62); tube([(-.72, -.36, 3.52), (-.20, -.86, 2.9), (.45, -.84, 2.2), (.82, -.30, 1.75)], [.17, .20, .20, .16], flat=.35, mat=clay(RED, size=.8), name=name + "_sash", up=(0, -1, 0), parent=p.body)
     p.sleeve = [("sleeve", b, 0, .88, 1.12, 1.0), ("cuff", g, .74, .95, 1.40, 1.28), ("arm", p.skin, .9, 1, 1.0, 1.0)]; p.give(("rest", "open", "point", "grip")); p.walk(hip=(.34, 1.65), foot=(.36, .32), r=(.30, .22), mat=w, make=lambda q: boot(p, q, "#1f1c20", 1.10, .5), shaft=(clay("#1f1c20", prints=.5, size=.7, shine=.55, rough=.42), .60)); return p
 
+def hatwall(prof, mat, name, thick=.10, seg=72, lumps=.05, parent=None):
+    """a hat with a brim: one wall of clay, open below, with a round edge. prof = [(radius, height)] of its middle, from the edge of the brim to the top"""
+    P = catmull([Vector((r, 0, z)) for r, z in prof], 8); n = len(P); T = [(P[min(n - 1, i + 1)] - P[max(0, i - 1)]).normalized() for i in range(n)]; U = [Vector((t.z, 0, -t.x)) for t in T]; h = thick / 2   # U points out of the hat
+    ring = [p + u * h for p, u in zip(P, U)] + [p - u * h for p, u in list(zip(P, U))[::-1]]; a, u = P[0], U[0]; ring += [a - u * h * math.cos(w) - T[0] * h * math.sin(w) for w in (math.pi * k / 6 for k in range(1, 6))]; m = len(ring); V = [(max(.004, p.x) * math.cos(2 * math.pi * k / seg), max(.004, p.x) * math.sin(2 * math.pi * k / seg), p.z) for p in ring for k in range(seg)]
+    o = obj(name, V, [(i * seg + k, i * seg + (k + 1) % seg, (i + 1) % m * seg + (k + 1) % seg, (i + 1) % m * seg + k) for i in range(m) for k in range(seg)], mat, True, parent); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free(); dent(o, lumps, 1.1, 0); return o
+
 def farmer(name="farmer"):
     p = Puppet(name, skin="#cf8f68", nose=(.52, .36, .24), seed=95, head=(1.04, .96, 1.14, -.04), brow="#d9cbb2", brow_r=.10, neck_z=3.85, shoulders=(.90, 3.35), arm=(1.08, 1.02, .24, .19), mouth_z=-.62, ear=1.2, old=.6, jowl=.06)
     p.mouth("smile", w=.34, bend=.14).mouth("line", w=.22, bend=.02).mouth("talk", w=.18, open=.10); hm = clay("#e3d6bf", prints=.4, size=.6); cap(p, hm, front=.70, side=-.15, back=-.7, lift=.10); c = clay("#5d86b5", size=.9, prints=.7)
     lathe([(1.15, 1.06), (1.8, 1.0), (2.6, .96), (3.2, .94), (3.55, .76), (3.78, .48), (3.9, .38)], c, name + "_smock", folds=13, depth=.18, fold_top=1.0, seed=4, parent=p.body); tube([(-.42, -.52, 3.72), (0, -.68, 3.55), (.42, -.52, 3.72)], [.14, .18, .14], mat=clay(RED, size=.5), name=name + "_scarf", parent=p.body)
-    st = clay("#e8c25c", size=.7, prints=.2); H = empty(name + "_hat", (0, .04, .74), p.skull); H.rotation_euler = (math.radians(-8), math.radians(5), 0); b = turned([(1.85, .02), (1.35, .0), (1.02, .06), (.98, .42), (.86, .78), (.45, .92), (.05, .95)], st, name + "_straw", seg=72, thick=.09, lumps=.05, parent=H)
+    st = clay("#e8c25c", size=.7, prints=.2); H = empty(name + "_hat", (0, .04, .74), p.skull); H.rotation_euler = (math.radians(-8), math.radians(5), 0); hatwall([(1.85, .02), (1.35, .0), (1.02, .06), (.98, .42), (.86, .78), (.45, .92), (.006, .95)], st, name + "_straw", parent=H)
     for k, (r, z) in enumerate(((1.62, .06), (1.30, .07), (1.03, .32), (.97, .55), (.78, .84))): tube([(math.sin(a) * r, math.cos(a) * r, z + .03 * math.sin(3 * a + k)) for a in np.linspace(0, 2 * math.pi, 40)], .045, seg=8, n=2, mat=st, name="weave", parent=H, cap=False)
     tube([(math.sin(a) * 1.05, math.cos(a) * 1.05, .20) for a in np.linspace(0, 2 * math.pi, 36)], .10, seg=10, n=2, mat=clay(RED, size=.5), name="band", parent=H, cap=False)
     p.sleeve = [("sleeve", c, 0, .84, 1.30, 1.05), ("arm", p.skin, .8, 1, 1.0, 1.0)]; p.give(("rest", "open", "grip")); p.walk(hip=(.36, 1.5), foot=(.38, .32), r=(.33, .26), mat=clay("#8a6a48", size=.8), make=lambda q: boot(p, q, "#6b4a30", 1.0, .5)); return p
@@ -247,7 +253,7 @@ def leafy(r=1.0, seed=1, n=17, mats=("#5f9e3d", "#86bf4c", "#b4d968"), parent=No
             for k in range(nu): q = b * (nu + 1) + k; F.append((q, q + 1, q + nu + 2, q + nu + 1))
         o = obj("leaf", V, F, clay(mats[min(2, int(ring * 3))], size=.8 * r, prints=.3), True, H); so = o.modifiers.new("s", "SOLIDIFY"); so.thickness = .045 * r; so.offset = 0
     return H
-def leaf(size=1.0, col="#86bf4c", parent=None, seed=2):
+def leaf(size=1.0, col="#86bf4c", parent=None, seed=2, stalk=.30):
     """one lettuce leaf to hold: stalk at the origin, leaf up"""
     V = []; F = []; nu, nv = 18, 16
     for b in range(nv + 1):
@@ -255,4 +261,4 @@ def leaf(size=1.0, col="#86bf4c", parent=None, seed=2):
         for k in range(nu + 1): u = k / nu * 2 - 1; w = size * .52 * math.sin(min(1, v * 1.1 + .12) * math.pi * .62); e = max(abs(u), v) ** 4; V.append((u * w, .10 * size * math.sin(u * 14 + v * 8 + seed) * e - .20 * size * v * v, size * (1.35 * v) + .05 * size * math.sin(u * 10) * e))
     for b in range(nv):
         for k in range(nu): q = b * (nu + 1) + k; F.append((q, q + 1, q + nu + 2, q + nu + 1))
-    H = empty("leafhold", (0, 0, 0), parent); o = obj("oneleaf", V, F, clay(col, size=.7 * size, prints=.3), True, H); so = o.modifiers.new("s", "SOLIDIFY"); so.thickness = .05 * size; so.offset = 0; tube([(0, .02, -.30 * size), (0, -.01, .3 * size), (0, -.10 * size, .85 * size)], [.075 * size, .06 * size, .02 * size], mat=clay("#e3efb8", size=.5), name="stalk", parent=H); return H
+    H = empty("leafhold", (0, 0, 0), parent); o = obj("oneleaf", V, F, clay(col, size=.7 * size, prints=.3), True, H); so = o.modifiers.new("s", "SOLIDIFY"); so.thickness = .05 * size; so.offset = 0; tube([(0, .02, -stalk * size), (0, -.01, .3 * size), (0, -.10 * size, .85 * size)], [.075 * size, .06 * size, .02 * size], mat=clay("#e3efb8", size=.5), name="stalk", parent=H); return H

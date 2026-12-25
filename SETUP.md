@@ -27,8 +27,10 @@ Chosen once, kept for good. Everything on this page stays the same from video to
 
 - **Movement flows.** 30 different pictures a second. Every movement starts softly and arrives softly, eyes first, hands and ears a little later. Nobody ever trembles: there is no noise in any position, the same grain in every picture, and a figure that has nothing to do breathes slowly and blinks. Fast moments get the blur a real camera would give them.
 - **The clay is smooth:** wide, soft, shallow thumb marks, a trace of finger prints here and there, a waxy shine; no cracks, no lumps. How rugged it is, is one number, `RUG` in `clay/kit.py`: **.50**. (The pilots he found too rugged had 1.)
+- **Near things are smoother still.** What fills the picture (the inside of a box, a button, a wall right behind somebody) gets `size=2.6` or more, `wear=.16`, `prints=0`: seen from very near, ordinary thumb marks look like rough ground.
 - **People:** egg-shaped heads, long noses, big ivory eyes with small pupils and thick lids, thick fingers, simple clothes in one or two colours. Hands really touch what they hold. Mouths open on the spoken words. The lead keeps the same face, the same clothes and one strong colour through the whole film.
 - **Places:** small handmade sets with depth behind the people. Warm ground, turquoise or pale yellow sky, soft sun from one side, the background out of focus. One strong pair of colours per film (red and teal; blue and cream).
+- **The first picture** is a cover: one strong thing or one whole face, never cut off at the eyes, nothing behind the channel's name.
 - **Camera:** a new picture every 1 to 4 s, 30 to 36 in a film. Close on a thing or a hand, a face, everybody together, a face. The camera always moves a little, slowly, and never shakes.
 - **diogenes** happens to "you": the same young person with brown curls and a yellow hoodie, in the same small town with red roofs. Every idea becomes one thing that can be held, opened, dropped or handed over. Jokes are quiet, the ending is warm.
 - **dionysus** is told straight-faced while the picture is funny, or the other way round. Clothes, hair, weather and objects belong to the year of the story; check them before building.
@@ -52,7 +54,7 @@ Everything is free and runs on GitHub's machines; the filming takes about an hou
 
 ## Before a film goes out
 - [ ] Watch it from start to end, then every shot as three stills at full size.
-- [ ] Nobody trembles, nothing jumps (`clay/check.py`), no hand floats beside the thing it holds, no teeth outside a mouth, nothing passes through anything else.
+- [ ] Nobody trembles, nothing jumps (`clay/check.py`), no hand floats beside the thing it holds, no teeth outside a mouth, nothing passes through anything else (look for hands that come out of somebody's chest and shoes that come through a skirt: somebody in a long dress runs with `stride=.46, lift=.20`).
 - [ ] Every caption can be read on its background and stands at the right moment.
 - [ ] The voice says every word of the script; music never covers it.
 - [ ] Loudness -15 LUFS, peak below -1.5 dB, 1080 x 1920, 30 pictures a second.

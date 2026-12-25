@@ -178,7 +178,7 @@ class Puppet:
         ob.parent = dict(skull=s.skull, body=s.body, root=s.root, neck=s.neck)[to]; return ob
 
     # ---------- acting ----------
-    REST = dict(x=0, y=0, z=0, turn=0, pitch=0, roll=0, lean=0, bow=0, bob=0, nod=0, yaw=0, tip=0, lx=0, ly=0, lid=.38, lidr=None, low=.14, brow=0, browr=None, angry=0, mouth="line", pupil=1.0,
+    REST = dict(hlout=0, hrout=0, x=0, y=0, z=0, turn=0, pitch=0, roll=0, lean=0, bow=0, bob=0, nod=0, yaw=0, tip=0, lx=0, ly=0, lid=.38, lidr=None, low=.14, brow=0, browr=None, angry=0, mouth="line", pupil=1.0,
                 hlx=-1.05, hly=-.30, hlz=1.75, hlk="rest", hl=(0, 0, 0), hrx=1.05, hry=-.30, hrz=1.75, hrk="rest", hr=(0, 0, 0), sq=0, neck=0, flx=0, fly=0, flz=0, flp=0, frx=0, fry=0, frz=0, frp=0)
 
     def act(s, st):
@@ -199,7 +199,7 @@ class Puppet:
             if not s.hands[q]: continue
             H = Vector((st[f"h{L}x"], st[f"h{L}y"], st[f"h{L}z"])); S = Vector((q * s.sh[0], 0, s.sh[1])); l1, l2, r1, r2 = s.arm; d = (H - S).length; mx = (l1 + l2) * .995
             if d > mx: H = S + (H - S) * (mx / d); d = mx
-            a = (l1 * l1 - l2 * l2 + d * d) / (2 * d); hh = math.sqrt(max(0, l1 * l1 - a * a)); dr = (H - S).normalized(); pole = Vector((q * .75, .55, -.6)); pole = (pole - dr * pole.dot(dr)).normalized(); E = S + dr * a + pole * hh
+            a = (l1 * l1 - l2 * l2 + d * d) / (2 * d); hh = math.sqrt(max(0, l1 * l1 - a * a)); dr = (H - S).normalized(); pole = Vector((q * .75, .55, -.6)).lerp(Vector((q, .10, .10)), st[f"h{L}out"]); pole = (pole - dr * pole.dot(dr)).normalized(); E = S + dr * a + pole * hh   # out = 1: the elbow stands out to the side
             for key, mat, k0, k1, grow_, cut in (s.sleeve or [("arm", s.skin, 0, 1, 1.0, 1.0)]):   # which part of the arm each piece covers
                 P = catmull([S, S.lerp(E, .55) + pole * .03, E, E.lerp(H, .5) - pole * .02, H], 12); P = P[int(k0 * (len(P) - 1)):max(int(k0 * (len(P) - 1)) + 2, int(k1 * (len(P) - 1)) + 1)]
                 t = np.linspace(k0, k1, len(P)); rad = np.interp(t, [0, .5, 1], [r1, (r1 + r2) / 2, r2]) * grow_ * np.interp(np.linspace(0, 1, len(P)), [0, 1], [1, cut])
