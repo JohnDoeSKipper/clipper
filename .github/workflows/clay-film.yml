@@ -38,4 +38,4 @@ jobs:
           pip install -q bpy==5.3.1 numpy pillow
       - run: cd clay && ONLY=${{ matrix.part.o }} python film3d.py ${{ matrix.part.s }} frames ${{ matrix.part.i }}/${{ matrix.part.n }} /tmp/out ${{ matrix.part.w }} ${{ matrix.part.q }} 2>&1 | grep -vE "Fra:|Saved|^$"
       - if: always()
-        run: F=frames_${{ matrix.part.s }}_${{ matrix.part.i }}.tar; tar cf $F -C /tmp/out . && gh release upload pilot-assets $F --clobber
+        run: O=$(tr -c '0-9\n' - <<< "${{ matrix.part.o }}"); F=frames_${{ matrix.part.s }}_${{ matrix.part.i }}${O:+_$O}.tar; tar cf $F -C /tmp/out . && gh release upload pilot-assets $F --clobber
