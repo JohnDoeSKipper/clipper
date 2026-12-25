@@ -7,7 +7,8 @@ def surface(ob):
 
 # how far each finger curls, how wide they stand apart, where the thumb goes
 HANDS = dict(open=((.05, .05, .05, .05), .30, (-.42, .02, -.30)), rest=((.55, .62, .68, .72), .08, (-.22, .14, -.36)), fist=((1.9, 1.9, 1.9, 1.9), .08, (-.12, .24, -.30)),
-             point=((.02, 1.8, 1.9, 1.9), .08, (-.10, .24, -.30)), grip=((1.25, 1.25, 1.25, 1.25), .08, (-.16, .28, -.28)), stop=((-.12, -.12, -.12, -.12), .34, (-.44, .0, -.26)))
+             point=((.02, 1.8, 1.9, 1.9), .08, (-.10, .24, -.30)), grip=((1.25, 1.25, 1.25, 1.25), .08, (-.16, .28, -.28)), stop=((-.12, -.12, -.12, -.12), .34, (-.44, .0, -.26)),
+             hold=((.92, .98, 1.02, 1.08), .10, (-.27, .05, -.30)))
 def between(a, b, p):
     """part of the way from one set of numbers to another"""
     return tuple(between(x, y, p) for x, y in zip(a, b)) if isinstance(a, (tuple, list)) else a + (b - a) * p

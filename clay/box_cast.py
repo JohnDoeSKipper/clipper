@@ -19,15 +19,17 @@ class Chest:
     def set(s, open=0.0, glow=0.0): s.lid.rotation_euler = (math.radians(-104 * open), 0, 0); s.light.data.energy = glow * 60
 
 def holds(p, chest, at=(0, -1.22, 1.72), size=1.0):
-    """a person who carries a box in front of the body: box = (bx, by, bz) off its place, bturn, btilt, open, glow; the hands stay on it by themselves"""
+    """a person who carries a box in front of the body: box = (bx, by, bz) off its place, bturn, btilt, open, glow; palms on its sides, fingers round the front corners; free = "l" or "r" leaves that hand to the story"""
     p.REST = {**getattr(p, "REST", Puppet.REST), "bx": 0, "by": 0, "bz": 0, "bturn": 0, "btilt": 0, "open": 0, "glow": 0, "held": 1, "pull": 0}; p.chest = chest; chest.root.parent = p.body; chest.root.scale = (size,) * 3; act = p.act
+    for q in (-1, 1): p.hands[q]["kinds"] = (*p.hands[q]["kinds"], "hold")
     def held(st):
-        st = {**p.REST, **st}; x, y, z = at[0] + st["bx"], at[1] + st["by"], at[2] + st["bz"]; R = math.radians; T = Matrix.Rotation(R(st["bturn"]), 3, "Z") @ Matrix.Rotation(R(st["btilt"]), 3, "X"); chest.root.location = (x, y, z) if st["held"] > .5 else (0, 0, -400); chest.root.rotation_euler = T.to_euler(); chest.set(st["open"], st["glow"] if st["held"] > .5 else 0)
-        if st["held"] > .5:
-            for q, k in ((-1, "l"), (1, "r")):
-                if st.get("free") == k: continue
-                v = Vector((x, y, z)) + T @ Vector((q * (chest.w / 2 + .06) * size, -.04 * size, (.30 + .04) * size)); st[f"h{k}x"], st[f"h{k}y"], st[f"h{k}z"] = v; st[f"h{k}k"] = "grip"
+        st = {**p.REST, **st}; x, y, z = at[0] + st["bx"], at[1] + st["by"], at[2] + st["bz"]; R = math.radians; T = Matrix.Rotation(R(st["bturn"]), 3, "Z") @ Matrix.Rotation(R(st["btilt"]), 3, "X"); on = st["held"] > .5; chest.root.location = (x, y, z) if on else (0, 0, -400); chest.root.rotation_euler = T.to_euler(); chest.set(st["open"], st["glow"] if on else 0); hs = p.palm[1]
+        G = [(q, k) for q, k in ((-1, "l"), (1, "r")) if on and st.get("free") != k]
+        for q, k in G: st[f"h{k}x"], st[f"h{k}y"], st[f"h{k}z"] = Vector((x, y, z)) + T @ Vector((q * (chest.w / 2 * size + .13 * hs), (-chest.d / 2) * size + .28 * hs, .33 * size)); st[f"h{k}k"] = "hold"
         act(st)
+        for q, k in ((-1, "l"), (1, "r")):
+            w = p.wrist[q]; w.scale = (-1, 1, 1) if (q, k) in G else (1, 1, 1)
+            if (q, k) in G: back = T @ Vector((0, .99, -.14)); palm = T @ Vector((-q, 0, 0)); w.rotation_euler = Matrix((palm.cross(back), palm, back)).transposed().to_euler()
     p.act = held; return p
 
 # ---------- the beetle ----------

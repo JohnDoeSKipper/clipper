@@ -1,1 +1,1 @@
-stitch 22 270 5
+box_clay 36 1080 14
