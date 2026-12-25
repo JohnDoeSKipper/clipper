@@ -92,6 +92,7 @@ class Film:
 
 if __name__ == "__main__":
     story, mode, *a = sys.argv[1:]; t0 = time.time()
+    if hasattr(importlib.import_module(story), "film"): importlib.import_module(story).film(mode, *a); sys.exit()   # a story that brings its own camera (lock.py)
     if mode == "sheet":
         from PIL import Image, ImageDraw
         out, w, spp, want, m = a[0], int(a[1]) if len(a) > 1 else 200, int(a[2]) if len(a) > 2 else 6, a[3] if len(a) > 3 else "all", int(a[4]) if len(a) > 4 else 1; P = []; I = range(len(importlib.import_module(story).SHOTS)) if want == "all" else [int(x) for x in want.split(",")]
