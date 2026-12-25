@@ -46,7 +46,7 @@ def finish(im):
 def frame(look, channel, folder, n, tx, caps, total):
     k = LOOKS[look]; im = cv2.imread(f"{folder}/f_{n:05d}.jpg"); im = im[:, :, ::-1].copy(); t = n / k["fps"]
     if look == "clay": im = finish(im)
-    elif im.shape[1] != W: im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4)
+    elif im.shape[1] != W: im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); im = cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 1.4), -.45, 0)
     c, a, y, q = k["brand"]; name = [f"{channel} decode"]; end = caps[-1][1] + .10
     ink = lambda y, own: "#ffffff" if look == "lock" and im[int(y) - 50:int(y) + 50, 240:840].mean() < 160 else own      # dark words on a light ground, white words on a dark one
     if t < end: lay(im, tx.draw(name, 1, a, q, y, ink(y, c), False))
