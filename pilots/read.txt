@@ -1,3 +1,4 @@
-five diogenes
-five dionysus
-five daedalus
+five diogenes 3
+five diogenes 4
+five diogenes 5
+five diogenes 6

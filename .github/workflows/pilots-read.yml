@@ -36,7 +36,8 @@ jobs:
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts==0.1.1
       - run: |
-          read -r NAME CH <<< "${{ matrix.job }}"
+          read -r NAME CH T <<< "${{ matrix.job }}"
           gh release download pilot-assets --pattern "${CH}_?.wav" --dir ref
+          if [ -n "$T" ]; then export TAKE=$T; fi      # "<script> <channel> 5" reads only take 5, so that more takes can be read side by side
           SCRIPT=$NAME.json TAKES=3 python pilots/voice_full.py $CH ref out
-          tar czf read_${NAME}_${CH}.tgz -C out . && gh release upload pilot-assets read_${NAME}_${CH}.tgz --clobber
+          tar czf read_${NAME}_${CH}${T:+_$T}.tgz -C out . && gh release upload pilot-assets read_${NAME}_${CH}${T:+_$T}.tgz --clobber
