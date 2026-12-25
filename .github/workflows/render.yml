@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main          # the newest state, not the commit that started this run: the run before it may have finished part of the queue
       - uses: actions/setup-python@v6          # only for the davinci narrator (engine/narrator.py)
         id: py312
         with:
