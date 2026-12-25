@@ -5,8 +5,8 @@ What moves is written in alive.json, in points of the 1080 wide picture:
   fly    picture, size, stops     a butterfly with two wings that flies from stop to stop: [lands, leaves, x, y], and closes and opens its wings slowly while it sits
   lift   box, by, up, when, long     one part, such as an eyebrow, a pupil or a toy ship, moves to a new place (up is negative) and stays there
   turn   box, at, by, when, long, rock, every     a head or a foot turns round the point at: by degrees from when on, and rocks by that many degrees all the time
-  part   poly, at, by, up, when, long, rock, every     the same for a head in front of something: it is cut out along its own edge (poly is a rough line around it) and the wall behind it is painted in
-  lids   eyes [x, y, half width, half height], skin box, line, half, open (seconds, or null for an eye that stays shut), or blink (seconds), tilt     round puppet eyes behind felt lids: they open in two steps, like a real puppet's, or blink
+  part   poly, at, by, up, when, long, rock, every, keep, wide     the same for a head in front of something: it is cut out along its own edge (poly is a rough line around it) and the wall behind it is painted in, except in the box keep
+  lids   eyes [x, y, half width, half height], skin box, line, half, open (seconds, or null for an eye that stays shut), or blink (seconds), tilt, flat (in a drawing: no wool, no shadow)     round puppet eyes behind felt lids: they open in two steps, like a real puppet's, or blink
   glint  box, how many     small stars of light that come and go on the brightest spots
   view   at, turn, zoom     the finished picture, turned and larger
   glow   at, wide, by, when, every     sunlight: grows from when on, and breathes
@@ -31,7 +31,7 @@ for j in J:
 def cutout(j):   # the part on its own, with a clean edge, and the picture without it
     q = .5; b = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA); rough = np.zeros(b.shape[:2], np.uint8); cv2.fillPoly(rough, [np.int32(np.float32(j["poly"]) * q)], 1); r_ = j.get("rough", 22); k = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * n + 1, 2 * n + 1)); inner, outer = cv2.erode(rough, k(int(r_ * q)), borderValue=1), cv2.dilate(rough, k(int(r_ * q)))
     gc = np.full(b.shape[:2], cv2.GC_BGD, np.uint8); gc[outer > 0] = cv2.GC_PR_BGD; gc[rough > 0] = cv2.GC_PR_FGD; gc[inner > 0] = cv2.GC_FGD; cv2.setRNGSeed(1); cv2.grabCut(b, gc, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK); m = ((gc == 1) | (gc == 3)).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, k(2)); n_, lab, st, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + np.argmax(st[1:, 4])).astype(np.float32)
-    al = np.clip((cv2.GaussianBlur(cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 2.2) - .32) / .5, 0, 1); hole = cv2.dilate((cv2.resize(al, None, fx=.25, fy=.25) > .02).astype(np.uint8), k(4)); small = cv2.inpaint(cv2.resize(a, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), hole, 5, cv2.INPAINT_TELEA); wall = cv2.GaussianBlur(cv2.resize(small, (W, H), interpolation=cv2.INTER_CUBIC), (0, 0), 3).astype(np.float32); h_ = cv2.GaussianBlur(cv2.resize(hole * 1., (W, H)).astype(np.float32), (0, 0), 6)[..., None]
+    al = np.clip((cv2.GaussianBlur(cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 2.2) - .32) / .5, 0, 1); hole = cv2.dilate((cv2.resize(al, None, fx=.25, fy=.25) > .02).astype(np.uint8), k(j.get("wide", 2))); small = cv2.inpaint(cv2.resize(a, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), hole, 5, cv2.INPAINT_TELEA); wall = cv2.GaussianBlur(cv2.resize(small, (W, H), interpolation=cv2.INTER_CUBIC), (0, 0), 3).astype(np.float32); h_ = cv2.GaussianBlur(cv2.resize(hole * 1., (W, H)).astype(np.float32), (0, 0), 1.5 * j.get("wide", 2))[..., None]
     if j.get("keep"): x0, y0, x1, y1 = j["keep"]; h_[y0:y1, x0:x1] = 0      # what stands in front of the part stays as it is, such as a collar
     return al, wall * h_, 1 - h_
 def turned(j, t, src):
@@ -51,11 +51,11 @@ def lids(im, j, t):
             if op is not None and t >= op: continue
             shut = half is None or t < half
         w, h = int(rx * 2 + 24), int(ry * 2 + 24); l, u = int(cx - w / 2), int(cy - h / 2); y, x = np.mgrid[0:h, 0:w].astype(np.float32); x -= w / 2; y -= h / 2; e = 1 - np.sqrt((x / rx) ** 2 + (y / ry) ** 2); m = np.clip(e * min(rx, ry) / 2.4 + .5, 0, 1)
-        q = cv2.resize(sk, (w, h), interpolation=cv2.INTER_CUBIC).astype(np.float32) * (1.03 - .16 * (y / ry * .5 + .5) - .22 * np.exp(-np.clip(e, 0, 1) * min(rx, ry) / 9))[..., None]
+        q = cv2.resize(sk, (w, h), interpolation=cv2.INTER_CUBIC).astype(np.float32) * (1. if j.get("flat") else (1.03 - .16 * (y / ry * .5 + .5) - .22 * np.exp(-np.clip(e, 0, 1) * min(rx, ry) / 9))[..., None])
         arc = lambda c, d: np.float32([(a_ + w / 2, h / 2 + c * ry + d * ry * (1 - (a_ / rx) ** 2)) for a_ in np.linspace(-.93 * rx, .93 * rx, 30)])
         L = arc(.10, .42) if shut else arc(-.12, .16)
-        if not shut: edge = np.interp(x[0], L[:, 0] - w / 2, L[:, 1] - h / 2); m = m * np.clip((edge[None] - y) / 2 + .5, 0, 1); sh = np.clip(1 - (y - edge[None]) / 26, 0, 1) * (y > edge[None]) * np.clip(e * 40, 0, 1); f[u:u + h, l:l + w] *= (1 - .45 * sh)[..., None]
-        g = np.zeros((h, w), np.uint8); cv2.polylines(g, [np.int32(L * 16)], False, 255, j.get("thick", 11), cv2.LINE_AA, 4); r_ = np.random.default_rng(k).normal(0, 1, (h, w)).astype(np.float32); g = np.clip(cv2.GaussianBlur(g, (0, 0), 1.6).astype(np.float32) / 255 * (1 + .25 * cv2.GaussianBlur(r_, (0, 0), 1.4) * 2.5), 0, 1)
+        if not shut: edge = np.interp(x[0], L[:, 0] - w / 2, L[:, 1] - h / 2); m = m * np.clip((edge[None] - y) / 2 + .5, 0, 1); sh = np.clip(1 - (y - edge[None]) / 26, 0, 1) * (y > edge[None]) * np.clip(e * 40, 0, 1); f[u:u + h, l:l + w] *= (1 - (0 if j.get("flat") else .45) * sh)[..., None]
+        g = np.zeros((h, w), np.uint8); cv2.polylines(g, [np.int32(L * 16)], False, 255, j.get("thick", 11), cv2.LINE_AA, 4); r_ = np.random.default_rng(k).normal(0, 0 if j.get("flat") else 1, (h, w)).astype(np.float32); g = np.clip(cv2.GaussianBlur(g, (0, 0), .7 if j.get("flat") else 1.6).astype(np.float32) / 255 * (1 + .25 * cv2.GaussianBlur(r_, (0, 0), 1.4) * 2.5), 0, 1)
         v = f[u:u + h, l:l + w]; v = v * (1 - m[..., None]) + q * m[..., None]; v = v * (1 - g[..., None]) + (np.float32(j["line"]) * (1 + .18 * cv2.GaussianBlur(r_, (0, 0), 1.0) * 2)[..., None]) * g[..., None]; f[u:u + h, l:l + w] = v
     return np.clip(f, 0, 255).astype(np.uint8)
 def glints(j):
