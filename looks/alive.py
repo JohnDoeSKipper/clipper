@@ -11,6 +11,7 @@ What moves is written in alive.json, in points of the 1080 wide picture:
   lids   eyes [x, y, half width, half height], skin box, line, half, open (seconds, or null for an eye that stays shut), or blink (seconds), or close (the second they fall shut), tilt, flat (in a drawing: no wool, no shadow)     round puppet eyes behind felt lids: they open in two steps, like a real puppet's, or blink
   rain   things [x, y, half width, half height], speed, patch, low     small round things, such as buttons, fall behind whatever stands below the line low; patch is a clean piece of the wall
   glint  box, how many     small stars of light that come and go on the brightest spots
+  crowd  lines [x, y, half width], speed, far, by, every     a crowd that runs along these lines, given in the direction of running. far: [heights in the picture, how large things look there]. by, every: each animal hops in its own rhythm
   view   at, turn, zoom     the finished picture, turned and larger
   glow   at, wide, by, when, every     sunlight: grows from when on, and breathes
   candle at, wide, by     candlelight: everything near the flame gets brighter and darker, and the flame leans"""
@@ -31,6 +32,19 @@ for j in J:
     if j["do"] in ("lift", "slide"): M.append((j, soft(j["box"], j.get("soft", 20)), None))
     if j["do"] in ("turn", "fold"): M.append((j, soft(j["box"], j.get("soft", 40)), None))
     if j["do"] in ("candle", "glow"): x, y = j["at"]; M.append((j, np.exp(-((X - x) ** 2 + (Y - y) ** 2) / (2 * j["wide"] ** 2))[..., None], None))
+def crowd(j):   # for every point near a line: how far along it is, how far to the side, and how much it belongs to the stream
+    q = 4; h, w = H // q + 1, W // q + 1; y, x = np.mgrid[0:h, 0:w].astype(np.float32) * q; f = lambda v, b: cv2.resize(cv2.GaussianBlur(v.astype(np.float32), (0, 0), b), (W, H), interpolation=cv2.INTER_LINEAR); far = lambda v: np.interp(v, *j["far"]).astype(np.float32); R = []; near = []
+    for L in j["lines"]:
+        L = np.float32(L); c = np.r_[0, np.cumsum(np.hypot(*np.diff(L[:, :2], axis=0).T))]; g = np.arange(0, c[-1], 4); P = np.stack([np.interp(g, c, L[:, k]) for k in range(3)], 1); P = np.stack([np.convolve(np.pad(P[:, k], 30, "edge"), np.hanning(61) / np.hanning(61).sum(), "valid") for k in range(3)], 1).astype(np.float32); T_ = np.gradient(P[:, :2], axis=0); T_ /= np.hypot(*T_.T)[:, None] + 1e-6; z = far(P[:, 1]); u = np.r_[0, np.cumsum(np.hypot(*np.diff(P[:, :2], axis=0).T) / z[1:])].astype(np.float32)
+        d = (x[..., None] - P[::4, 0]) ** 2 + (y[..., None] - P[::4, 1]) ** 2; k = d.argmin(2) * 4; e = np.sqrt(d.min(2)); ax, ay = x - P[k, 0], y - P[k, 1]; near.append(e / P[k, 2]); R.append([u, P, T_, z, u[k] + (ax * T_[k, 0] + ay * T_[k, 1]) / z[k], (ay * T_[k, 0] - ax * T_[k, 1]) / z[k], 1 - s(e, P[k, 2] * .93, P[k, 2] * 1.07)])
+    first = np.argmin(near, 0); r = np.random.default_rng(3); n = cv2.resize(r.normal(0, 1, (H // 70, W // 70)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+    return [(u, P, T_, z, f(U, 1), f(N_, 1), f(m * (first == i), 2), f(n, 1)) for i, (u, P, T_, z, U, N_, m) in enumerate(R)]
+def run(j, t, im):   # the streams move on, the meadow between them stays where it is
+    o = im.astype(np.float32)
+    for u, P, T_, z, U, N_, m, own in j["run"]:
+        b = U - j["speed"] * (t - float(sec) / 2) - j["by"] * np.sin(tau * t / j["every"] + 2.6 * own); g = lambda v: np.interp(b, u, v).astype(np.float32); k = g(z) * N_
+        o = o * (1 - m[..., None]) + cv2.remap(im, g(P[:, 0]) - g(T_[:, 1]) * k, g(P[:, 1]) + g(T_[:, 0]) * k, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) * m[..., None]
+    return np.clip(o, 0, 255).astype(np.uint8)
 def cutout(j):   # the part on its own, with a clean edge, and the picture without it
     q = .5; b = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA); rough = np.zeros(b.shape[:2], np.uint8); cv2.fillPoly(rough, [np.int32(np.float32(j["poly"]) * q)], 1); r_ = j.get("rough", 22); k = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * n + 1, 2 * n + 1)); inner, outer = cv2.erode(rough, k(int(r_ * q)), borderValue=1), cv2.dilate(rough, k(int(r_ * q)))
     gc = np.full(b.shape[:2], cv2.GC_BGD, np.uint8); gc[outer > 0] = cv2.GC_PR_BGD; gc[rough > 0] = cv2.GC_PR_FGD; gc[inner > 0] = cv2.GC_FGD; cv2.setRNGSeed(1); cv2.grabCut(b, gc, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK); m = ((gc == 1) | (gc == 3)).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, k(2)); n_, lab, st, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + np.argmax(st[1:, 4])).astype(np.float32)
@@ -116,6 +130,7 @@ def rain(im, j, t, dx, dy):
     return o
 for j in J:
     if j["do"] == "rain": rain_ready(j)
+    if j["do"] == "crowd": j["run"] = crowd(j)
     if j["do"] == "part": j["alpha"], j["wall"], j["rest"] = cutout(j)
     if j["do"] == "glint": j["pts"] = glints(j)
     if j["do"] == "fly": j["img"] = cv2.imread(f"{HERE}/{j['picture']}", cv2.IMREAD_UNCHANGED)
@@ -129,6 +144,8 @@ for n in range(round(float(sec) * FPS)):
         if j["do"] == "lids": p = lids(p, j, t)
     for j in J:
         if j["do"] == "part": p = turned(j, t, p)
+    for j in J:
+        if j["do"] == "crowd": p = run(j, t, p)
     for i, (j, m, h) in enumerate(M):
         if j["do"] == "sway":
             q = j["by"] * (.75 + .25 * np.sin(t * .9 + .6)) * m * h ** 1.5 * (np.sin(tau * (t / 2.3) - 1.5 * h + i) + .28 * np.sin(tau * (t / 1.1) - 4.2 * h + i)) * g; dx += q; dy -= .16 * np.abs(q) * h
