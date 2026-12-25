@@ -44,6 +44,7 @@ class Puppet:
             return x * sx * k, y * sy * k - chin * np.exp(-((z + .8) / .3) ** 2) * (y < 0), z * sz
         shape(b, f)
         L, D, W = nose; ny = -sy * .93
+        s.nosed = (W, eye_z - D * 1.02 - W * 1.02, (sx, sy, sz, egg), chin, jowl)
         parts = [b, tube([(0, ny + .06, eye_z + .14), (0, ny - L * .42, eye_z - D * .30), (0, ny - L, eye_z - D * .95)], [W * .62, W * .82, W * 1.12], seg=20)]
         parts.append(ball(W * 1.02, (0, ny - L * .93, eye_z - D * 1.02), sub=4))
         for q in (-1, 1): parts.append(ball(W * .52, (q * W * .78, ny - L * .60, eye_z - D * 1.06), sub=3))
@@ -88,6 +89,13 @@ class Puppet:
         """like on_face, but the nose does not count"""
         p = s.on_face(x, z, out); a, b, c, _ = s.hd; q = 1 - min(.96, (x / a) ** 2 + (z / c) ** 2); y = -b * math.sqrt(q) - out; return Vector((p.x, max(p.y, y - .05), p.z))
 
+    def on_lip(s, x, z, out=0.0):
+        """like on_face, but behind the nose: a mouth that opens wide goes up behind a big nose, never over its tip"""
+        p = s.on_face(x, z, out); W, low, (sx, sy, sz, egg), chin, jowl = s.nosed
+        if abs(x) > W * 1.7 or z < low - .05: return p
+        q = z / sz; k = 1 - egg * q - .08 * max(0, q) ** 2 + jowl * math.exp(-((q + .55) / .32) ** 2); y = -sy * k * math.sqrt(max(.04, 1 - (x / (sx * k)) ** 2 - q * q)) - chin * math.exp(-((q + .8) / .3) ** 2) - .02 - out
+        u = max(0, min(1, (y - p.y - .03) / .06)); u = u * u * (3 - 2 * u); return Vector((p.x + (x - p.x) * u, p.y + (y - p.y) * u, p.z + (z - p.z) * u))
+
     def mouth(s, key, w=.26, bend=.0, tilt=0.0, open=0.0, r=.022, teeth=False, tongue=True, dark="#4a1f1a"):
         """learns a mouth. Mouths are numbers, so one can flow into the next: speak() builds what is between them"""
         s.mouths.setdefault(key, (w, bend, tilt, max(0.0, open), r, float(bool(teeth and open > 0)), float(bool(tongue and open > 0)))); s.dark = dark; return s
@@ -107,14 +115,23 @@ class Puppet:
             n = 40; V = []; F = []; rim = []
             for ring, k in enumerate((0, .55, .9, 1.0)):
                 for i in range(n):
-                    a = 2 * math.pi * i / n; x = math.cos(a) * w * k; z = s.mz + math.sin(a) * open * k + bend * ((x / w) ** 2 - .35) + tilt * x / w; q = s.on_face(x, z, .010 if ring < 3 else .006); V.append(q)
+                    a = 2 * math.pi * i / n; x = math.cos(a) * w * k; z = s.mz + math.sin(a) * open * k + bend * ((x / w) ** 2 - .35) + tilt * x / w; q = s.on_lip(x, z, .010 if ring < 3 else .006); V.append(q)
                     if ring == 3: rim.append(q)
             for ring in range(3):
                 for i in range(n): a = ring * n + i; b = ring * n + (i + 1) % n; F.append((a, a + n, b + n, b))
-            new["hole"] = obj(f"{s.name}_hole", V, F, clay("#2a0d0d", prints=0, rough=.8, size=.4), True); rim2 = [s.on_face(q.x, q.z, .004) for q in rim[::2]]; rim2.append(rim2[0]); new["rim"] = tube(rim2, .034, seg=12, n=3, mat=s.skin, name=f"{s.name}_rim", cap=False)
+            new["hole"] = obj(f"{s.name}_hole", V, F, clay("#2a0d0d", prints=0, rough=.8, size=.4), True); rim2 = [s.on_lip(q.x, q.z, .004) for q in rim[::2]]; rim2.append(rim2[0]); new["rim"] = tube(rim2, .034, seg=12, n=3, mat=s.skin, name=f"{s.name}_rim", cap=False)
             if tongue > .3 and open > .06: tz = s.mz - open * .52; new["tongue"] = tube([s.on_face(-w * .45, tz, .02), s.on_face(0, tz + open * .18, .035), s.on_face(w * .45, tz, .02)], [.03 * tongue, open * .34 * tongue, .03 * tongue], mat=clay("#c45a52", prints=.2, size=.4), name=f"{s.name}_tongue")
-            if teeth > .3:      # a row that follows the upper lip
-                up = lambda x: s.mz + open * math.sqrt(max(0, 1 - x * x)) + bend * (x * x - .35) + tilt * x; R = open * .22 * teeth; new["teeth"] = tube([s.on_face(x * w, up(x) - R * .82, .012 + .008 * (1 - abs(x))) for x in (-.80, -.55, -.28, 0, .28, .55, .80)], [R * .45, R * .85, R, R, R, R * .85, R * .45], mat=clay("#efe6d2", prints=.1, size=.4), name=f"{s.name}_teeth", flat=.5)
+            if teeth > .3:      # a row that follows the upper lip. It lies on the dark hole itself, so no part of it can sink in, not even where the lip reaches the nose
+                KS = (0, .55, .9, 1.0); TV = []; TF = []; X = np.linspace(-.90, .90, 25); m = 7
+                def inside(x, u):       # x along the mouth, u above its middle line, both -1..1: the place on the hole
+                    k = min(.999, math.hypot(x, u)); a = (math.atan2(u, x) % (2 * math.pi)) / (2 * math.pi) * n; i = int(a) % n; f = a - int(a); g = max(j for j in range(3) if KS[j] <= k); h = (k - KS[g]) / (KS[g + 1] - KS[g]); e = (i + 1) % n
+                    return (V[g * n + i].lerp(V[g * n + e], f)).lerp(V[(g + 1) * n + i].lerp(V[(g + 1) * n + e], f), h)
+                for x in X:
+                    top = math.sqrt(.985 ** 2 - x * x); tall = .40 * teeth * (1 - .62 * abs(x / .9) ** 3)
+                    for j in range(m): q = inside(x, top - tall * j / (m - 1)); TV.append(q + Vector((0, -(.006 + .030 * math.sin(math.pi * min(1, .12 + j / (m - 1))) ** .5 * (1 - abs(x / .9) ** 6)), 0)))
+                for c in range(len(X) - 1):
+                    for j in range(m - 1): i = c * m + j; TF.append((i, i + 1, i + m + 1, i + m))
+                new["teeth"] = obj(f"{s.name}_teeth", TV, TF, clay("#efe6d2", prints=.1, size=.4), True)
         for k in ("line", "lip", "hole", "rim", "tongue", "teeth"):
             ob = s.lips.get(k)
             if k not in new:
