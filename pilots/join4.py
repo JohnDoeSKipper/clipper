@@ -1,8 +1,9 @@
 """Joins the filmed pictures of a 3D story with its captions. Sound comes after that, from mix4.py.
-python pilots/join4.py <clay|planet|lock> <channel> <folder with f_00000.jpg ...> <out.mp4>      python pilots/join4.py ... <out.jpg> <seconds ...>"""
+python pilots/join4.py <clay|planet|lock> <channel> <folder with f_00000.jpg ...> <out.mp4>      python pilots/join4.py ... <out.jpg> <seconds ...>
+SET=five: the films of round five (smooth clay, white model): 30 pictures a second, captions from captions_five.json"""
 import json, os, subprocess, sys
 import cv2, numpy as np, skia
-HERE = os.path.dirname(os.path.abspath(__file__)); W, H = 1080, 1920
+HERE = os.path.dirname(os.path.abspath(__file__)); W, H = 1080, 1920; SET = os.environ.get("SET", "four")
 LOOKS = dict(clay=dict(fps=12, font="Caprasimo", size=88, fill="#ffd149", y=1450, line=1.10, shade=("#24130a", .80, 15, 6), brand=("#fff3d6", .80, 128, 34)),
              planet=dict(fps=24, font="Fredoka-700", size=98, fill="#27325f", y=372, line=1.06, shade=None, brand=("#27325f", .55, 196, 36), move={"Dinner.": (-50, -76)}),      # move: a caption that would stand in front of something dark goes there instead
              lock=dict(fps=24, font="Nunito-900", size=88, fill="#232a3d", y=1500, line=1.12, shade=None, brand=("#232a3d", .55, 150, 34)))
@@ -11,9 +12,11 @@ WORDS = dict(diogenes=["An old man|is sleeping|in the sun.", "He owns a cloak,|a
              dionysus=["The most powerful|man in Europe|is running|for his life.", "From rabbits.", "July, 1807.|Napoleon has|just beaten Russia.|To celebrate,|his chief of staff|plans/a rabbit hunt.", "Hundreds|of rabbits.|The cages open.", "And not one|of them|runs away.|They run…|at him.", "The generals laugh.|Until the rabbits|reach his boots.|His legs.|His coat.", "He swings|his whip.|So they split|in two,|and come at him|from both sides.", "That’s his own|battle plan.", "He dives|into his carriage.|They jump in|after him.", "But these weren’t|wild rabbits.|They came|from a farm.", "And to a farm rabbit,|a man walking|across a field|means only|one thing.", "Dinner.", "Nobody was|attacking|the emperor.|He was just late|with the lettuce."],
              daedalus=["Every time you|turn your key,|five little pins|move.", "Here’s your/front door lock,|cut in half.", "This round part|wants to turn.|The pins|won’t let it.", "Look closely.|Every pin|is cut in two.|And every cut sits|at a different/height.", "The wrong key|pushes some cuts/too high,|and leaves some/too low.|Stuck.", "The right key|lifts each pin,|just enough…|until all the cuts|line up.", "One straight line.|And it turns.", "That’s the/whole secret.|And it may be|four thousand/years old.", "The first ones|were made/of wood.|Some keys were|as long as/your arm.", "Same idea.|Smaller pocket."])
 
+if SET != "four": WORDS = json.load(open(f"{HERE}/captions_{SET}.json")); [k.update(fps=30) for k in LOOKS.values()]; LOOKS["clay"].update(ring=8, tight=.85)
+
 def captions(channel):
     """[(from, to, [lines])], from the times of the spoken words"""
-    S = json.load(open(f"{HERE}/work/{channel}_four.json")); out = []
+    S = json.load(open(f"{HERE}/work/{channel}_{SET}.json")); out = []
     for l, text in zip(S["lines"], WORDS[channel]):
         i = 0; n = sum(len(c.replace("/", " ").split()) for c in text.split("|")); assert n == len(l["words"]), (text, n, len(l["words"]))
         for c in text.split("|"): k = len(c.replace("/", " ").split()); out.append([l["words"][i][1] - .06, l["words"][i + k - 1][2], c.split("/")]); i += k
@@ -42,7 +45,7 @@ def lay(im, strip):
 LUT = np.clip(255 * (np.linspace(0, 1, 256) ** .80 * 1.05), 0, 255).astype(np.uint8)
 def finish(im):
     """clay: brighter, warmer, a little more colour, as if the lamp was turned up"""
-    im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); b = cv2.GaussianBlur(im, (0, 0), 1.6); im = cv2.addWeighted(im, 1.45, b, -.45, 0); im = LUT[im]; g = cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB); return cv2.addWeighted(im, 1.22, g, -.22, 0)
+    k = .12 if im.shape[1] == W else .45; im = im if im.shape[1] == W else cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); im = cv2.addWeighted(im, 1 + k, cv2.GaussianBlur(im, (0, 0), 1.6), -k, 0); im = LUT[im]; g = cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB); return cv2.addWeighted(im, 1.22, g, -.22, 0)
 
 def frame(look, channel, folder, n, tx, caps, total):
     k = LOOKS[look]; im = cv2.imread(f"{folder}/f_{n:05d}.jpg"); im = im[:, :, ::-1].copy(); t = n / k["fps"]
@@ -61,7 +64,7 @@ if __name__ == "__main__":
     if ts:
         I = [cv2.resize(frame(look, channel, folder, round(float(t) * fps), tx, caps, total), (W // 3, H // 3) if len(ts) > 1 else (W, H), interpolation=cv2.INTER_AREA) for t in ts]; c = min(5, len(I)); I += [np.zeros_like(I[0])] * (-len(I) % c); cv2.imwrite(out, np.vstack([np.hstack(I[i:i + c]) for i in range(0, len(I), c)])[:, :, ::-1], [1, 90])
     else:
-        N = round(total * fps); v = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"; ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-framerate", str(fps), "-i", "-", "-r", "24", "-vf", v, "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", out], stdin=subprocess.PIPE); last = None
+        N = round(total * fps); v = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"; ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-framerate", str(fps), "-i", "-", "-r", str(max(24, fps)), "-vf", v, "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", out], stdin=subprocess.PIPE); last = None
         for n in range(N):
             if os.path.exists(f"{folder}/f_{n:05d}.jpg"): last = n
             ff.stdin.write(frame(look, channel, folder, last or 0, tx, caps, total).tobytes())

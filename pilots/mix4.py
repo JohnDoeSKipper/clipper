@@ -5,7 +5,7 @@ Music: davinci = Mussorgsky, The Old Castle, on a sampled grand piano (engine/pi
 import json, math, os, random, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); SR = 48000
-ch, *arg = sys.argv[1:]; S = json.load(open(f"{HERE}/work/{ch}_four.json")); L = S["lines"]; total = S["total"]; A = [l["start"] for l in L]; E = [l["end"] for l in L]; M = int(total * SR); r = np.random.default_rng(3); R = random.Random(5); film = arg[0].endswith(".mp4"); look = arg[2] if film and len(arg) > 2 else arg[1] if not film and len(arg) > 1 else ""
+SET = os.environ.get("SET", "four"); ch, *arg = sys.argv[1:]; S = json.load(open(f"{HERE}/work/{ch}_{SET}.json")); L = S["lines"]; total = S["total"]; A = [l["start"] for l in L]; E = [l["end"] for l in L]; M = int(total * SR); r = np.random.default_rng(3); R = random.Random(5); film = arg[0].endswith(".mp4"); look = arg[2] if film and len(arg) > 2 else arg[1] if not film and len(arg) > 1 else ""
 def word(i, w, n=0, end=False): return [x[2 if end else 1] for x in L[i]["words"] if x[0].strip(".,!?\"'").lower() == w.lower()][n]
 
 # ---------- sounds ----------
@@ -188,9 +188,10 @@ def dionysus():
     put(w(5, "generals") + .3, crowd(1.6, 300, 2300), .045); put(A[11] - .02, ting(2093, 2.2, 2), .12); put(w(12, "He") - 2.1, band(N(2.4) * (.6 + .4 * np.sin(2 * np.pi * 7 * T(2.4))), 60, 520) * np.sin(np.pi * T(2.4) / 2.4), .06); [put(w(12, "lettuce") + .25 + k * .15, tap(1400, 6500, .07, 70), .06) for k in range(7)]; put(w(2, "Russia") + .1, thud(44, 1.1, 5), .16)
     return x, -15
 MUSIC = dict(davinci=davinci, daedalus=daedalus, diogenes=diogenes, dionysus=dionysus)
+if SET != "four": exec(compile(open(f"{HERE}/tunes_{SET}.py").read(), f"tunes_{SET}.py", "exec"))      # other stories, other music: SET=five
 
 def track():
-    v, sr = sf.read(f"{HERE}/work/{ch}_four.flac", dtype="float32"); v = v if v.ndim == 1 else v.mean(1)
+    v, sr = sf.read(f"{HERE}/work/{ch}_{SET}.flac", dtype="float32"); v = v if v.ndim == 1 else v.mean(1)
     if sr != SR: a, b = tempfile.mktemp(".wav"), tempfile.mktemp(".wav"); sf.write(a, v, sr); subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-ar", str(SR), "-c:a", "pcm_f32le", b]); v, _ = sf.read(b, dtype="float32")
     v = np.pad(v, (0, max(0, M - len(v))))[:M]; loud = lambda x: np.sqrt((x[np.abs(x) > .02] ** 2).mean()); v = v * .125 / loud(v)
     e = np.convolve(np.abs(v), np.ones(4800) / 4800, "same")[::480]; q = np.hanning(61); e = np.convolve(e, q / q.sum(), "same"); e = np.interp(np.arange(M), np.arange(len(e)) * 480, np.clip(e / np.percentile(e, 80), 0, 1))      # where the voice is
