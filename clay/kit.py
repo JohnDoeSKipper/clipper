@@ -47,6 +47,10 @@ def clay(col, prints=1.0, rough=.55, sss=0.0, size=1.0, wear=.5, shine=.35, name
         b2 = N.new("ShaderNodeBump"); b2.inputs["Strength"].default_value = .6; b2.inputs["Distance"].default_value = 1; L.new(math_("MULTIPLY", math_("MULTIPLY", wv.outputs["Fac"], ramp(noise_(1.9, 1), .54, .64)), .0045 * size * prints * RUG), b2.inputs["Height"]); L.new(out, b2.inputs["Normal"]); out = b2.outputs[0]
     L.new(out, bs.inputs["Normal"]); _mats[key] = m; return m
 
+def tint(m, a, b, k):
+    """a clay that changes its colour: k = 0 is a, 1 is b"""
+    c = Vector(rgb(a)).lerp(Vector(rgb(b)), k); mix = next(n for n in m.node_tree.nodes if n.type == "MIX"); mix.inputs[6].default_value = (*(c * .91), 1); mix.inputs[7].default_value = (*[min(1, x * 1.06 + .002) for x in c], 1)
+
 def plain(col, rough=.5, name=None, emit=0, metal=0, spec=.5, coat=0):
     m = bpy.data.materials.new(name or "plain" + col); m.use_nodes = True; bs = m.node_tree.nodes["Principled BSDF"]
     bs.inputs["Base Color"].default_value = (*rgb(col), 1); bs.inputs["Roughness"].default_value = rough; bs.inputs["Metallic"].default_value = metal; bs.inputs["Specular IOR Level"].default_value = spec; bs.inputs["Coat Weight"].default_value = coat

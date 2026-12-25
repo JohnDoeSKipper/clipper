@@ -105,6 +105,7 @@ class Film:
         if "halo" in sh:      # the clay sun stands right behind somebody's head
             h, sc_, far = sh["halo"]; u = SETS[sh.get("sunset", "sun")].sun; h = Vector(h); u.location = a + (h - a).normalized() * far; u.scale = (sc_,) * 3; u.rotation_euler = (0, 0, 0)
         s.cam.location = a; s.cam.rotation_euler = (b - a).to_track_quat("-Z", "Y").to_euler(); c = s.cam.data; c.lens = lens; c.dof.focus_distance = (foc[0] if foc else (b - a).length - .7); c.dof.aperture_fstop = f
+        if "pull" in sh: w0, w1, d0, d1, f0, f1 = sh["pull"]; e = ease(min(1, max(0, (t - w0) / (w1 - w0))), "soft"); c.dof.focus_distance = d0 + (d1 - d0) * e; c.dof.aperture_fstop = f0 + (f1 - f0) * e      # the focus moves from one thing to another
         L = {**dict(sun=(.55, .75, -1.0), sunE=4.6, sunC="#ffecd0", sky="#a9d9d8", skyE=.62, fill=None, rim=None), **getattr(s.mod, "LIGHTS", {}).get(sh.get("light", "day"), {})}
         s.sun.rotation_euler = Vector(L["sun"]).to_track_quat("-Z", "Y").to_euler(); s.sun.data.energy = L["sunE"]; s.sun.data.color = rgb(L["sunC"]); s.bg.inputs[0].default_value = (*rgb(L["sky"]), 1); s.bg.inputs[1].default_value = L["skyE"]
         for ob, v in ((s.fill, L["fill"]), (s.rim, L["rim"])):
