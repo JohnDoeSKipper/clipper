@@ -113,7 +113,8 @@ class Puppet:
                 for i in range(n): a = ring * n + i; b = ring * n + (i + 1) % n; F.append((a, a + n, b + n, b))
             new["hole"] = obj(f"{s.name}_hole", V, F, clay("#2a0d0d", prints=0, rough=.8, size=.4), True); rim2 = [s.on_face(q.x, q.z, .004) for q in rim[::2]]; rim2.append(rim2[0]); new["rim"] = tube(rim2, .034, seg=12, n=3, mat=s.skin, name=f"{s.name}_rim", cap=False)
             if tongue > .3 and open > .06: tz = s.mz - open * .52; new["tongue"] = tube([s.on_face(-w * .45, tz, .02), s.on_face(0, tz + open * .18, .035), s.on_face(w * .45, tz, .02)], [.03 * tongue, open * .34 * tongue, .03 * tongue], mat=clay("#c45a52", prints=.2, size=.4), name=f"{s.name}_tongue")
-            if teeth > .3: tz = s.mz + open * .66 - bend * .3; new["teeth"] = tube([s.on_face(-w * .62, tz + bend * .3, .012), s.on_face(0, tz, .02), s.on_face(w * .62, tz + bend * .3, .012)], [open * .22 * teeth, open * .26 * teeth, open * .22 * teeth], mat=clay("#efe6d2", prints=.1, size=.4), name=f"{s.name}_teeth", flat=.5)
+            if teeth > .3:      # a row that follows the upper lip
+                up = lambda x: s.mz + open * math.sqrt(max(0, 1 - x * x)) + bend * (x * x - .35) + tilt * x; R = open * .22 * teeth; new["teeth"] = tube([s.on_face(x * w, up(x) - R * .82, .012 + .008 * (1 - abs(x))) for x in (-.80, -.55, -.28, 0, .28, .55, .80)], [R * .45, R * .85, R, R, R, R * .85, R * .45], mat=clay("#efe6d2", prints=.1, size=.4), name=f"{s.name}_teeth", flat=.5)
         for k in ("line", "lip", "hole", "rim", "tongue", "teeth"):
             ob = s.lips.get(k)
             if k not in new:

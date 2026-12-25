@@ -32,21 +32,21 @@ def curve(P, n=None):
         P = np.vstack(out + [P[-1:]])
     if n is None: return P
     d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); u = np.linspace(0, d[-1], n); return np.stack([np.interp(u, d, P[:, a]) for a in range(3)], 1)
-def between(A, B, k, a=61, b=61):
-    """from one path to another; the first points (a of A, b of B) are the finished stitches and stay as they are"""
+def between(A, B, k, a=61, b=61, eye=True):
+    """from one path to another; the first points (a of A, b of B) are the finished stitches and stay as they are, and with eye the last ones, from the needle's eye up, too"""
     if k <= 0 or k >= 1: return A if k <= 0 else B
-    return np.vstack([curve(B[:b])[:-1], curve(A[a - 1:], 600) * (1 - k) + curve(B[b - 1:], 600) * k])
+    z = 8 if eye else 1; m = curve(A[a - 1:len(A) - z + 1], 600) * (1 - k) + curve(B[b - 1:len(B) - z + 1], 600) * k; return np.vstack([curve(B[:b])[:-1], m] + ([curve(B[-z:])[1:]] if eye else []))
 
 class Thread:
     """a twisted thread whose path may be another one in every picture"""
-    def __init__(s, mat, r=.058, n=420, seg=12, twist=2.6, parent=None):
-        s.r, s.n, s.g, s.tw = r, n, seg, twist; F = [(i * seg + k, i * seg + (k + 1) % seg, (i + 1) * seg + (k + 1) % seg, (i + 1) * seg + k) for i in range(n - 1) for k in range(seg)] + [tuple(range(seg))[::-1], tuple((n - 1) * seg + k for k in range(seg))]; s.o = obj("thread", np.zeros((n * seg, 3)), F, mat, True, parent)
+    def __init__(s, mat, r=.058, n=420, seg=12, twist=2.6, parent=None, lay=.10):
+        s.r, s.n, s.g, s.tw, s.lay = r, n, seg, twist, lay; F = [(i * seg + k, i * seg + (k + 1) % seg, (i + 1) * seg + (k + 1) % seg, (i + 1) * seg + k) for i in range(n - 1) for k in range(seg)] + [tuple(range(seg))[::-1], tuple((n - 1) * seg + k for k in range(seg))]; s.o = obj("thread", np.zeros((n * seg, 3)), F, mat, True, parent)
     def put(s, P, r=None, smooth_=True):
         P = curve(P) if smooth_ else np.array(P, float)
         d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); u = np.linspace(0, d[-1], s.n); c = np.stack([np.interp(u, d, P[:, a]) for a in range(3)], 1); T = np.gradient(c, axis=0); T /= np.linalg.norm(T, axis=1)[:, None] + 1e-9
         N = np.zeros_like(c); v = np.array([.13, .98, .1]); 
         for i in range(s.n): v = v - T[i] * (v @ T[i]); v /= np.linalg.norm(v) + 1e-9; N[i] = v
-        B = np.cross(T, N); a = 2 * np.pi * np.arange(s.g) / s.g; R = (r or s.r) * (1 + .13 * np.cos(2 * (a[None, :] - u[:, None] * s.tw / (r or s.r) * .058)))
+        B = np.cross(T, N); a = 2 * np.pi * np.arange(s.g) / s.g; R = (r or s.r) * (1 + s.lay * np.cos(2 * (a[None, :] - u[:, None] * s.tw / (r or s.r) * .058)))
         V = c[:, None] + R[..., None] * (np.cos(a)[None, :, None] * N[:, None] + np.sin(a)[None, :, None] * B[:, None]); s.o.data.vertices.foreach_set("co", V.astype(np.float32).ravel()); s.o.data.update()
 
 # ------------------------------------------------------------------ the stitch, cut open
@@ -85,11 +85,11 @@ class Stitch:
         s.cl = [halves(block((-7.6, -2.1, z0), (7.6, 2.6, z1), .075, 3), n, [m[n], m[n + "c"]]) for n, z0, z1 in (("low", UNDER, 2.84), ("top", 2.842, TOP))]
         # the spool with the second thread, in its cup; it touches nothing
         s.case = empty("case", (0, 0, 0), s.root); cup = rod(RB, (0, -1.0, 0), (0, -.35, 0), 96, .05); cut(cup, [rod(RB - .13, (0, -3, 0), (0, -.47, 0), 96)]); done(cup, "cup", [m["case"]], s.case); done(rod(.36, (0, -1.03, 0), (0, -.45, 0), 48, .04), "core", [m["case"]], s.case); done(rod(.14, (0, -1.045, 0), (0, -.9, 0), 32), "pin", [m["dark"]], s.case)
-        P = [(math.sin(a) * r, -.90 - .015 * math.sin(a * 7), math.cos(a) * r) for a, r in ((2 * math.pi * k / 40, .44 + .64 * k / 400) for k in range(401))]; s.coil = Thread(m["coil"], .052, 1500, 8, 0, s.case); s.coil.put(P, None, False); done(rod(1.09, (0, -.86, 0), (0, -.48, 0), 72), "wound", [m["coil"]], s.case)
+        P = [(math.sin(a) * r, -.90, math.cos(a) * r) for a, r in ((2 * math.pi * k / 72, .36 + .72 * k / 792) for k in range(804))]; s.coil = Thread(m["coil"], .050, 3200, 14, 0, s.case, 0); s.coil.put(P, None, False); done(rod(1.09, (0, -.86, 0), (0, -.48, 0), 72), "wound", [m["coil"]], s.case)
         # the hook: a claw that runs around the cup, its plate and its axle behind
         s.hook = empty("hook", (0, 0, 0), s.root); body = bevel(ringpart(1.60, 2.02, -.74, -.26, -158, -30), .05); q = lambda u: 1.60 + (1.80 - 1.60) * u ** .8; g = lambda u: 1.90 - (1.90 - 1.815) * u ** 1.3; claw = ringpart(q, g, -.61, -.40, -31, 0, 24); arm = bevel(ringpart(1.62, 2.02, -.30, .40, -158, -112), .05); pl = rod(2.02, (0, .16, 0), (0, .40, 0), 96, .05); ax = rod(.42, (0, .3, 0), (0, 5.5, 0), 64)
         [done(x, "hookpart", [m["hook"]], s.hook) for x in (body, claw, arm, pl, ax)]
-        s.needle = done(needle(), "needle", [m["needle"]], s.root); s.red = Thread(m["red"], .060, 900, 12, 2.6, s.root); s.blue = Thread(m["blue"], .060, 700, 12, 2.6, s.root); s.back = [s.bed, s.plate, s.cl[0][0], s.cl[1][0]]
+        s.needle = done(needle(), "needle", [m["needle"]], s.root); s.red = Thread(m["red"], .060, 1800, 24, 3.4, s.root); s.blue = Thread(m["blue"], .060, 1400, 24, 3.4, s.root); s.back = [s.bed, s.plate, s.cl[0][0], s.cl[1][0]]
     def show(s, on): [setattr(o, "hide_render", not on) for o in s.root.children_recursive]
     # ---- the paths of the two threads. x0 = where the hole that is being sewn lies; q = how far the lock has been pulled up into the cloth (0..1)
     @staticmethod
@@ -103,19 +103,19 @@ class Stitch:
         return R, B
     def threads(s, tip, bulge=0., psi=None, held=1., q=None, feed=0., slack=0., sway=0.):
         """tip = height of the needle's tip; bulge = the loop behind the rising needle; psi = how far round (degrees) the loop has been carried; held = 1 while the hook holds it, 0 when it slides over the cup; q = the lock is pulled up; feed = how far the cloth has moved on"""
-        x0 = -PITCH * feed; R, B = s.seam(x0); ez = tip + EYE; yf, yb = YN - .20, YN + .13; up = [(0, yb + .02, ez + .22), (0, yb, ez + .8), (.10, yb + .02, ez + 1.5), (.34, YN, ez + 3.0), (.62, YN, ez + 5.5), (.9, YN, ez + 9)]; eye = [(0, yf - .01, ez - .02), (0, YN, ez), (0, yb, ez + .04)]; over = ez > TOP + .05; yh = YN - .05; exit_ = (.55, -1.02 + s.case.location.y, .90 + s.case.location.z)
+        x0 = -PITCH * feed; R, B = s.seam(x0); ez = tip + EYE; yf, yb = YN - .20, YN + .13; up = [(0, yb + .02, ez + .22), (0, yb, ez + .8), (.10, yb + .02, ez + 1.5), (.34, YN, ez + 3.0), (.62, YN, ez + 5.5), (.9, YN, ez + 9)]; eye = [(0, yf - .01, ez - .02), (0, YN, ez), (0, yb, ez + .04)]; over = ez > TOP + .05; yh = YN - .05; turn = s.case.rotation_euler.to_matrix(); exit_ = [tuple(s.case.location + turn @ Vector((math.sin(math.radians(w)) * r, y, math.cos(math.radians(w)) * r))) for w, r, y in ((15, 1.42, -1.00), (21, 1.25, -1.09), (32, 1.12, -1.01), (46, 1.085, -.955), (62, 1.07, -.925), (80, 1.05, -.86), (92, 1.02, -.78))]
         down = [(-.12, yh, TOP + .03), (-.045, yh - .02, TOP - .06), (-.045, yh - .03, UNDER + .02)]                       # into the hole
         if q is not None:                                                                                                                   # pulled tight: a small loop around the blue thread
             z = s.lockz(q); w = .055 + .16 * (1 - q); R += [(x0 - w - .05, yh, TOP - .02), (x0 - w, yh - .04, min(TOP - .1, z + .30)), (x0, yh - .06, z - .08), (x0 + w, yh + .04, min(TOP - .1, z + .30)), (x0 + w * .8 + .03, yh, TOP - .02)]; R += [(x0 * .8 + .10, YN - .08, TOP + .12 + .4 * slack), (x0 * .1 + .03, yf, ez - .12)] + eye + up
-            B += [(x0 - .20 * q - .05, yh, UNDER - .03), (x0 - .045, yh + .02, max(UNDER - .1, z - .10) if q > .72 else z - .02), (x0, yh - .005, z + .055), (x0 + .05, yh - .04, z - .14), (x0 * .9 + .10, yh - .10, min(UNDER - .15, z - .2)), (.30, -.62, 1.95), exit_]
+            B += [(x0 - .20 * q - .05, yh, UNDER - .03), (x0 - .045, yh + .02, max(UNDER - .1, z - .10) if q > .72 else z - .02), (x0, yh - .005, z + .055), (x0 + .05, yh - .04, z - .14), (x0 * .9 + .10, yh - .10, min(UNDER - .15, z - .2)), (.27, -.62, 1.95)] + exit_
             return R, B
-        B += [(x0 - .16, yh - .02, UNDER - .06), (.12, -.42, 2.15), exit_]
+        B += [(x0 - .16, yh - .02, UNDER - .06), (.14, -.46, 2.12)] + exit_
         if psi is None:
             if over: R += [(-.16, yh, TOP + .045), (-.02, yf + .02, TOP + .25 + .3 * slack), (0, yf, (ez + TOP) / 2 + .1)] + eye + up; return R, B
             a = .62 * bulge; mid = lambda u: UNDER + (ez - UNDER) * u; R += down + [(-.02 + sway * .5, yf - .02 - a * .55, mid(.22)), (sway, yf - .03 - a, mid(.50) - .06 * bulge), (sway * .6, yf - .03 - a * .72, mid(.80) - .10 * bulge)] + eye + up; return R, B
-        c = math.radians(psi); r = 1.80 * held + (RB + .09) * (1 - held); P = np.array([math.sin(c) * r, math.cos(c) * r]); H = np.array([0, UNDER]); u = P - H; u /= np.linalg.norm(u) + 1e-9; d = .17 * held + .03 * (1 - held); front, rear = -.80 * held - 1.10 * (1 - held), -.24 * held - .22 * (1 - held); at = lambda k, y: (P[0] + u[0] * k, y, P[1] + u[1] * k); lerp = lambda f, y: (P[0] * f, y, UNDER + (P[1] - UNDER) * f); below = ez < UNDER - .20
+        c = math.radians(psi); r = 1.80 * held + (RB + .09) * (1 - held); P = np.array([math.sin(c) * r, math.cos(c) * r]); H = np.array([0, UNDER]); u = P - H; u /= np.linalg.norm(u) + 1e-9; d = .17 * held + .03 * (1 - held); front, rear = -.80 * held - 1.20 * (1 - held), -.24 * held - .22 * (1 - held); at = lambda k, y: (P[0] + u[0] * k, y, P[1] + u[1] * k); lerp = lambda f, y: (P[0] * f, y, UNDER + (P[1] - UNDER) * f); below = ez < UNDER - .20
         T = np.array([0, ez if below else UNDER]); bk = lambda f, y: (P[0] * f, y, T[1] + (P[1] - T[1]) * f); far = min(1., np.linalg.norm(P - T) / 1.2)
-        R += down + [lerp(.18, -.45 - .25 * far), lerp(.42, -.75 - .37 * far), lerp(.74, -.85 - .25 * far), at(.02, front - .05), at(d, (front + rear) / 2 - .05), at(.02, rear + .05)] + ([bk(.70, -.20 + .08 * far), bk(.35, -.26 + .10 * far)] if far > .3 else [])
+        R += down + [lerp(.18, -.45 - .25 * far), lerp(.42, -.75 - .47 * far), lerp(.74, -.85 - .36 * far), at(.02, front - .05), at(d, (front + rear) / 2 - .05), at(.02, rear + .05)] + ([bk(.70, -.20 + .08 * far), bk(.35, -.26 + .10 * far)] if far > .3 else [])
         R += eye + up if below else [(0, -.12, UNDER - .10), (.045, yh + .06, UNDER + .05), (.045, yh + .05, TOP - .04), (.07, yh, TOP + .10)] + ([(.02, yf, min(ez - .1, TOP + .4))] + eye if over else []) + up
         return R, B
     # ---- one state for every moment
@@ -127,9 +127,9 @@ class Stitch:
         if p < .10: R, B = s.threads(tip, g(.02, .085))
         elif p < .13: X, Y = s.threads(tip, 1.), s.threads(tip, psi=max(0, hook - 27)); k = seg(p, .10, .13); R, B = between(X[0], Y[0], k), Y[1]
         elif p < .47: ps = hook - 27 if hook < 215 else 188 + 160 * soft(seg(p, .385, .47)); R, B = s.threads(tip, psi=ps, held=1 - g(.36, .41))
-        elif p < .52: X, Y = s.threads(tip, psi=348, held=0), s.threads(tip, q=0); k = seg(p, .47, .52); R, B = between(X[0], Y[0], k), between(X[1], Y[1], k)
+        elif p < .52: X, Y = s.threads(tip, psi=348, held=0), s.threads(tip, q=0); k = seg(p, .47, .52); R, B = between(X[0], Y[0], k), between(X[1], Y[1], k, eye=False)
         elif p < .76: R, B = s.threads(tip, q=g(.52, .60), feed=f)
-        elif p < .80: X, Y = s.threads(tip, q=1., feed=1.), s.threads(tip); k = seg(p, .76, .80); R, B = between(X[0], Y[0], k, 68), between(X[1], Y[1], k, 68)
+        elif p < .80: X, Y = s.threads(tip, q=1., feed=1.), s.threads(tip); k = seg(p, .76, .80); R, B = between(X[0], Y[0], k, 68), between(X[1], Y[1], k, 68, eye=False)
         else:
             R, B = s.threads(tip)
         s.set(R, B)
@@ -161,7 +161,7 @@ class Machine:
         done(body, "arm", [m["body"]], s.root); done(base, "base", [m["body"]], s.root); done(bevel(block((-4.6, -1.0, .98), (-3.0, 1.0, 1.03)), .02, 2), "plate", [m["metal"]], s.root)
         s.wheel = empty("wheel", (4.75, 0, 5.75), s.root); w = [rod(1.18, (.0, 0, 0), (.42, 0, 0), 72, .12), rod(.42, (.3, 0, 0), (.72, 0, 0), 48, .08)]; cut(w[0], [rod(.86, (-1, 0, 0), (.0 + .14, 0, 0), 48), rod(.86, (.28, 0, 0), (2, 0, 0), 48)] + [rod(.17, (-1, math.cos(a) * .62, math.sin(a) * .62), (2, math.cos(a) * .62, math.sin(a) * .62), 24) for a in [2 * math.pi * k / 6 for k in range(6)]]); done(join(w), "handwheel", [m["wheel"]], s.wheel)
         s.bar = empty("bar", (-3.8, 0, 0), s.root); done(rod(.13, (0, 0, 2.55), (0, 0, 5.6), 32), "needlebar", [m["metal"]], s.bar); done(join([rod(.24, (0, 0, 2.42), (0, 0, 2.86), 40, .04), rod(.10, (.2, 0, 2.62), (.48, 0, 2.62), 24, .03)]), "clamp", [m["clamp"]], s.bar); nd = needle(True, 1.9, .06); done(nd, "needle", [m["metal"]], s.bar).location = (0, 0, .75)
-        done(join([rod(.10, (-3.8, .34, 1.35), (-3.8, .34, 4.2), 24), block((-4.12, -.42, 1.13), (-3.90, .55, 1.24)), block((-3.70, -.42, 1.13), (-3.48, .55, 1.24)), block((-4.12, .30, 1.13), (-3.48, .55, 1.40))]), "foot", [m["metal"]], s.root)
+        done(join([rod(.10, (-3.8, .34, 1.35), (-3.8, .34, 4.2), 24), block((-4.12, -.42, 1.13), (-3.90, .30, 1.24)), block((-3.70, -.42, 1.13), (-3.48, .30, 1.24)), block((-4.12, .30, 1.13), (-3.48, .55, 1.40))]), "foot", [m["metal"]], s.root)
         s.lever = empty("lever", (-3.8, -.93, 5.6), s.root); done(join([rod(.07, (0, -.02, 0), (0, -.34, 0), 20, .02), rod(.11, (0, -.34, 0), (0, -.44, 0), 20, .02)]), "lever", [m["metal"]], s.lever)
         s.spool = empty("spool", (1.2, 0, 6.95), s.root); done(join([rod(.62, (0, 0, .02), (0, 0, .16), 48, .04), rod(.62, (0, 0, 1.30), (0, 0, 1.44), 48, .04), rod(.12, (0, 0, 1.4), (0, 0, 1.75), 24, .04)]), "spoolends", [m["body"]], s.spool); wd = Thread(m["red"], .052, 700 if low else 1500, 7, 0, s.spool); wd.put([(math.cos(a) * .5, math.sin(a) * .5, z) for a, z in ((2 * math.pi * k / 24, .20 + 1.06 * k / 300) for k in range(301))], None, False)
         s.thread = Thread(m["red"], .036, 260, 8, 2.6, s.root); s.seam = None
@@ -216,9 +216,9 @@ class Person:
     def __init__(s, kind="man", col=C["white"], parent=None, h=1.0, skin="#f3e3d3", hair=None, low=False):
         s.root = empty("person", (0, 0, 0), parent); s.up = empty("personup", (0, 0, 0), s.root); s.root.scale = (h,) * 3; s.mat = m = plain(C["white"], .6); s.col = col; s.skin = plain(skin, .6); hm = plain(hair if hair and hair != "hat" else "#d3dbe4", .7)
         prof = dict(man=[(.50, .02), (.53, .06), (.52, .5), (.50, 1.3), (.56, 2.2), (.60, 2.75), (.52, 3.10), (.26, 3.28), (.18, 3.36)], woman=[(1.02, .02), (1.05, .07), (.98, .4), (.72, 1.2), (.46, 1.85), (.50, 2.35), (.52, 2.62), (.42, 2.92), (.20, 3.08), (.16, 3.16)], girl=[(.86, .02), (.88, .07), (.80, .35), (.58, .95), (.42, 1.45), (.45, 1.85), (.42, 2.10), (.20, 2.28), (.15, 2.34)])[kind]
-        s.kind = kind; done(turnedbar([(p.x, p.z) for p in catmull([Vector((r, 0, z)) for r, z in prof], 4)], 28 if low else 48), "body", [m], s.up); top = prof[-1][1]; s.head = empty("head", (0, 0, top + .42), s.up); ball(.46, (0, 0, 0), (.95, .98, 1.08), sub=3 if low else 4, mat=s.skin, name="head_", parent=s.head)
-        if kind == "man": done(join([rod(.44, (0, 0, .30), (0, 0, .92), 40, .05), rod(.70, (0, 0, .25), (0, 0, .33), 48, .03)]), "hat", [s.hat] if hasattr(s, "hat") else [m], s.head) if hair == "hat" else ball(.49, (0, .05, .10), (.98, .98, 1.0), sub=3 if low else 4, mat=hm, name="hair", parent=s.head)
-        else: ball(.485, (0, .07, .07), (1.0, .98, 1.04), sub=3 if low else 4, mat=hm, name="hair", parent=s.head); ball(.22, (0, .30, .46) if kind == "woman" else (0, .52, .05), sub=3, mat=hm, name="bun", parent=s.head)
+        s.kind = kind; done(turnedbar([(p.x, p.z) for p in catmull([Vector((r, 0, z)) for r, z in prof], 4)], 28 if low else 48), "body", [m], s.up); top = prof[-1][1]; s.head = empty("head", (0, 0, top + .42), s.up); ball(.46, (0, 0, 0), (.95, .98, 1.08), sub=3 if low else 5, mat=s.skin, name="head_", parent=s.head)
+        if kind == "man": done(join([rod(.44, (0, 0, .30), (0, 0, .92), 40, .05), rod(.70, (0, 0, .25), (0, 0, .33), 48, .03)]), "hat", [s.hat] if hasattr(s, "hat") else [m], s.head) if hair == "hat" else ball(.49, (0, .05, .10), (.98, .98, 1.0), sub=3 if low else 5, mat=hm, name="hair", parent=s.head)
+        else: ball(.485, (0, .07, .07), (1.0, .98, 1.04), sub=3 if low else 5, mat=hm, name="hair", parent=s.head); ball(.22, (0, .30, .46) if kind == "woman" else (0, .52, .05), sub=3, mat=hm, name="bun", parent=s.head)
         s.sh = top - (.55 if kind != "girl" else .42); s.w = dict(man=.60, woman=.50, girl=.42)[kind]; s.arms = {}
         for q, k in ((-1, "l"), (1, "r")): s.arms[k] = [None, None]
         s.low = low; s.hands(dict(l=(-.75, -.12, s.sh - 1.25), r=(.75, -.12, s.sh - 1.25)))
@@ -258,7 +258,7 @@ class Women:
         s.root = empty("women"); m = s.m = dict(red=plain(C["red"], .55), cloth=plain("#fbf8f1", .85), st=plain(C["steel"], .3, metal=.6)); s.P = []
         for r in range(7):
             for c in range(5 + r % 2):
-                x = (c - (4 + r % 2) / 2) * 2.75; y = r * 3.0; p = Person("woman", C["white"], s.root, 1.0, hair=("#b98a63", "#8b7a6b", "#c9b8a2", "#6f5a4c", "#d3c2ae")[(r * 3 + c) % 5], low=True); p.root.location = (x, y, 0); cl = done(bevel(block((-.62, -.42, -.05), (.62, .42, .05)), .04, 2), "work", [m["cloth"]], p.up); cl.location = (-.18, -.86, 1.72); cl.rotation_euler = (math.radians(24), 0, .15); st = pills([(-.40 + i * .15, -.02, .058) for i in range(5)], [(1, 0, 0)] * 5, .022, .10, "worked", m["red"], cl); th = Thread(m["red"], .024, 60, 8, 0, p.up); s.P.append((p, th, r * 7 + c * 3)); p.hands(dict(l=(-.62, -.78, 1.62)))
+                x = (c - (4 + r % 2) / 2) * 2.75; y = r * 3.0; p = Person("woman", C["white"], s.root, 1.0, hair=("#b98a63", "#8b7a6b", "#c9b8a2", "#6f5a4c", "#d3c2ae")[(r * 3 + c) % 5], low=r > 3); p.root.location = (x, y, 0); cl = done(bevel(block((-.62, -.42, -.05), (.62, .42, .05)), .04, 2), "work", [m["cloth"]], p.up); cl.location = (-.18, -.86, 1.72); cl.rotation_euler = (math.radians(24), 0, .15); st = pills([(-.40 + i * .15, -.02, .058) for i in range(5)], [(1, 0, 0)] * 5, .022, .10, "worked", m["red"], cl); th = Thread(m["red"], .024, 60, 8, 0, p.up); s.P.append((p, th, r * 7 + c * 3)); p.hands(dict(l=(-.62, -.78, 1.62)))
     def show(s, on): [setattr(o, "hide_render", not on) for o in s.root.children_recursive]
     def pose(s, t):
         for p, th, k in s.P:
@@ -304,10 +304,10 @@ class Film:
     def pose(s, n): story(s, n / FPS)
     def shoot(s, n, path):
         """one picture. When the machine runs very fast, it is a mean of several moments, as in a real camera"""
-        t = n / FPS; v = (turns(t + 1 / FPS) - turns(t)) if CUTS[6] <= t < CUTS[7] else 0; k = 1 if v < .04 else min(14, max(4, math.ceil(v * 26))); s.sc.render.filepath = path; spp = s.sc.cycles.samples
+        t = n / FPS; v = (turns(t + 1 / FPS) - turns(t)) if CUTS[6] <= t < CUTS[7] else 0; k = 1 if v < .036 else min(16, max(8, math.ceil(v * 110))); s.sc.render.filepath = path; spp = s.sc.cycles.samples
         if k == 1: s.pose(n); bpy.ops.render.render(write_still=True); return
-        from PIL import Image; s.sc.cycles.samples = max(4, round(spp * .4)); T = 0
-        for j in range(k): s.pose(n + j / k * .8); bpy.ops.render.render(write_still=True); T = T + np.asarray(Image.open(path).convert("RGB"), np.float32) ** 2.2
+        from PIL import Image; s.sc.cycles.samples = max(2, round(spp * .2)); T = 0
+        for j in range(k): s.pose(min(n + j / k * .8, CUTS[7] * FPS - .01)); bpy.ops.render.render(write_still=True); T = T + np.asarray(Image.open(path).convert("RGB"), np.float32) ** 2.2
         Image.fromarray(np.clip((T / k) ** (1 / 2.2), 0, 255).astype(np.uint8)).save(path, quality=96); s.sc.cycles.samples = spp
 SETS_ = dict(stitch=Stitch, whole=Whole, pair=Pair, sleeve=Sleeve, town=Town, women=Women, rich=Rich)
 
@@ -346,13 +346,13 @@ def stitch(F, t):
         s.stand(3.9, -70); s.set(*s.threads(3.9)); cam(F, t, [(17.02, 26, 17, (0, -.2, 3.1), 5.2), (18.35, 20, 5, (0, -.3, .85), 6.4), (18.7, 19, 5, (0, -.3, .8), 6.3)]); return
     # the needle goes down with the thread, rises a little, the thread stays behind and makes a loop
     tip = 3.9 - 3.4 * ramp(t, w(4, "goes") - .45, 1.35) + .34 * ramp(t, w(5, "needle") + .15, .85) + 3.06 * ramp(t, w(6, "loop") + .1, 2.4); bul = .30 * ramp(t, w(5, "needle") + .25, .9) + .28 * ramp(t, w(5, "goes") - .1, .9) + .42 * ramp(t, w(5, "makes") - .10, .75, lambda x: back(soft(x), .9))
-    hk = keys(t, [(28.3, -92.), (29.45, -30.), (30.35, 4.), (31.35, 29.)], soft) if t < 31.35 else keys(t, [(31.35, 29.), (32.75, 104.), (33.10, 110.), (35.55, 214.), (39.40, 216.), (40.9, 244.), (41.9, 262.)], soft); psi = hk - 27 if t < 39.4 else keys(t, [(39.4, 189.), (40.95, 222.), (41.62, 226.), (42.35, 348.)], soft); held = 1 - ramp(t, 39.4, .9, soft); s.stand(tip, hk)
+    hk = keys(t, [(28.3, -92.), (29.45, -30.), (30.35, 4.), (31.35, 29.)], soft) if t < 31.35 else keys(t, [(31.35, 29.), (32.75, 104.), (33.10, 110.), (35.55, 214.), (39.40, 216.), (40.9, 244.), (41.9, 262.)], soft); psi = hk - 27 if t < 39.4 else keys(t, [(39.4, 189.), (40.95, 222.), (41.62, 226.), (42.35, 348.)], soft); held = 1 - ramp(t, 39.4, .9, soft); go = seg(t, 45.18, 45.50) ** 2; tip -= .325 * go; s.stand(tip, hk + 108.8 * go)
     fl = ramp(t, w(7, "isn't") - .15, .6) * (1 - ramp(t, w(7, "get") + .4, .9)); s.case.location = (0, -.05 * fl, .07 * fl * math.sin((t - 37.5) * 3.1)); s.case.rotation_euler = (math.radians(5 * fl * math.sin((t - 37.5) * 3.7)), math.radians(5 * fl * math.sin((t - 37.5) * 2.3)), math.radians(7 * fl * math.sin((t - 37.5) * 2.9)))
     if t < 30.95: R, B = s.threads(tip, bul)
     elif t < 31.75: X, Y = s.threads(tip, 1.), s.threads(tip, psi=max(0, psi)); k = soft(seg(t, 30.95, 31.75)); R, B = between(X[0], Y[0], k), Y[1]
     elif t < 42.35: R, B = s.threads(tip, psi=psi, held=held)
-    elif t < 42.60: X, Y = s.threads(tip, psi=348, held=0), s.threads(tip, q=0); k = soft(seg(t, 42.35, 42.60)); R, B = between(X[0], Y[0], k), between(X[1], Y[1], k)
-    else: R, B = s.threads(tip, q=ramp(t, 42.60, .75, soft))
+    elif t < 42.60: X, Y = s.threads(tip, psi=348, held=0), s.threads(tip, q=0); k = soft(seg(t, 42.35, 42.60)); R, B = between(X[0], Y[0], k), between(X[1], Y[1], k, eye=False)
+    else: R, B = s.threads(tip, q=ramp(t, 42.60, .75, soft), feed=soft(seg(.60, .56, .73)) * go)
     s.set(R, B)
     cam(F, t, [(21.92, 36, 13, (0, -.3, 2.75), 4.9), (24.3, 40, 12, (0, -.3, 1.95), 4.1), (26.2, 46, 11, (.05, -.4, 1.95), 2.75), (30.4, 48, 11, (.05, -.4, 1.90), 2.7), (32.8, 40, 13, (.12, -.4, 1.05), 4.9), (35.3, 21, 11, (0, -.4, .75), 5.7), (36.2, 20, 11, (0, -.4, .75), 5.7), (38.0, 63, 9, (0, -.25, .65), 5.2), (41.4, 67, 9, (0, -.25, .7), 5.0), (43.3, 12, 7, (-.55, -.2, 2.83), 2.55), (45.5, 9, 6, (-.62, -.2, 2.83), 2.3)])
 def pair(F, t):
@@ -362,7 +362,7 @@ def pair(F, t):
     cam(F, t, [(18.7, 10, 5, (-.05, 0, 3.15), 6.0), (20.45, 8, 5, (-.05, 0, 3.05), 5.8), (21.55, 14, 6, (.95, 0, .95), 2.9), (21.92, 15, 6, (.95, 0, .92), 2.75)])
 def turns(t):
     """stitches made in the factory so far: it starts slowly and gets very fast"""
-    T0, v0, v1, d = 45.62, 1.1, 90., 1.75; u = clamp(t - T0, 0, d); g = math.log(v1 / v0) / d; return v0 / g * (math.exp(g * u) - 1) + v1 * max(0, t - T0 - d)
+    T0, v0, v1, d = 45.50, 1.1, 90., 1.80; u = clamp(t - T0, 0, d); g = math.log(v1 / v0) / d; return v0 / g * (math.exp(g * u) - 1) + v1 * max(0, t - T0 - d)
 def factory(F, t):
     s = only(F, "stitch"); F.floor.location = (0, 3, -3.02); [setattr(o, "hide_render", True) for o in s.front.children_recursive]; [setattr(x, "location", (0, 0, 0)) or setattr(x, "rotation_euler", (0, 0, 0)) for p in s.cl for x in p]; s.case.location = (0, 0, 0); s.case.rotation_euler = (0, 0, 0); m = s.m; paint(m["hook"], C["yellow"]); paint(m["coil"], C["blue"]); paint(m["blue"], C["blue"]); s.cycle(.60 + turns(t)); cam(F, t, [(45.5, 9, 6, (-.62, -.2, 2.83), 2.3), (46.7, 20, 10, (0, -.3, 1.55), 6.2), (49.02, 22, 10, (0, -.3, 1.45), 6.5)])
 def town(F, t):
@@ -379,10 +379,10 @@ def town(F, t):
 def women(F, t):
     s = only(F, "women"); F.floor.location = (0, 16, 0); s.pose(t); cam(F, t, [(55.62, 20, 11, (0, -.2, 2.15), 4.0), (56.35, 18, 12, (0, 0, 2.15), 4.4), (58.1, 8, 25, (0, 6.2, 1.2), 15.0), (58.4, 8, 25, (0, 6.2, 1.2), 15.2)])
 def rich(F, t):
-    s = only(F, "rich"); F.floor.location = (0, 14, 0); w = W; s.man.colour(1); n = 0; top = 0.
+    s = only(F, "rich"); F.floor.location = (0, 14, 0); w = W; s.man.colour(1); H = 16 * .178; top = H * ramp(t, w(10, "got") - .28, 1.05, soft)
     for o, x, y, z, k in s.coins:
-        a = w(10, "got") - .30 + .040 * k + (.0 if k < 16 else .06); f = seg(t, a, a + .34); drop = 7.5 * (1 - f) ** 2 if f < 1 else 0; o.location = (x, y, z + drop if f > 0 else -60); 
-        if k < 16: top = max(top, (z + .178) * soft(seg(t, a + .16, a + .36)))
+        if k < 16: o.location = (x, y, z + top - H if z + top - H > -.17 else -60); continue
+        a = w(10, "got") - .24 + .040 * k; f = seg(t, a, a + .34); o.location = (x, y, z + 7.5 * (1 - f) ** 2 if f > 0 else -60)
     hop = abs(math.sin(clamp((t - 60.05) / .30, 0, 3) * math.pi)) * .20 * (t < 60.95); s.man.root.location = (0, 0, top + hop); s.man.root.rotation_euler = (0, 0, math.radians(10 * math.sin(t * 1.2))); up = ramp(t, w(10, "patented") - .1, .4, back) * (1 - ramp(t, w(10, "got") - .2, .4)); s.man.hands(dict(l=(-.75, -.12 - .25 * up, 1.55 + .2 * up), r=(.75 + .10 * up, -.12 - .5 * up, 1.55 + 1.9 * up)))
     s.mach.root.location = (-2.75, -.5, 0) if t < 61.7 else (-3.9 , -.5, 0); s.mach.root.location.x = -2.6 - .9 * ramp(t, 61.4, .5); s.mach.pose((t - 60) * 2)
     for e, k in s.copies: f = ramp(t, w(10, "patented") + .05 + .045 * k, .42, lambda x: back(soft(x), 1.3)); e.scale = (max(.001, f),) * 3; [setattr(o, "hide_render", f < .01) for o in e.children]

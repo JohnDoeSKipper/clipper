@@ -1,5 +1,5 @@
 name: Film a clay story
-# clay/film.txt: "<story> <machines> <width> <samples> [only shots, as 3,4,9]". Blender (free) films 12 pictures a second on GitHub's processors. Never runs on main.
+# clay/film.txt: "<story> <machines> <width> <samples> [only shots, as 3,4,9]". Blender (free) films 30 pictures a second on GitHub's processors. Never runs on main.
 on:
   push:
     branches: ['claude/**']
