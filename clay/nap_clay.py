@@ -10,7 +10,7 @@ PLACES = dict(meadow=meadow, horde=horde, few=few, cages=cages, table=table, car
 
 M, HD, FW = "meadow", "horde", "few"
 RUN = dict(gait=0, stride=1.0, lift=.8, pump=.8, bow=13, lid=0, low=0, brow=1.0, mouth="yell", hlk="fist", hlx=-1.30, hly=-.70, hlz=2.75, hrk="fist", hrx=1.30, hry=-.70, hrz=2.75)
-PROUD = dict(lid=.42, low=.25, mouth="smile", brow=.25, hrk="fist", hrx=.22, hry=-1.02, hrz=2.45, hr=(0, 40, 0), hlk="rest", hlx=-1.15, hly=.25, hlz=1.75, nod=-5)
+PROUD = dict(lid=.42, low=.25, mouth="smile", brow=.25, tuck=1, hrout=.5, hrk="rest", hrx=.41, hry=-1.03, hrz=2.49, hlk="rest", hlx=-1.15, hly=.25, hlz=1.75, nod=-5)
 BOW = dict(bow=46, nod=10, ly=.5, lid=.55, hlk="open", hlx=-.55, hly=-1.25, hlz=2.1, hrk="rest", hrx=.75, hry=.3, hrz=2.1)
 SIT = dict(z=-1.12, fly=-1.6, fry=-1.6, flz=1.12, frz=1.12, flp=-70, frp=-70, flx=-.25, frx=.25)
 def nose(t0=0, n=5, every=.62): return [(t0 + every * i + .24 * j, .16, dict(twitch=1 if j == 0 else -.3)) for i in range(n) for j in (0, 1)]      # a sniff now and then, not a tremble

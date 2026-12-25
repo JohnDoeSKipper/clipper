@@ -72,7 +72,7 @@ def napoleon(name="napoleon"):
     for q in (-1, 1):
         tube([(q * .34, -.66, 3.30), (q * .50, -.92, 2.90), (q * .56, -1.0, 2.35), (q * .56, -.96, 1.98)], [.13, .20, .19, .13], flat=.32, mat=white, name=name + "_lapel", up=(0, -1, 0), parent=p.body, seg=16)
         buttons(p, g, [(q * (.52 + .04 * k), -1.02 - .05 * (k in (1, 2)), 2.95 - .30 * k) for k in range(4)], .06)
-    buttons(p, g, [(0, front(p, 0, 2.75 - .28 * k).y - .02, 2.75 - .28 * k) for k in range(5)], .05)
+    was = set(p.body.children); buttons(p, g, [(0, front(p, 0, 2.75 - .28 * k).y - .02, 2.75 - .28 * k) for k in range(5)], .05); middle = set(p.body.children) - was
     tube([(math.sin(a) * .56, -math.cos(a) * .52 + .02, 3.38 - .10 * math.cos(a)) for a in np.linspace(.35, 2 * math.pi - .35, 24)], .16, flat=.8, mat=red, name=name + "_collar", parent=p.body)
     tube([(-.30, -.52, 3.42), (0, -.62, 3.32), (.30, -.52, 3.42)], [.14, .17, .14], mat=white, name=name + "_cravat", parent=p.body); epaulettes(p, g, 1.0, 3.18)
     st = [(-.46, -1.18, 2.55)]; s0 = Vector((.30, front(p, .30, 2.50).y - .05, 2.50))
@@ -80,6 +80,16 @@ def napoleon(name="napoleon"):
     ball(.065, s0 + Vector((0, -.05, 0)), sub=2, mat=g, name=name + "_starc", parent=p.body)
     bicorne(p, clay("#211f26", size=1.0, prints=.8, rough=.62, shine=.3))
     p.sleeve = [("sleeve", blue, 0, .86, 1.12, .98), ("cuff", red, .72, .95, 1.42, 1.30), ("arm", p.skin, .9, 1, 1.0, 1.0)]; p.give(("rest", "open", "fist", "point", "grip"))
+    # the pose everybody knows: one hand slipped into the waistcoat. tuck = 1 shows the bulging front of the waistcoat and turns the hand into it
+    nu, nv = 24, 60; X = lambda u: -.50 + .66 * u; Z = lambda v: 1.20 + 1.98 * v; vest = surface(next(o for o in p.body.children if o.name.startswith(name + "_waistcoat")))
+    Y = lambda u, z: (vest.ray_cast(Vector((X(u), -5, z)), Vector((0, 1, 0)))[0] or Vector((0, -.45, 0))).y + .03 * (1 - u) - u ** 2 * (.045 + .36 * math.exp(-((z - 2.50) / .30) ** 2))
+    fl = empty(name + "_flap", (0, 0, 0), p.body); o = obj(name + "_front", [(X(i / nu), Y(i / nu, Z(j / nv)), Z(j / nv)) for j in range(nv + 1) for i in range(nu + 1)], [(j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i) for j in range(nv) for i in range(nu)], white, True, fl); so = o.modifiers.new("s", "SOLIDIFY"); so.thickness = .06; so.offset = 0; bv = o.modifiers.new("b", "BEVEL"); bv.width = .02; bv.segments = 2; bv.angle_limit = 1.0
+    for k in range(5): z = 2.83 - .29 * k; ball(.05, (.04, Y(.82, z) - .045, z), (1, .6, 1), sub=3, mat=g, name=name + "_flapbutton", parent=fl)
+    p.REST = {**Puppet.REST, "tuck": 0}
+    def tuck(st):
+        on = st["tuck"] > .5; [setattr(c, "hide_render", not on) for c in fl.children]; [setattr(c, "hide_render", on) for c in middle]
+        if on: f = Vector((-1, .42, -.04)).normalized(); palm = Vector((0, 1, 0)); palm = (palm - f * palm.dot(f)).normalized(); p.wrist[1].rotation_euler = Matrix((palm.cross(-f), palm, -f)).transposed().to_euler()
+    p.moving.append(tuck)
     p.walk(hip=(.36, 1.42), foot=(.36, .32), r=(.36, .25), mat=white, make=lambda q: boot(p, q, "#1f1c20", 1.10, .5), shaft=(clay("#1f1c20", prints=.5, size=.7, shine=.55, rough=.42), .58)); return p
 
 def general(i, name=None):
