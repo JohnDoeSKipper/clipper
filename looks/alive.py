@@ -3,11 +3,12 @@ What moves is written in alive.json, in points of the 1080 wide picture:
   sway   box, by     cloth: still at the top of the box, most at the hem, and the wave runs down
   bob    box, by, up, every     something that floats: the whole box goes slowly sideways (by) and up and down (up)
   fly    picture, size, stops     a butterfly with two wings that flies from stop to stop: [lands, leaves, x, y], and closes and opens its wings slowly while it sits
+  fold   box, at, every     two wings that open and close round the line x = at
   lift   box, by, up, when, long     one part, such as an eyebrow, a pupil or a toy ship, moves to a new place (up is negative) and stays there
   slide  box, by, up, when, long     the same as lift, but for things that stand in the scene, after the figures have moved
   turn   box, at, by, when, long, rock, every     a head or a foot turns round the point at: by degrees from when on, and rocks by that many degrees all the time
   part   poly, at, by, up, when, long, keys, rock, every, keep, wide     the same for a head in front of something: it is cut out along its own edge (poly is a rough line around it) and the wall behind it is painted in, except in the box keep. keys: [when, degrees] one after the other
-  lids   eyes [x, y, half width, half height], skin box, line, half, open (seconds, or null for an eye that stays shut), or blink (seconds), tilt, flat (in a drawing: no wool, no shadow)     round puppet eyes behind felt lids: they open in two steps, like a real puppet's, or blink
+  lids   eyes [x, y, half width, half height], skin box, line, half, open (seconds, or null for an eye that stays shut), or blink (seconds), or close (the second they fall shut), tilt, flat (in a drawing: no wool, no shadow)     round puppet eyes behind felt lids: they open in two steps, like a real puppet's, or blink
   glint  box, how many     small stars of light that come and go on the brightest spots
   view   at, turn, zoom     the finished picture, turned and larger
   glow   at, wide, by, when, every     sunlight: grows from when on, and breathes
@@ -27,7 +28,7 @@ for j in J:
     if j["do"] == "sway": x0, y0, x1, y1 = j["box"]; M.append((j, soft(j["box"], j.get("soft", 34)), np.clip((Y - y0) / (y1 - y0), 0, 1.05)))
     if j["do"] == "bob": M.append((j, soft(j["box"], j.get("soft", 90)), None))
     if j["do"] in ("lift", "slide"): M.append((j, soft(j["box"], j.get("soft", 20)), None))
-    if j["do"] == "turn": M.append((j, soft(j["box"], j.get("soft", 40)), None))
+    if j["do"] in ("turn", "fold"): M.append((j, soft(j["box"], j.get("soft", 40)), None))
     if j["do"] in ("candle", "glow"): x, y = j["at"]; M.append((j, np.exp(-((X - x) ** 2 + (Y - y) ** 2) / (2 * j["wide"] ** 2))[..., None], None))
 def cutout(j):   # the part on its own, with a clean edge, and the picture without it
     q = .5; b = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA); rough = np.zeros(b.shape[:2], np.uint8); cv2.fillPoly(rough, [np.int32(np.float32(j["poly"]) * q)], 1); r_ = j.get("rough", 22); k = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * n + 1, 2 * n + 1)); inner, outer = cv2.erode(rough, k(int(r_ * q)), borderValue=1), cv2.dilate(rough, k(int(r_ * q)))
@@ -49,6 +50,9 @@ def lids(im, j, t):
             c = next((t - b for b in j["blink"] if 0 <= t - b < 4 / FPS - .01), None)
             if c is None: continue
             shut = round(c * FPS) in (1, 2)
+        elif "close" in j:
+            if t < j["close"]: continue
+            shut = t >= j["close"] + .3
         else:
             half, op = j["half"][k], j["open"][k]
             if op is not None and t >= op: continue
@@ -104,6 +108,7 @@ for n in range(round(float(sec) * FPS)):
         if j["do"] == "sway":
             q = j["by"] * (.75 + .25 * np.sin(t * .9 + .6)) * m * h ** 1.5 * (np.sin(tau * (t / 2.3) - 1.5 * h + i) + .28 * np.sin(tau * (t / 1.1) - 4.2 * h + i)) * g; dx += q; dy -= .16 * np.abs(q) * h
         if j["do"] == "bob": e = j.get("every", 4.); dx += j.get("by", 0) * m * np.sin(tau * t / e + 1.7 * i) * g; dy += j.get("up", 0) * m * np.sin(tau * t / e * 1.0 + 1.1 * i + .5) * g
+        if j["do"] == "fold": k = .82 + .18 * np.cos(tau * max(0, t - j.get("when", 0)) / j.get("every", 1.4)); dx += m * (X - j["at"]) * (1 - 1 / k)
         if j["do"] == "slide": k = np.clip((t - j["when"]) / j.get("long", 1.), 0, 1); k = k * k * (3 - 2 * k); dx += m * j.get("by", 0) * k; dy += m * j.get("up", 0) * k
         if j["do"] == "turn":
             k = np.clip((t - j.get("when", 0)) / j.get("long", .8), 0, 1); w_ = np.deg2rad(j.get("by", 0) * k * k * (3 - 2 * k) + j.get("rock", 0) * np.sin(tau * t / j.get("every", 1.) + j.get("from", 0)) * g); x, y = j["at"]; dx += m * ((X - x) - ((X - x) * np.cos(w_) + (Y - y) * np.sin(w_))); dy += m * ((Y - y) - (-(X - x) * np.sin(w_) + (Y - y) * np.cos(w_)))
