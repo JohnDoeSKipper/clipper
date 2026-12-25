@@ -13,7 +13,7 @@ LOOKS.update(diogenes_water=dict(font="PlaypenSans-800", size=80, fill="#3a2a20"
              dionysus_cinema=dict(font="LibreCaslon-700", size=78, fill="#ffffff", y=1500, line=1.18, shade=("#000000", .75, 18, 4), brand=("#ffffff", .75, 128, 32)))
 # hold: poses are held for this many frames, like drawings and puppets. zoom: how far the camera eases in. bloom: the seconds a picture takes to arrive on the paper. page: how large and how low each picture stands on the page.
 # shots, for single scenes: keep = only the first frames are good, at = where in the clip it begins, back = played backwards, rate = pictures a second
-SET = dict(diogenes_water=dict(hold=2, zoom=.0, bloom=.5, page={4: (.86, -10), 5: (.92, -190), 13: (.90, -20), 14: (.90, -290), 17: (.86, -60)}), diogenes_felt=dict(hold=2, zoom=.0), dionysus_cinema=dict(hold=1, zoom=.05, film=True))
+SET = dict(diogenes_water=dict(hold=2, zoom=.0, bloom=.5, page={3: (.95, -110), 4: (.86, -10), 5: (.92, -190), 10: (.93, -20), 13: (.90, -20), 14: (.90, -290), 17: (.86, -60)}), diogenes_felt=dict(hold=2, zoom=.0), dionysus_cinema=dict(hold=1, zoom=.05, film=True))
 look, clips, out, *ts = sys.argv[1:]; K = SET[look]; ch = look.split("_")[0]; S = json.load(open(f"{HERE}/work/{ch}_four.json")); SHOTS = json.load(open(f"{HERE}/../looks/shots4.json"))[look]; USE = json.load(open(f"{HERE}/../looks/newstyles.json"))[look].get("use", {}); OPT = K.get("shots", {}); total = S["total"]
 cut = []
 for i, s in enumerate(SHOTS):   # a hair before its sentence, or before a word in it
