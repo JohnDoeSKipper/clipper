@@ -12,8 +12,8 @@ LOOKS.update(diogenes_water=dict(font="PlaypenSans-800", size=80, fill="#3a2a20"
              diogenes_felt=dict(font="Baloo2-800", size=98, fill="#fff6e2", y=1480, line=1.0, shade=("#2a1a10", .80, 15, 6), brand=("#fff6e2", .85, 128, 38)),
              dionysus_cinema=dict(font="LibreCaslon-700", size=78, fill="#ffffff", y=1500, line=1.18, shade=("#000000", .75, 18, 4), brand=("#ffffff", .75, 128, 32)))
 # hold: poses are held for this many frames, like drawings and puppets. zoom: how far the camera eases in. bloom: the seconds a picture takes to arrive on the paper. page: how large and how low each picture stands on the page. wash: scenes in the shadow, with the second it arrives and the second it leaves.
-# shots, for single scenes: keep = only the first frames are good, at = where in the clip it begins, back = played backwards, rate = pictures a second
-SET = dict(diogenes_water=dict(hold=2, zoom=.0, bloom=.5, wash={3: (.62,), 10: (-9,), 11: (-9,), 17: (.95,), 18: (-9, 1.35)}, page={3: (.95, -110), 4: (.86, -10), 5: (.92, -190), 8: (.86, -73), 10: (.93, -20), 13: (.90, -20), 14: (.90, -290), 17: (.86, -60)}), diogenes_felt=dict(hold=2, zoom=.0, sewn=True), dionysus_cinema=dict(hold=1, zoom=.05, film=True))
+# shots, for single scenes: keep = only the first frames are good, at = where in the clip it begins, back = played backwards, loop = there and back again, rate = pictures a second
+SET = dict(diogenes_water=dict(hold=2, zoom=.0, bloom=.5, wash={3: (.62,), 10: (-9,), 11: (-9,), 17: (.95,), 18: (-9, 1.35)}, page={3: (.95, -110), 4: (.86, -10), 5: (.92, -190), 8: (.86, -73), 10: (.93, -20), 13: (.90, -20), 14: (.90, -290), 17: (.86, -60)}, shots={12: dict(keep=13, loop=1), 17: dict(keep=24)}), diogenes_felt=dict(hold=2, zoom=.0, sewn=True), dionysus_cinema=dict(hold=1, zoom=.05, film=True))
 look, clips, out, *ts = sys.argv[1:]; K = SET[look]; ch = look.split("_")[0]; S = json.load(open(f"{HERE}/work/{ch}_four.json")); SHOTS = json.load(open(f"{HERE}/../looks/shots4.json"))[look]; USE = json.load(open(f"{HERE}/../looks/newstyles.json"))[look].get("use", {}); OPT = K.get("shots", {}); total = S["total"]
 cut = []
 for i, s in enumerate(SHOTS):   # a hair before its sentence, or before a word in it
@@ -35,6 +35,7 @@ def frames(i):
     for k in range(1, len(f)):
         q = cv2.cvtColor(f[k], cv2.COLOR_BGR2LAB); m, d = (z.ravel() for z in cv2.meanStdDev(q)); g = np.clip(rs / np.maximum(d, 1), .6, 1.15) * .85 + .15; b = (rm - m) * .85 + m
         f[k] = cv2.cvtColor(cv2.merge([cv2.LUT(q[..., c], np.clip((np.arange(256) - m[c]) * g[c] + b[c], 0, 255).astype(np.uint8)) for c in range(3)]), cv2.COLOR_LAB2BGR)
+    if o.get("loop"): f = (f + f[-2:0:-1]) * 9; f = f[:max(2, round((ends[i] - cut[i]) * FPS / K["hold"]))]
     return f[::-1] if o.get("back") else f
 
 FOOT = 1372   # below this line the page is empty paper, for the words
