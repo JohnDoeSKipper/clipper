@@ -23,7 +23,7 @@ def spoken(line):
 torch.set_num_threads(os.cpu_count())
 model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32, attn_implementation="sdpa")
 prompt = model.create_voice_clone_prompt(ref_audio=os.path.join(refs, f"{ch}_{spec['voice']}.wav"), ref_text=ref_text)
-for take in range(int(os.environ.get("TAKES", 2))):
+for take in [int(os.environ["TAKE"])] if "TAKE" in os.environ else range(int(os.environ.get("TAKES", 2))):
     for i, (a, b) in enumerate(spec["sections"]):
         torch.manual_seed(11 + 100 * take + i)
         t0 = time.time()

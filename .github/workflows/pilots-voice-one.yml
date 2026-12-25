@@ -1,19 +1,23 @@
-name: Voice for the style test clips
-# Reads pilots/theseus.json in the picked diogenes voice. Never runs on main.
+name: Voices for a set of pilots
+# pilots/voice.txt: "<script file> <takes>". Reads each channel of that script in its picked voice. Never runs on main.
 on:
   push:
     branches: ['claude/**']
-    paths: ['pilots/theseus.json']
+    paths: ['pilots/voice.txt']
 permissions:
   contents: write
 jobs:
   voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [davinci, diogenes, dionysus, daedalus]
+        take: [0, 1, 2]
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      SCRIPT: theseus.json
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -23,6 +27,6 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq sox libsndfile1
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts==0.1.1
-      - run: gh release download pilot-assets --pattern 'diogenes_?.wav' --dir ref
-      - run: python pilots/voice_full.py diogenes ref out
-      - run: tar czf theseus_voice.tgz -C out . && gh release upload pilot-assets theseus_voice.tgz --clobber
+      - run: gh release download pilot-assets --pattern '${{ matrix.channel }}_?.wav' --dir ref
+      - run: SCRIPT=$(cat pilots/voice.txt) TAKE=${{ matrix.take }} python pilots/voice_full.py ${{ matrix.channel }} ref out
+      - run: F=voice_$(cut -d. -f1 pilots/voice.txt)_${{ matrix.channel }}_${{ matrix.take }}.tgz; tar czf $F -C out . && gh release upload pilot-assets $F --clobber
