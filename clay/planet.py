@@ -3,7 +3,7 @@ python film3d.py planet sheet <out.jpg> <width> <samples> <seconds ...>      pyt
 import os, sys, time
 from kit import *
 FPS = 24; R = 5.0; HERE = os.path.dirname(os.path.abspath(__file__)); rad = math.radians
-P = dict(grass="#7cc653", grass2="#6bb845", grass3="#93d566", trunk="#8a5a3a", leaf="#3f9b4b", leaf2="#58b154", leaf3="#2f8552", white="#fffaf0", navy="#2b3f92", red="#e2453a", gold="#f3b534", black="#23222d", skin="#f5c49f", wood="#c98d54", wood2="#a56f3d", straw="#f2cf6b", bear="#8a5637", lettuce="#8fd14f", lettuce2="#c8ec8a", barn="#d9463c", cream="#fff0d0", grey="#b9bcc6")
+P = dict(grass="#74bf58", grass2="#66b14e", grass3="#88cc66", trunk="#8a5a3a", leaf="#3f9b4b", leaf2="#58b154", leaf3="#2f8552", white="#fffaf0", navy="#2b3f92", red="#e2453a", gold="#f3b534", black="#23222d", skin="#f5c49f", wood="#c98d54", wood2="#a56f3d", straw="#f2cf6b", bear="#8a5637", lettuce="#8fd14f", lettuce2="#c8ec8a", barn="#d9463c", cream="#fff0d0", grey="#b9bcc6")
 
 # ---------- small helpers ----------
 _m = {}
@@ -147,16 +147,15 @@ def fir(h=1.0, m="leaf3"): return one([rod((0, 0, -.1), (0, 0, .3 * h), .07, "tr
 def flower(c): return one([rod((0, 0, -.05), (0, 0, .13), .012, "leaf2", n=6)] + [orb(.036, (math.cos(a) * .048, math.sin(a) * .048, .14), c, scale=(1, 1, .5), sub=1) for a in np.linspace(0, 2 * math.pi, 6)[:-1]] + [orb(.028, (0, 0, .15), "gold", sub=1)], "flower")
 def tuft(m="grass2"): return one([rod((x, y, -.04), (x * 2.2, y * 2.2, .17 + .05 * k), .026, m, r2=.004, n=6) for k, (x, y) in enumerate(((0, 0), (.05, .01), (-.045, .02), (.01, -.05)))], "tuft")
 def stone(s_=1.): o = orb(.16 * s_, (0, 0, .03), "grey", scale=(1.2, 1, .7), sub=2); return o
-def patch(m, r=.9, seed=0):
-    """a flat blot of another green on the ball"""
-    q = random.Random(seed); ph = [q.uniform(0, 6.28) for _ in range(3)]; n = 40; V = [(0, 0, math.sqrt(R * R) + .008 - R)]; F = []
-    for ring in (.5, 1.):
-        for k in range(n): a = 2 * math.pi * k / n; d = r * ring * (1 + .16 * math.sin(2 * a + ph[0]) + .10 * math.sin(3 * a + ph[1])); th = d / R; V.append((math.cos(a) * math.sin(th) * R, math.sin(a) * math.sin(th) * R, math.cos(th) * (R + .008) - R))
-    F += [(0, 1 + k, 1 + (k + 1) % n) for k in range(n)] + [(1 + k, 1 + n + k, 1 + n + (k + 1) % n, 1 + (k + 1) % n) for k in range(n)]; return obj("patch", V, F, mat(m, .9, .1))
-def lettuce(r=.3, parent=None):
+def meadow():
+    """three greens with clean edges, painted on the ball itself"""
+    m = bpy.data.materials.new("meadow"); m.use_nodes = True; N = m.node_tree.nodes; K = m.node_tree.links; b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = .9; b.inputs["Specular IOR Level"].default_value = .12; tc = N.new("ShaderNodeTexCoord"); no = N.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = .62; no.inputs["Detail"].default_value = 1.2; no.inputs["Roughness"].default_value = .42; cr = N.new("ShaderNodeValToRGB"); e = cr.color_ramp.elements; e[0].position = 0; e[0].color = (*rgb(P["grass2"]), 1); e[1].position = 1; e[1].color = (*rgb(P["grass3"]), 1)
+    for x, c in ((.435, "grass2"), (.441, "grass"), (.585, "grass"), (.591, "grass3")): q = e.new(x); q.color = (*rgb(P[c]), 1)
+    K.new(tc.outputs["Object"], no.inputs["Vector"]); K.new(no.outputs["Fac"], cr.inputs[0]); K.new(cr.outputs[0], b.inputs["Base Color"]); return m
+def lettuce(r=.3, parent=None, tight=1.0):
     """a head of lettuce with wavy leaves"""
     L = [orb(r * .62, (0, 0, r * .60), "lettuce2", scale=(1, 1, .95))]
-    for ring, (n, open_, h, m) in enumerate(((5, .28, 1.18, "lettuce2"), (7, .62, 1.12, "lettuce"), (8, 1.05, 1.0, "#6fbb3d"))):
+    for ring, (n, open_, h, m) in enumerate(((5, .28 * tight, 1.18, "lettuce2"), (7, .62 * tight, 1.12, "lettuce"), (8, 1.05 * tight, 1.0, "#7cc84a"))):
         for j in range(n):
             a = 2 * math.pi * (j + .5 * (ring % 2)) / n; V = []; F = []; U, W = 7, 9
             for i in range(U):
@@ -184,7 +183,7 @@ class Bear:
     def __init__(s):
         s.root = empty("bear"); s.lean = empty("lean", (0, 0, 0), s.root); c = "bear"; one([orb(1, (0, 0, .72), c, scale=(.62, .54, .68), sub=4), orb(1, (0, -.20, .66), "#c99a6b", scale=(.42, .40, .50), sub=4)] + [orb(1, (q * .30, -.10, .10), c, scale=(.22, .30, .16)) for q in (-1, 1)], "bbody", s.lean); s.head = empty("bh", (0, -.05, 1.30), s.lean)
         one([orb(1, (0, 0, .30), c, scale=(.50, .45, .43), sub=4), orb(1, (0, -.38, .20), "#e0b98c", scale=(.20, .16, .14)), orb(.065, (0, -.53, .25), "black", scale=(1.2, .8, .8))] + [orb(.15, (q * .40, .0, .60), c, scale=(1, .6, 1)) for q in (-1, 1)] + [rod((0, 0, .52), (0, 0, .92), .36, "#5b4a86", r2=.42, bevel=.06), orb(.09, (0, -.41, .74), "gold", scale=(1, .4, 1))], "bheadm", s.head); s.eyes = one([orb(1, (q * .17, -.415, .36), "black", scale=(.05, .03, .065), sub=2) for q in (-1, 1)], "beyes", s.head)
-        s.sad = one([tube([(q * .17 - .06, -.43, .37 - q * .02), (q * .17, -.445, .335), (q * .17 + .06, -.43, .37 + q * .02)], .02, seg=8, n=4, mat=mat("black")) for q in (-1, 1)], "bsad", s.head); s.arms = [empty("ba", (q * .52, -.06, 1.02), s.lean) for q in (-1, 1)]; [one([tube([(0, 0, 0), (q * .10, -.06, -.26), (q * .10, -.10, -.50)], [.17, .165, .15], seg=14, n=4, mat=mat(c))], "bam", e) for e, q in zip(s.arms, (-1, 1))]; s.flag, s.cloth = flag(s.arms[1], ["white"], 1.5, .85, .60); s.flag.location = (.10, -.14, -.50); s.flag.rotation_euler = (rad(95), 0, 0)
+        s.sad = one([tube([(q * .17 - .06, -.43, .37 - q * .02), (q * .17, -.445, .335), (q * .17 + .06, -.43, .37 + q * .02)], .02, seg=8, n=4, mat=mat("black")) for q in (-1, 1)], "bsad", s.head); s.arms = [empty("ba", (q * .52, -.06, 1.02), s.lean) for q in (-1, 1)]; [one([tube([(0, 0, 0), (q * .10, -.06, -.26), (q * .10, -.10, -.50)], [.17, .165, .15], seg=14, n=4, mat=mat(c))], "bam", e) for e, q in zip(s.arms, (-1, 1))]; s.flag, s.cloth = flag(None, ["white"], 2.35, .85, .60)
 
 class Horse:
     def __init__(s, parent):
@@ -212,9 +211,9 @@ class Coach:
         s.horse.gait(d / 1.5)
 
 def crate(parent):
-    """a rabbit cage with a door that swings up"""
-    e = empty("crate", (0, 0, 0), parent); W, D, H = .50, .42, .74; a = "wood"; b = "wood2"; M_ = [box((x - .05, y - .05, 0), (x + .05, y + .05, H), b, bevel=.012) for x in (-W, W) for y in (-D, D)] + [box((-W - .06, -D - .06, z - .05), (W + .06, D + .06, z + .05), a, bevel=.015) for z in (.05, H)] + [rod((x, D, 0), (x, D, H), .022, a, n=8) for x in np.linspace(-W, W, 7)[1:-1]] + [rod((q * W, y, 0), (q * W, y, H), .022, a, n=8) for y in np.linspace(-D, D, 5)[1:-1] for q in (-1, 1)]; one(M_, "cratem", e)
-    d = empty("cdoor", (0, -D - .01, H - .04), e); one([rod((x, 0, -.02), (x, 0, -.62), .024, a, n=8) for x in np.linspace(-W + .06, W - .06, 6)] + [box((-W + .03, -.03, z - .035), (W - .03, .03, z + .035), b, bevel=.01) for z in (-.03, -.62)], "cdoorm", d); return e, d
+    """a rabbit cage made of boards, with a door of bars that swings up"""
+    e = empty("crate", (0, 0, 0), parent); W, D, H = .52, .40, .82; a, b = "wood", "wood2"; q = .035; B = [box((-W, -D, 0), (W, D, .06), b, bevel=.012), box((-W, -D, H - .06), (W, D, H), a, bevel=.012)] + [box((-W, D - .05, .07 + k * .23), (W, D, .28 + k * .23), a, bevel=.012) for k in range(3)] + [box((x - q, -D, .07 + k * .23), (x + q, D, .28 + k * .23), a, bevel=.012) for k in range(3) for x in (-W + q, W - q)] + [box((x - .05, -D - .03, 0), (x + .05, -D + .05, H), b, bevel=.012) for x in (-W + .05, W - .05)]; one(B, "cratem", e)
+    d = empty("cdoor", (0, -D - .035, H - .05), e); one([rod((x, 0, -.02), (x, 0, -.70), .026, "straw", n=10) for x in np.linspace(-W + .16, W - .16, 5)] + [box((-W + .08, -.03, z - .035), (W - .08, .03, z + .035), "straw", bevel=.01) for z in (-.03, -.70)], "cdoorm", d); return e, d
 
 def barn():
     prof = [(-.95, 0), (.95, 0), (.95, .92), (.62, 1.40), (0, 1.72), (-.62, 1.40), (-.95, .92)]; V = [(x, -.7, z) for x, z in prof] + [(x, .7, z) for x, z in prof]; n = len(prof); o = obj("barnw", V, [tuple(range(n)), tuple(range(n, 2 * n))[::-1]] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)], mat("barn"), False); roof = []
@@ -227,12 +226,12 @@ def fence(n=9, gap=.42):
     P_ = []; f = lambda i: (i - (n - 1) / 2) * gap / R; pt = lambda a, z: ((R + z) * math.sin(a), 0, (R + z) * math.cos(a) - R); P_ += [rod(pt(f(i), -.05), pt(f(i), .46), .045, "white", bevel=.01, n=10) for i in range(n)]; P_ += [tube([pt(f(i), z) for i in range(n)], .03, seg=8, n=2, mat=mat("white")) for z in (.18, .36)]; return one(P_, "fence")
 def basket(parent): return one([lathe([(.20, 0), (.27, .22), (.29, .26), (.25, .26), (.18, .06)], "straw"), *[orb(.10, (math.cos(a) * .13, math.sin(a) * .13, .28), "lettuce") for a in np.linspace(0, 2 * math.pi, 6)[:-1]], orb(.12, (0, 0, .33), "lettuce2")], "basket", parent)
 def arrow3(parent, m): o = obj("arrow", [(0, 0, 0), (1, 0, 0), (0, 1, 0)], [(0, 1, 2)], m, True, parent); return o
-def bend_arrow(o, C, p, w=.34, lift=.10):
+def bend_arrow(o, C, p, w=.34, lift=(.35, 1.3), gone=0):
     """an arrow on the ground along the points C, drawn up to the part p"""
-    me = o.data; L = max(2, int(len(C) * p)); Q = C[:L]; V = []; F = []; tip = .85
+    me = o.data; L = max(2, int(len(C) * p)); Q = C[min(L - 2, int(L * gone)):L]; L = len(Q); V = []; F = []; tip = 1.25; base = lift
     ln = [0]; [ln.append(ln[-1] + (Q[i] - Q[i - 1]).length) for i in range(1, L)]; T = ln[-1]
     for i, c in enumerate(Q):
-        d = (Q[min(i + 1, L - 1)] - Q[max(0, i - 1)]).normalized(); n = c.normalized(); s_ = d.cross(n).normalized(); left = T - ln[i]; ww = w if left > tip else w * 2.35 * max(.0, left / tip); up = n * (R + lift); V += [up - s_ * ww, up + s_ * ww, n * (R + lift - .09) - s_ * ww, n * (R + lift - .09) + s_ * ww]
+        d = (Q[min(i + 1, L - 1)] - Q[max(0, i - 1)]).normalized(); n = c.normalized(); s_ = d.cross(n).normalized(); left = T - ln[i]; ww = w if left > tip else w * 2.5 * max(.0, left / tip); lift = base[0] + (base[1] - base[0]) * soft((ln[i] + gone * 9) / 4.5); up = n * (R + lift); V += [up - s_ * ww, up + s_ * ww, n * (R + lift - .09) - s_ * ww, n * (R + lift - .09) + s_ * ww]
     for i in range(L - 1): a = 4 * i; b = a + 4; F += [(a, a + 1, b + 1, b), (a, b, b + 2, a + 2), (a + 1, a + 3, b + 3, b + 1)]
     m = me.materials[0]; me.clear_geometry(); me.from_pydata([tuple(v) for v in V], [], F); me.update(); me.polygons.foreach_set("use_smooth", [False] * len(me.polygons))
 
@@ -263,19 +262,19 @@ class Film:
         s.turns = [(0, 0, om), (T0, L1, om), (6.62, l["camp"], 0), (14.42, l["camp"], 0), (15.10, l["cages"], 0), (17.18, l["cages"], 0), (17.86, l["field"], 0), (22.06, l["field"], 0), (22.56, l["field"] + s.gen, 0), (24.02, l["field"] + s.gen, 0), (24.52, l["field"], 0), (36.40, l["field"], 0), (37.12, l["coach"], 0), (40.62, l["coach"], 0), (41.40, l["farm"], 0), (51.02, l["farm"], 0), (51.86, l["last"], 0), (56.4, l["last"], 0), (62.0, l["last"] + .9, .28)]
         k = C; # (seconds, where we look: right, up; how many units fit in the width; round, up in degrees; sky above, sky below)
         A = ("#ffb489", "#ffe3bf"); B = ("#8fd9ea", "#e2f7f3"); Y = ("#ffd27a", "#fff1cc"); F = ("#86cff2", "#dff5fb"); O = ("#ffa98a", "#ffe0c6"); S_ = ("#ffd873", "#fff4cb"); E_ = ("#c3b0f0", "#ffd3c4")
-        s.cams = [(0, 0, 5.62, 4.7, 40, 9, A), (4.45, 0, 5.62, 4.4, 34, 9, A), (5.05, -.5, 4.15, 9.6, 20, 17, A), (5.80, -.5, 4.10, 9.9, 18, 17, A), (6.62, .15, 5.55, 5.8, 0, 9, B), (11.2, .15, 5.6, 5.3, 0, 8, B), (12.2, -.35, 5.6, 5.3, 0, 8, B), (14.42, -.35, 5.65, 5.0, 0, 8, B), (15.10, 0, 5.0, 7.0, 0, 20, Y), (17.18, 0, 5.0, 7.4, 0, 21, Y), (17.86, 0, 4.0, 10.6, 0, 33, F), (20.40, 0, 4.1, 9.8, 0, 33, F), (21.20, 0, 5.55, 5.0, 0, 13, F), (22.06, 0, 5.6, 4.7, 0, 12, F), (22.56, 0, 5.6, 4.9, 0, 9, F), (24.02, 0, 5.65, 4.6, 0, 9, F), (24.52, 0, 5.45, 4.9, 0, 14, F), (28.2, 0, 5.75, 4.4, 0, 11, F), (29.0, 0, 5.75, 4.5, 0, 11, F), (29.6, 0, 5.3, 7.0, 0, 22, F),
-                  (30.5, 0, 5.2, 7.4, 0, 25, F), (31.5, 0, 4.2, 10.4, 0, 52, F), (36.3, 0, 4.2, 9.9, 0, 52, F), (37.12, .75, 5.5, 6.4, 0, 12, O), (40.62, .75, 5.5, 6.1, 0, 12, O), (41.40, 0, 5.35, 6.9, 0, 15, S_), (44.6, 0, 5.4, 6.4, 0, 14, S_), (45.25, .05, 5.12, 3.35, 0, 6, S_), (50.05, .05, 5.14, 3.1, 0, 6, S_), (50.5, -.42, 4.98, 2.05, 0, 7, S_), (51.02, -.42, 4.98, 2.0, 0, 7, S_), (51.86, .1, 5.5, 5.4, 0, 14, E_), (55.9, .1, 5.5, 5.0, 0, 14, E_), (58.3, 0, 1.5, 15.5, 0, 14, E_), (62, 0, 1.4, 16.2, 0, 14, E_)]
+        s.cams = [(0, .10, 5.70, 4.1, 62, 8, A), (4.45, .10, 5.70, 3.8, 58, 8, A), (5.05, -.5, 4.15, 9.6, 24, 17, A), (5.80, -.5, 4.10, 9.9, 20, 17, A), (6.62, .35, 5.6, 6.0, 0, 9, B), (9.6, .40, 5.6, 5.7, 0, 9, B), (11.4, .45, 5.6, 5.8, 0, 8, B), (12.2, -.10, 5.65, 5.9, 0, 8, B), (14.42, -.18, 5.7, 5.8, 0, 8, B), (15.10, 0, 5.35, 6.4, 0, 13, Y), (16.4, 0, 5.35, 6.0, 0, 13, Y), (17.18, 0, 5.1, 6.9, 0, 16, Y), (17.86, 0, 4.0, 10.6, 0, 33, F), (20.40, 0, 4.1, 9.8, 0, 33, F), (21.20, 0, 5.55, 5.0, 0, 13, F), (22.06, 0, 5.6, 4.7, 0, 12, F), (22.56, 0, 5.55, 4.9, 0, 9, F), (24.02, 0, 5.6, 4.6, 0, 9, F), (24.52, 0, 5.35, 4.8, 0, 12, F), (26.2, 0, 5.4, 4.5, 0, 11, F), (28.2, 0, 5.85, 4.5, 0, 11, F), (28.95, 0, 5.85, 4.6, 0, 11, F), (29.6, 0, 5.4, 7.0, 0, 20, F),
+                  (30.5, 0, 5.3, 7.4, 0, 24, F), (31.5, 0, 4.2, 10.4, 0, 52, F), (34.3, 0, 4.2, 10.0, 0, 52, F), (35.0, 0, 4.15, 10.9, 0, 52, F), (36.3, 0, 4.15, 10.8, 0, 52, F), (37.12, .45, 5.65, 6.6, 0, 11, O), (38.3, .45, 5.7, 5.6, 0, 11, O), (39.1, .40, 5.7, 5.5, 0, 11, O), (39.8, .35, 5.6, 6.8, 0, 12, O), (40.62, .45, 5.6, 6.8, 0, 12, O), (41.40, 0, 5.35, 6.9, 0, 15, S_), (44.6, 0, 5.4, 6.4, 0, 14, S_), (45.30, .02, 5.28, 4.5, 0, 6, S_), (50.05, .05, 5.30, 4.2, 0, 6, S_), (50.5, -.62, 5.12, 2.9, 0, 7, S_), (51.02, -.62, 5.12, 2.75, 0, 7, S_), (51.86, .1, 5.5, 5.4, 0, 14, E_), (55.9, .1, 5.5, 5.0, 0, 14, E_), (58.3, 0, 1.6, 14.6, 0, 14, E_), (62, 0, 1.5, 15.2, 0, 14, E_)]
         s.build(); sc.render.engine = "CYCLES"; c = sc.cycles; c.device = "CPU"; c.samples = spp; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 3; c.glossy_bounces = 2; c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; sc.render.resolution_x = w; sc.render.resolution_y = int(round(w * 16 / 9)); sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 96; sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "None"; sc.render.use_persistent_data = True
         wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; N = wd.node_tree.nodes; K = wd.node_tree.links; bg = N["Background"]; sky = N.new("ShaderNodeBackground"); mixs = N.new("ShaderNodeMixShader"); lp = N.new("ShaderNodeLightPath"); tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ"); s.ramp = N.new("ShaderNodeMix"); s.ramp.data_type = "RGBA"; mr = N.new("ShaderNodeMapRange"); mr.inputs[1].default_value = .25; mr.inputs[2].default_value = 1.0
         K.new(tc.outputs["Window"], sp.inputs[0]); K.new(sp.outputs[1], mr.inputs[0]); K.new(mr.outputs[0], s.ramp.inputs[0]); K.new(s.ramp.outputs[2], sky.inputs[0]); K.new(lp.outputs["Is Camera Ray"], mixs.inputs[0]); K.new(bg.outputs[0], mixs.inputs[1]); K.new(sky.outputs[0], mixs.inputs[2]); K.new(mixs.outputs[0], N["World Output"].inputs[0]); bg.inputs[0].default_value = (.93, .97, 1.0, 1); bg.inputs[1].default_value = .80
-        lt = bpy.data.lights.new("sun", "SUN"); lt.energy = 2.7; lt.angle = .22; lt.color = rgb("#fff3dc"); o = link(bpy.data.objects.new("sun", lt)); o.rotation_euler = Vector((.62, .80, -1.05)).to_track_quat("-Z", "Y").to_euler(); cam = bpy.data.cameras.new("c"); s.cam = link(bpy.data.objects.new("c", cam)); cam.lens = 70; cam.sensor_fit = "HORIZONTAL"; cam.sensor_width = 36; cam.clip_end = 400; sc.camera = s.cam
+        lt = bpy.data.lights.new("sun", "SUN"); lt.energy = 2.7; lt.angle = .22; lt.color = rgb("#fff3dc"); o = link(bpy.data.objects.new("sun", lt)); o.rotation_euler = Vector((.62, .80, -1.05)).to_track_quat("-Z", "Y").to_euler(); cam = bpy.data.cameras.new("c"); s.cam = link(bpy.data.objects.new("c", cam)); cam.lens = 70; cam.sensor_fit = "HORIZONTAL"; cam.sensor_width = 36; cam.clip_end = 400; cam.dof.use_dof = True; sc.camera = s.cam
     def total(s): return round(s.C.total * FPS)
 
     def build(s):
-        r = random.Random(11); orb(R, (0, 0, 0), mat("grass", .9, .12), sub=6, name="ground"); s.herd = Herd(300); s.hero = Hero(1.15); s.nap = Toy(); s.nap2 = Toy(); G = s.G = {}; l = s.lam; end = l["last"] + 2.4
+        r = random.Random(11); s.ground = orb(R, (0, 0, 0), meadow(), sub=7, name="ground"); s.herd = Herd(346); s.hero = Hero(1.15); s.nap = Toy(); s.nap2 = Toy(); G = s.G = {}; l = s.lam; end = l["last"] + 2.4
         s.ber = Toy(coat="#3d7f8f", hair="#7a5a3c", hat=None); s.gens = [Toy(hair="#ece8dd", moust="#ece8dd", plume="red", belly=1.15, cuff="gold"), Toy(coat="#2f6f58", hair="#5a3a26", plume="white", belly=1.0), Toy(coat="#7a3550", hair="#c98f4a", moust="#c98f4a", plume="gold", belly=1.25, cuff="gold")]; s.farmer = Toy(coat="#5a9e58", trousers="#5b7fb0", vest=None, cuff=None, hat="straw", moust="#7a4a2c", trim=None, apron="#e9d3a4", belly=1.12)
         cl_ = one([orb(.42, (0, 0, 0), "white", scale=(1.2, .9, .8)), orb(.33, (.48, .05, -.06), "white"), orb(.30, (-.48, .02, -.08), "white"), orb(.24, (.84, 0, -.14), "white"), orb(.22, (-.80, 0, -.15), "white")], "cloud"); s.clouds = []
-        for i in range(34): lam = -1.5 + i * (end + 1.5) / 34 + r.uniform(-.1, .1); v = r.choice((-1, 1)) * r.uniform(.50, 1.0) if i % 3 else -r.uniform(.25, .5); o = link(bpy.data.objects.new("cloud", cl_.data)); s.clouds.append((o, lam, v, r.uniform(2.1, 3.2), r.uniform(.55, .95)))
+        for i in range(34): lam = -1.5 + i * (end + 1.5) / 34 + r.uniform(-.1, .1); v = -r.uniform(.30, 1.0); o = link(bpy.data.objects.new("cloud", cl_.data)); s.clouds.append((o, lam, v, r.uniform(2.1, 3.2), r.uniform(.55, .95)))
         cl_.hide_render = True
         def place(g, o, u, v, head=0, z=0, k=1.): o.parent = G[g]; o.matrix_basis = at(u, v, head, z) @ Matrix.Diagonal((k, k, k, 1)); return o
         for g in l: G[g] = empty("place_" + g)
@@ -283,22 +282,23 @@ class Film:
         s.flags = [flag(G["camp"], ["navy", "white", "red"], 2.1, .80, .52), flag(G["camp"], ["navy", "white", "red"], 1.9, .80, .52)]; place("camp", s.flags[0][0], -1.55, -1.15); place("camp", s.flags[1][0], 2.35, -1.35); place("camp", one([rod((0, 0, 0), (0, 0, .30), .60, "red", bevel=.03, n=48), rod((0, 0, -.01), (0, 0, .05), .625, "gold", bevel=.015, n=48), rod((0, 0, .26), (0, 0, .315), .625, "gold", bevel=.015, n=48)], "drum"), -.35, 0)
         s.bear = Bear(); s.sign = empty("sign"); one([rod((0, 0, -.55), (0, 0, .75), .030, "wood2", n=12), rod((0, -.03, 1.10), (0, .03, 1.10), .46, "gold", n=56, bevel=.02), rod((0, -.055, 1.10), (0, .0, 1.10), .40, "cream", n=56, bevel=.01), orb(1, (0, -.06, .98), "#7a4a2c", scale=(.17, .03, .145)), *[orb(1, (q * .075, -.06, 1.24), "#7a4a2c", scale=(.045, .025, .155), rot=(0, q * .22, 0)) for q in (-1, 1)], *[orb(1, (q * .06, -.088, 1.01), "white", scale=(.022, .012, .03), sub=2) for q in (-1, 1)]], "signm", s.sign)
         cols = ["red", "gold", "white", "#4b7be0", "#ff9fb0"]; s.conf = [(box((-.04, -.004, -.026), (.04, .004, .026), cols[i % 5], bevel=0), r.uniform(-3, 3), r.uniform(-1.6, .8), r.random(), r.uniform(2, 6)) for i in range(64)]
-        em, dm = crate(None); em.location = (0, 0, -900); s.crates = []; rows = [(1.05, 5, 0, 0), (-.15, 5, .0, .5), (-.15, 5, .78, .5), (-1.35, 5, 0, 0), (-1.35, 6, .78, .5), (-2.55, 5, 0, .5), (-2.55, 6, .78, 0), (-3.75, 5, .4, 0)]
+        em, dm = crate(None); em.location = (0, 0, -900); em_, dm_ = [[o for o in e.children if o.type == "MESH"][0].data for e in (em, dm)]; s.crates = []; rows = [(-.30, 9, z, 0) for z in (0, .84, 1.68)] + [(-2.4, 8, z, 0) for z in (.84, 1.68)]
         for v, n, z, sh in rows:
             for i in range(n):
-                u = (i - (n - 1) / 2) * 1.16; e = empty("crate"); d = empty("cdoor", dm.location, e); link(bpy.data.objects.new("cm", em.children[0].data), e); link(bpy.data.objects.new("dm", dm.children[0].data), d); place("cages", e, u, v, r.uniform(-3, 3), z); s.crates.append((u, v, z, d))
+                u = (i - (n - 1) / 2) * 1.16; e = empty("crate"); d = empty("cdoor", dm.location, e); link(bpy.data.objects.new("cm", em_), e); link(bpy.data.objects.new("dm", dm_), d); place("cages", e, u, v, r.uniform(-3, 3), z); s.crates.append((u, v, z, d))
         s.whip = obj("whip", [(0, 0, 0), (1, 0, 0), (0, 1, 0)], [(0, 1, 2)], mat("#4a2415"), True); s.arrows = [arrow3(None, mat("red", .5)) for _ in (0, 1)]; s.coach = Coach(None); s.shaft = [c for c in s.coach.root.children if c.name.startswith("shaft")][0]; bpy.data.objects.remove(s.shaft)
         place("farm", barn(), -1.95, -1.75, 14, k=1.15); s.mill = Mill(G["farm"]); place("farm", s.mill.root, 2.15, -2.1, -8, k=1.1); place("farm", fence(8), -2.35, -.55); place("farm", fence(7), 2.35, -.75); le = lettuce(.30); s.beds = []
         for v in (1.55, 2.45):
             for i in range(7): o = link(bpy.data.objects.new("lt", le.data)); place("farm", o, (i - 3) * .82, v + .12 * math.sin(i * 2), r.uniform(0, 360), k=r.uniform(.85, 1.1)); s.beds.append(o)
-        le.hide_render = True; s.basket = basket(None); s.big = empty("walkinglettuce"); b = lettuce(.92, s.big); b.location = (0, 0, .30); s.biglegs = []
+        le.hide_render = True; s.basket = basket(None); s.big = empty("walkinglettuce"); b = lettuce(.86, s.big, .42); b.location = (0, 0, .34); s.biglegs = []
         for q in (-1, 1): e = empty("bl", (q * .20, 0, .55), s.big); one([rod((0, 0, 0), (0, 0, -.32), .125, "white"), rod((0, 0, -.24), (0, 0, -.50), .145, "black", bevel=.02), orb(1, (0, -.07, -.49), "black", scale=(.15, .225, .10))], "blm", e); s.biglegs.append(e)
-        s.bighat = empty("bighat", (0, 0, 1.42), s.big); link(bpy.data.objects.new("bh", s.nap.hat.children[0].data), s.bighat); s.bighat.scale = (1.15,) * 3; lf = leafbit(.24); s.leaves = [link(bpy.data.objects.new("lf", lf.data)) for _ in range(46)]; lf.hide_render = True; place("last", box((-.42, -.36, 0), (.42, .36, .52), "wood", bevel=.03), 0, -.15, 8); s.lastbasket = place("last", basket(None), 1.05, .1, k=1.5); s.moon = orb(.8, (4.6, 14, 9.5), mat("#fff3c4", .9, 0, .9), sub=4)
+        s.bighat = empty("bighat", (0, 0, 1.30), s.big); link(bpy.data.objects.new("bh", s.nap.hat.children[0].data), s.bighat); s.bighat.scale = (1.15,) * 3; lf = leafbit(.24); s.leaves = [link(bpy.data.objects.new("lf", lf.data)) for _ in range(46)]; lf.hide_render = True; place("last", box((-.42, -.36, 0), (.42, .36, .52), "wood", bevel=.03), 0, -.15, 8); s.lastbasket = place("last", basket(None), 1.05, .1, k=1.5); s.moon = orb(.8, (4.6, 14, 9.5), mat("#fff3c4", .9, 0, .9), sub=4)
         # flowers, trees and stones, all around the way the story takes
-        kinds = [flower("white"), flower("#ffd84d"), flower("#ff9fb0"), tuft("grass2"), tuft("grass3"), stone(1), stone(.7), treeball(1.25, "leaf"), treeball(1.0, "leaf2"), fir(1.2, "leaf3"), fir(1.45, "leaf"), *[patch(m, q, j) for j, (m, q) in enumerate((("grass3", .9), ("grass2", 1.1), ("grass3", .6), ("grass2", .7)))]]; meshes = [k.data for k in kinds]; [bpy.data.objects.remove(k) for k in kinds]; s.strips = {}; clear = [(l["camp"], .80), (l["cages"], .85), (l["field"], .75), (l["field"] + s.gen, .45), (l["coach"], .85), (l["farm"], .95), (l["last"], .75)]
+        kinds = [flower("white"), flower("#ffd84d"), flower("#ff9fb0"), tuft("grass2"), tuft("grass3"), stone(1), stone(.7), treeball(1.25, "leaf"), treeball(1.0, "leaf2"), fir(1.2, "leaf3"), fir(1.45, "leaf")]; meshes = [k.data for k in kinds]; [bpy.data.objects.remove(k) for k in kinds]; s.strips = {}; clear = [(l["camp"], .80), (l["cages"], .85), (l["field"], .75), (l["field"] + s.gen, .45), (l["coach"], .85), (l["farm"], .95), (l["last"], .75)]
         for i in range(2100):
-            lam = r.uniform(-1.9, end); v = math.asin(r.uniform(-.95, .95)); q = r.random(); k = r.choice((0, 0, 1, 2)) if q < .36 else r.choice((3, 4)) if q < .72 else r.choice((5, 6)) if q < .78 else r.choice((7, 8, 9, 10)) if q < .865 else r.choice((11, 12, 13, 14)); big = 7 <= k <= 10; near = any(math.hypot((lam - a) * math.cos(v), v) < b for a, b in clear)
-            if (big or k in (5, 6)) and (near or -.28 < v < .62): continue
+            lam = r.uniform(-1.9, end); v = math.asin(r.uniform(-.95, .95)); q = r.random(); k = r.choice((0, 0, 1, 2)) if q < .36 else r.choice((3, 4)) if q < .72 else r.choice((5, 6)) if q < .78 else r.choice((7, 8, 9, 10)) if q < .90 else r.choice((0, 1, 2)); big = 7 <= k <= 10; near = any(math.hypot((lam - a) * math.cos(v), v) < b for a, b in clear)
+            if big and (near or v > -.30): continue
+            if k in (5, 6) and (near or -.2 < v < .5): continue
             if k < 5 and near and r.random() < .45: continue
             g = round(lam / .4); e = s.strips.get(g) or s.strips.setdefault(g, empty("strip")); o = link(bpy.data.objects.new("flora", meshes[k]), e); z = r.uniform(.8, 1.25) * (1 if k < 7 or k > 10 else r.uniform(.8, 1.15)); o.matrix_basis = Matrix.Rotation(lam - g * .4, 4, "Y") @ Matrix.Rotation(v, 4, "X") @ Matrix.Translation((0, 0, R)) @ Matrix.Rotation(r.uniform(0, 6.28), 4, "Z") @ Matrix.Diagonal((z, z, z, 1))
 
@@ -306,20 +306,21 @@ class Film:
     def theta(s, t):
         K = s.turns; i = max(0, min(len(K) - 2, next((j for j in range(len(K) - 1) if t < K[j + 1][0]), len(K) - 2))); (a, p, u), (b, q, v) = K[i], K[i + 1]; h = b - a; x = cl((t - a) / h); return (2 * x ** 3 - 3 * x ** 2 + 1) * p + (x ** 3 - 2 * x ** 2 + x) * h * u + (-2 * x ** 3 + 3 * x ** 2) * q + (x ** 3 - x ** 2) * h * v
     def look(s, t):
-        K = s.cams; i = max(0, min(len(K) - 2, next((j for j in range(len(K) - 1) if t < K[j + 1][0]), len(K) - 2))); a, b = K[i], K[i + 1]; p = seg(t, a[0], b[0] - a[0]); p = soft(p); x, z, w, az, el = [a[j] + (b[j] - a[j]) * p for j in range(1, 6)]; tgt = Vector((x, 0, z)); d = w * s.cam.data.lens / 36; o = Vector((math.sin(rad(az)) * math.cos(rad(el)), -math.cos(rad(az)) * math.cos(rad(el)), math.sin(rad(el)))); s.cam.location = tgt + o * d; s.cam.rotation_euler = (-o).to_track_quat("-Z", "Y").to_euler()
+        K = s.cams; i = max(0, min(len(K) - 2, next((j for j in range(len(K) - 1) if t < K[j + 1][0]), len(K) - 2))); a, b = K[i], K[i + 1]; p = seg(t, a[0], b[0] - a[0]); p = soft(p); x, z, w, az, el = [a[j] + (b[j] - a[j]) * p for j in range(1, 6)]; tgt = Vector((x, 0, z)); d = w * s.cam.data.lens / 36; o = Vector((math.sin(rad(az)) * math.cos(rad(el)), -math.cos(rad(az)) * math.cos(rad(el)), math.sin(rad(el)))); s.cam.data.dof.focus_distance = d - .2; s.cam.data.dof.aperture_fstop = (1.6 if w < 5 else 2.4) if not 44.8 < t < 51.6 else 5; s.cam.location = tgt + o * d; s.cam.rotation_euler = (-o).to_track_quat("-Z", "Y").to_euler()
         for n, (c1, c2) in ((7, (a[6][0], b[6][0])), (6, (a[6][1], b[6][1]))): s.ramp.inputs[n].default_value = (*mix(rgb(c1), rgb(c2), p), 1)
     def pose(s, n):
         t = n / FPS; C = s.C; th = s.theta(t); s.look(t); s.t = t; W = lambda k: C(k); H = s.herd; H.start()
-        S = {g: a - th for g, a in s.lam.items()}; on = lambda g: abs(S[g]) < 2.1
+        S = {g: a - th for g, a in s.lam.items()}; on = lambda g: abs(S[g]) < 1.80
         for g, e in s.G.items(): e.matrix_world = Matrix.Rotation(S[g], 4, "Y"); vis(e, on(g))
+        s.ground.rotation_euler = (0, -th % (2 * math.pi), 0)
         for g, e in s.strips.items(): a = g * .4 - th; e.matrix_world = Matrix.Rotation(a, 4, "Y"); [setattr(o, "hide_render", abs(a) > 2.2) for o in e.children]
         for o, lam, v, h, k in s.clouds: a = lam - th + .03 * t; o.hide_render = abs(a) > 1.8; o.matrix_world = Matrix.Rotation(a, 4, "Y") @ Matrix.Rotation(v, 4, "X") @ Matrix.Translation((0, 0, R + h)) @ Matrix.Rotation(-a * .85, 4, "Y") @ Matrix.Rotation(-v * .8, 4, "X") @ Matrix.Diagonal((k, k, k, 1))
-        off = lambda e: vis(e, False); [off(x) for x in (s.nap.root, s.nap2.root, s.ber.root, s.farmer.root, s.hero.root, s.bear.root, s.sign, s.big, s.coach.root, s.coach.horse.root, *[g.root for g in s.gens])]
+        off = lambda e: vis(e, False); [off(x) for x in (s.bear.flag, s.nap.root, s.nap2.root, s.ber.root, s.farmer.root, s.hero.root, s.bear.root, s.sign, s.big, s.coach.root, s.coach.horse.root, *[g.root for g in s.gens])]
         for o in (s.whip, *s.arrows, s.basket, *s.leaves, *[c[0] for c in s.conf]): o.hide_render = True
         s.moon.hide_render = t < 55; N = s.nap; at_ = lambda g, u, v, h=0, z=0: at(u, v, h, z, S[g]); blink = "shut" if (t * 24) % 74 < 3 else "dot"
         # 1. running for his life
         if t < 6.7:
-            a0 = -max(0, th - s.om * s.T0) if t > s.T0 else 0; g = t * 2.7; back_ = ramp(t, W("0:running") - .1, .25) * (1 - ramp(t, W("0:life") + .25, .2)); wild = .5 + .5 * math.sin(t * 17); vis(N.root, True); N.pose(at(0, 0, 90, 0, a0), leg=runlegs(g, 58), arm=((150 + 22 * math.sin(t * 19), 28), (150 - 22 * math.sin(t * 19), 28)), lean=13, bob=.13 * abs(math.sin(g * 2 * math.pi)), head=(-52 * back_, -4, 4 * math.sin(t * 19)), eyes="wide", mouth="yell", brow=(1, 14), hat=.05 + .06 * abs(math.sin(g * 2 * math.pi)), hatturn=5 * math.sin(t * 13)); t1 = W("1") - .30
+            a0 = -max(0, th - s.om * s.T0) if t > s.T0 else 0; g = t * 2.7; back_ = ramp(t, W("0:running") - .1, .25) * (1 - ramp(t, W("0:life") + .25, .2)); wild = .5 + .5 * math.sin(t * 17); vis(s.nap2.root, True); s.nap2.pose(at(0, 0, 90, 0, a0), leg=runlegs(g, 58), arm=((34 * math.sin(g * 6.283), 118 + 16 * math.sin(t * 19)), (-34 * math.sin(g * 6.283), 118 - 16 * math.sin(t * 19))), lean=13, bob=.13 * abs(math.sin(g * 2 * math.pi)), head=(-52 * back_, -4, 4 * math.sin(t * 19)), eyes="wide", mouth="yell", brow=(1, 14), hat=.05 + .06 * abs(math.sin(g * 2 * math.pi)), hatturn=5 * math.sin(t * 13)); t1 = W("1") - .30
             for i, r in enumerate(H.r):
                 if i >= 250: break
                 far = 1.75 + 8.6 * r["a"] ** .85; u = -(far + max(0, (t1 + .75 - t)) * (6.5 + 5 * r["a"]) * r["sp"]); lat = (r["z"] - .5) * (1.5 + 1.15 * min(6.5, far))
@@ -328,8 +329,8 @@ class Film:
         if on("camp") and 5.8 < t < 15.2:
             for (e, o), q in zip(s.flags, (0, 1.4)): wave(o, t + q, .10, .80)
             hit = W("2:beaten"); fall = ramp(t, hit + .05, .45, lambda p: soft(p)); vis(N.root, True); seeB = ramp(t, W("2:chief") - .15, .25); nod_ = sum(math.sin(cl((t - W("2:hunt") + .1 - .22 * j) / .22) * math.pi) for j in (0, 1)); N.pose(at_("camp", -.35, 0, 6, .30), arm=((0, 10), (62 + 6 * math.sin(t * 2), -14)), head=(34 * -seeB + 6 * math.sin(t * 1.1) * (1 - seeB) + 20 * ramp(t, hit - .35, .2) * (1 - ramp(t, W("2:To") - .2, .3)), -6 + 14 * nod_, 0), eyes=blink if t < W("2:rabbit") else "happy", mouth="smile" if t < W("2:rabbit") else "laugh", brow=(.4, -8), bob=.02 * math.sin(t * 3), squash=.03 * math.sin(t * 3))
-            b = s.bear; vis(b.root, True); lean = -62 * fall + 8 * math.sin(cl((t - hit - .5) / .4) * math.pi); b.root.matrix_world = at_("camp", 1.30, -.05, -24, 0) @ Matrix.Translation((0, .55 * fall, .22 * math.sin(fall * math.pi) - .02)) @ Matrix.Diagonal((1.08, 1.08, 1.08, 1)); b.lean.rotation_euler = (rad(-.36 * lean if False else lean * -.0), 0, 0); b.lean.rotation_euler = (rad(-22 * fall), rad(3 * math.sin(t * 2.2)), 0); b.lean.location = (0, 0, -.16 * fall + .02 * math.sin(t * 2.4)); up = ramp(t, hit + .62, .4, lambda p: back(p)); s.bear.head.rotation_euler = (rad(20 * fall), rad(5 * math.sin(t * 9) * fall * (1 - ramp(t, hit + .9, .6))), 0); b.arms[0].rotation_euler = (rad(-12), rad(14 + 20 * fall), 0); b.arms[1].rotation_euler = (rad(-20 - 112 * up), rad(-16 - 8 * math.sin(t * 5) * up), 0); b.sad.hide_render = fall < .5; b.eyes.hide_render = fall >= .5; vis(b.flag, up > .02); wave(b.cloth, t, .10, .85)
-            u = -4.9 + 3.0 * ramp(t, W("2:To") + .05, 1.15, lambda p: p * (2 - p) if p < 1 else 1); go = t < W("2:To") + 1.05
+            b = s.bear; vis(b.root, True); lean = -62 * fall + 8 * math.sin(cl((t - hit - .5) / .4) * math.pi); b.root.matrix_world = at_("camp", 1.38, -.05, -20, 0) @ Matrix.Translation((0, .55 * fall, .22 * math.sin(fall * math.pi) - .02)) @ Matrix.Diagonal((1.08, 1.08, 1.08, 1)); b.lean.rotation_euler = (rad(-.36 * lean if False else lean * -.0), 0, 0); b.lean.rotation_euler = (rad(-22 * fall), rad(3 * math.sin(t * 2.2)), 0); b.lean.location = (0, 0, -.16 * fall + .02 * math.sin(t * 2.4)); up = ramp(t, hit + .62, .4, lambda p: back(p)); s.bear.head.rotation_euler = (rad(20 * fall), rad(5 * math.sin(t * 9) * fall * (1 - ramp(t, hit + .9, .6))), 0); b.arms[0].rotation_euler = (rad(-12), rad(14 + 20 * fall), 0); b.arms[1].rotation_euler = (rad(-14 - 60 * up), rad(-14 - 50 * up), 0); b.sad.hide_render = fall < .5; b.eyes.hide_render = fall >= .5; vis(b.flag, up > .02); b.flag.matrix_world = at_("camp", 2.12, .12, 0, -2.0 * (1 - up)) @ Matrix.Rotation(rad(-14 + 5 * math.sin(t * 5)), 4, "Y"); wave(b.cloth, t, .10, .85)
+            u = -4.9 + 3.36 * ramp(t, W("2:To") + .05, 1.15, lambda p: p * (2 - p) if p < 1 else 1); go = t < W("2:To") + 1.05
             if t > W("2:To"):
                 q = s.ber; vis(q.root, True); pop = ramp(t, W("2:plans") + .15, .32, lambda p: back(p, 2.4)); w_ = walk(t * 2.4, 36) if go else dict(leg=(0, 0), arm=((0, 8), (0, 8)), bob=.05 * abs(math.sin(t * 6)) * pop); w_["arm"] = (w_["arm"][0], (155 * pop, -6 + 5 * math.sin(t * 6) * pop)); M = at_("camp", u, .35, 62 if go else 24); q.pose(M, **w_, head=(20 if not go else 0, -4, 5 * math.sin(t * 6) * pop), eyes="happy" if pop > .1 else blink, mouth="laugh" if pop > .1 else "smile", brow=(.6, 0)); vis(s.sign, pop > .02); s.sign.matrix_world = M @ Matrix.Translation((.42 if not go else .42, -.18, 1.62 + .10 * abs(math.sin(t * 6)))) @ Matrix.Rotation(rad(-8 + 9 * math.sin(t * 6)), 4, "Y") @ Matrix.Diagonal((pop, pop, pop, 1))
             for o, x, y, ph, f in s.conf:
@@ -337,16 +338,16 @@ class Film:
                 if 0 < q < 3.3: o.hide_render = False; o.matrix_world = at_("camp", x + .2 * math.sin(q * f), y, 0, 0) @ Matrix.Translation((0, 0, 4.4 - 1.75 * q)) @ Euler((q * f * 2, q * f * 1.3, ph * 6)).to_matrix().to_4x4(); o.hide_render = 4.4 - 1.75 * q < .02
         # 3. the cages open
         if on("cages") and 14.3 < t < 18:
-            t0 = W("3:open") - .22
+            t0 = W("3:cages") + .06
             for i, (u, v, z, d) in enumerate(s.crates):
-                j = ((i * 7) % 11) * .035; o_ = ramp(t, t0 + j, .30, lambda p: back(p)); d.rotation_euler = (rad(-112 * o_), 0, 0); q = t - t0 - .16 - j; r = H.r[i]; h = 26 * math.sin(t * 2.4 + i * 1.7)
-                if q < 0: H.put(i, at_("cages", u, v, 0, z + .08 + .05 * abs(math.sin(t * 5 + i))), yaw=h, scale=.92)
+                j = ((i * 7) % 11) * .035; o_ = ramp(t, t0 + j, .30, lambda p: back(p)); d.rotation_euler = (rad(-118 * o_), 0, 0); q = t - t0 - .16 - j; r = H.r[300 + i]; h = 26 * math.sin(t * 2.4 + i * 1.7)
+                if q < 0: H.put(300 + i, at_("cages", u, v - .05, 0, z + .07 + .03 * abs(math.sin(t * 5 + i))), yaw=h, scale=.92)
                 else:   # out it jumps, and on it hops
-                    side = (u * .35 + 1.1 * (r["a"] - .5)) * q; p = cl(q / .34); zz = z * (1 - p * p) + 1.1 * p * (1 - p) * 2 if q < .34 else 0; M = at_("cages", u + side, v + .3 + 3.4 * q, 12 * (r["a"] - .5), zz); H.put(i, M, run=True, ears=1, pitch=30 * (2 * p - 1), scale=.95) if q < .34 else H.hop(i, M, t, .5, .32)
+                    side = (u * .35 + 1.1 * (r["a"] - .5)) * q; p = cl(q / .34); zz = z * (1 - p * p) + 1.1 * p * (1 - p) * 2 if q < .34 else 0; M = at_("cages", u + side, v + .3 + 3.4 * q, 12 * (r["a"] - .5), zz); H.put(300 + i, M, run=True, ears=1, pitch=30 * (2 * p - 1), scale=.95) if q < .34 else H.hop(300 + i, M, t, .5, .32)
         # 4-7. the field
         if on("field") and 17 < t < 37.6: s.field(t, S, W, H, N, at_, blink)
         # 8. the carriage
-        if on("coach") and 36.3 < t < 42: s.ride(t, S, W, H, N, at_)
+        if 36.42 <= t < 42: s.ride(t, S, W, H, N, at_)
         # 9-11. the farm
         if on("farm") and 40.5 < t < 52: s.farmyard(t, S, W, H, at_, blink)
         # 12. dinner in the evening
@@ -354,21 +355,23 @@ class Film:
         H.end(); bpy.context.view_layer.update()
 
     def field(s, t, S, W, H, N, at_, blink):
-        see = W("4:runs"); run = W("4:run") - .1; boots, legs, coat = W("5:boots"), W("5:legs"), W("5:coat"); crack = W("6:whip") - .32; split = W("6:So") - .05; close = W("6:and") - .15; plan = W("7") - .05; ga = 2.39996; heap = []
-        for k, (rr, z, m, ta) in enumerate(((.74, 0, 9, boots - .25), (1.22, 0, 14, boots + .25), (.78, .46, 9, legs - .20), (1.72, 0, 18, legs - .25), (1.20, .44, 13, legs + .30), (.74, .92, 8, coat - .20), (.80, 1.30, 5, coat + .20))): heap += [(rr, z, 2 * math.pi * (j + .5 * (k % 2)) / m, ta + .22 * ((j * 5) % m) / m) for j in range(m)]
+        see = W("4:runs"); run = W("4:run") - .1; boots, legs, coat = W("5:boots"), W("5:legs"), W("5:coat"); crack = W("6:swings") + .06; split = W("6:So") - .05; close = W("6:and") - .15; plan = W("7") - .05; ga = 2.39996; heap = []
+        for a, rr, z, ta in [(q * a, .80, 0, boots - .30 + .07 * k) for k, (q, a) in enumerate(((1, 62), (-1, 70), (1, 118), (-1, 125), (1, 178)))] + [(a, .98, 0, boots + .45 + .06 * k) for k, a in enumerate((-26, 24, -48, 95, -98, 150, -150))] + [(a, .72, .46, legs - .12 + .06 * k) for k, a in enumerate((78, -84, 128, -132, 178))] + [(a, 1.42, 0, legs - .05 + .05 * k) for k, a in enumerate((0, 35, -38, 72, -75, 108, -112, 145, -148, 180))] + [(a, 1.12, .44, legs + .30 + .05 * k) for k, a in enumerate((48, -52, 100, -104, 155, -158))] + [(a, .74, .92, coat - .15 + .06 * k) for k, a in enumerate((70, -74, 125, -128, 180))] + [(a, 1.92, 0, coat - .30 + .04 * k) for k, a in enumerate(range(-160, 200, 26))] + [(a, .66, 1.36, coat + .16 + .07 * k) for k, a in enumerate((92, -96, 178))] + [(178, .16, 2.02, coat + .42)]: heap.append((rr, z, rad(a), ta))
         for i, r in enumerate(H.r):
             if i >= 285: break
-            an = i * ga; d0 = 1.95 + .335 * math.sqrt(i) * .98 + .15 * (r["a"] - .5); u, v = math.sin(an) * d0, math.cos(an) * d0; hd = r["ph"] * 360; c = None
+            an = i * ga; d0 = 1.95 + .335 * math.sqrt(i) * .98 + .15 * (r["a"] - .5); u, v = math.sin(an) * d0, math.cos(an) * d0; hd = r["ph"] * 360
+            if t < crack and i >= 70 and 2.9 < u < 6.9 and -1.3 < v < 2.6: continue
             if t < split and i < len(heap): rr, zz, a2, ta = heap[i]; hu, hv = math.sin(a2) * rr, math.cos(a2) * rr
             if t < run + .3 * r["a"]:   # they sit; then every head turns to him
                 q = seg(t, see + .28 * r["a"], .20); w = (face(u, v) - hd + 180) % 360 - 180; b = ramp(t, see + .35 + .3 * r["z"], .28); H.put(i, at_("field", u, v, hd + w * b, .22 * math.sin(b * math.pi)), yaw=max(-85, min(85, w * (1 - b))) * soft(q) + (1 - q) * 22 * math.sin(t * 1.5 + i), nod=(1 - q) * (10 + 12 * math.sin(i + t * 2)))
             elif t < crack + .02:   # at him!
                 q = t - run - .3 * r["a"]
                 if i < len(heap):
-                    p = cl(q / max(.4, ta - run - .3 * r["a"])); jump = seg(t, ta - .30, .30) if zz else 0; e = p; x, y = u + (hu - u) * e, v + (hv - v) * e
-                    if p < 1 and not jump: H.hop(i, at_("field", x, y, face(u, v, hu, hv)), t, .45, .34)
+                    wait = 2.05 + .16 * (i % 6); wu, wv = math.sin(an) * wait, math.cos(an) * wait; p1 = cl(q / 1.15); go = .55 + .12 * math.hypot(hu - wu, hv - wv); p = seg(t, ta - go, go); jump = seg(t, ta - .30, .30) if zz else 0; x, y = u + (wu - u) * p1, v + (wv - v) * p1; x, y = x + (hu - x) * p, y + (hv - y) * p
+                    if p == 0 and p1 == 1: H.put(i, at_("field", x, y, face(x, y), .09 * abs(math.sin(t * 6 + i))), yaw=12 * math.sin(t * 2 + i))
+                    elif p < 1 and not jump: H.hop(i, at_("field", x, y, face(u, v, hu, hv) if p == 0 else face(wu, wv, hu, hv)), t, .45, .34)
                     elif jump and jump < 1: H.put(i, at_("field", x, y, face(hu, hv), zz * jump + .55 * math.sin(jump * math.pi)), run=True, ears=1, pitch=-20 + 40 * jump)
-                    else: H.put(i, at_("field", hu, hv, face(hu, hv) + 25 * math.sin(i), zz + .05 * abs(math.sin(t * 7 + i))), nod=-14 + 8 * math.sin(t * 6 + i), yaw=14 * math.sin(t * 3 + i))
+                    else: top = zz > 2; H.put(i, at_("field", hu, hv, 6 if top else face(hu, hv) + 25 * math.sin(i), zz + (.0 if top else .05) * abs(math.sin(t * 7 + i)) + (.03 * math.sin(t * 9) if top else 0)), nod=(4 if top else -14) + 8 * math.sin(t * 6 + i), yaw=14 * math.sin(t * 3 + i))
                 else:
                     stop = 2.15 + .27 * math.sqrt(max(0, i - len(heap))) + .3 * r["z"]; d = max(stop, d0 - 1.55 * r["sp"] * q); x, y = math.sin(an) * d, math.cos(an) * d; H.hop(i, at_("field", x, y, face(x, y)), t, .4, .36) if d > stop + .01 else H.put(i, at_("field", x, y, face(x, y), .07 * abs(math.sin(t * 6 + i))), yaw=12 * math.sin(t * 2 + i))
             else:
@@ -393,17 +396,17 @@ class Film:
             w = (t - crack) * 2 * math.pi * 1.5; k = min(1, seg(t, crack - .15, .3)) * (1 - seg(t, split + .1, .25)); Pt = []; M = at_("field", 0, 0, 0)
             for j in range(14): a = w - .30 * j; q = .30 + .245 * j * k; Pt.append(M @ Vector((-.32 + math.cos(a) * q, -.1 + math.sin(a) * q, 1.95 + .035 * j + .12 * math.sin(j * .9 - w * 1.5))))
             o = tube(Pt, np.linspace(.055, .018, 14), seg=8, n=4, mat=None); old = s.whip.data; o.data.materials.append(mat("#4a2415")); s.whip.data = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(old); s.whip.hide_render = False; s.whip.matrix_world = Matrix()
-        if t > W("5") - .8 and t < 25:
+        if t < 25.2:
             for i, (g, (u, v, h)) in enumerate(zip(s.gens, ((-1.12, -.25, 14), (0, .2, 0), (1.12, -.25, -14)))):
                 vis(g.root, True); la = ramp(t, W("5:laugh") - .55, .15) * (1 - ramp(t, W("5:Until") + .05, .1)); q = t * 6.2 + i * .33; j = abs(math.sin(q * math.pi / 2)) * la; g.pose(at(u, v, h, 0, S["field"] + s.gen), arm=((50 * la, -10 * la), (50 * la if i != 1 else 88 * la, -10 * la if i != 1 else 34)), head=(-16 * (1 - la), -20 * j, 6 * math.sin(q) * la), lean=-7 * j, bob=.08 * j, squash=.05 * math.sin(q * math.pi) * la, eyes="happy" if la > .3 else "wide" if t > W("5:Until") else blink, mouth="laugh" if la > .3 else "oh" if t > W("5:Until") else "smile", brow=(.8, 0))
-        if t > plan and t < 37:
+        if t > plan and t < 36.6:
             p = ramp(t, plan, .95)
             for o, q in zip(s.arrows, (-1, 1)):
-                C_ = catmull([(q * .55, 4.6, 0), (q * 2.6, 4.2, 0), (q * 4.3, 2.6, 0), (q * 4.6, .8, 0), (q * 3.4, -.1, 0), (q * 1.15, 0, 0)], 12); M = [(at(c.x, c.y, 0, 0, S["field"]) @ Vector((0, 0, 0))).normalized() for c in C_]; M = [((at(c.x, c.y, 0, 0, S["field"])).to_translation()) for c in C_]
-                if p > .04: o.hide_render = False; bend_arrow(o, M, max(.1, p), .30, .95)
+                C_ = catmull([(q * .55, 4.6, 0), (q * 2.6, 4.2, 0), (q * 4.3, 2.6, 0), (q * 4.6, .8, 0), (q * 3.3, .15, 0), (q * .95, .45, 0)], 14); M = [(at(c.x, c.y, 0, 0, S["field"]) @ Vector((0, 0, 0))).normalized() for c in C_]; M = [((at(c.x, c.y, 0, 0, S["field"])).to_translation()) for c in C_]
+                if p > .04: o.hide_render = False; bend_arrow(o, M, max(.1, p), .40, gone=ramp(t, 36.25, .35))
 
     def ride(s, t, S, W, H, N, at_):
-        c = s.coach; dive = W("8:dives") - .02; go = 40.62; K = .92; x = .95; jump = W("8:They") + .05; drive = max(0, t - go); stay = -(S["coach"]) if t > go else 0; far = 0
+        c = s.coach; dive = W("8:dives") - .02; go = 40.62; K = .92; x = .20; jump = W("8:They") + .05; drive = max(0, t - go); stay = -(S["coach"]) if t > go else 0; far = 0
         ub = x + stay * R + 7.0 * max(0, t - 40.75) ** 2 * 1.6 if t > go else x; bump = 0
         def door(): return ub - .02
         for i, r in enumerate(H.r):
@@ -416,16 +419,16 @@ class Film:
             else: bump = max(bump, math.exp(-(q - 1) * 3))
         for u, z, i in ((-.62, 1.10, 120), (.75, 1.10, 121), (-.60, 2.14, 122), (.55, 2.14, 123)):   # they look out of the windows
             if t > jump + .75 + .12 * (i - 120): H.put(i, at_("coach", ub + u * K, .12 if z < 2 else 0, 0, z * K) @ Matrix.Translation((0, -.10 if z < 2 else 0, 0)), yaw=26 * math.sin(t * 4 + i), nod=-6, scale=.9)
-        wbl = bump * .035 * math.sin(t * 38) + wob(t, dive + .62, .07, 3.2, 4); vis(c.root, True); vis(c.horse.root, True); d = (ub - x); c.roll(d); c.root.matrix_world = at_("coach", ub, 0, 0, 0) @ Matrix.Diagonal((K, K, K, 1)); c.box.rotation_euler = (0, rad(60 * wbl), 0); c.box.location = (0, 0, abs(wbl) * .6 + .03 * abs(math.sin(d * 3))); c.door.rotation_euler = (0, 0, rad(-108 + 100 * ramp(t, go - .25, .25))); c.horse.root.matrix_world = at_("coach", ub + 2.30, 0, 0, 0) @ Matrix.Diagonal((K, K, K, 1))
-        if t < dive + 1.75:
-            vis(N.root, True); run_ = dict(leg=runlegs(t * 2.8, 58), arm=((150 + 20 * math.sin(t * 19), 28), (150 - 20 * math.sin(t * 19), 28)), lean=13, bob=.12 * abs(math.sin(t * 2.8 * 2 * math.pi)), eyes="wide", mouth="yell", brow=(1, 14), hat=.06); q = seg(t, dive, .42); u0 = S["coach"]; tx = -1.25
-            if t < dive: a = -S["coach"] * R; p = ramp(t, 37.0, dive - 37.0, lambda z: z); N.pose(at_("coach", a if t < 37.0 else tx * p + a * (1 - p), 1.0 * p, 90 + 30 * p), **run_)
+        wbl = bump * .035 * math.sin(t * 38) + wob(t, dive + .62, .07, 3.2, 4); near = abs(S["coach"]) < 1.8; vis(c.root, near); vis(c.horse.root, near); d = (ub - x); c.roll(d); c.root.matrix_world = at_("coach", ub, 0, 0, 0) @ Matrix.Diagonal((K, K, K, 1)); c.box.rotation_euler = (0, rad(60 * wbl), 0); c.box.location = (0, 0, abs(wbl) * .6 + .03 * abs(math.sin(d * 3))); c.door.rotation_euler = (0, 0, rad(-108 + 100 * ramp(t, go - .25, .25))); c.horse.root.matrix_world = at_("coach", ub + 2.30, 0, 0, 0) @ Matrix.Diagonal((K, K, K, 1))
+        if t < dive + 1.8:
+            vis(N.root, True); run_ = dict(leg=runlegs(t * 2.8, 58), arm=((30 * math.sin(t * 17.6), 118 + 16 * math.sin(t * 19)), (-30 * math.sin(t * 17.6), 118 - 16 * math.sin(t * 19))), lean=13, bob=.12 * abs(math.sin(t * 2.8 * 2 * math.pi)), eyes="wide", mouth="yell", brow=(1, 14), hat=.06); q = seg(t, dive, .42); u0 = S["coach"]; tx = -.75
+            if t < dive: p = soft(seg(t, 36.42, dive - 36.42)); N.pose(at(tx * p, 2.45 * p, 90 + (62 if t > dive - .16 else -14)), **run_)
             else:
-                M0 = at_("coach", tx, 1.0, 0, .5).to_translation(); M1 = at_("coach", x - .02, .45, 0, .98).to_translation(); p = M0.lerp(M1, soft(q)) + Vector((0, 0, .75 * math.sin(q * math.pi))); inn = ramp(t, dive + 1.05, .30); kick = q >= 1; h = 180 - 38 * (1 - q); p = p + Vector((0, 1.0 * inn + .10 * soft(q), 0)); N.pose(Matrix.Translation(p) @ Matrix.Rotation(rad(h), 4, "Z"), lie=62 + 26 * q, leg=(38 * math.sin(t * 26), -38 * math.sin(t * 26)) if kick else (-20, 15), arm=((170, 10), (170, 10)), eyes="shut", mouth="yell"); vis(N.root, inn < .98)
+                M0 = at_("coach", tx, 2.45, 0, .1).to_translation(); M1 = at_("coach", x - .02, 1.02, 0, .92).to_translation(); p = M0.lerp(M1, soft(q)) + Vector((0, 0, .75 * math.sin(q * math.pi))); inn = ramp(t, dive + 1.45, .28); kick = q >= 1; h = 180 - 24 * (1 - q); p = p + Vector((0, 1.5 * inn, 0)); N.pose(Matrix.Translation(p) @ Matrix.Rotation(rad(h), 4, "Z"), lie=62 + 26 * q, leg=(38 * math.sin(t * 26), -38 * math.sin(t * 26)) if kick else (-20, 15), arm=((170, 10), (170, 10)), eyes="shut", mouth="yell"); vis(N.root, inn < .98)
         s.mill  # (the farm is already coming up behind the horizon)
 
     def farmyard(s, t, S, W, H, at_, blink):
-        s.mill.sails.rotation_euler = (0, t * .9, 0); walk0 = W("10:man") - .35; pop = W("10:only") - .02; din = W("11") - .04; close = t > 44.9; f = s.farmer; un = seg(t, 44.7, .5)
+        s.mill.sails.rotation_euler = (0, t * .9, 0); walk0 = W("10:man") - .35; pop = W("10:only") - .02; din = W("11") - .04; f = s.farmer; un = seg(t, 44.7, .5)
         if t < 46.4:   # the farmer brings a basket, as every evening
             g = max(0, t - 41.6); u = 2.0 - 1.75 * ramp(t, 41.7, 1.5, lambda p: p) + 4.6 * ramp(t, 44.75, 1.3, lambda p: p); going = t < 43.2; vis(f.root, True); thr = math.sin(t * 5.5) if 43.2 < t < 44.8 else -1; w = walk(t * 1.9, 30) if going or t > 44.75 else dict(leg=(0, 0), bob=0); w["arm"] = ((72, -8), (70 + 55 * thr, 6) if thr > -1 else (10, 8)); M = at_("farm", u, .35, -62 if going else (62 if t > 44.75 else 0)); f.pose(M, **w, head=(0, 8, 4 * math.sin(t * 3)), eyes="happy" if not going else blink, mouth="smile", brow=(.5, 0)); s.basket.hide_render = False; s.basket.matrix_world = M @ Matrix.Translation((-.22, -.62, .78)) @ Matrix.Diagonal((.95, .95, .95, 1))
             for j in range(12):
@@ -434,18 +437,16 @@ class Film:
         n = 30
         for i in range(8, 8 + n):   # they know what is coming
             r = H.r[i]; side = -1 if i % 2 else 1; u0 = side * (1.2 + 3.6 * r["a"]); v0 = .75 + 2.1 * r["z"]; q = ramp(t, 42.3 + .5 * r["ph"], 1.1, lambda p: p); u, v = u0 + (side * (.55 + 1.7 * r["a"]) - u0) * q, v0 + (.95 + .9 * r["z"] - v0) * q
-            if close and t < 51.2:
-                if t > din: # a hundred ears
-                    k = 0
-                continue
+            if t > 45.6: continue
+            if t > 44.45: g = max(0, t - 44.45 - .15 * r["ph"]); H.hop(i, at_("farm", u + side * 4.4 * g, v, 90 * side), t, .5, .32); continue      # they hop off to both sides
             H.hop(i, at_("farm", u, v, face(u0, v0, .1, .3)), t, .4, .34) if 0 < q < 1 else H.put(i, at_("farm", u, v, face(u, v, .1, .2)), nod=12 * abs(math.sin(t * 7 + i)) if t > 43.7 else -10, yaw=10 * math.sin(t * 2 + i))
-        if t > 44.75:
-            h = s.hero; vis(h.root, True); alert = ramp(t, walk0 + .1, .18); hot = ramp(t, pop + .10, .16, lambda p: back(p, 2.5)); bl = (t * 24) % 61 < 3 and t < pop; turn = ramp(t, din - .12, .16); sniff = math.sin(t * 22) * 1.2 * (1 - hot); tw = 14 * math.sin(cl((t - 45.6) / .3) * math.pi); M = at_("farm", -.62, 2.15, 118 * (1 - turn) + 8 * turn, 0); chew = t > din + .12 and int(t * 9) % 2 == 0
-            h.pose(M, yaw=(22 * alert) * (1 - turn), nod=-6 * alert + sniff - 8 * hot, ears=(16 - 12 * alert + tw - 6 * hot, 22 - 18 * alert - 6 * hot), eyes="blink" if bl else "wide" if hot > .3 else "dot", mouth="open" if hot > .3 and not chew else "shut", sq=.06 * math.sin(t * 3) * (1 - hot) - .06 * hot, bob=.10 * math.sin(cl((t - pop - .05) / .25) * math.pi) + .10 * abs(math.sin((t - din) * 14)) * (t > din))
-            u = 3.4 - .98 * (t - walk0); M = at_("farm", u, -.55, -72, 0); 
-            if walk0 - .8 < t < pop: vis(s.nap2.root, True); s.nap2.pose(M, **walk(t * 1.35, 30), head=(0, -4, 0), eyes="dot", mouth="smile", brow=(.3, -6))
+        if t > 40.9:
+            h = s.hero; vis(h.root, True); alert = ramp(t, walk0 + .1, .18); hot = ramp(t, pop + .10, .16, lambda p: back(p, 2.5)); bl = (t * 24) % 61 < 3 and t < pop; turn = ramp(t, din - .12, .16); sniff = math.sin(t * 22) * 1.2 * (1 - hot); tw = 14 * math.sin(cl((t - 45.6) / .3) * math.pi); M = at_("farm", -.86, 2.0, 126 * (1 - turn) + 6 * turn, 0); chew = din + .20 < t < din + .30 or t < din + .06
+            h.pose(M, yaw=(22 * alert) * (1 - turn), nod=-6 * alert + sniff - 8 * hot, ears=(16 - 12 * alert + tw - 6 * hot, 22 - 18 * alert - 6 * hot), eyes="blink" if bl else "wide" if hot > .3 else "dot", mouth="open" if t > din and not chew else "shut", sq=.06 * math.sin(t * 3) * (1 - hot) - .06 * hot, bob=.10 * math.sin(cl((t - pop - .05) / .25) * math.pi) + .10 * abs(math.sin((t - din) * 14)) * (t > din))
+            u = max(.60, 2.45 - .80 * (t - walk0)); M = at_("farm", u, -.55, -72 if u > .6 else -40, 0); 
+            if walk0 - .9 < t < pop: vis(s.nap2.root, True); s.nap2.pose(M, **walk(t * 1.35, 30), head=(0, -4, 0), eyes="dot", mouth="smile", brow=(.3, -6))
             elif t >= pop:
-                q = t - pop; k = back(cl(q / .22), 3.0) if q < .22 else 1; g = t * 1.35; vis(s.big, True); s.big.matrix_world = M @ Matrix.Translation((0, 0, .06 * abs(math.cos(g * 2 * math.pi)))) @ Matrix.Diagonal((.98 * (.55 + .45 * k),) * 3 + (1,)) @ Matrix.Rotation(rad(5 * math.sin(g * 2 * math.pi)), 4, "Y"); a = 30 * math.sin(g * 2 * math.pi); s.biglegs[0].rotation_euler = (rad(-a), 0, 0); s.biglegs[1].rotation_euler = (rad(a), 0, 0); s.bighat.location.z = 1.42 + .25 * math.sin(cl(q / .35) * math.pi)
+                q = t - pop; k = back(cl(q / .22), 3.0) if q < .22 else 1; g = t * 1.35 if u > .6 else round((walk0 + 2.3125) * 1.35 * 2) / 2; vis(s.big, True); s.big.matrix_world = M @ Matrix.Translation((0, 0, .06 * abs(math.cos(g * 2 * math.pi)))) @ Matrix.Diagonal((.98 * (.55 + .45 * k),) * 3 + (1,)) @ Matrix.Rotation(rad(5 * math.sin(g * 2 * math.pi)), 4, "Y"); a = 30 * math.sin(g * 2 * math.pi); s.biglegs[0].rotation_euler = (rad(-a), 0, 0); s.biglegs[1].rotation_euler = (rad(a), 0, 0); s.bighat.location.z = 1.30 + .25 * math.sin(cl(q / .35) * math.pi)
                 for j in range(14):
                     if q < .7: o = s.leaves[j]; a = 2 * math.pi * j / 14; o.hide_render = False; o.matrix_world = M @ Matrix.Translation((math.cos(a) * 2.6 * q, 0, 1.1 + math.sin(a) * 2.2 * q - 2.5 * q * q)) @ Euler((q * 9 + j, j, q * 6)).to_matrix().to_4x4()
             if t > din:   # and everybody else heard it too
