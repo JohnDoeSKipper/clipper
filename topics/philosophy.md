@@ -48,7 +48,7 @@ Story-first ideas (added 2026-12-22, each with its lead character and shape; lea
 - parked | wittgenstein-poker | Wittgenstein's poker | clay | trial | Cambridge, 1946: ten minutes, two philosophers, one fire poker, and witnesses who can't agree
 - parked | spinoza-ban | The ban on Spinoza | ps2 | choice | twenty-three years old, cast out by his community rather than keep quiet
 - parked | libet-button | Libet's button | ps2 | reversal | you, wires on your head, told to move whenever you like; the needle moves first (and the later doubts)
-- requested | heinz-dilemma | The Heinz dilemma | clay | choice | your wife is dying, one chemist has the drug, and you can't pay
+- inbox | heinz-dilemma | The Heinz dilemma | clay | choice | your wife is dying, one chemist has the drug, and you can't pay
 - parked | rosenhan | Being sane in insane places | ps2 | secret | healthy volunteers say they hear a voice and are admitted; then the later investigation into whether it happened as told
 - todo | butterfly-dream | Zhuangzi's butterfly | clay | reversal | you wake up from being a butterfly, or it falls asleep into being you
 - parked | bentham-cabinet | Jeremy Bentham's cabinet | clay | obsession | the philosopher of usefulness plans to be useful after his death, and still sits in a box in London
