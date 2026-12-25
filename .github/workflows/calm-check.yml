@@ -1,0 +1,63 @@
+name: Check the davinci look
+# pilots/calm-check.txt: one spec per line. Makes the video with the same steps as "Render videos", publishes nothing on the channels; the film lands on the prerelease "pilot-assets". Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['pilots/calm-check.txt']
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      specs: ${{ steps.p.outputs.specs }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: p
+        run: echo "specs=$(grep . pilots/calm-check.txt | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  make:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        spec: ${{ fromJSON(needs.list.outputs.specs) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        id: py312
+        with:
+          python-version: '3.12'
+          update-environment: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 sox libsndfile1
+      - name: Voice model, piano samples, scores (downloaded once, then cached)
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            cache/models
+            cache/piano48
+            cache/scores
+            cache/countries.geojson
+          key: assets-v1-${{ hashFiles('catalog/music.json') }}
+          restore-keys: assets-v1-
+      - name: Install
+        run: pip install -q -r requirements.txt
+      - name: Download fixed assets
+        run: python engine/fetch.py base
+      - name: The davinci narrator reads the script
+        run: sh scripts/narrator.sh "${{ steps.py312.outputs.python-path }}" "${{ matrix.spec }}"
+      - name: Make the film
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python engine/build.py "${{ matrix.spec }}"
+          id=$(jq -r .id "${{ matrix.spec }}")
+          tar cf "calm_$id.tar" out/$id.* out/${id}_sheet.jpg cache/takes cache/voice
+          for i in 1 2 3 4; do gh release upload pilot-assets "calm_$id.tar" --clobber && break || sleep $((i*15)); done
