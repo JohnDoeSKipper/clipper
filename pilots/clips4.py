@@ -11,7 +11,7 @@ from smooth import Smooth
 FPS = 24
 LOOKS.update(diogenes_water=dict(font="PlaypenSans-800", size=80, fill="#3a2a20", y=1476, line=1.12, shade=None, brand=("#5a4636", .8, 112, 36)),
              diogenes_felt=dict(font="Baloo2-800", size=98, fill="#fff6e2", y=1480, line=1.0, shade=("#2a1a10", .80, 15, 6), brand=("#fff6e2", .85, 128, 38)),
-             dionysus_cinema=dict(font="LibreCaslon-700", size=78, fill="#ffffff", y=1500, line=1.18, shade=("#000000", .75, 18, 4), brand=("#ffffff", .75, 128, 32)))
+             dionysus_cinema=dict(font="LibreCaslon-700", size=78, fill="#ffffff", y=1500, line=1.18, shade=("#1a120a", .85, 18, 4), tight=.8, ring=14, brand=("#ffffff", .75, 128, 32)))
 # hold: poses are held for this many frames, like drawings and puppets. zoom: how far the camera eases in. bloom: the seconds a picture takes to arrive on the paper. page: how large and how low each picture stands on the page. wash: scenes in the shadow, with the second it arrives and the second it leaves.
 # shade: the same for the wool puppets, as a real shadow.
 # shots, for single scenes: keep = only the first frames are good, at = where in the clip it begins, back = played backwards, loop = there and back again, rate = pictures a second, still = a part of the picture that stays as it was in the first one

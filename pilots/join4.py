@@ -32,7 +32,8 @@ class Text:
         for i, l in enumerate(lines):
             x = -f.measureText(l) / 2; yy = base + (i - (len(lines) - 1) / 2) * lh; b = skia.TextBlob(l, f)
             if k["shade"] and shade:
-                sc, sa, blur, dy = k["shade"]; p = skia.Paint(AntiAlias=True, Color4f=skia.Color4f(*[int(sc[j:j + 2], 16) / 255 for j in (1, 3, 5)], sa * alpha), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur)); c.drawTextBlob(b, x, yy + dy, p); p2 = skia.Paint(AntiAlias=True, Color4f=skia.Color4f(*[int(sc[j:j + 2], 16) / 255 for j in (1, 3, 5)], .55 * alpha), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 4)); c.drawTextBlob(b, x, yy + 4, p2)
+                sc, sa, blur, dy = k["shade"]; p = skia.Paint(AntiAlias=True, Color4f=skia.Color4f(*[int(sc[j:j + 2], 16) / 255 for j in (1, 3, 5)], sa * alpha), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur)); c.drawTextBlob(b, x, yy + dy, p); p2 = skia.Paint(AntiAlias=True, Color4f=skia.Color4f(*[int(sc[j:j + 2], 16) / 255 for j in (1, 3, 5)], k.get("tight", .55) * alpha), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 4)); c.drawTextBlob(b, x, yy + 4, p2)
+                if k.get("ring"): p3 = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=k["ring"], Color4f=skia.Color4f(*[int(sc[j:j + 2], 16) / 255 for j in (1, 3, 5)], .55 * alpha), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 5)); c.drawTextBlob(b, x, yy + 2, p3)      # a soft dark edge, for thin letters on white
             c.drawTextBlob(b, x, yy, skia.Paint(AntiAlias=True, Color4f=skia.Color4f(col.fR, col.fG, col.fB, alpha)))
         a = sf.toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType) if hasattr(sf, "toarray") else sf.makeImageSnapshot().toarray(); s.mem[key] = (top, a[:, :, :3].astype(np.uint16), 255 - a[:, :, 3:4].astype(np.uint16)); return s.mem[key]
 def lay(im, strip):
