@@ -1,0 +1,19 @@
+[
+{
+"id": "diogenes_water_4b",
+"w": 704,
+"h": 1280,
+"seed": 9815,
+"prompt": "An illustration from a beautiful modern European picture book: loose lively brown ink line and luminous transparent watercolour washes on white textured paper, with plenty of white paper left empty. Seen from low on the ground looking up: the same young king as in image 1, Alexander with curly golden hair, a red cloak and bronze armour, stands tall above us, hands on his hips, his big brown eyes wide open, looking straight down at us with a broad confident grin. Behind his head shines the large yellow sun in a light blue sky, his red cloak blows in the wind. Warm ochre and terracotta, clear sky blue, soft yellow sunlight. Expressive, charming, simple shapes, tender humour, hand-made edges. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/ref_walex.jpg"
+]
+},
+{
+"id": "diogenes_water_6b",
+"w": 704,
+"h": 1280,
+"seed": 9817,
+"prompt": "An illustration from a beautiful modern European picture book: loose lively brown ink line and luminous transparent watercolour washes on white textured paper, with plenty of white paper left empty. A sunny Greek street: a big crowd of ancient Greek men, women and children with black, brown, red and grey hair, in long robes of ochre, blue, white and red, all kneel on the ground side by side and bow deeply, their foreheads close to the ground, their hands flat in front of them, seen from the side. In the front one little boy with black curls peeks up curiously with big eyes. Warm ochre and terracotta, clear sky blue, soft yellow sunlight. Expressive, charming, simple shapes, tender humour, hand-made edges. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+}
+]
