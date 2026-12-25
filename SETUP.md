@@ -30,7 +30,7 @@ Chosen once, kept for good. Everything on this page stays the same from video to
 - **People:** egg-shaped heads, long noses, big ivory eyes with small pupils and thick lids, thick fingers, simple clothes in one or two colours. Hands really touch what they hold. Mouths open on the spoken words. The lead keeps the same face, the same clothes and one strong colour through the whole film.
 - **Places:** small handmade sets with depth behind the people. Warm ground, turquoise or pale yellow sky, soft sun from one side, the background out of focus. One strong pair of colours per film (red and teal; blue and cream).
 - **Camera:** a new picture every 1 to 4 s, 30 to 36 in a film. Close on a thing or a hand, a face, everybody together, a face. The camera always moves a little, slowly, and never shakes.
-- **diogenes** happens to "you": the same young person in red, in the same small town. Every idea becomes one thing that can be held, opened, dropped or handed over. Jokes are quiet, the ending is warm.
+- **diogenes** happens to "you": the same young person with brown curls and a yellow hoodie, in the same small town with red roofs. Every idea becomes one thing that can be held, opened, dropped or handed over. Jokes are quiet, the ending is warm.
 - **dionysus** is told straight-faced while the picture is funny, or the other way round. Clothes, hair, weather and objects belong to the year of the story; check them before building.
 
 ## The white model (daedalus)

@@ -111,7 +111,9 @@ def openhead(name="mind"):
     for o in [c for c in p.skull.children if c.type == "MESH" and (c.name.startswith(name + "_head") or "hair" in c.name)]:
         up = bpy.data.objects.new(o.name + "_up", o.data.copy()); link(up, top); up.location = (-top.location.x, -top.location.y, -top.location.z)
         for ob, lower in ((o, True), (up, False)):
-            bm = bmesh.new(); bm.from_mesh(ob.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, Z), plane_no=(0, 0, 1), clear_outer=lower, clear_inner=not lower); bm.to_mesh(ob.data); bm.free()
+            bm = bmesh.new(); bm.from_mesh(ob.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, Z), plane_no=(0, 0, 1), clear_outer=lower, clear_inner=not lower)
+            if lower and ob is not None and "hair" in o.name: bmesh.ops.delete(bm, geom=[v for v in bm.verts if (v.co.x / .74) ** 2 + (v.co.y / .70) ** 2 < 1], context="VERTS")      # no curls inside the head: the cut lies under the rim
+            bm.to_mesh(ob.data); bm.free()
     rim = clay("#e2a67e", sss=.12); red = clay("#9c3b34", size=.6, prints=.3); V = []; F = []; seg = 48; a_, b_ = .70, .66
     for j in range(9):
         r = math.cos(j / 8 * math.pi / 2); z = Z - .62 * math.sin(j / 8 * math.pi / 2)
@@ -120,6 +122,10 @@ def openhead(name="mind"):
         for k in range(seg): x, y = j * seg + k, j * seg + (k + 1) % seg; F.append((x, y, y + seg, x + seg))
     obj(name + "_bowl", V, F, red, True, p.skull); [tube([(math.cos(w) * (a_ + g), math.sin(w) * (b_ + g), Z + .008) for w in np.linspace(0, 2 * math.pi, 40)], .062, mat=rim, name=name + "_rimline", parent=p.skull, seg=12, n=2, cap=False) for g in (.02, .10, .18)]
     disc = obj(name + "_under", [(0, 0, 0)] + [(math.cos(2 * math.pi * k / seg) * .93, math.sin(2 * math.pi * k / seg) * .89, 0) for k in range(seg)], [(0, (k + 1) % seg + 1, k + 1) for k in range(seg)], red, True, top); disc.location = (0, -.72, -.03)
-    p.bug = Beetle(name + "_bug", size=.36); p.bug.root.parent = p.skull; p.REST = {**p.REST, "lidup": 0, "pulse": 0, "bugz": 0}
+    p.bug = Beetle(name + "_bug", size=.36); p.bug.root.parent = p.skull; p.REST = {**p.REST, "lidup": 0, "pulse": 0, "bugz": 0, "cheek": 0}
     def inside(st): top.rotation_euler = (math.radians(-108 * st["lidup"]), 0, 0); p.bug.act(dict(x=0, y=.10, z=Z - .36 + st["bugz"], pulse=st["pulse"], t=st.get("t", 0), lift=st["pulse"], pitch=-8, nod=0))
-    p.moving.append(inside); return p
+    def cheek(st):
+        """the right hand lies flat on the cheek, fingers up"""
+        if st["cheek"] < .5: return
+        up = Vector((-.26, .10, .96)).normalized(); palm = Vector((-.74, .66, .10)); palm = (palm - up * palm.dot(up)).normalized(); p.wrist[1].rotation_euler = Matrix((palm.cross(-up), palm, -up)).transposed().to_euler()
+    p.moving += [inside, cheek]; return p
