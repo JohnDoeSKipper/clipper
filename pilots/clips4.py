@@ -3,17 +3,17 @@ python pilots/clips4.py <diogenes_water|diogenes_felt|dionysus_cinema> <folder w
 python pilots/clips4.py ... <out.jpg> <seconds ...>"""
 import json, os, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
-import cv2, numpy as np
+import cv2, numpy as np, skia
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, f"{HERE}/../looks"]
 from join4 import H, LOOKS, W, Text, captions, lay
 from smooth import Smooth
 FPS = 24
 LOOKS.update(diogenes_water=dict(font="PlaypenSans-800", size=80, fill="#3a2a20", y=1476, line=1.12, shade=None, brand=("#5a4636", .8, 112, 36)),
-             diogenes_felt=dict(font="Baloo2-800", size=94, fill="#fff6e2", y=1500, line=1.0, shade=("#2a1a10", .80, 15, 6), brand=("#fff6e2", .85, 128, 38)),
+             diogenes_felt=dict(font="Baloo2-800", size=98, fill="#fff6e2", y=1480, line=1.0, shade=("#2a1a10", .80, 15, 6), brand=("#fff6e2", .85, 128, 38)),
              dionysus_cinema=dict(font="LibreCaslon-700", size=78, fill="#ffffff", y=1500, line=1.18, shade=("#000000", .75, 18, 4), brand=("#ffffff", .75, 128, 32)))
 # hold: poses are held for this many frames, like drawings and puppets. zoom: how far the camera eases in. bloom: the seconds a picture takes to arrive on the paper. page: how large and how low each picture stands on the page. wash: scenes in the shadow, with the second it arrives and the second it leaves.
 # shots, for single scenes: keep = only the first frames are good, at = where in the clip it begins, back = played backwards, rate = pictures a second
-SET = dict(diogenes_water=dict(hold=2, zoom=.0, bloom=.5, wash={3: (.62,), 10: (-9,), 11: (-9,), 17: (.95,), 18: (-9, 1.35)}, page={3: (.95, -110), 4: (.86, -10), 5: (.92, -190), 10: (.93, -20), 13: (.90, -20), 14: (.90, -290), 17: (.86, -60)}), diogenes_felt=dict(hold=2, zoom=.0), dionysus_cinema=dict(hold=1, zoom=.05, film=True))
+SET = dict(diogenes_water=dict(hold=2, zoom=.0, bloom=.5, wash={3: (.62,), 10: (-9,), 11: (-9,), 17: (.95,), 18: (-9, 1.35)}, page={3: (.95, -110), 4: (.86, -10), 5: (.92, -190), 10: (.93, -20), 13: (.90, -20), 14: (.90, -290), 17: (.86, -60)}), diogenes_felt=dict(hold=2, zoom=.0, sewn=True), dionysus_cinema=dict(hold=1, zoom=.05, film=True))
 look, clips, out, *ts = sys.argv[1:]; K = SET[look]; ch = look.split("_")[0]; S = json.load(open(f"{HERE}/work/{ch}_four.json")); SHOTS = json.load(open(f"{HERE}/../looks/shots4.json"))[look]; USE = json.load(open(f"{HERE}/../looks/newstyles.json"))[look].get("use", {}); OPT = K.get("shots", {}); total = S["total"]
 cut = []
 for i, s in enumerate(SHOTS):   # a hair before its sentence, or before a word in it
@@ -37,6 +37,32 @@ def frames(i):
     return f[::-1] if o.get("back") else f
 
 FOOT = 1372   # below this line the page is empty paper, for the words
+class Patch(Text):
+    """words cut from felt and sewn on to a patch"""
+    def __init__(s, look, thread="#ffe3a1", patch="#b8432f", letters="#fff4dc"):
+        super().__init__(look); s.col = [skia.Color(*[int(c[i:i + 2], 16) for i in (1, 3, 5)]) for c in (patch, thread, letters)]; r = np.random.default_rng(4); f = sum(cv2.GaussianBlur(r.normal(0, 1, (420, W)).astype(np.float32), (0, 0), sigmaX=a, sigmaY=b) * k for a, b, k in ((5, .7, 26), (.7, 5, 26), (1.1, 1.1, 14))); s.wool = np.clip(1 + f * .022, .72, 1.22)[..., None]
+    def draw(s, lines, scale=1.0, alpha=1.0, size=None, y=None, fill=None, shade=True):
+        if size and fill: return super().draw(lines, scale, alpha, size, y, fill, shade)      # the small mark stays plain
+        key = (tuple(lines), round(scale, 3), round(alpha, 2), size)
+        if key in s.mem: return s.mem[key]
+        k = s.k; q = size or k["size"]; f = skia.Font(s.face, q); wide = max(f.measureText(l) for l in lines)
+        if wide > 880: q *= 880 / wide; f.setSize(q)
+        lh = q * k["line"]; h = int(lh * len(lines) + 170); top = int(k["y"] - h / 2); m = f.getMetrics(); base = -(m.fAscent + m.fDescent) / 2; text = skia.Path()
+        for i, l in enumerate(lines):
+            x = -f.measureText(l) / 2; g = f.textToGlyphs(l)
+            for gl, w in zip(g, f.getWidths(g)):
+                pth = f.getPath(gl)
+                if pth and not pth.isEmpty(): text.addPath(pth, x, base + (i - (len(lines) - 1) / 2) * lh)
+                x += w
+        aa = dict(AntiAlias=True); new = lambda: skia.Surface.MakeRasterN32Premul(W, h); arr = lambda sf: sf.toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType).astype(np.float32)
+        def put(sf): c = sf.getCanvas(); c.translate(W / 2, h / 2); c.scale(scale, scale); return c
+        sf = new(); put(sf).drawPath(text, skia.Paint(**aa, Color=s.col[2])); let = arr(sf); far = cv2.distanceTransform((let[..., 3] < 128).astype(np.uint8), cv2.DIST_L2, 5); far = cv2.GaussianBlur(far, (0, 0), 3); piece = lambda d: np.clip(d * scale - far + .5, 0, 1)
+        seam = new(); c = seam.getCanvas()      # the thread follows the edge of the patch, a little inside
+        for q in cv2.findContours((far < 27 * scale).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]:
+            q = q[::4, 0].astype(np.float32); q = np.stack([np.convolve(np.r_[z[-4:], z, z[:4]], np.ones(9) / 9, "valid") for z in q.T], 1); pt = skia.Path(); pt.addPoly([skia.Point(*map(float, a)) for a in q], True); c.drawPath(pt, skia.Paint(**aa, Color=s.col[1], Style=skia.Paint.kStroke_Style, StrokeWidth=4.5, StrokeCap=skia.Paint.kRound_Cap, PathEffect=skia.DashPathEffect.Make([13, 12], 0)))
+        over = lambda a, b: b + a * (1 - b[..., 3:] / 255); rgb = lambda c: np.float32([skia.ColorGetR(c), skia.ColorGetG(c), skia.ColorGetB(c)]); flat = lambda m, c, o=1.: np.dstack([m[..., None] * c * o, m * 255 * o]); m = piece(40); wool = s.wool[:h]
+        a = flat(np.roll(cv2.GaussianBlur(m, (0, 0), 9), 9, 0), np.float32((30, 14, 6)), .6); a = over(a, np.dstack([m[..., None] * np.clip(rgb(s.col[0]) * wool, 0, 255), m * 255])); a = over(a, arr(seam)); a = over(a, flat(np.roll(cv2.GaussianBlur(let[..., 3] / 255, (0, 0), 3), 4, 0), np.float32((40, 10, 0)), .5)); let[..., :3] = np.minimum(let[..., :3] * (1 + (wool - 1) * .35), let[..., 3:]); a = np.clip(over(a, let), 0, 255) * alpha; a = a.astype(np.uint16); s.mem[key] = (top, a[:, :, :3], 255 - a[:, :, 3:4]); return s.mem[key]
+
 class Page:
     """every picture stands on one and the same sheet of paper, and ends in a painted edge above the words"""
     def __init__(s):
@@ -77,7 +103,7 @@ GRAIN = [cv2.merge([cv2.GaussianBlur(np.random.default_rng(k).normal(0, 4.4, (H,
 def cinema(im, n): return np.clip(cv2.LUT(im, TONE).astype(np.int16) + GRAIN[n % 4], 0, 255).astype(np.uint8)
 
 class Film:
-    def __init__(s): s.tx = Text(look); s.caps, _ = captions(ch); s.i = None; s.page = Page() if "page" in K else None; s.bloom = Bloom(s.page.paper) if K.get("bloom") else None; s.wash = Wash(s.page) if K.get("wash") else None
+    def __init__(s): s.tx = (Patch if K.get("sewn") else Text)(look); s.caps, _ = captions(ch); s.i = None; s.page = Page() if "page" in K else None; s.bloom = Bloom(s.page.paper) if K.get("bloom") else None; s.wash = Wash(s.page) if K.get("wash") else None
     def frame(s, n):
         n -= n % K["hold"]; t = n / FPS; i = max(k for k in range(len(cut)) if cut[k] <= t + 1e-6); D = ends[i] - cut[i]; u = t - cut[i]
         if i != s.i: s.i = i; s.f = frames(i); s.m = Smooth(s.f); s.page and s.page.set(i, s.f[0])
