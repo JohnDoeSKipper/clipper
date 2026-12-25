@@ -361,7 +361,7 @@ class Film:
             if i >= 285: break
             an = i * ga; d0 = 1.95 + .335 * math.sqrt(i) * .98 + .15 * (r["a"] - .5); u, v = math.sin(an) * d0, math.cos(an) * d0; hd = r["ph"] * 360
             if t < crack and i >= 70 and 2.9 < u < 6.9 and -1.3 < v < 2.6: continue
-            if t < split and i < len(heap): rr, zz, a2, ta = heap[i]; hu, hv = math.sin(a2) * rr, math.cos(a2) * rr
+            if i < len(heap): rr, zz, a2, ta = heap[i]; hu, hv = math.sin(a2) * rr, math.cos(a2) * rr
             if t < run + .3 * r["a"]:   # they sit; then every head turns to him
                 q = seg(t, see + .28 * r["a"], .20); w = (face(u, v) - hd + 180) % 360 - 180; b = ramp(t, see + .35 + .3 * r["z"], .28); H.put(i, at_("field", u, v, hd + w * b, .22 * math.sin(b * math.pi)), yaw=max(-85, min(85, w * (1 - b))) * soft(q) + (1 - q) * 22 * math.sin(t * 1.5 + i), nod=(1 - q) * (10 + 12 * math.sin(i + t * 2)))
             elif t < crack + .02:   # at him!
