@@ -194,7 +194,9 @@
   "move": "It stays a watercolour and ink picture-book illustration on white paper, only the drawn figures move, the white paper stays still. The camera is still.",
   "moves": {
    "0": "He slowly closes his eyes and sleeps, his belly and his white beard rise and fall, the small yellow butterfly on his hair opens and closes its wings.",
-   "12": "The three soldiers rock with laughter, their round bellies shake, their heads bob up and down."
+   "12": "The three soldiers rock with laughter, their round bellies shake, their heads bob up and down.",
+   "6": "All the people in the street bow lower together, their backs go up and down slowly, the little boy with the black curls in front turns his head, looks around with big eyes and blinks.",
+   "11": "The old man shoos somebody away: his big open hand waves to the side again and again, he talks angrily, his white beard shakes."
   },
   "refs": {
    "0": [
@@ -231,6 +233,13 @@
    "16": [
     "looks/ref_wdio.jpg"
    ]
+  },
+  "use": {
+   "4": "4b",
+   "6": "6b",
+   "9": "9b",
+   "11": "11c",
+   "14": "14b"
   }
  },
  "dionysus_cinema": {
@@ -264,6 +273,11 @@
    "21": [
     "looks/ref_nap.jpg"
    ]
+  },
+  "use": {
+   "8": "8b",
+   "9": "9b",
+   "12": "12b"
   }
  },
  "diogenes_felt": {
@@ -272,7 +286,8 @@
   "style": "Pale blue wool sky with cotton clouds, soft daylight, shallow depth of field, visible wool fibres, bright cheerful colours, adorable and funny.",
   "move": "Handmade stop-motion film with needle-felted wool puppets, only the puppets move. The camera is still.",
   "moves": {
-   "6": "All the wool puppets in the long row bend forward together and bow deeply, their round heads go down low, the nearest one peeks up with its big glassy eyes and quickly bows again. Only the puppets move."
+   "6": "All the wool puppets in the long row bend forward together and bow deeply, their round heads go down low, the nearest one peeks up with its big glassy eyes and quickly bows again. Only the puppets move.",
+   "11": "The old wool puppet shoos somebody away: its open felt hand waves to the side again and again, its mouth opens and closes, its white beard shakes."
   },
   "refs": {
    "0": [
@@ -309,6 +324,11 @@
    "16": [
     "looks/ref_fdio.jpg"
    ]
+  },
+  "use": {
+   "0": "0b",
+   "11": "11b",
+   "18": "18b"
   }
  }
 }
