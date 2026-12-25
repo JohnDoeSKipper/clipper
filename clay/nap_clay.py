@@ -43,8 +43,17 @@ def heads(s, t, D, k):
         if i > 44: h.away(i); continue
         row = i // 7; x = (i % 7 - 3) * 1.15 + (.55 if row % 2 else 0) + .3 * (r["a"] - .5); y = row * 1.55 + .4 * (r["z"] - .5); face = r["ph"] * 360; T1 = .30 + .07 * (i % 4); T2 = .80 + .30 * r["a"]; e = ease(min(1, max(0, (t - T1) / .36)), "soft"); q = max(0, min(1, (t - T2) / .48)); w = wrap(-face); tr = face + w * ease(q, "soft"); up = math.sin(q * math.pi); h.put(i, x, y, up * .4, tr, ("sit", "gather", up), yaw=max(-92, min(92, w * (1 - ease(q, "soft")))) * e, nod=(1 - e) * 16 * (i % 2), tip=(1 - e) * 6 * math.sin(i))
 def charge(s, t, D, k):
-    h = H(s)
-    for i, r in enumerate(h.r): h.hop(i, (r["a"] * 2 - 1) * (2.0 + 6 * r["z"]), 1.0 + 26 * r["z"] - 11 * r["sp"] * t - 1.5, 4 * (r["ph"] - .5), t, .95, RUNB)
+    """straight at us: the herd parts just before the lens (nobody may run through it), one jumps right into the picture"""
+    h = H(s); lens = -9.5
+    for i, r in enumerate(h.r):
+        if i == 0:
+            far = 2.05 + 8.6 * (D - t); q = min(1, max(0, (t - D + .46) / .60)); y = lens + far
+            if q <= 0: h.hop(i, .12, y, 0, t, .8, RUNB)
+            else: h.put(i, .12, y, .42 * math.sin(q * math.pi * .62), 0, ("gather", "stretch", min(1, q / .4)), pitch=-10 + 8 * q, nod=-2, ears=.4)
+            continue
+        x = (r["a"] * 2 - 1) * (2.0 + 6 * r["z"]); y = 1.0 + 26 * r["z"] - 11 * r["sp"] * t - 1.5; far = y - lens
+        if far < -1.5: h.away(i); continue
+        side = math.copysign(1, x if abs(x) > .4 else (-1) ** i); x = side * max(abs(x), 1.95 * ease(min(1, max(0, (7.5 - far) / 5.0)), "soft")); h.hop(i, x, y, 4 * (r["ph"] - .5), t, .95, RUNB)
 def arrive(h, i, r, x, y, ta, t, v=7.5, scale=1.0):
     """runs up to (x, y), is there at ta, and stands up on its hind legs"""
     a = math.atan2(x, y); far = max(0, ta - t) * v; tr = turn_to(x, y); p = ease(min(1, max(0, (t - ta + .12) / .45)), "soft"); g = math.hypot(x, y); slow = min(1, far / 2.2)
@@ -136,7 +145,7 @@ N = "napoleon"
 def runs(a, b, d, cycles, **k): return [dict(RUN, **a, **k), (0, d, b, "lin"), (0, d, dict(gait=cycles), "lin")]
 SHOTS = [
  dict(at="0", act={N: [dict(PROUD, turn=8, lx=-.65, ly=.15, yaw=-10, nod=-8), (1.55, .5, dict(yaw=0, nod=-4)), (1.65, .3, dict(lx=0, ly=-.05)), (2.05, .35, dict(brow=.8, lid=.36)), ("blink", 1.5)]}, cam=((2.7, -8.2, 1.0), (0, 0, 1.3), 38, 2.0), to=((1.1, -11.4, 4.2), (.05, 0, 4.35)), sets=[M]),
- dict(at="0:The", act={N: [dict(PROUD, y=-2.2, nod=-9, bow=-3, lid=.45, lx=0, ly=-.1), (1.2, .4, dict(lx=.7, ly=-.35, yaw=9)), ("blink", .5)], **{f"g{i}": [dict(x=(-3.75, 3.85, -6.2)[i], y=(2.8, 3.1, 6.4)[i], turn=(26, -28, 18)[i], lid=.3, mouth="line", hlk="rest", hrk="rest"), (.10 + .14 * i, .8, BOW)] for i in range(3)}}, cam=((-.5, -19.5, 2.2), (0, 0, 3.9), 41, 2.8, 17), to=((-.3, -17.6, 2.4), (0, 0, 4.0), 41), sets=[M]),
+ dict(at="0:The", act={N: [dict(PROUD, y=-2.2, nod=-9, bow=-3, lid=.45, lx=0, ly=-.1), (1.2, .4, dict(lx=.7, ly=-.35, yaw=9)), ("blink", .5)], **{f"g{i}": [dict(x=(-4.45, 4.55, -7.6)[i], y=(2.8, 3.1, 6.4)[i], turn=(26, -28, 18)[i], lid=.3, mouth="line", hlk="rest", hrk="rest"), (.10 + .14 * i, .8, BOW)] for i in range(3)}}, cam=((-.5, -19.5, 2.2), (0, 0, 3.9), 41, 2.8, 17), to=((-.3, -17.6, 2.4), (0, 0, 4.0), 41), sets=[M]),
  dict(at="0:and", act={N: runs(dict(y=2), dict(y=-6.2), .98, 1.9)}, cam=((-.6, -7.4, 4.3), (0, 2, 4.85), 40, 1.4), to=((-.6, -15.0, 4.3), (0, -6.2, 4.85)), ease="lin", sets=[M]),
  dict(at="0:for", act={N: runs(dict(x=-8.6, turn=78), dict(x=9.4), 3.0, 5.7)}, cam=((0, -40, 8.5), (0, 0, 7.2), 42, 5.6), fx=rush_right, sets=[M, HD]),
  dict(at="1.end+.12", act={N: runs(dict(y=5), dict(y=-4.5), 1.0, 2.0)}, cam=((.9, -3.4, 1.5), (0, 5, 3.2), 33, 2.4), to=((.9, -12.9, 1.5), (0, -4.5, 3.2)), ease="lin", fx=chase, sets=[M, HD]),
@@ -145,7 +154,7 @@ SHOTS = [
  dict(at="2:To", act={N: [dict(PROUD, lid=.45, lx=0), (.40, .35, dict(lx=.75, lid=.5, tip=5, yaw=6)), (.95, .4, dict(brow=.8, low=.45)), ("blink", .35, 1.55)]}, cam=((-.5, -9.4, 4.7), (0, 0, 4.85), 43, 1.3), to=((-.35, -8.7, 4.7), (0, 0, 4.85)), sets=[M]),
  dict(at="2:his", act={"berthier": [dict(turn=6, mouth="smile", lid=.2, brow=.4, hlk="rest", hrk="rest"), (.18, .38, dict(hrk="point", hrx=1.35, hry=-1.0, hrz=4.7, brow=1.0, mouth="grin", lid=.02)), (.66, .36, dict(tip=7)), ("blink", .95)]}, cam=((.6, -10.8, 4.9), (.15, 0, 4.35), 44, 1.5), sets=[M]),
  dict(at="2:plans", act={"berthier": [dict(mouth="grin", lid=.12, brow=.8, hlk="grip", hlx=-.55, hly=-1.35, hlz=1.6, hrk="grip", hrx=.55, hry=-1.35, hrz=1.6, ly=-.3), (.06, .5, dict(hlz=2.25, hrz=2.25)), (.8, .4, dict(ly=.1, tip=-6))], "r1": [dict(y=-1.65, z=.75, pose="stand", ly=.0, lid=.1, earl=20, earr=12), (.06, .5, dict(z=1.42)), (.55, .3, dict(earl=2, earr=2, pupil=1.15)), *nose(.6, 2), ("blink", 1.0)]}, cam=((-.4, -9.6, 4.5), (0, 0, 4.2), 45, 1.6), sets=[M]),
- dict(at="3", cam=((-3.4, -9.8, 4.9), (-1.9, 3, 4.6), 42, 2.0), to=((2.2, -9.2, 4.7), (1.5, 3, 4.6)), fx=crates, sets=[M, "cages"]),
+ dict(at="3", cam=((-.9, -3.6, 4.75), (-.9, 3, 4.65), 42, 2.0), to=((-.1, -12.6, 5.0), (0, 3, 4.75)), fx=crates, sets=[M, "cages"]),
  dict(at="3:The", cam=((.4, -6.6, 3.6), (.1, 3, 3.5), 36, 2.0), to=((.2, -7.8, 3.6), (.1, 3, 3.5)), fx=crates_open, sets=[M, "cages"]),
  dict(at="4", act={N: [dict(y=-5.5, x=-1.25, turn=180, hlk="fist", hlx=-1.45, hly=-.1, hlz=2.05, hrk="fist", hrx=1.45, hry=-.1, hrz=2.05), (.45, .5, dict(yaw=25))]}, cam=((1.4, -18.5, 8.6), (.2, 0, 2.4), 38, 2.8), to=((1.2, -17.6, 8.2), (.2, 0, 2.4)), ease="lin", fx=quiet, sets=[M, HD]),
  dict(at="4:runs", cam=((.3, -7.4, 2.3), (.1, 0, 1.45), 41, 1.8), to=((.2, -6.2, 2.1), (.1, 0, 1.40)), fx=heads, sets=[M, HD]),

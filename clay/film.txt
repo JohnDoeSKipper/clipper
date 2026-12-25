@@ -1,1 +1,1 @@
-nap_clay 32 270 6
+nap_clay 36 1080 14
