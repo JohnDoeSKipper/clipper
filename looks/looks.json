@@ -1,0 +1,93 @@
+{
+ "diogenes_jarhead": {
+  "title": "Lit from within",
+  "move": "The people have blank cracked clay pots for heads with warm light flickering inside; the pots stay solid and faceless.",
+  "moves": {
+   "3": "The figure climbs one step higher and lifts his arm against the blinding light, his robe stirs, dust drifts through the beam. His head stays a plain clay pot.",
+   "6": "The big figures sway and lean in, chains swing, the small glowing figure takes one step back, the light in his pot flickers.",
+   "7": "The golden light inside the crack flares brighter and flickers, the plain clay pot rocks very slightly, glowing embers drift up out of its open top, blurred shadows slide across the wall behind."
+  },
+  "use": {
+   "6": "6b"
+  }
+ },
+ "dionysus_marionette": {
+  "title": "Candlelit marionettes",
+  "hero": "the marionette",
+  "move": "The people are wooden marionettes hanging on strings, swaying and jerking slightly as they act; candles flicker."
+ },
+ "daedalus_brassmen": {
+  "title": "The little brass crew",
+  "hero": "the brass inventor",
+  "move": "The people are tiny brass clockwork men with stiff mechanical movements; gears turn in the background.",
+  "use": {
+   "5": "5c"
+  },
+  "moves": {
+   "5": "The platform drops a little and stops with a jolt, bright sparks spray from the two steel wedges as they grip the toothed rails, the two brass workers wobble and then cheer.",
+   "7": "Night city of brass towers: the small lit lift cars glide up and down inside the towers, windows switch on one by one, the gears on the table turn slowly, the brass workers in front stand still and tilt their heads up. Nothing enters the picture."
+  }
+ },
+ "davinci_mannequin": {
+  "title": "The painter's mannequins",
+  "hero": "the mannequin",
+  "move": "The people are small jointed wooden artist's mannequins with blank wooden heads, moving at their ball joints; dust floats in the window light.",
+  "use": {
+   "4": "4b"
+  },
+  "moves": {
+   "3": "The small wooden mannequin leans forward and drags the long knife slowly down along the edge of the dark canvas, the canvas edge peels away and curls. Only the wooden figure moves."
+  }
+ },
+ "diogenes_origami": {
+  "title": "The red paper man",
+  "hero": "the red paper man",
+  "move": "The people are folded paper figures that move stiffly at their creases; the paper stays crisp.",
+  "use": {
+   "1": "1b",
+   "6": "6b"
+  },
+  "moves": {
+   "4": "The small red folded-paper figure lifts its paper arms a little higher and lowers them again. The yellow paper sun turns slowly like a wheel, the white paper waves slide from side to side, the black paper leaves sway.",
+   "7": "The red folded-paper head tilts slowly to one side, warm light slides across its flat folds and grows brighter, soft shadows move behind it.",
+   "6": "The big black folded-paper figures lean slowly closer, their long paper arms reach in, the small red folded-paper man leans back. Red light flickers from below.",
+   "5": "The red folded-paper figure slowly raises one folded paper arm and lowers it, his faceted paper head turns left, then right. The small cream paper figures rock gently from side to side. The white opening behind glows brighter. Only paper moves, the camera is still."
+  }
+ },
+ "daedalus_tintoy": {
+  "title": "Wind-up tin toys",
+  "hero": "the tin inventor",
+  "move": "The people are shiny wind-up tin toys that move in small clockwork jerks.",
+  "use": {
+   "1": "1c",
+   "5": "5c"
+  },
+  "moves": {
+   "1": "The little tin lift car sways gently on its rope, one passenger lowers and raises the newspaper, another sips from the cup, they blink and look bored.",
+   "5": "The red platform drops a little and stops with a jolt, bright sparks spray from the two steel wedges as they grip the toothed rails, the tin toy workers wobble and then cheer."
+  },
+  "keep": {
+   "5": 16
+  }
+ },
+ "davinci_paint": {
+  "title": "Thick wet paint",
+  "hero": "the man",
+  "move": "Everything is made of thick wet oil paint; the ridges of paint shift and shine as things move.",
+  "use": {
+   "4": "4b"
+  },
+  "moves": {
+   "4": "The light slides slowly across the strip of painted canvas on the floor, its torn edges lift and tremble in a draught. The two painted portraits stay perfectly still."
+  }
+ },
+ "dionysus_tiles": {
+  "title": "Living mosaic",
+  "hero": "the man",
+  "move": "Everything is made of small glittering mosaic tiles that catch the torchlight.",
+  "keep": {
+   "4": 20,
+   "8": 22
+  }
+ }
+}

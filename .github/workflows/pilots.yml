@@ -1,0 +1,48 @@
+name: Style pilots
+# Free voices and pictures for the style pilots. Never runs on main and never touches the daily videos.
+# Results go on the prerelease "pilot-assets".
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['pilots/scripts.json', 'pilots/voice_design.py', 'pilots/pictures.json']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          gh release view pilot-assets >/dev/null 2>&1 || gh release create pilot-assets --prerelease --title "Style pilot ingredients" --notes "Test voices and public-domain pictures for the style pilots."
+          python3 -c "import json;[print(k,v) for k,v in json.load(open('pilots/pictures.json')).items()]" | while read -r name url; do
+            curl -fsSL --retry 5 --retry-delay 10 -A "clipper-pipeline/1.0 (https://github.com/$GH_REPO; educational short videos)" -o "$name" "$url" && gh release upload pilot-assets "$name" --clobber
+          done
+  voice:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [davinci, diogenes, dionysus, daedalus]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsndfile1
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1
+      - run: gh release download pilot-assets --pattern '*.wav' --dir out || true   # voices already made are kept
+      - run: python pilots/voice_design.py ${{ matrix.channel }} out
+      - if: always()
+        run: gh release upload pilot-assets out/${{ matrix.channel }}_*.wav --clobber

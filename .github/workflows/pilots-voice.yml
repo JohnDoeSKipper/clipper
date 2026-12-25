@@ -1,0 +1,33 @@
+name: Style pilots, full voices
+# Reads the full pilot scripts in the picked voices. Never runs on main and never touches the daily videos.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['pilots/full.json']
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [davinci, diogenes, dionysus, daedalus]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsndfile1
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1
+      - run: gh release download pilot-assets --pattern '${{ matrix.channel }}_?.wav' --dir ref
+      - if: always()
+        run: tar czf full_${{ matrix.channel }}.tgz -C out . && gh release upload pilot-assets full_${{ matrix.channel }}.tgz --clobber

@@ -1,0 +1,2 @@
+pilots/remakes/american-gothic.json
+pilots/remakes/van-meegeren.json

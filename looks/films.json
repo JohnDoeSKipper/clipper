@@ -1,0 +1,561 @@
+{
+ "diogenes_ember": {
+  "title": "Fire and charcoal",
+  "medium": "Ember",
+  "font": "cinzel",
+  "size": 68,
+  "accent": [
+   255,
+   176,
+   92
+  ],
+  "hook": [
+   "THEY HAVE NEVER",
+   "SEEN THE SUN"
+  ],
+  "zoom": [
+   1.02,
+   1.11
+  ],
+  "wall": [
+   14,
+   12,
+   12
+  ],
+  "vig": 0.3,
+  "music": -8,
+  "sounds": [
+   {
+    "line": 1,
+    "word": "chained",
+    "kind": "clang",
+    "gain": 0.1
+   },
+   {
+    "line": 3,
+    "word": "breaks",
+    "kind": "clang",
+    "gain": 0.22
+   },
+   {
+    "line": 3,
+    "word": "breaks",
+    "kind": "snap",
+    "gain": 0.16
+   },
+   {
+    "line": 4,
+    "word": "sees",
+    "kind": "wind",
+    "gain": 0.09
+   },
+   {
+    "line": 6,
+    "word": "kill",
+    "kind": "thud",
+    "gain": 0.3
+   }
+  ],
+  "open": 1,
+  "blank": 12,
+  "hook_y": 196,
+  "keep": {
+   "4": 18,
+   "5": 19,
+   "8": 25
+  }
+ },
+ "diogenes_dreamfilm": {
+  "title": "The lantern film",
+  "medium": "Lantern",
+  "font": "cinzel",
+  "size": 68,
+  "accent": [
+   255,
+   206,
+   140
+  ],
+  "hook": [
+   "THEY HAVE NEVER",
+   "SEEN THE SUN"
+  ],
+  "zoom": [
+   1.02,
+   1.11
+  ],
+  "wall": [
+   44,
+   26,
+   12
+  ],
+  "vig": 0.28,
+  "music": -8,
+  "sounds": [
+   {
+    "line": 1,
+    "word": "chained",
+    "kind": "clang",
+    "gain": 0.1
+   },
+   {
+    "line": 3,
+    "word": "breaks",
+    "kind": "clang",
+    "gain": 0.22
+   },
+   {
+    "line": 3,
+    "word": "breaks",
+    "kind": "snap",
+    "gain": 0.16
+   },
+   {
+    "line": 4,
+    "word": "sees",
+    "kind": "wind",
+    "gain": 0.09
+   },
+   {
+    "line": 6,
+    "word": "kill",
+    "kind": "thud",
+    "gain": 0.3
+   }
+  ],
+  "open": 1,
+  "blank": [
+   26,
+   16,
+   8
+  ],
+  "keep": {
+   "2": 24,
+   "0": 34,
+   "8": 20
+  }
+ },
+ "dionysus_nouveau": {
+  "title": "The golden poster",
+  "medium": "Poster",
+  "font": "cinzel",
+  "size": 68,
+  "accent": [
+   134,
+   28,
+   36
+  ],
+  "hook": [
+   "KIDNAPPED",
+   "BY PIRATES"
+  ],
+  "zoom": [
+   1.1,
+   1.17
+  ],
+  "wall": [
+   30,
+   38,
+   58
+  ],
+  "blank": [
+   206,
+   230,
+   242
+  ],
+  "vig": 0.12,
+  "music": -8,
+  "sounds": [
+   {
+    "line": 0,
+    "word": "kidnapped",
+    "kind": "thud",
+    "gain": 0.22
+   },
+   {
+    "line": 1,
+    "word": "silver",
+    "kind": "coins",
+    "gain": 0.09
+   },
+   {
+    "line": 6,
+    "word": "ships",
+    "kind": "thunder",
+    "gain": 0.3
+   },
+   {
+    "line": 7,
+    "word": "joking",
+    "kind": "thud",
+    "gain": 0.26
+   }
+  ],
+  "ink": [
+   46,
+   24,
+   22
+  ],
+  "halo": [
+   244,
+   232,
+   206
+  ],
+  "gold": [
+   232,
+   196,
+   120
+  ],
+  "open": 1,
+  "hook_y": 1000,
+  "frame": "nouveau",
+  "plate": [
+   103,
+   36,
+   21
+  ],
+  "hook_w": 800,
+  "focus": {
+   "4": [
+    0.5,
+    0
+   ]
+  },
+  "keep": {
+   "3": 19,
+   "1": 25,
+   "7": 21,
+   "9": 30
+  },
+  "reverse": [
+   12
+  ],
+  "bounce": [
+   7
+  ],
+  "hand": {
+   "4": "tell"
+  }
+ },
+ "dionysus_paintedfilm": {
+  "title": "The painted epic",
+  "medium": "Brush",
+  "font": "cinzel",
+  "size": 68,
+  "accent": [
+   255,
+   200,
+   110
+  ],
+  "hook": [
+   "KIDNAPPED",
+   "BY PIRATES"
+  ],
+  "zoom": [
+   1.02,
+   1.11
+  ],
+  "wall": [
+   30,
+   24,
+   12
+  ],
+  "vig": 0.28,
+  "music": -8,
+  "sounds": [
+   {
+    "line": 0,
+    "word": "kidnapped",
+    "kind": "thud",
+    "gain": 0.22
+   },
+   {
+    "line": 1,
+    "word": "silver",
+    "kind": "coins",
+    "gain": 0.09
+   },
+   {
+    "line": 6,
+    "word": "ships",
+    "kind": "thunder",
+    "gain": 0.3
+   },
+   {
+    "line": 7,
+    "word": "joking",
+    "kind": "thud",
+    "gain": 0.26
+   }
+  ],
+  "open": 1,
+  "blank": [
+   24,
+   20,
+   10
+  ]
+ },
+ "daedalus_glass": {
+  "title": "The world in glass",
+  "medium": "Glass",
+  "font": "barlow",
+  "size": 76,
+  "accent": [
+   255,
+   206,
+   120
+  ],
+  "hook": [
+   "WHY THE LIFT",
+   "DOESN'T FALL"
+  ],
+  "zoom": [
+   1.02,
+   1.11
+  ],
+  "wall": [
+   44,
+   20,
+   10
+  ],
+  "vig": 0.26,
+  "music": -9,
+  "sounds": [
+   {
+    "line": 2,
+    "word": "cut",
+    "kind": "snap",
+    "gain": 0.26
+   },
+   {
+    "line": 3,
+    "word": "dropped",
+    "kind": "thud",
+    "gain": 0.34
+   },
+   {
+    "line": 5,
+    "word": "bite",
+    "kind": "clang",
+    "gain": 0.2
+   },
+   {
+    "line": 5,
+    "word": "bite",
+    "kind": "thud",
+    "gain": 0.26
+   }
+  ],
+  "open": 1,
+  "blank": [
+   30,
+   14,
+   8
+  ],
+  "keep": {
+   "7": 24,
+   "3": 30,
+   "6": 19
+  },
+  "bounce": [
+   3,
+   6,
+   7
+  ],
+  "hand": {
+   "0": "rise"
+  }
+ },
+ "daedalus_notebook": {
+  "title": "The inventor's notebook",
+  "medium": "Lines",
+  "font": "fell",
+  "size": 88,
+  "accent": [
+   150,
+   62,
+   26
+  ],
+  "hook": [
+   "WHY THE LIFT",
+   "DOESN'T FALL"
+  ],
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "wall": [
+   48,
+   62,
+   82
+  ],
+  "blank": [
+   206,
+   230,
+   242
+  ],
+  "vig": 0.1,
+  "music": -9,
+  "sounds": [
+   {
+    "line": 2,
+    "word": "cut",
+    "kind": "snap",
+    "gain": 0.26
+   },
+   {
+    "line": 3,
+    "word": "dropped",
+    "kind": "thud",
+    "gain": 0.34
+   },
+   {
+    "line": 5,
+    "word": "bite",
+    "kind": "clang",
+    "gain": 0.2
+   },
+   {
+    "line": 5,
+    "word": "bite",
+    "kind": "thud",
+    "gain": 0.26
+   }
+  ],
+  "ink": [
+   52,
+   32,
+   20
+  ],
+  "halo": [
+   243,
+   232,
+   208
+  ],
+  "gold": [
+   214,
+   176,
+   112
+  ],
+  "open": 1,
+  "keep": {
+   "4": 14
+  },
+  "hand": {
+   "2": "bored",
+   "6": "hold",
+   "7": "bite",
+   "11": "hang"
+  }
+ },
+ "dionysus_noir": {
+  "title": "Crimson ink",
+  "medium": "Splash",
+  "font": "cinzel",
+  "size": 68,
+  "accent": [
+   250,
+   226,
+   176
+  ],
+  "hook": [
+   "KIDNAPPED",
+   "BY PIRATES"
+  ],
+  "zoom": [
+   1.04,
+   1.12
+  ],
+  "wall": [
+   24,
+   26,
+   34
+  ],
+  "blank": [
+   206,
+   227,
+   238
+  ],
+  "vig": 0.08,
+  "music": -8,
+  "sounds": [
+   {
+    "line": 0,
+    "word": "kidnapped",
+    "kind": "thud",
+    "gain": 0.22
+   },
+   {
+    "line": 1,
+    "word": "silver",
+    "kind": "coins",
+    "gain": 0.09
+   },
+   {
+    "line": 6,
+    "word": "ships",
+    "kind": "thunder",
+    "gain": 0.3
+   },
+   {
+    "line": 7,
+    "word": "joking",
+    "kind": "thud",
+    "gain": 0.26
+   }
+  ],
+  "gold": [
+   206,
+   184,
+   140
+  ],
+  "open": 1,
+  "frame": "noir",
+  "plate": [
+   82,
+   34,
+   0
+  ],
+  "plate_ink": [
+   34,
+   22,
+   22
+  ],
+  "frame_shadow": 0,
+  "hues": [
+   [
+    0,
+    28,
+    36,
+    158,
+    170,
+    179
+   ],
+   [
+    255,
+    255,
+    0,
+    0,
+    255,
+    255
+   ]
+  ],
+  "tint": [
+   244,
+   233,
+   213
+  ],
+  "hook_y": 1000,
+  "keep": {
+   "7": 34,
+   "8": 18,
+   "1": 25
+  },
+  "bounce": [
+   7
+  ],
+  "hand": {
+   "4": "jab",
+   "12": "stare"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+[
+{
+"id": "daedalus_glass_4c",
+"w": 704,
+"h": 1280,
+"seed": 9915,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Dramatic close-up, built exactly like the reference image, with the same parts in the same places: one single thick taut hemp rope runs straight up and down through the picture; the polished steel head of one axe with a wooden handle comes in from the right and has cut most of the way through the rope; the torn golden fibres fly apart. Bright glints on the steel edge. Behind it, softly out of focus, tall crystal glass towers with glowing brass machinery at night. No hands, no people, one axe, one rope. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/ref_axe.jpg"
+]
+}
+]

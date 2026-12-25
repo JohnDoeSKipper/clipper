@@ -1,0 +1,12 @@
+[
+{
+"id": "dionysus_cinema_12b",
+"w": 704,
+"h": 1280,
+"seed": 9823,
+"prompt": "A still from an epic historical feature film shot on 65mm film, photorealistic, natural light, shallow depth of field, subtle film grain. An old campaign map of 1807 on a dark wooden table in warm candlelight, seen from above. In the middle of the map lies only the empty hat of the man in image 1: a wide flat black bicorne hat, two long points left and right, a tall curved front brim with a small blue, white and red cockade. Two long curved lines of tiny red toy soldiers of 1807 close in on the hat, one line from the left and one from the right. Nobody is in the picture. Year 1807, no modern objects. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/ref_nap.jpg"
+]
+}
+]

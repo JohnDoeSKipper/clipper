@@ -7,16 +7,20 @@ import copy, hashlib, json, os, pickle, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import core as C
 import fetch
+import narrator
 import story
 
 ROOT = C.ROOT
-CUE_KEYS = {"at", "to", "from", "until", "ring", "zoom", "labelAt", "out", "bars"}
+CUE_KEYS = {"at", "to", "from", "until", "bars"}
 CUE = re.compile(r"^(\d+|end)(?::([^+#]+?))?(?:#(\d+))?([+-]\d+(?:\.\d+)?)?$")
 BEATS = ["hook", "question", "reveal1", "reveal2", "reveal3", "turn", "mirror", "payoff"]
 LINKS = {"but", "so", "because", "detail", "answer"}
-PACE = {"paintings": dict(within=0.4, between=0.8, big=1.0), "philosophy": dict(within=0.28, between=0.55, big=0.75)}
+PACE = {"philosophy": dict(within=0.28, between=0.55, big=0.75)}        # Paintings: narrator.py breathes for itself
 TAIL = 1.6          # seconds held after the last word, so the ending lands and the music resolves
-DEFAULT_VOICE = {"paintings": dict(name="bf_emma", speed=0.8, gap=0.65), "philosophy": dict(name="am_michael", speed=1.04, gap=0.38)}
+DEFAULT_VOICE = {"philosophy": dict(name="am_michael", speed=1.04, gap=0.38)}
+
+
+MUSIC = "mussorgsky-old-castle"      # the piano piece of davinci decode, part of the locked look
 
 
 def pace(spec):
@@ -24,7 +28,7 @@ def pace(spec):
     a short pause inside a beat, a longer one between beats, the longest before the turn and the payoff.
     A "gap" written on a sentence still wins."""
     s = spec["script"]
-    if not all(x.get("beat") in BEATS for x in s):
+    if spec["channel"] == "paintings" or not all(x.get("beat") in BEATS for x in s):
         return
     P = PACE[spec["channel"]]
     passages, cur = [], []
@@ -64,6 +68,8 @@ def check_story(spec, TL, out):
         out.append(f'sentence {i}: beat "{s[i]["beat"]}" comes after "{s[i - 1]["beat"]}"; the beats must run in order: ' + " > ".join(BEATS))
     counts = {b: sum(1 for x in s if x["beat"] == b) for b in BEATS}
     limits = {"hook": (1, 2), "question": (1, 2), "reveal1": (2, 6), "reveal2": (2, 6), "reveal3": (2, 6), "turn": (1, 2), "mirror": (0, 3), "payoff": (1, 4)}
+    if spec["channel"] == "paintings":                  # short sentences, one look each: the locked film has ten in its last reveal
+        limits.update({b: (2, 10) for b in ("reveal1", "reveal2", "reveal3")})
     for b, (lo, hi) in limits.items():
         if not lo <= counts[b] <= hi:
             out.append(f'beat "{b}" has {counts[b]} sentence(s); it needs {lo}-{hi}')
@@ -88,7 +94,7 @@ def check_story(spec, TL, out):
     if buts < 2:
         out.append(f'only {buts} "but" link(s); a story needs at least two moments where the expected answer breaks')
     ht = spec.get("hook_text", "")
-    if not 3 <= len(ht.split()) <= 7:
+    if spec["channel"] != "paintings" and not 3 <= len(ht.split()) <= 7:        # Paintings show no text but the captions
         out.append('"hook_text" (the big on-screen line in the first seconds) needs 3-7 words; it sharpens the spoken hook, it does not repeat it')
     lg = " " + spec.get("logline", "").lower() + " "
     if " but " not in lg or not (" so " in lg or " therefore " in lg):
@@ -106,24 +112,17 @@ def check_coverage(spec, TL, out):
     s = spec["script"]
     num = lambda v: v if isinstance(v, (int, float)) else None
     if spec["channel"] == "paintings":
-        spans = []
-        for e in spec["timeline"]:
-            a = num(e.get("ring", e.get("at", e.get("from"))))
-            b = num(e.get("out", e.get("to", e.get("until"))))
-            if isinstance(e.get("from"), list):
-                a = 0.0
-            if a is not None:
-                spans.append((a, b if b is not None else a + 4.0))
+        ev = [e for e in spec["timeline"] if e.get("type") in ("look", "whole", "light", "picture")]
+        looks = sorted((e for e in ev if e["type"] in ("look", "whole")), key=lambda e: e["at"])
+        spans = [(e["at"] - 1.2, e.get("to", 1e9)) for e in ev if e["type"] in ("light", "picture")]
+        spans += [(e["at"] - 1.2, min(e.get("to", 1e9), n["at"]) if n else 1e9) for e, n in zip(looks, looks[1:] + [None])]
         for i, x in enumerate(s):
             if x.get("beat", "reveal1") not in ("reveal1", "reveal2", "reveal3", "turn"):
                 continue
             t0, t1 = TL[i]["start"], TL[i]["end"]
-            cover = sum(max(0.0, min(t1, b) - max(t0, a)) for a, b in spans)
+            cover = max([max(0.0, min(t1, b) - max(t0, a)) for a, b in spans], default=0)
             if cover < 0.4 * (t1 - t0):
-                out.append(f"sentence {i} ({x.get('beat')}) shows only the plain painting: ring the detail it talks about, or insert a picture of the person, place or thing it names")
-        n = sum(1 for e in spec["timeline"] if e.get("type") == "insert")
-        if n < 4:
-            out.append(f"{n} picture insert(s): show every person, place, object or other work the script names (usually 4-7 pictures)")
+                out.append(f"sentence {i} ({x.get('beat')}): the camera isn't looking at what it says; give it a \"look\" at the place in the painting (or \"whole\", or a \"light\")")
     else:
         starts = [num(v.get("at")) for v in spec.get("shots", []) + spec.get("actions", [])] + [num(v.get("from", v.get("at"))) for v in spec.get("overlays", [])]
         starts = [t for t in starts if t is not None]
@@ -136,16 +135,23 @@ def check_coverage(spec, TL, out):
 
 
 def narrate(spec, tmp):
-    import voice as V
-    v = {**DEFAULT_VOICE[spec["channel"]], **spec.get("voice", {})}
     script = spec["script"]
-    passages = spec.get("passages") or [[i] for i in range(len(script))]
-    key = hashlib.sha1(json.dumps([script, passages, v], sort_keys=True).encode()).hexdigest()[:16]
+    paintings = spec["channel"] == "paintings"
+    if paintings:
+        key = "davinci-" + narrator.key(spec) + hashlib.sha1(json.dumps(narrator.gaps(spec)).encode()).hexdigest()[:6]
+    else:
+        import voice as V
+        v = {**DEFAULT_VOICE[spec["channel"]], **spec.get("voice", {})}
+        passages = spec.get("passages") or [[i] for i in range(len(script))]
+        key = hashlib.sha1(json.dumps([script, passages, v], sort_keys=True).encode()).hexdigest()[:16]
     cache = os.path.join(ROOT, "cache", "voice", key + ".pkl")
     if os.path.exists(cache):
         return pickle.load(open(cache, "rb"))
-    audio, sr, TL, matched = V.narrate(script, passages, v["name"], speed=v["speed"], gap=v["gap"], tail=TAIL)
-    print(f"  narration {len(audio) / sr:.1f}s, caption alignment {matched * 100:.0f}%")
+    if paintings:
+        audio, sr, TL = narrator.join(spec)
+    else:
+        audio, sr, TL, matched = V.narrate(script, passages, v["name"], speed=v["speed"], gap=v["gap"], tail=TAIL)
+        print(f"  narration {len(audio) / sr:.1f}s, caption alignment {matched * 100:.0f}%")
     os.makedirs(os.path.dirname(cache), exist_ok=True)
     pickle.dump((audio, sr, TL), open(cache, "wb"))
     return audio, sr, TL
@@ -153,21 +159,26 @@ def narrate(spec, tmp):
 
 def estimate(spec):
     """A timeline without running the voice: good enough to check staging, framing and cue words."""
-    v = {**DEFAULT_VOICE[spec["channel"]], **spec.get("voice", {})}
     script = spec["script"]
-    passages = spec.get("passages") or [[i] for i in range(len(script))]
-    last_of = {idxs[-1] for idxs in passages}
-    TL, t = [], 0.12
+    if spec["channel"] == "paintings":
+        speed, lead, tail = narrator.SPEED, narrator.LEAD, narrator.TAIL
+        after = dict(enumerate(narrator.gaps(spec)))
+    else:
+        v = {**DEFAULT_VOICE[spec["channel"]], **spec.get("voice", {})}
+        speed, lead, tail = v["speed"], 0.12, TAIL
+        last_of = {idxs[-1] for idxs in spec.get("passages") or [[i] for i in range(len(script))]}
+        after = {i: sen.get("gap", v["gap"]) if i in last_of else 0.3 for i, sen in enumerate(script)}
+    TL, t = [], lead
     for i, sen in enumerate(script):
         words = []
         for w in sen["text"].split():
-            d = (0.085 + 0.056 * len(re.sub(r"[^\w']", "", w))) * 1.04 / v["speed"]
+            d = (0.085 + 0.056 * len(re.sub(r"[^\w']", "", w))) * 1.04 / speed
             words.append((w, round(t, 3), round(t + d, 3)))
             t += d + (0.25 if re.search(r"[,;:.?!]$", w) else 0)
         end = words[-1][2]
-        t = end + (sen.get("gap", v["gap"]) if i in last_of else 0.3)
+        t = end + after[i]
         TL.append(dict(words=words, start=words[0][1], end=end))
-    total = TL[-1]["end"] + TAIL
+    total = TL[-1]["end"] + tail
     for i, tl in enumerate(TL):
         tl["scene_start"] = 0.0 if i == 0 else TL[i - 1]["scene_end"]
         tl["scene_end"] = total if i == len(TL) - 1 else max(tl["end"], TL[i + 1]["start"] - 0.1)
@@ -198,18 +209,18 @@ def draft_assets(spec):
         if not os.path.exists(os.path.join(ROOT, p["file"])):
             raise FileNotFoundError(f'{p["file"]} is missing: push requests/{spec["id"]}.json first and wait for the inbox')
     meta = json.load(open(os.path.join(ROOT, d, "meta.json"))) if os.path.exists(os.path.join(ROOT, d, "meta.json")) else {"inserts": {}}
+    if (meta.get("painting") or {}).get("width"):
+        p["px"] = min(12300, meta["painting"]["width"])
     for ev in spec["timeline"]:
-        if ev.get("type") == "insert" and ev.get("kind") == "image" and not os.path.exists(os.path.join(ROOT, ev.get("file", "__none__"))):
+        if ev.get("type") == "picture" and not os.path.exists(os.path.join(ROOT, ev.get("file", "__none__"))):
             key, n = ev["pick"]
             found = meta["inserts"].get(key, [])
             if n >= len(found):
-                raise ValueError(f'insert pick ["{key}", {n}] does not exist in inbox/{spec["id"]}/meta.json (have: ' + ", ".join(f"{k}:{len(v)}" for k, v in meta["inserts"].items()) + ")")
+                raise ValueError(f'picture pick ["{key}", {n}] does not exist in inbox/{spec["id"]}/meta.json (have: ' + ", ".join(f"{k}:{len(v)}" for k, v in meta["inserts"].items()) + ")")
             w, h = found[n]["width"], found[n]["height"]
             ph = os.path.join(ROOT, "cache", "tmp", f'{spec["id"]}_{key}_{n}_ph.jpg')
             Image.new("RGB", (800, max(200, round(800 * h / w))), "#6C7689").save(ph)
             ev["file"] = os.path.relpath(ph, ROOT)
-            if found[n].get("credit"):
-                ev.setdefault("credit", "Photo: " + found[n]["credit"])
 
 
 def check(spec, TL):
@@ -234,13 +245,17 @@ def check(spec, TL):
         if spec.get("style") not in ("clay", "ps2"):
             out.append('style must be "clay" or "ps2"')
     if ch == "paintings":
-        n_ins = sum(1 for e in spec["timeline"] if e.get("type") == "insert")
-        if n_ins < 2:
-            out.append(f"{n_ins} insert(s): every Paintings video needs at least 2 things that are not the painting (photos first, map or illustration last)")
-        evs = [(e.get("at", e.get("ring", 0)), e.get("to", e.get("out", e.get("until", 0))), e["type"]) for e in spec["timeline"]]
-        for (a0, a1, an), (b0, b1, bn) in zip(evs, evs[1:]):
-            if b0 < a1 - 0.01:
-                out.append(f"timeline: a {bn} starts at {b0:.1f}s before the previous {an} has ended ({a1:.1f}s)")
+        ev = spec["timeline"]
+        pics, looks = [e for e in ev if e["type"] == "picture"], [e for e in ev if e["type"] in ("look", "whole")]
+        if len(pics) > 2:
+            out.append(f"{len(pics)} other pictures: the painting is the main attention, so at most 2 (best: the one the story cannot do without)")
+        if sum(e["to"] - e["at"] for e in pics) > 12:
+            out.append(f"other pictures fill {sum(e['to'] - e['at'] for e in pics):.0f}s; keep them under 12s together")
+        first = min([e["at"] for e in ev if e["type"] != "title"], default=0)
+        if first < 4:
+            out.append(f"the camera is already somewhere else at {first:.1f}s: the whole painting comes first, for 4 seconds at least")
+        if not 6 <= len(looks) <= 18:
+            out.append(f"{len(looks)} places to look at; a calm film has 8 to 17")
     print(f"   {total:.0f}s, {words} words, {len(spec['script'])} sentences")
     for w in out:
         print("WARNING:", w)
@@ -299,6 +314,9 @@ def build(path, frames_only=False, draft=False):
     spec = json.load(open(path))
     sid, ch = spec["id"], spec["channel"]
     print("==", sid, ch, flush=True)
+    old = sorted({e.get("type") for e in spec.get("timeline", [])} - {"look", "whole", "light", "picture", "title"}) if ch == "paintings" else []
+    if old:
+        raise ValueError(f'"timeline" still has events of the old Paintings look ({", ".join(old)}). The look was locked on 2026-12-25: write the timeline again with look / whole / light / picture (PLAYBOOK, Paintings channel)')
     out_dir, tmp = os.path.join(ROOT, "out"), os.path.join(ROOT, "cache", "tmp")
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(tmp, exist_ok=True)
@@ -313,7 +331,8 @@ def build(path, frames_only=False, draft=False):
     for k in ("timeline", "shots", "actions", "overlays", "sfx"):
         if k in spec:
             spec[k] = resolve(spec[k], TL)
-    spec["hook_until"] = hook_until(spec, TL)
+    if ch != "paintings":
+        spec["hook_until"] = hook_until(spec, TL)
     check(spec, TL)
     mids = [round((s["scene_start"] + s["end"]) / 2, 2) for s in TL]
     at = [a for a in sys.argv if a.startswith("--at=")]
@@ -321,18 +340,19 @@ def build(path, frames_only=False, draft=False):
         mids = [float(x) for x in at[0][5:].split(",")]
     out = os.path.join(out_dir, sid + ".mp4")
     if ch == "paintings":
-        import paint
+        import calm
         cat = {e["id"]: e for e in json.load(open(os.path.join(ROOT, "catalog/music.json")))}
-        if spec["music"]["piece"] not in cat:
-            raise ValueError(f'music piece "{spec["music"]["piece"]}" is not in catalog/music.json. Choose one of: ' + ", ".join(cat))
-        entry = cat[spec["music"]["piece"]]
-        spec["music"] = {**entry.get("play", {}), **spec["music"], "midi": "" if draft else os.path.relpath(fetch.ensure_score(entry), ROOT)}
+        music = spec.get("music") or dict(piece=MUSIC)
+        if music["piece"] not in cat:
+            raise ValueError(f'music piece "{music["piece"]}" is not in catalog/music.json. Choose one of: ' + ", ".join(cat))
+        entry = cat[music["piece"]]
+        spec["music"] = {**entry.get("play", {}), **music, "midi": "" if draft else os.path.relpath(fetch.ensure_score(entry), ROOT)}
         credits += [f'Music: {entry["composer"]}, {entry["title"]}. Score: Mutopia Project ({entry["licence"]}), rendered by the channel.',
                     "Piano samples: Salamander Grand Piano by Alexander Holm (CC BY 3.0)."]
         if frames_only:
-            sheet = paint.render(spec, TL, audio, sr, ROOT, out, tmp, frames_only=mids)
+            sheet = calm.render(spec, TL, audio, sr, ROOT, out, tmp, frames_only=mids)
         else:
-            paint.render(spec, TL, audio, sr, ROOT, out, tmp)
+            calm.render(spec, TL, audio, sr, ROOT, out, tmp)
             sheet = None
     else:
         import stage

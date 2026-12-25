@@ -1,0 +1,334 @@
+{
+ "diogenes_engraving": {
+  "lead": "A masterful nineteenth-century wood engraving, in the grand manner of Gustave Dore's Bible and Dante plates.",
+  "style": "Everything is built only from fine engraved black ink lines and dense cross-hatching on warm ivory paper, lines following the form of every muscle, rock and fold, deep blacks, dramatic shafts of light, epic scale. The only colour in the picture is luminous gold in the light itself. Crisp, sharp, museum-quality print."
+ },
+ "diogenes_inkwash": {
+  "lead": "A masterful East Asian ink-wash painting on wet rice paper.",
+  "style": "Loose confident brushwork, wet charcoal-grey washes that bloom and bleed at the edges, dry-brush texture, ink splashes, a lot of empty white paper, soft mist. People are painted expressively with readable faces. One single accent of vermilion red in the whole picture. Poetic, silent, powerful."
+ },
+ "diogenes_ember": {
+  "lead": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master.",
+  "style": "Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin.",
+  "move": "It stays a dark animated film in black, silver and orange, only the figures in the scene move, small glowing embers float up. The camera is still.",
+  "moves": {
+   "0": "The three men breathe heavily and stare, their eyes shift from side to side, firelight flickers over their faces, the flames in front of them leap.",
+   "2": "The big fire leaps and flickers, the giant black shadow of the horse rears and tosses its head on the rock wall, the shadow birds beat their wings, the small seated men stay still.",
+   "3": "The big black bird on the rock wall slowly beats its wings, the bearded man gazes up at it, breathes deeply and blinks, the firelight flickers over his face.",
+   "6": "He squeezes his eyes against the light and slowly turns his face away and back, the tear runs down his cheek, the orange light grows stronger.",
+   "7": "He slowly lifts his open arms higher, the rays of the sun grow brighter, the trees sway, the sea glitters and the birds fly across the sky.",
+   "8": "He runs toward us, his arms wave, his golden glow lights up the seated men on both sides as he comes.",
+   "9": "The four prisoners rock with laughter and jab their fingers toward us, the flames leap in front of them.",
+   "12": "He slowly turns his head and looks straight at us, his eyes widen, the orange firelight behind him flickers and grows.",
+   "4": "The two fists wrench apart, the broken links swing away, orange sparks fly outwards, the hanging chain swings.",
+   "5": "He climbs upward step by step, reaching his hand toward the bright opening, the broken chain drags behind him, the orange light above grows brighter.",
+   "10": "The angry men lean closer and reach in, the bearded man in the centre shrinks back and looks around in fear, the golden light around his head flickers."
+  },
+  "use": {
+   "4": "4b",
+   "5": "5b",
+   "6": "6b",
+   "8": "8b",
+   "10": "10b"
+  },
+  "move_seeds": {
+   "3": 47
+  }
+ },
+ "diogenes_dreamfilm": {
+  "lead": "A still from a hand-painted animated feature film for adults, surreal and poetic.",
+  "style": "Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin.",
+  "move": "It stays a flat hand-painted animated film with clean shapes, moving smoothly and gracefully like hand-drawn animation. The camera is still.",
+  "moves": {
+   "0": "The three men breathe heavily and stare, their eyes shift from side to side, firelight flickers over their faces, the flames in front of them leap.",
+   "1": "The hand slowly closes into a fist, the chain lifts and pulls tight, dust drifts through the beam of light.",
+   "2": "The big fire leaps and flickers, the giant black shadow of the horse rears and tosses its head on the rock wall, the shadow bird beats its wings, the small seated men stay still.",
+   "4": "The two fists wrench apart, the broken links swing away, sparks fly outwards.",
+   "9": "The prisoners rock with laughter and jab their fingers toward us, the flames leap in front of them.",
+   "12": "He blinks, his eyes widen, he slowly turns his face toward the warm light, and the warm light spreads across his face.",
+   "6": "He squeezes his closed eyes, the tear runs slowly down his cheek, he turns his face a little away from the light and back, the warm light on the wall grows stronger.",
+   "5": "The small dark figure climbs up step by step toward the huge glowing sun, the broken chain swings beside him, clouds drift.",
+   "10": "The dark blue crowd leans in and their hands reach closer, the man in the middle trembles and shrinks back, his yellow glow flickers and grows weaker.",
+   "3": "He gently strokes the black shadow of the bird with his finger, the big black bird slowly beats its wings, he looks up in wonder.",
+   "7": "He slowly lifts his open arms higher, the big sun glows brighter, the sea glitters, the birds fly across the sky, the trees sway.",
+   "8": "He runs toward us with open arms, laughing, his golden glow lights the cave walls, the seated men in front turn their heads a little."
+  },
+  "use": {
+   "4": "4b",
+   "6": "6b",
+   "5": "5b",
+   "10": "10b",
+   "3": "3b",
+   "7": "7b",
+   "8": "8b"
+  }
+ },
+ "dionysus_gilded": {
+  "lead": "A breathtaking oil painting of the Vienna Secession, around 1905.",
+  "style": "Realistic, deeply expressive painted faces and hands emerge from flat ornamental clothing and backgrounds made of real gold leaf, spirals, eyes, mosaic squares and jewel colours. Burnished gold with visible leaf edges and small cracks, ultramarine, blood red, ivory. Sumptuous, dramatic, monumental."
+ },
+ "dionysus_noir": {
+  "lead": "A full-bleed splash page from a prestige European graphic novel for adults.",
+  "style": "Confident brush-and-ink drawing, heavy pools of black shadow, bone-white paper, dry-brush texture, cinematic camera angle, sharp expressive adult faces. Only black ink, bone white and deep crimson red, plus a touch of gold in the laurel wreath, no other colour. Dramatic, tense, elegant. The picture fills the whole frame from edge to edge, no border, no margin, no panels.",
+  "move": "It stays an animated graphic novel in black, bone white and crimson with clean bold lines, only the figures in the scene move, cloth, hair and smoke move smoothly. The camera is still.",
+  "moves": {
+   "2": "The silver coins pour from his hand and glitter, his grin widens, the crimson bandana flutters.",
+   "5": "He lazily waves his hand and points, the pirates slowly fan him with the palm leaves, one holds the tray of fruit out to him, they roll their eyes and sulk.",
+   "9": "He slowly raises the golden cup and smiles coldly, the pirates on both sides roar with laughter and rock back and forth, the small flames flicker.",
+   "1": "The six pirates snarl, shout and jab their blades closer, the crimson sails flap in the wind and the black waves roll behind the ship; he stands completely still with folded arms and lifts his chin a little.",
+   "4": "He speaks loudly and proudly and jabs his pointing finger toward us, his eyebrows rise, his toga moves with him.",
+   "11": "The wooden boat surges up and down on the black waves toward us, white foam sprays over the prow, his crimson cloak whips in the wind, lightning flashes in the clouds.",
+   "0": "He smiles slowly and coldly and tilts his head a little, the wind moves his dark hair, the black clouds roll behind him, light glints along the two crossed blades.",
+   "3": "He laughs with his whole body, his shoulders shake and his head rocks, the two pirates behind him glance at each other and frown.",
+   "6": "He holds his finger to his lips and glares sideways, the three pirates behind him freeze and glance at each other, clouds drift across the moon.",
+   "7": "He recites loudly and sweeps his arm wide, his toga swings, the pirates around the barrel groan, shout and shake their heads.",
+   "8": "He leans closer and whispers behind his hand, the pirate's eyes slide toward him and his grin widens, the candle flame flickers.",
+   "10": "He walks slowly toward us without looking back, his toga moves in the wind, behind him the pirates wave their arms and cheer.",
+   "12": "He stares straight at us without blinking and slowly lowers his chin, the fire glows in his eyes, thin smoke drifts between the black crosses behind him."
+  },
+  "use": {
+   "10": "10b",
+   "6": "6b",
+   "9": "9b"
+  }
+ },
+ "dionysus_paintedfilm": {
+  "lead": "A still from a lavish hand-painted animated feature film for adults.",
+  "style": "Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin.",
+  "move": "Smooth, expressive character animation like a big hand-painted animated film, cloth and hair follow through naturally. The camera is still.",
+  "moves": {},
+  "use": {}
+ },
+ "dionysus_nouveau": {
+  "lead": "An exquisite Art Nouveau colour lithograph poster, around 1898.",
+  "style": "Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin.",
+  "move": "It stays a flat Art Nouveau print with clean dark outlines, cloth, hair and smoke flow in long elegant curves, the gold ornaments shimmer. The camera is still.",
+  "moves": {
+   "2": "The silver coins pour down through his fingers and glitter, he laughs and leans closer, the red cloth flutters, the sea foam curls.",
+   "5": "He waves his hand lazily and points, the pirates behind him hurry and bow, the plate of fruit is held out to him, the sea foam curls.",
+   "9": "He slowly raises the golden cup and smiles, the pirates roar with laughter and bang the table, the black crosses sway behind them.",
+   "11": "The ship surges up and down on the waves toward us, his dark red cloak whips in the wind, the foam curls, lightning flashes behind him.",
+   "12": "He stares straight at us and slowly lowers his chin, the fire glows in his eyes, thin smoke rises between the black crosses behind him.",
+   "8": "He leans closer and whispers behind his hand, the pirate's eyes slide toward him and his grin widens, the red headscarf flutters.",
+   "10": "He walks slowly toward us, his toga sways, behind him the pirates wave their arms and cheer, the waves curl.",
+   "4": "He speaks loudly and proudly and jabs his finger, his eyebrows rise, his purple cloak flutters in the wind.",
+   "6": "He holds his finger to his lips and his eyes narrow, the three pirates behind him freeze and glance at each other, clouds drift across the moon.",
+   "0": "He smiles slowly and tilts his head a little, the wind moves his dark hair, the storm clouds roll behind the golden halo, light glints along the two crossed swords, the sea foam curls.",
+   "7": "He recites loudly and sweeps his arm wide, his purple cloak and the long scroll flutter in the wind, the pirates around the barrel yawn, groan and hold their heads."
+  },
+  "use": {
+   "2": "2b",
+   "8": "8b",
+   "4": "4b",
+   "6": "6b",
+   "9": "9b",
+   "7": "7b"
+  },
+  "move_seeds": {
+   "0": 61
+  }
+ },
+ "daedalus_crosssection": {
+  "lead": "A magnificent golden-age cross-section illustration from a 1950s encyclopaedia, the whole scene sliced open like a cake.",
+  "style": "Painted in crisp gouache and fine ink with incredible detail: every room, shaft, gear, cable and pipe visible inside, tiny lively people at work, warm lamp light glowing in every chamber, cream, brick red, teal and mustard, sharp edges, clean shading, clear and delightful."
+ },
+ "daedalus_glass": {
+  "lead": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass.",
+  "style": "Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin.",
+  "move": "The clear glass sparkles and light glides along its edges, the brass parts turn smoothly, everything stays sharp and photoreal. The camera is still.",
+  "moves": {
+   "1": "The small glass lift car far below sways on its long rope, the brass machines in the walls turn, points of light twinkle.",
+   "2": "The four passengers sway gently, the man turns a newspaper page, the woman lifts her cup, the little dog moves its head, the brass wheels above turn.",
+   "3": "He looks down proudly and nods, the platform sways on its ropes, the crowd below looks up and points, the brass machines turn.",
+   "10": "The small lit lift cars glide up and down inside the glass towers, the brass wheels turn, the people below walk past.",
+   "0": "The glass lift car with the smiling man sways gently on its rope in the deep crystal shaft, the brass wheels on its roof turn, the tiny people on the walkways stroll.",
+   "8": "He waves his top hat high and laughs, one hand on his heart, the crowd around him cheers and claps, the brass machines turn.",
+   "6": "The taut rope trembles and pulls, the bent steel spring flexes a little, the two dark teeth quiver between the rails without touching them, light glides over the brass.",
+   "7": "Bright golden sparks spray from the two dark teeth and fall, the frayed rope end swings gently, light flickers over the brass and the glass.",
+   "4": "The axe bites deeper into the rope, the fibres snap one after another, golden splinters and sparks fly, the rope trembles, light glides through the glass towers.",
+   "5": "The glass platform drops a little and stops with a jolt, he wobbles with his arms out and then stands still, the hat swings on the rope above him, the crowd below gasps and points.",
+   "11": "Light glides slowly over the brass rails and the two dark teeth, the glass platform glitters, the city lights below twinkle."
+  },
+  "use": {
+   "8": "8b",
+   "6": "6b",
+   "7": "7b",
+   "4": "4c",
+   "5": "5c",
+   "11": "11b"
+  }
+ },
+ "daedalus_notebook": {
+  "lead": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper.",
+  "style": "Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing.",
+  "move": "It stays a brown ink and watercolour drawing on cream paper, only the drawn people and parts move, the paper stays still. The camera is still.",
+  "moves": {
+   "0": "The lift car with the man in it glides slowly down the shaft on its rope, the people on the floors walk and gesture.",
+   "5": "The platform drops a little and stops with a jolt, he wobbles with his arms out and then stands still, the cut end of the rope whips above him, the crowd below gasps.",
+   "1": "The small lift car far below sways on its long rope, the tiny sketched men at the sides turn their cranks.",
+   "2": "The passengers sway gently, the woman turns a newspaper page, the man lifts his cup and sips, the dog wags its tail, the small sketched gears turn.",
+   "9": "She lifts the cup and sips, steam rises, her robe moves a little, the clouds drift slowly past the tall window.",
+   "4": "The axe bites deeper through the rope, the fibres snap one after another and the two rope ends spring apart, small splinters fly.",
+   "10": "The windows of the towers light up one by one, the tiny people walk along the street, clouds drift behind the towers.",
+   "6": "The taut rope trembles and pulls, the bent steel spring flexes a little, the two dark teeth quiver between the rails without touching them.",
+   "7": "Small golden sparks spray from the two dark teeth and fall, the frayed rope end swings gently.",
+   "8": "He waves his top hat high and laughs, one hand on his heart, the crowd below cheers, claps and waves their arms.",
+   "11": "The lights in the painted towers twinkle one by one, the tiny drawn people below walk along, soft clouds drift behind the towers, the wooden platform and its two iron teeth stay still."
+  },
+  "use": {
+   "4": "4b",
+   "6": "6b",
+   "7": "7b",
+   "8": "8b",
+   "11": "11b"
+  }
+ },
+ "daedalus_clearline": {
+  "lead": "A stunning wide panel from a French science-fiction clear-line comic.",
+  "style": "Precise clean ink outlines of even weight, flat luminous colours with subtle gradients, tiny dots and fine contour lines, vast imaginative architecture and beautifully explained machinery, cutaway view into the mechanism, expressive people, palette of coral, turquoise, sand and lilac, bright clear daylight, great depth."
+ },
+ "diogenes_water": {
+  "shots": "shots4.json",
+  "lead": "An illustration from a beautiful modern European picture book: loose lively brown ink line and luminous transparent watercolour washes on white textured paper, with plenty of white paper left empty.",
+  "style": "Warm ochre and terracotta, clear sky blue, soft yellow sunlight. Expressive, charming, simple shapes, tender humour, hand-made edges.",
+  "move": "It stays a watercolour and ink picture-book illustration on white paper, only the drawn figures move, the white paper stays still. The camera is still.",
+  "moves": {
+   "0": "He slowly closes his eyes and sleeps, his belly and his white beard rise and fall, the small yellow butterfly on his hair opens and closes its wings.",
+   "12": "The three soldiers rock with laughter, their round bellies shake, their heads bob up and down.",
+   "6": "All the people in the street bow lower together, their backs go up and down slowly, the little boy with the black curls in front turns his head, looks around with big eyes and blinks.",
+   "11": "The old man shoos somebody away: his big open hand waves to the side again and again, he talks angrily, his white beard shakes."
+  },
+  "refs": {
+   "0": [
+    "looks/ref_wdio.jpg"
+   ],
+   "3": [
+    "looks/ref_wdio.jpg"
+   ],
+   "4": [
+    "looks/ref_walex.jpg"
+   ],
+   "5": [
+    "looks/ref_walex.jpg"
+   ],
+   "7": [
+    "looks/ref_wdio.jpg"
+   ],
+   "8": [
+    "looks/ref_walex.jpg",
+    "looks/ref_wdio.jpg"
+   ],
+   "10": [
+    "looks/ref_wdio.jpg"
+   ],
+   "11": [
+    "looks/ref_wdio.jpg"
+   ],
+   "13": [
+    "looks/ref_walex.jpg"
+   ],
+   "14": [
+    "looks/ref_walex.jpg"
+   ],
+   "16": [
+    "looks/ref_wdio.jpg"
+   ]
+  },
+  "use": {
+   "4": "4b",
+   "6": "6b",
+   "9": "9b",
+   "11": "11c",
+   "14": "14b"
+  }
+ },
+ "dionysus_cinema": {
+  "shots": "shots4.json",
+  "lead": "A still from an epic historical feature film shot on 65mm film, photorealistic, natural light, shallow depth of field, subtle film grain.",
+  "style": "Year 1807, no modern objects.",
+  "move": "Realistic epic feature film, natural movement, 65mm film look.",
+  "moves": {},
+  "refs": {
+   "0": [
+    "looks/ref_nap.jpg"
+   ],
+   "1": [
+    "looks/ref_nap.jpg"
+   ],
+   "2": [
+    "looks/ref_nap.jpg"
+   ],
+   "9": [
+    "looks/ref_nap.jpg"
+   ],
+   "10": [
+    "looks/ref_nap.jpg"
+   ],
+   "13": [
+    "looks/ref_nap.jpg"
+   ],
+   "15": [
+    "looks/ref_nap.jpg"
+   ],
+   "21": [
+    "looks/ref_nap.jpg"
+   ]
+  },
+  "use": {
+   "8": "8b",
+   "9": "9b",
+   "12": "12b"
+  }
+ },
+ "diogenes_felt": {
+  "shots": "shots4.json",
+  "lead": "Macro photograph of a handmade stop-motion puppet film in which everything is made of needle-felted wool, felt, yarn and fabric.",
+  "style": "Pale blue wool sky with cotton clouds, soft daylight, shallow depth of field, visible wool fibres, bright cheerful colours, adorable and funny.",
+  "move": "Handmade stop-motion film with needle-felted wool puppets, only the puppets move. The camera is still.",
+  "moves": {
+   "6": "All the wool puppets in the long row bend forward together and bow deeply, their round heads go down low, the nearest one peeks up with its big glassy eyes and quickly bows again. Only the puppets move.",
+   "11": "The old wool puppet shoos somebody away: its open felt hand waves to the side again and again, its mouth opens and closes, its white beard shakes."
+  },
+  "refs": {
+   "0": [
+    "looks/ref_fdio.jpg"
+   ],
+   "3": [
+    "looks/ref_fdio.jpg"
+   ],
+   "4": [
+    "looks/ref_falex.jpg"
+   ],
+   "5": [
+    "looks/ref_falex.jpg"
+   ],
+   "7": [
+    "looks/ref_fdio.jpg"
+   ],
+   "8": [
+    "looks/ref_falex.jpg",
+    "looks/ref_fdio.jpg"
+   ],
+   "10": [
+    "looks/ref_fdio.jpg"
+   ],
+   "11": [
+    "looks/ref_fdio.jpg"
+   ],
+   "13": [
+    "looks/ref_falex.jpg"
+   ],
+   "14": [
+    "looks/ref_falex.jpg"
+   ],
+   "16": [
+    "looks/ref_fdio.jpg"
+   ]
+  },
+  "use": {
+   "0": "0b",
+   "11": "11b",
+   "18": "18b"
+  }
+ }
+}

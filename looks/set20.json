@@ -1,0 +1,551 @@
+[
+{
+"id": "diogenes_ember_0",
+"w": 704,
+"h": 1280,
+"seed": 11,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. Extreme close-up of three gaunt prisoners side by side in a pitch-dark cave, iron collars around their necks, all staring straight ahead past us with wide hungry eyes, their faces lit only by flickering firelight from below. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_ember_1",
+"w": 704,
+"h": 1280,
+"seed": 12,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. Close-up of a prisoner's rough hands resting on a stone bench, heavy iron shackles around both wrists, a thick rusty chain running away into the darkness, one shaft of firelight. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_ember_2",
+"w": 704,
+"h": 1280,
+"seed": 13,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. Seen from behind, a row of small chained men sit on a stone bench at the bottom of the picture and look up at an enormous cave wall, on which giant black shadows of a galloping horse, a tree and a flying bird are thrown by a fire. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_ember_3",
+"w": 704,
+"h": 1280,
+"seed": 14,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. A thin bearded prisoner in a ragged tunic, chained by the wrist, tenderly reaches up and touches the large black shadow of a bird on the cave wall with his fingertips, longing in his face, firelight. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_ember_4",
+"w": 704,
+"h": 1280,
+"seed": 15,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. Dramatic close-up of two strong hands ripping an iron chain apart, one link bursting open, bright sparks and dust flying, deep darkness behind. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_ember_5",
+"w": 704,
+"h": 1280,
+"seed": 16,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. A bearded man in a ragged tunic, a broken chain hanging from his wrist, climbs a steep rocky tunnel toward a blinding light high above him, seen from far below. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_ember_6",
+"w": 704,
+"h": 1280,
+"seed": 17,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. Extreme close-up of a bearded man's face hit by blinding light, his eyes squeezed almost shut in pain, a raised hand throwing a shadow across his face, a single tear on his cheek. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_ember_7",
+"w": 704,
+"h": 1280,
+"seed": 18,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. Seen from behind, one small man in a ragged tunic stands at the mouth of a dark cave with his arms opening wide before an immense golden sunrise, a shining sea, tall trees and an endless sky full of birds. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "x_museum",
+"w": 704,
+"h": 1280,
+"seed": 5,
+"refs": [
+"looks/ref_blossom.jpg"
+],
+"prompt": "An oil painting with thick, visible, swirling brushstrokes in the manner of the late 1880s. Seen from behind, an old man with white hair and a walking stick, a mother in a long blue coat, a father carrying a small child on his shoulders who points up, and a little girl in a red coat stand close together in a quiet museum room and look up at one very large framed painting on the wall. The framed painting is exactly the one in the reference image: white almond blossom branches against a turquoise sky. Soft blue light from the painting falls on their hair and shoulders. Warm grey wall, wooden floor. Vertical composition, the painting in the upper half, the people in the lower half, no text, no watermark."
+},
+{
+"id": "x_frame",
+"w": 704,
+"h": 1280,
+"seed": 5,
+"prompt": "An ornate empty Art Nouveau poster border from around 1898, seen flat from the front: thin elegant lines of antique gold and wine red run along all four edges, golden filigree with stylised lilies and curling leaves in the four corners, a small empty cartouche at the top centre. The entire large middle of the picture is completely empty, one flat plain pure bright green colour. Symmetrical, crisp, fine paper grain, no text, no people."
+},
+{
+"id": "diogenes_ember_8",
+"w": 704,
+"h": 1280,
+"seed": 19,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. The bearded man, glowing with golden light, runs down into the dark cave with both arms held out and joy in his face, toward the backs of a row of seated prisoners. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_ember_9",
+"w": 704,
+"h": 1280,
+"seed": 20,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. Close view of five chained prisoners laughing cruelly, mouths wide open, heads thrown back, fingers pointing at us, harsh firelight from below and huge black shadows behind them. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_ember_10",
+"w": 704,
+"h": 1280,
+"seed": 21,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. A crowd of dark figures with hard angry faces closes in from all sides and reaches with many hands for one terrified bearded man in the centre, who shines with a faint golden light. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_ember_11",
+"w": 704,
+"h": 1280,
+"seed": 22,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. Today: a row of ordinary modern people in hoodies and coats sit side by side on a bench in a pitch-dark cave, heads bowed, each staring into a small glowing phone, cold light on their faces, old iron chains hanging loose from their wrists, a tiny golden doorway of light far behind them. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_ember_12",
+"w": 704,
+"h": 1280,
+"seed": 23,
+"prompt": "A large expressive charcoal and white chalk drawing on black paper by a Renaissance master. Close-up of one young modern man in a hoodie in the dark who has just turned his head around to look straight at us, one half of his face lit by a cold phone light, the other half by warm golden light, his eyes wide with sudden understanding. Smudged by hand, visible paper grain, powerful anatomy, faces full of feeling, thick velvety blacks, sharp white chalk highlights. Every source of light is drawn in burning orange and gold pastel, like embers, spilling warm light on the figures. Raw, intimate, monumental. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_0",
+"w": 704,
+"h": 1280,
+"seed": 11,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. Extreme close-up of three gaunt prisoners side by side in a pitch-dark cave, iron collars around their necks, all staring straight ahead past us with wide hungry eyes, their faces lit only by flickering firelight from below. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_1",
+"w": 704,
+"h": 1280,
+"seed": 12,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. Close-up of a prisoner's rough hands resting on a stone bench, heavy iron shackles around both wrists, a thick rusty chain running away into the darkness, one shaft of firelight. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_2",
+"w": 704,
+"h": 1280,
+"seed": 13,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. Seen from behind, a row of small chained men sit on a stone bench at the bottom of the picture and look up at an enormous cave wall, on which giant black shadows of a galloping horse, a tree and a flying bird are thrown by a fire. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_3",
+"w": 704,
+"h": 1280,
+"seed": 14,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. A thin bearded prisoner in a ragged tunic, chained by the wrist, tenderly reaches up and touches the large black shadow of a bird on the cave wall with his fingertips, longing in his face, firelight. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_4",
+"w": 704,
+"h": 1280,
+"seed": 15,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. Dramatic close-up of two strong hands ripping an iron chain apart, one link bursting open, bright sparks and dust flying, deep darkness behind. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_5",
+"w": 704,
+"h": 1280,
+"seed": 16,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. A bearded man in a ragged tunic, a broken chain hanging from his wrist, climbs a steep rocky tunnel toward a blinding light high above him, seen from far below. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_6",
+"w": 704,
+"h": 1280,
+"seed": 17,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. Extreme close-up of a bearded man's face hit by blinding light, his eyes squeezed almost shut in pain, a raised hand throwing a shadow across his face, a single tear on his cheek. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_7",
+"w": 704,
+"h": 1280,
+"seed": 18,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. Seen from behind, one small man in a ragged tunic stands at the mouth of a dark cave with his arms opening wide before an immense golden sunrise, a shining sea, tall trees and an endless sky full of birds. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_8",
+"w": 704,
+"h": 1280,
+"seed": 19,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. The bearded man, glowing with golden light, runs down into the dark cave with both arms held out and joy in his face, toward the backs of a row of seated prisoners. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_9",
+"w": 704,
+"h": 1280,
+"seed": 20,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. Close view of five chained prisoners laughing cruelly, mouths wide open, heads thrown back, fingers pointing at us, harsh firelight from below and huge black shadows behind them. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_10",
+"w": 704,
+"h": 1280,
+"seed": 21,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. A crowd of dark figures with hard angry faces closes in from all sides and reaches with many hands for one terrified bearded man in the centre, who shines with a faint golden light. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_11",
+"w": 704,
+"h": 1280,
+"seed": 22,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. Today: a row of ordinary modern people in hoodies and coats sit side by side on a bench in a pitch-dark cave, heads bowed, each staring into a small glowing phone, cold light on their faces, old iron chains hanging loose from their wrists, a tiny golden doorway of light far behind them. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "diogenes_dreamfilm_12",
+"w": 704,
+"h": 1280,
+"seed": 23,
+"prompt": "A still from a hand-painted animated feature film for adults, surreal and poetic. Close-up of one young modern man in a hoodie in the dark who has just turned his head around to look straight at us, one half of his face lit by a cold phone light, the other half by warm golden light, his eyes wide with sudden understanding. Bold graphic shapes, simplified expressive people with real emotion, velvety gouache texture, huge symbolic compositions, a limited palette of midnight blue, teal and glowing apricot light, strong silhouettes, soft grain, beautiful rim light. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_0",
+"w": 704,
+"h": 1280,
+"seed": 11,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. Close-up portrait of young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, calm and amused, looking straight at us while two curved pirate swords are crossed right under his chin, storm clouds behind him. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_1",
+"w": 704,
+"h": 1280,
+"seed": 12,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, stands with his arms folded on the deck of a wooden pirate ship, surrounded by scruffy bearded pirates pointing swords at him, torn sails, a stormy sea behind. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_2",
+"w": 704,
+"h": 1280,
+"seed": 13,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. A huge bearded pirate captain with a scarred face and a gold tooth grins greedily and lets a stream of silver coins run through his fingers, a halo of golden coins and skulls behind his head. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_3",
+"w": 704,
+"h": 1280,
+"seed": 14,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, throws his head back and laughs out loud, one hand on his chest, two baffled bearded pirates staring at him from behind. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_4",
+"w": 704,
+"h": 1280,
+"seed": 15,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. Dramatic low-angle close-up of young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, leaning toward us and shouting proudly, eyebrows raised, one finger pointing straight at us. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_5",
+"w": 704,
+"h": 1280,
+"seed": 16,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, lounges in the pirate captain's big carved chair on deck with his feet up on a barrel, pointing orders, while sulking bearded pirates fan him and carry a tray of fruit. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_6",
+"w": 704,
+"h": 1280,
+"seed": 17,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. Night on the pirate ship: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, lies on a pile of silk cushions with one finger on his lips, hushing three big bearded pirates who tiptoe past holding cups and a drum, moonlight. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_7",
+"w": 704,
+"h": 1280,
+"seed": 18,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, stands on a barrel and recites from a long unrolled scroll with one arm flung wide, in front of a crowd of bored bearded pirates, one yawning, one asleep. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_8",
+"w": 704,
+"h": 1280,
+"seed": 19,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. Close-up by candlelight: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, leans in with a sly smile and whispers into the ear of a big bearded pirate captain, who grins. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_9",
+"w": 704,
+"h": 1280,
+"seed": 20,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, raises a golden wine cup and smiles sweetly at us from the centre of a long table of roaring, laughing bearded pirates, while behind them their masts throw huge shadows in the shape of crosses on a red sail. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_10",
+"w": 704,
+"h": 1280,
+"seed": 21,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. Morning on a beach: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, walks away from the pirate ship toward us with a cold small smile, behind him the pirates cheer around an open chest full of silver. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_11",
+"w": 704,
+"h": 1280,
+"seed": 22,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. Storm at night: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, now in a dark red cloak, stands at the prow of a great Roman warship leading a fleet of warships with red sails through huge black waves, lightning. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_nouveau_12",
+"w": 704,
+"h": 1280,
+"seed": 23,
+"prompt": "An exquisite Art Nouveau colour lithograph poster, around 1898. Extreme close-up of young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, unsmiling, a cold stare straight at us, half of his face in deep shadow, fire reflected in his eyes, far behind him a row of tall wooden crosses stands black against a blood-red evening sky. Flowing dark outlines of varying thickness, flat soft areas of colour, a large ornamental halo of gold filigree and flowers behind the head of the main person, muted palette of ivory, olive, wine red and antique gold, elegant expressive faces, fine paper grain, swirling decorative waves, smoke and cloth. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_0",
+"w": 704,
+"h": 1280,
+"seed": 11,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. Close-up portrait of young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, calm and amused, looking straight at us while two curved pirate swords are crossed right under his chin, storm clouds behind him. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_1",
+"w": 704,
+"h": 1280,
+"seed": 12,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, stands with his arms folded on the deck of a wooden pirate ship, surrounded by scruffy bearded pirates pointing swords at him, torn sails, a stormy sea behind. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_2",
+"w": 704,
+"h": 1280,
+"seed": 13,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. A huge bearded pirate captain with a scarred face and a gold tooth grins greedily and lets a stream of silver coins run through his fingers, torchlight. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_3",
+"w": 704,
+"h": 1280,
+"seed": 14,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, throws his head back and laughs out loud, one hand on his chest, two baffled bearded pirates staring at him from behind. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_4",
+"w": 704,
+"h": 1280,
+"seed": 15,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. Dramatic low-angle close-up of young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, leaning toward us and shouting proudly, eyebrows raised, one finger pointing straight at us. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_5",
+"w": 704,
+"h": 1280,
+"seed": 16,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, lounges in the pirate captain's big carved chair on deck with his feet up on a barrel, pointing orders, while sulking bearded pirates fan him and carry a tray of fruit. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_6",
+"w": 704,
+"h": 1280,
+"seed": 17,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. Night on the pirate ship: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, lies on a pile of silk cushions with one finger on his lips, hushing three big bearded pirates who tiptoe past holding cups and a drum, moonlight. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_7",
+"w": 704,
+"h": 1280,
+"seed": 18,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, stands on a barrel and recites from a long unrolled scroll with one arm flung wide, in front of a crowd of bored bearded pirates, one yawning, one asleep. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_8",
+"w": 704,
+"h": 1280,
+"seed": 19,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. Close-up by candlelight: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, leans in with a sly smile and whispers into the ear of a big bearded pirate captain, who grins. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_9",
+"w": 704,
+"h": 1280,
+"seed": 20,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, raises a golden wine cup and smiles sweetly at us from the centre of a long table of roaring, laughing bearded pirates, while behind them their masts throw huge shadows in the shape of crosses on a red sail. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_10",
+"w": 704,
+"h": 1280,
+"seed": 21,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. Morning on a beach: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, walks away from the pirate ship toward us with a cold small smile, behind him the pirates cheer around an open chest full of silver. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_11",
+"w": 704,
+"h": 1280,
+"seed": 22,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. Storm at night: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, now in a dark red cloak, stands at the prow of a great Roman warship leading a fleet of warships with red sails through huge black waves, lightning. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "dionysus_paintedfilm_12",
+"w": 704,
+"h": 1280,
+"seed": 23,
+"prompt": "A still from a lavish hand-painted animated feature film for adults. Extreme close-up of young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, unsmiling, a cold stare straight at us, half of his face in deep shadow, fire reflected in his eyes, far behind him a row of tall wooden crosses stands black against a blood-red evening sky. Characters are stylised but deeply expressive, with sharp cheekbones, strong graphic light shapes and visible oil-brush texture on skin and cloth, painterly backgrounds, cinematic camera angle, warm torchlight against cold teal shadow, volumetric light, film-quality lighting and composition. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_0",
+"w": 704,
+"h": 1280,
+"seed": 11,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. A tall building made of perfectly clear crystal glass, seen from outside: inside its central glass shaft a cheerful man with a briefcase stands inside a small glass lift car that hangs on a single rope over a very deep drop, brass wheels at the top, small busy people on the glass floors left and right. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_1",
+"w": 704,
+"h": 1280,
+"seed": 12,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Dizzying view straight down a very deep lift shaft made of clear crystal glass: one small glass lift car hangs far below on a single thin rope, glass floor after glass floor glowing and disappearing into dark blue depth. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_2",
+"w": 704,
+"h": 1280,
+"seed": 13,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Inside a small lift car made of clear crystal glass four passengers stand calmly side by side looking bored: one reads a newspaper, one sips tea, one holds a small dog, one checks his pocket watch. Behind the glass a deep dark shaft with brass wheels. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_3",
+"w": 704,
+"h": 1280,
+"seed": 14,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Elisha Otis, a proud middle-aged inventor with a full dark beard, a tall black top hat and a black tail coat, stands high on an open wooden lift platform that hangs on one thick rope between two tall toothed rails, his arms spread wide, inside a vast domed exhibition hall of iron and glass, a large crowd in 1850s clothes far below looking up. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_4",
+"w": 704,
+"h": 1280,
+"seed": 15,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Dramatic close-up of a sharp axe blade cutting through one thick taut rope, the fibres snapping and flying apart, light glinting on the steel. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_5",
+"w": 704,
+"h": 1280,
+"seed": 16,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Elisha Otis, a proud middle-aged inventor with a full dark beard, a tall black top hat and a black tail coat, wobbles on a lift platform that has just dropped, arms out for balance, eyes wide, his top hat flying up off his head, the loose end of the cut rope whipping above him, the crowd below in shock. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_6",
+"w": 704,
+"h": 1280,
+"seed": 17,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Large clear close-up of a mechanism inside clear crystal glass: a thick taut rope in the centre pulls up a bent steel spring, which holds back two big pointed iron teeth, one on the left and one on the right, just clear of two tall toothed brass rails. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_7",
+"w": 704,
+"h": 1280,
+"seed": 18,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Large clear close-up of a mechanism inside clear crystal glass: the thick rope in the centre is cut and hangs loose, the steel spring has snapped flat, and two big pointed iron teeth are jammed deep into two tall toothed brass rails on the left and right, bright sparks. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_8",
+"w": 704,
+"h": 1280,
+"seed": 19,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Elisha Otis, a proud middle-aged inventor with a full dark beard, a tall black top hat and a black tail coat, takes a deep bow on his lift platform and holds his top hat high in the air, smiling, while the crowd in 1850s clothes below cheers and throws hats into the air. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_9",
+"w": 704,
+"h": 1280,
+"seed": 20,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. A woman in a dressing gown drinks her morning coffee behind a huge pane of clear glass on the fortieth floor of a crystal skyscraper, a sea of clouds and the tops of other glass towers below her, sunrise. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_10",
+"w": 704,
+"h": 1280,
+"seed": 21,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. A glorious city skyline of tall crystal glass skyscrapers at dusk with hundreds of glowing rooms, small lit lift cars visible in the glass shafts inside every tower. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_glass_11",
+"w": 704,
+"h": 1280,
+"seed": 22,
+"prompt": "A photoreal cinematic render of a world where everything man-made is made of clear crystal glass. Heroic close-up of two big pointed iron teeth gripping a tall toothed brass rail inside clear crystal glass, and behind them, out of focus, the glowing lights of a whole glass city at night. Buildings, machines, walls and floors are perfectly transparent, so that all the working parts inside are visible: polished brass, copper and steel mechanisms glow warmly within, light refracts and sparkles along the glass edges, deep midnight-blue background, volumetric light, extremely sharp, elegant, awe-inspiring. The people are real, solid people, warmly lit. The picture fills the whole frame from edge to edge, no border, no margin. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_0",
+"w": 704,
+"h": 1280,
+"seed": 11,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. A tall building with its front wall cut away: a cheerful man with a briefcase steps into a small lift car that hangs on a single rope over a very deep lift shaft, many floors with busy people on both sides. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_1",
+"w": 704,
+"h": 1280,
+"seed": 12,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Dizzying view straight down a very deep lift shaft from above: one small lift car hangs far below on a single thin rope, floor after floor disappearing into the darkness. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_2",
+"w": 704,
+"h": 1280,
+"seed": 13,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Inside a small lift car four passengers stand calmly side by side looking bored: one reads a newspaper, one sips tea, one holds a small dog, one checks his pocket watch. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_3",
+"w": 704,
+"h": 1280,
+"seed": 14,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Elisha Otis, a proud middle-aged inventor with a full dark beard, a tall black top hat and a black tail coat, stands high on an open wooden lift platform that hangs on one thick rope between two tall toothed rails, his arms spread wide, inside a vast domed exhibition hall of iron and glass, a large crowd in 1850s clothes far below looking up. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_4",
+"w": 704,
+"h": 1280,
+"seed": 15,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Dramatic close-up of a sharp axe blade cutting through one thick taut rope, the fibres snapping and flying apart, light glinting on the steel. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_5",
+"w": 704,
+"h": 1280,
+"seed": 16,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Elisha Otis, a proud middle-aged inventor with a full dark beard, a tall black top hat and a black tail coat, wobbles on a lift platform that has just dropped, arms out for balance, eyes wide, his top hat flying up off his head, the loose end of the cut rope whipping above him, the crowd below in shock. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_6",
+"w": 704,
+"h": 1280,
+"seed": 17,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Large clear cutaway view of the top of a lift platform: a thick taut rope in the centre pulls up a bent steel spring, which holds back two big pointed iron teeth, one on the left and one on the right, just clear of two tall toothed iron rails. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_7",
+"w": 704,
+"h": 1280,
+"seed": 18,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Large clear cutaway view of the top of a lift platform: the thick rope in the centre is cut and hangs loose, the steel spring has snapped flat, and two big pointed iron teeth are jammed deep into two tall toothed iron rails on the left and right, bright sparks. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_8",
+"w": 704,
+"h": 1280,
+"seed": 19,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Elisha Otis, a proud middle-aged inventor with a full dark beard, a tall black top hat and a black tail coat, takes a deep bow on his lift platform and holds his top hat high in the air, smiling, while the crowd in 1850s clothes below cheers and throws hats into the air. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_9",
+"w": 704,
+"h": 1280,
+"seed": 20,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. A woman in a dressing gown drinks her morning coffee at a huge window on the fortieth floor of a skyscraper, a sea of clouds and the tops of other towers below her, sunrise. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_10",
+"w": 704,
+"h": 1280,
+"seed": 21,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. A glorious city skyline of tall skyscrapers at dusk with hundreds of glowing windows, their fronts cut open so that small lit lift cars can be seen in the shafts inside every tower. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+},
+{
+"id": "daedalus_notebook_11",
+"w": 704,
+"h": 1280,
+"seed": 22,
+"prompt": "A masterful page from an inventor's old notebook, drawn in brown ink and watercolour on aged cream paper. Heroic close-up of two big pointed iron teeth gripping a tall toothed iron rail, and behind them, out of focus, the glowing lights of a whole city at night. Loose confident pen lines, construction lines and circles left visible, fine hatching, washes of sepia, rust and faded blue watercolour, small exploded views of mechanisms in the margins, thin arrows showing motion, lively expressive people, stains and soft shadows on the paper. The paper fills the whole frame. No readable writing. Vertical composition, main subject in the upper two thirds, no text, no watermark."
+}
+]

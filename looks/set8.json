@@ -1,0 +1,42 @@
+[
+{
+"id": "daedalus_brassmen_5b",
+"w": 576,
+"h": 1024,
+"seed": 71,
+"refs": [
+"looks/ref_brassmen.jpg"
+],
+"prompt": "The same scene as the reference image one moment later. The rope is gone, there is no rope at all, only empty space above the wooden platform. Two big pointed steel wedges stick out of the left and right ends of the platform and are jammed deep between the teeth of the toothed rails on both sides, holding the platform up, bright sparks where the steel bites. The two little brass workers stand on the platform and cheer. Cinematic macro photograph of the secret world inside everyday machines, run by tiny brass clockwork craftsmen no bigger than a thumb, polished brass bodies, round porthole goggles glowing soft amber, leather aprons, tiny tools. Set of warm walnut, brass gears, copper pipe, glass and engraved dials, golden workshop light with teal shadows, shallow depth of field, dust motes, exquisitely detailed miniature. Vertical composition, no text, no watermark."
+},
+{
+"id": "daedalus_brassmen_5c",
+"w": 576,
+"h": 1024,
+"seed": 101,
+"refs": [
+"looks/ref_brassmen.jpg"
+],
+"prompt": "The same scene as the reference image one moment later. The rope is gone, there is no rope at all, only empty space above the wooden platform. Two big pointed steel wedges stick out of the left and right ends of the platform and are jammed deep between the teeth of the toothed rails on both sides, holding the platform up, bright sparks where the steel bites. The two little brass workers stand on the platform and cheer. Cinematic macro photograph of the secret world inside everyday machines, run by tiny brass clockwork craftsmen no bigger than a thumb, polished brass bodies, round porthole goggles glowing soft amber, leather aprons, tiny tools. Set of warm walnut, brass gears, copper pipe, glass and engraved dials, golden workshop light with teal shadows, shallow depth of field, dust motes, exquisitely detailed miniature. Vertical composition, no text, no watermark."
+},
+{
+"id": "daedalus_tintoy_5b",
+"w": 576,
+"h": 1024,
+"seed": 71,
+"refs": [
+"looks/ref_tintoy.jpg"
+],
+"prompt": "The same scene as the reference image one moment later. The rope is gone, there is no rope at all, only empty space above the red tin platform. Two big pointed steel wedges stick out of the left and right ends of the platform and are jammed deep between the teeth of the toothed rails on both sides, holding the platform up, bright sparks where the steel bites. The two little tin toy workers stand on the platform and cheer. Macro photograph of a stop-motion world of vintage 1950s lithographed tin toys. People are charming wind-up tin toy figures with printed cheerful faces, rivets, folded metal tabs, a brass wind-up key in the back, slightly scratched glossy paint. Buildings and machines are bright pressed tin with visible cogs and springs. Clean teal background, tomato red, butter yellow, cream and mint, soft studio light, crisp reflections, shallow depth of field, playful. Vertical composition, no text, no watermark."
+},
+{
+"id": "daedalus_tintoy_5c",
+"w": 576,
+"h": 1024,
+"seed": 101,
+"refs": [
+"looks/ref_tintoy.jpg"
+],
+"prompt": "The same scene as the reference image one moment later. The rope is gone, there is no rope at all, only empty space above the red tin platform. Two big pointed steel wedges stick out of the left and right ends of the platform and are jammed deep between the teeth of the toothed rails on both sides, holding the platform up, bright sparks where the steel bites. The two little tin toy workers stand on the platform and cheer. Macro photograph of a stop-motion world of vintage 1950s lithographed tin toys. People are charming wind-up tin toy figures with printed cheerful faces, rivets, folded metal tabs, a brass wind-up key in the back, slightly scratched glossy paint. Buildings and machines are bright pressed tin with visible cogs and springs. Clean teal background, tomato red, butter yellow, cream and mint, soft studio light, crisp reflections, shallow depth of field, playful. Vertical composition, no text, no watermark."
+}
+]

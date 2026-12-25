@@ -209,23 +209,29 @@ def resolve_spec_assets(spec):
                     credits.append(f'{ov.get("caption", key)}: {src["credit"]} (Wikimedia Commons)')
         return credits
     needs = not os.path.exists(os.path.join(ROOT, spec["painting"].get("file", "__none__"))) or any(
-        e.get("type") == "insert" and e.get("kind") == "image" and not os.path.exists(os.path.join(ROOT, e.get("file", "__none__"))) for e in spec["timeline"])
+        e.get("type") == "picture" and not os.path.exists(os.path.join(ROOT, e.get("file", "__none__"))) for e in spec["timeline"])
     if needs and meta is None:
         raise FileNotFoundError(f'no picture list for {spec["id"]}: expected inbox/{spec["id"]}/meta.json or specs/meta/{spec["id"]}.json (push a request first)')
     p = spec["painting"]
     if not os.path.exists(os.path.join(ROOT, p.get("file", "__none__"))):
         src = meta["painting"]
-        p["file"] = os.path.relpath(get(src["url"], os.path.join(CACHE, "img", spec["id"] + "_painting.jpg")), ROOT)
+        # the camera goes very close: take the painting as large as it exists (a preview of 3840 pixels only if that fails)
+        dest = os.path.join(CACHE, "img", spec["id"] + "_painting" + (".png" if src["full"].split("?")[0].lower().endswith(".png") else ".jpg"))
+        try:
+            get(src["full"], dest, timeout=600)
+        except Exception as e:
+            print("full-size painting failed, taking the preview:", e, flush=True)
+            get(src["url"], dest)
+        p["file"] = os.path.relpath(dest, ROOT)
         if src.get("credit"):
             credits.append(f'Painting image: {src["credit"]}')
     for ev in spec["timeline"]:
-        if ev.get("type") == "insert" and ev.get("kind") == "image" and not os.path.exists(os.path.join(ROOT, ev.get("file", "__none__"))):
+        if ev.get("type") == "picture" and not os.path.exists(os.path.join(ROOT, ev.get("file", "__none__"))):
             key, n = ev["pick"]
             src = meta["inserts"][key][n]
             ev["file"] = os.path.relpath(get(sized(src["url"], 1920), os.path.join(CACHE, "img", f"{spec['id']}_{key}_{n}.jpg")), ROOT)
             if src.get("credit"):
-                ev.setdefault("credit", "Photo: " + src["credit"])
-                credits.append(f'{ev.get("caption", key)}: {src["credit"]} (Wikimedia Commons)')
+                credits.append(f'{ev.get("title", key)}: {src["credit"]} (Wikimedia Commons)')
     return credits
 
 

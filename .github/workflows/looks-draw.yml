@@ -1,0 +1,35 @@
+name: Draw look tests
+# looks/draw.txt: "<jobs file> <klein|zimage>". Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['looks/draw.txt']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      n: ${{ steps.p.outputs.n }}
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: p
+        run: |
+          read f m < looks/draw.txt; n=$(jq 'length | if . > 38 then 38 else . end' looks/$f.json); echo "n=$n" >> $GITHUB_OUTPUT; echo "parts=$(jq -nc "[range($n)]")" >> $GITHUB_OUTPUT
+  draw:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 38
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash looks/sd.sh && pip install -q huggingface_hub --break-system-packages
+      - run: read f m < looks/draw.txt; python3 looks/draw.py /tmp/sd/sd-cli looks/$f.json ${{ matrix.part }}/${{ needs.plan.outputs.n }} out $m

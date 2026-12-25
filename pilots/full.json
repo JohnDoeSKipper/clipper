@@ -1,0 +1,295 @@
+{
+ "davinci": {
+  "voice": "b",
+  "hook": "LOOK AT HER HANDS",
+  "beats": [
+   "hook",
+   "hook",
+   "question",
+   "reveal1",
+   "reveal1",
+   "reveal1",
+   "reveal1",
+   "reveal1",
+   "reveal2",
+   "reveal2",
+   "reveal2",
+   "reveal2",
+   "reveal3",
+   "reveal3",
+   "reveal3",
+   "turn",
+   "payoff",
+   "payoff",
+   "payoff",
+   "payoff"
+  ],
+  "lines": [
+   "This hand has been tied before.",
+   "Look how hard it holds on.",
+   "What happened to the woman who painted it?",
+   "Rome, 1612. Artemisia Gentileschi is eighteen, and she is in court.",
+   "Her painting teacher attacked her, then promised to marry her.",
+   "He never did.",
+   "The judges want to test her word, so they wrap cords around her fingers.",
+   "A painter's fingers.",
+   "Then they pull.",
+   "She says to him: \"This is the ring that you give me, and these are your promises.\"",
+   "The cords tighten. Her story doesn't move.",
+   "\"I have told the truth, and I always will.\"",
+   "The court convicts him, and orders him into exile.",
+   "But he has powerful friends, and soon he is back in Rome.",
+   "The law is finished with him.",
+   "Artemisia isn't.",
+   "She paints Judith, the widow who killed a general to save her town.",
+   "Caravaggio's Judith leans away from the blood. Hers rolls up her sleeves, and leans in.",
+   "Nobody can prove what she was thinking.",
+   "But look at those fingers. Nobody is pulling them now."
+  ],
+  "sections": [
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    13,
+    17
+   ],
+   [
+    17,
+    20
+   ]
+  ],
+  "say": {
+   "1612.": "sixteen twelve.",
+   "Gentileschi": "Gentileski"
+  }
+ },
+ "diogenes": {
+  "voice": "a",
+  "hook": "SOLD. BUT NOT OWNED.",
+  "beats": [
+   "hook",
+   "hook",
+   "question",
+   "reveal1",
+   "reveal1",
+   "reveal1",
+   "reveal1",
+   "reveal1",
+   "reveal2",
+   "reveal2",
+   "reveal2",
+   "reveal2",
+   "reveal3",
+   "reveal3",
+   "reveal3",
+   "turn",
+   "mirror",
+   "mirror",
+   "payoff",
+   "payoff"
+  ],
+  "lines": [
+   "You're about to be sold.",
+   "You're in a slave market in Crete, and you own nothing.",
+   "How do you stay free when somebody buys you?",
+   "The story goes that your name is Diogenes, and pirates took you off a ship.",
+   "The seller asks what you can do.",
+   "\"Govern men,\" you say.",
+   "He orders you to stand up. You stay sitting.",
+   "Fish, you tell him, sell just as well lying down.",
+   "Then you spot a buyer from Corinth, named Xeniades.",
+   "You point straight at him.",
+   "\"Sell me to this man. He needs a master.\"",
+   "He buys you. And he hands you his own sons to raise.",
+   "Your friends hear about it, and want to pay for your freedom.",
+   "One word from you, and you go home.",
+   "You call them simpletons.",
+   "\"Lions are not the slaves of those who feed them.\"",
+   "You see, nobody ever put you up for sale.",
+   "But the phone buzzes, and you reach for it. The boss writes at midnight, and you answer.",
+   "Diogenes had an owner, and no master.",
+   "You have no owner. So who's your master?"
+  ],
+  "sections": [
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    13,
+    18
+   ],
+   [
+    18,
+    20
+   ]
+  ],
+  "say": {
+   "Xeniades": "Zeniades"
+  }
+ },
+ "dionysus": {
+  "voice": "a",
+  "hook": "5 MISSILES. 1 PHONE.",
+  "beats": [
+   "hook",
+   "hook",
+   "question",
+   "reveal1",
+   "reveal1",
+   "reveal1",
+   "reveal2",
+   "reveal2",
+   "reveal2",
+   "reveal3",
+   "reveal3",
+   "reveal3",
+   "reveal3",
+   "reveal3",
+   "turn",
+   "turn",
+   "payoff",
+   "payoff",
+   "payoff",
+   "payoff"
+  ],
+  "lines": [
+   "This is Stanislav Petrov.",
+   "His screen says America has just launched a nuclear missile.",
+   "His job is to report it. Why are we still here?",
+   "It's just after midnight, September 1983, in a bunker outside Moscow.",
+   "A siren screams. The screen in front of him turns red.",
+   "He shouts at his crew to keep silent.",
+   "Then the screen changes. Two missiles. Three. Four. Five.",
+   "One call from him, and his generals must decide whether to fire back.",
+   "He reaches for the phone.",
+   "But something is wrong. Five?",
+   "Nobody starts a nuclear war with five.",
+   "He checks the ground radar. It sees nothing.",
+   "\"I had a funny feeling in my gut,\" he says later.",
+   "He tells his commanders it's a false alarm. And he waits to find out if he's wrong.",
+   "Nothing falls.",
+   "The missiles were sunlight, bouncing off clouds.",
+   "There's no medal. He's told off for not filling in the logbook.",
+   "For years, he doesn't even tell his wife.",
+   "When she finds out, she asks: \"So what did you do?\"",
+   "\"Nothing,\" says Petrov. \"I did nothing.\""
+  ],
+  "sections": [
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    9,
+    14
+   ],
+   [
+    14,
+    18
+   ],
+   [
+    18,
+    20
+   ]
+  ],
+  "say": {
+   "1983,": "nineteen eighty-three,"
+  }
+ },
+ "daedalus": {
+  "voice": "c",
+  "hook": "YOUR RICE COOKER CAN'T COUNT",
+  "beats": [
+   "hook",
+   "question",
+   "reveal1",
+   "reveal1",
+   "reveal1",
+   "reveal1",
+   "reveal2",
+   "reveal2",
+   "reveal2",
+   "reveal2",
+   "reveal3",
+   "reveal3",
+   "reveal3",
+   "reveal3",
+   "reveal3",
+   "turn",
+   "payoff",
+   "payoff",
+   "payoff",
+   "payoff"
+  ],
+  "lines": [
+   "Every time your rice cooker clicks off, one woman is proved right.",
+   "It has no clock and no eyes. How does it know?",
+   "Japan, the early 1950s. Fumiko Minami has six children, and a family factory going broke.",
+   "Toshiba asks her husband for a cooker that switches itself off.",
+   "He knows heaters. She knows rice.",
+   "She cooks it three times a day, and measures everything.",
+   "Everybody says you must stand there and keep changing the heat.",
+   "Her notes say no.",
+   "Boil it. Then exactly twenty minutes.",
+   "But a pot can't count to twenty.",
+   "They put one pot inside another, with a single cup of water between them.",
+   "While there's water left, it can't get hotter than a hundred degrees.",
+   "About twenty minutes later, the cup is dry. The heat jumps.",
+   "A strip of metal bends.",
+   "Click.",
+   "The water is the clock.",
+   "She tests it on her roof, through freezing winters, until it makes her ill.",
+   "Within a year of its launch, Toshiba sells two hundred thousand a month.",
+   "Yours still waits for that same jump in heat.",
+   "So tonight, when you hear the click, say thank you, Fumiko."
+  ],
+  "sections": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    12,
+    16
+   ],
+   [
+    16,
+    20
+   ]
+  ],
+  "say": {
+   "1950s.": "nineteen fifties."
+  }
+ }
+}

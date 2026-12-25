@@ -1,0 +1,36 @@
+{
+ "davinci": {
+  "name": "davinci decode",
+  "lines": ["This pearl has no hook.", "No wire. No loop. Nothing holds it to her ear.", "Look closer... and it almost disappears.", "One soft grey smudge.", "And one bright dot of white.", "The most famous pearl in the world... was never really there."],
+  "voices": {
+   "a": "A refined British man in his early sixties, a museum curator telling a secret by lamplight. Warm, deep, close to the microphone. Slow and unhurried, about 130 words a minute, with long natural pauses. Intimate, full of quiet wonder; almost a whisper on the last sentence.",
+   "b": "A warm British male storyteller in his fifties with a rich low baritone and a slight smile. Gentle, expressive documentary narration, slow pace, real pauses between sentences, growing more hushed and amazed towards the end."
+  }
+ },
+ "diogenes": {
+  "name": "diogenes decode",
+  "lines": ["You're in a lifeboat built for ten.", "There are eleven of you.", "The sea is rising. The boat is filling with water.", "If nobody leaves... everybody drowns.", "And every face in the boat... is turning toward you.", "So. Do you jump?"],
+  "voices": {
+   "a": "A wise old man of about seventy with a deep, warm, slightly gravelly voice, telling a parable beside a fire at night. Very slow and unhurried, long pauses, grave and tender. The tension builds quietly; the final question is soft and direct.",
+   "b": "An older male storyteller with a low, calm, resonant voice and a hint of a smile. Slow, dramatic narration with heavy pauses, quiet dread building line by line, never shouting."
+  }
+ },
+ "dionysus": {
+  "name": "dionysus decode",
+  "lines": ["This is Mansa Musa.", "In 1324, he set out for Mecca, with camels loaded with gold.", "In Cairo, he gave it away.", "To officials. To courtiers. To almost everyone he met.", "And the price of gold... fell. For twelve years.", "He broke a gold market... by being generous."],
+  "say": {"1": "In thirteen twenty-four, he set out for Mecca, with camels loaded with gold."},
+  "voices": {
+   "a": "A theatrical male stage actor in his fifties with a rich, powerful baritone, opening a play. Grand and commanding on the first line, then warm and conspiratorial. Strong contrast between loud and quiet, slow pace, dramatic pauses, amused irony on the last line.",
+   "b": "A deep-voiced male epic storyteller in his forties. Resonant, cinematic, unhurried, with gravitas and vivid emotion, savouring each name and number, dropping to a near whisper before the twist."
+  }
+ },
+ "daedalus": {
+  "name": "daedalus decode",
+  "lines": ["Every time you switch on a ceiling fan, you start a tiny war between magnets.", "Look inside. Copper wire, wound around iron.", "Send electricity through it, and the iron becomes a magnet.", "A magnet that keeps racing around the ring.", "The outer shell chases it... and never catches it.", "And that chase... is the spin."],
+  "voices": {
+   "a": "A friendly, curious man in his early thirties who has just discovered something amazing and cannot wait to tell a friend. Bright, warm, energetic but clear, medium pace, lively intonation, a delighted smile in the voice, a playful pause before the reveal.",
+   "b": "A clever, enthusiastic male science storyteller in his thirties with a clear mid-range voice. Conversational, full of wonder, natural rhythm, building excitement, then slowing down for the final line.",
+   "c": "An adult man of about thirty-five with a clearly masculine, warm, medium-low baritone voice. A relaxed, clever friend explaining a wonderful secret: conversational, smiling, curious, natural rhythm at a medium pace, a playful pause before each reveal and a slower, satisfied final line. Never shrill, never shouting."
+  }
+ }
+}

@@ -1,0 +1,43 @@
+name: Read a script in a picked voice
+# pilots/read.txt: one "<script> <channel>" per line, as in "blossom davinci" (reads pilots/blossom.json). Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['pilots/read.txt']
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: p
+        run: echo "jobs=$(grep . pilots/read.txt | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  read:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.list.outputs.jobs) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsndfile1
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1
+      - run: |
+          read -r NAME CH T <<< "${{ matrix.job }}"
+          gh release download pilot-assets --pattern "${CH}_?.wav" --dir ref
+          if [ -n "$T" ]; then export TAKE=$T; fi      # "<script> <channel> 5" reads only take 5, so that more takes can be read side by side
+          SCRIPT=$NAME.json TAKES=3 python pilots/voice_full.py $CH ref out
+          tar czf read_${NAME}_${CH}${T:+_$T}.tgz -C out . && gh release upload pilot-assets read_${NAME}_${CH}${T:+_$T}.tgz --clobber

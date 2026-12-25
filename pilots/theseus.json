@@ -1,0 +1,33 @@
+{
+ "diogenes": {
+  "voice": "a",
+  "hook": "",
+  "beats": [
+   "hook",
+   "reveal1",
+   "reveal1",
+   "turn",
+   "payoff"
+  ],
+  "lines": [
+   "This is the ship of Theseus.",
+   "Every time a plank rots, it's swapped for a new one.",
+   "Year after year, until nothing old is left.",
+   "But someone kept the old planks, and built them back into a ship.",
+   "So which one is the ship of Theseus?"
+  ],
+  "sections": [
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    5
+   ]
+  ],
+  "say": {
+   "Theseus": "Thee-see-us"
+  }
+ }
+}

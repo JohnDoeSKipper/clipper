@@ -1,0 +1,402 @@
+{
+ "diogenes": [
+  {
+   "line": 0,
+   "img": "Extreme close-up of three gaunt prisoners side by side in a pitch-dark cave, iron collars around their necks, all staring straight ahead past us with wide hungry eyes, their faces lit only by flickering firelight from below.",
+   "move": "The three men breathe slowly and stare, their eyes shift a little, firelight flickers over their faces.",
+   "frames": 37,
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "line": 1,
+   "img": "Close-up of a prisoner's rough hands resting on a stone bench, heavy iron shackles around both wrists, a thick rusty chain running away into the darkness, one shaft of firelight.",
+   "move": "The hands slowly close into fists, the chain lifts and pulls tight, dust falls through the light.",
+   "frames": 33,
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "line": 1,
+   "word": "watching",
+   "img": "Seen from behind, a row of small chained men sit on a stone bench at the bottom of the picture and look up at an enormous cave wall, on which giant black shadows of a galloping horse, a tree and a flying bird are thrown by a fire.",
+   "move": "The giant shadows of the horse and the bird glide slowly across the wall and flicker, the small seated men stay still.",
+   "frames": 33,
+   "focus": [
+    0.5,
+    0.32
+   ]
+  },
+  {
+   "line": 2,
+   "img": "A thin bearded prisoner in a ragged tunic, chained by the wrist, tenderly reaches up and touches the large black shadow of a bird on the cave wall with his fingertips, longing in his face, firelight.",
+   "move": "His fingertips stroke the wall, the shadow of the bird beats its wings slowly, the firelight flickers.",
+   "frames": 33,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "line": 3,
+   "img": "Dramatic close-up of two strong hands ripping an iron chain apart, one link bursting open, bright sparks and dust flying, deep darkness behind.",
+   "move": "The hands wrench apart, the broken links swing away, sparks and dust fly outwards.",
+   "frames": 25,
+   "focus": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "line": 3,
+   "word": "climbs",
+   "img": "A bearded man in a ragged tunic, a broken chain hanging from his wrist, climbs a steep rocky tunnel toward a blinding light high above him, seen from far below.",
+   "move": "He climbs upward hand over hand toward the light, the broken chain swings, dust drifts through the beam of light.",
+   "frames": 25,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 3,
+   "word": "light",
+   "img": "Extreme close-up of a bearded man's face hit by blinding light, his eyes squeezed almost shut in pain, a raised hand throwing a shadow across his face, a single tear on his cheek.",
+   "move": "He turns his face away from the light and slowly back, his raised hand trembles, the light grows stronger.",
+   "frames": 37,
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "line": 4,
+   "img": "Seen from behind, one small man in a ragged tunic stands at the mouth of a dark cave with his arms opening wide before an immense golden sunrise, a shining sea, tall trees and an endless sky full of birds.",
+   "move": "He slowly opens his arms, the golden light grows, the trees sway, the sea glitters and birds fly across the sky.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 5,
+   "img": "The bearded man, glowing with golden light, runs down into the dark cave with both arms held out and joy in his face, toward the backs of a row of seated prisoners.",
+   "move": "He runs toward us down the slope, his arms wave, his glow lights the rocks as he comes.",
+   "frames": 33,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 5,
+   "word": "laugh",
+   "img": "Close view of five chained prisoners laughing cruelly, mouths wide open, heads thrown back, fingers pointing at us, harsh firelight from below and huge black shadows behind them.",
+   "move": "The prisoners rock with laughter and jab their fingers toward us, their shadows shake on the wall.",
+   "frames": 25,
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "line": 6,
+   "img": "A crowd of dark figures with hard angry faces closes in from all sides and reaches with many hands for one terrified bearded man in the centre, who shines with a faint golden light.",
+   "move": "The dark figures lean closer and their hands reach in, the man in the centre shrinks back, his light grows weaker.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 7,
+   "img": "Today: a row of ordinary modern people in hoodies and coats sit side by side on a bench in a pitch-dark cave, heads bowed, each staring into a small glowing phone, cold light on their faces, old iron chains hanging loose from their wrists, a tiny golden doorway of light far behind them.",
+   "move": "The people stare down, their thumbs move on the glowing phones, the golden doorway far behind them shines brighter.",
+   "frames": 33,
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "line": 7,
+   "word": "never",
+   "img": "Close-up of one young modern man in a hoodie in the dark who has just turned his head around to look straight at us, one half of his face lit by a cold phone light, the other half by warm golden light, his eyes wide with sudden understanding.",
+   "move": "He slowly turns his head toward the golden light and looks at us, the warm light spreads across his face.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.4
+   ]
+  }
+ ],
+ "dionysus": [
+  {
+   "line": 0,
+   "img": "Close-up portrait of young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, calm and amused, looking straight at us while two curved pirate swords are crossed right under his chin, storm clouds behind him.",
+   "move": "He slowly raises one eyebrow and smiles, the two blades tremble under his chin, the wind moves his hair.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 0,
+   "word": "kidnapped",
+   "img": "young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, stands with his arms folded on the deck of a wooden pirate ship, surrounded by scruffy bearded pirates pointing swords at him, torn sails, a stormy sea behind.",
+   "move": "The ship rocks, the pirates jab their swords closer, he does not move and lifts his chin.",
+   "frames": 33,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "line": 1,
+   "img": "A huge bearded pirate captain with a scarred face and a gold tooth grins greedily and lets a stream of silver coins run through his fingers, torchlight.",
+   "move": "The coins pour through his fingers and glitter, he grins wider and leans closer.",
+   "frames": 33,
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "line": 1,
+   "word": "Caesar",
+   "img": "young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, throws his head back and laughs out loud, one hand on his chest, two baffled bearded pirates staring at him from behind.",
+   "move": "He laughs with his whole body, his shoulders shake, the two pirates look at each other.",
+   "frames": 29,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 2,
+   "img": "Dramatic low-angle close-up of young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, leaning toward us and shouting proudly, eyebrows raised, one finger pointing straight at us.",
+   "move": "He leans forward and jabs his finger toward us while he speaks.",
+   "frames": 41,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 3,
+   "img": "young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, lounges in the pirate captain's big carved chair on deck with his feet up on a barrel, pointing orders, while sulking bearded pirates fan him and carry a tray of fruit.",
+   "move": "He waves his hand lazily and points, the pirates hurry to fan him, the ship rocks gently.",
+   "frames": 41,
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "line": 3,
+   "word": "tells",
+   "img": "Night on the pirate ship: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, lies on a pile of silk cushions with one finger on his lips, hushing three big bearded pirates who tiptoe past holding cups and a drum, moonlight.",
+   "move": "He lifts his finger to his lips, the pirates freeze in the middle of a step.",
+   "frames": 33,
+   "focus": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "line": 3,
+   "word": "reads",
+   "img": "young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, stands on a barrel and recites from a long unrolled scroll with one arm flung wide, in front of a crowd of bored bearded pirates, one yawning, one asleep.",
+   "move": "He sweeps his arm wide as he reads, one pirate yawns, one nods off.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "line": 4,
+   "img": "Close-up by candlelight: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, leans in with a sly smile and whispers into the ear of a big bearded pirate captain, who grins.",
+   "move": "He leans closer and whispers, his smile widens, the candle flame flickers.",
+   "frames": 33,
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "line": 5,
+   "img": "young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, raises a golden wine cup and smiles sweetly at us from the centre of a long table of roaring, laughing bearded pirates, while behind them their masts throw huge shadows in the shape of crosses on a red sail.",
+   "move": "He slowly raises the cup and smiles, the pirates roar with laughter and bang the table, the shadows sway behind them.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 6,
+   "img": "Morning on a beach: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, walks away from the pirate ship toward us with a cold small smile, behind him the pirates cheer around an open chest full of silver.",
+   "move": "He walks slowly toward us without looking back, his toga moves in the wind, the pirates behind him cheer.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 6,
+   "word": "back",
+   "img": "Storm at night: young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, now in a dark red cloak, stands at the prow of a great Roman warship leading a fleet of warships with red sails through huge black waves, lightning.",
+   "move": "The warship surges through the waves toward us, his red cloak whips in the wind, lightning flashes.",
+   "frames": 29,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 7,
+   "img": "Extreme close-up of young Julius Caesar, a slim clean-shaven Roman with short dark hair, a sharp nose, a golden laurel wreath and a white toga with a broad purple edge, unsmiling, a cold stare straight at us, half of his face in deep shadow, fire reflected in his eyes, far behind him a row of tall wooden crosses stands black against a blood-red evening sky.",
+   "move": "He stares straight at us without blinking, the firelight flickers in his eyes, very slow push in.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.38
+   ]
+  }
+ ],
+ "daedalus": [
+  {
+   "line": 0,
+   "img": "A tall building with its front wall cut away: a cheerful man with a briefcase steps into a small lift car that hangs on a single rope over a very deep lift shaft, many floors with busy people on both sides.",
+   "move": "The man steps into the lift car, it sways a little on its rope, people move about on the floors.",
+   "frames": 41,
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "line": 0,
+   "word": "hanging",
+   "img": "Dizzying view straight down a very deep lift shaft from above: one small lift car hangs far below on a single thin rope, floor after floor disappearing into the darkness.",
+   "move": "The small lift car sways on the long rope, lights flicker on the floors below, slow push in toward the depth.",
+   "frames": 33,
+   "focus": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "line": 1,
+   "img": "Inside a small lift car four passengers stand calmly side by side looking bored: one reads a newspaper, one sips tea, one holds a small dog, one checks his pocket watch.",
+   "move": "The passengers sway gently, one turns a newspaper page, one lifts a cup, the dog wags its tail.",
+   "frames": 41,
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "line": 2,
+   "img": "Elisha Otis, a proud middle-aged inventor with a full dark beard, a tall black top hat and a black tail coat, stands high on an open wooden lift platform that hangs on one thick rope between two tall toothed rails, his arms spread wide, inside a vast domed exhibition hall of iron and glass, a large crowd in 1850s clothes far below looking up.",
+   "move": "He spreads his arms proudly, the platform sways on its rope, the crowd below looks up and points.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 2,
+   "word": "rope",
+   "img": "Dramatic close-up of a sharp axe blade cutting through one thick taut rope, the fibres snapping and flying apart, light glinting on the steel.",
+   "move": "The axe blade bites through the rope, the fibres snap one after another and the cut end whips away.",
+   "frames": 25,
+   "focus": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "line": 3,
+   "img": "Elisha Otis, a proud middle-aged inventor with a full dark beard, a tall black top hat and a black tail coat, wobbles on a lift platform that has just dropped, arms out for balance, eyes wide, his top hat flying up off his head, the loose end of the cut rope whipping above him, the crowd below in shock.",
+   "move": "The platform drops a little and stops with a jolt, his hat flies up, he wobbles and then stands still.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 4,
+   "img": "Large clear cutaway view of the top of a lift platform: a thick taut rope in the centre pulls up a bent steel spring, which holds back two big pointed iron teeth, one on the left and one on the right, just clear of two tall toothed iron rails.",
+   "move": "The taut rope trembles, the bent spring strains and flexes, the two pointed teeth quiver just beside the toothed rails.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "line": 5,
+   "img": "Large clear cutaway view of the top of a lift platform: the thick rope in the centre is cut and hangs loose, the steel spring has snapped flat, and two big pointed iron teeth are jammed deep into two tall toothed iron rails on the left and right, bright sparks.",
+   "move": "The two iron teeth slam into the toothed rails, bright sparks spray and fall, the loose rope swings.",
+   "frames": 49,
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "line": 6,
+   "img": "Elisha Otis, a proud middle-aged inventor with a full dark beard, a tall black top hat and a black tail coat, takes a deep bow on his lift platform and holds his top hat high in the air, smiling, while the crowd in 1850s clothes below cheers and throws hats into the air.",
+   "move": "He sweeps his hat up and bows, the crowd cheers and throws hats in the air.",
+   "frames": 37,
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "line": 7,
+   "img": "A woman in a dressing gown drinks her morning coffee at a huge window on the fortieth floor of a skyscraper, a sea of clouds and the tops of other towers below her, sunrise.",
+   "move": "She lifts the cup and looks out, steam rises, the clouds drift slowly past the window.",
+   "frames": 41,
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "line": 7,
+   "word": "skyline",
+   "img": "A glorious city skyline of tall skyscrapers at dusk with hundreds of glowing windows, their fronts cut open so that small lit lift cars can be seen in the shafts inside every tower.",
+   "move": "The small lit lift cars glide up and down inside the towers, windows switch on one by one, clouds drift.",
+   "frames": 29,
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "line": 7,
+   "word": "two",
+   "img": "Heroic close-up of two big pointed iron teeth gripping a tall toothed iron rail, and behind them, out of focus, the glowing lights of a whole city at night.",
+   "move": "Light glides slowly over the two iron teeth, the city lights twinkle softly behind them.",
+   "frames": 37,
+   "focus": [
+    0.5,
+    0.42
+   ]
+  }
+ ]
+}

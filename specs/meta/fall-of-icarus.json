@@ -1,0 +1,29 @@
+{
+ "id": "fall-of-icarus",
+ "painting": {
+  "title": "File:Pieter Bruegel the Elder - Landscape with the Fall of Icarus - Brussels, Royal Museums of Fine Arts of Belgium - Google Arts & Culture.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Pieter_Bruegel_the_Elder_-_Landscape_with_the_Fall_of_Icarus_-_Brussels%2C_Royal_Museums_of_Fine_Arts_of_Belgium_-_Google_Arts_%26_Culture.jpg/3840px-Pieter_Bruegel_the_Elder_-_Landscape_with_the_Fall_of_Icarus_-_Brussels%2C_Royal_Museums_of_Fine_Arts_of_Belgium_-_Google_Arts_%26_Culture.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Pieter_Bruegel_the_Elder_-_Landscape_with_the_Fall_of_Icarus_-_Brussels%2C_Royal_Museums_of_Fine_Arts_of_Belgium_-_Google_Arts_%26_Culture.jpg",
+  "width": 12265,
+  "height": 8000,
+  "licence": "Public domain",
+  "artist": "Pieter Bruegel the Elder",
+  "credit": "",
+  "desc": ""
+ },
+ "inserts": {
+  "gowy": [
+   {
+    "title": "File:Gowy-icaro-prado.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Gowy-icaro-prado.jpg/1920px-Gowy-icaro-prado.jpg",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Gowy-icaro-prado.jpg",
+    "width": 2362,
+    "height": 2554,
+    "licence": "Public domain",
+    "artist": "Jacob Peter Gowy",
+    "credit": "",
+    "desc": "The Fall of Icarus, Prado"
+   }
+  ]
+ }
+}

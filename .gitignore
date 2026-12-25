@@ -6,3 +6,10 @@ __pycache__/
 *.pyc
 notes.md
 site/
+pilots/work/*.mp4
+pilots/voices/
+pilots/img/girl.jpg
+pilots/page/
+pilots/img/art_*.jpg
+pilots/img/bl_*
+clay/__pycache__/
