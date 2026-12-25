@@ -1,0 +1,23 @@
+[
+{
+"id": "diogenes_water_8b",
+"w": 704,
+"h": 1280,
+"seed": 9819,
+"prompt": "An illustration from a beautiful modern European picture book: loose lively brown ink line and luminous transparent watercolour washes on white textured paper, with plenty of white paper left empty. the same young king as in image 1, Alexander with curly golden hair, a red cloak and bronze armour leans down with both arms spread wide and a generous smile, over the same old man as in image 2, a funny old Greek philosopher with a huge nose, bushy white beard and wild white hair, wearing only a ragged faded blue cloth, who lies on the ground in front of his big terracotta jar and looks up at him, unimpressed. Warm ochre and terracotta, clear sky blue, soft yellow sunlight. Expressive, charming, simple shapes, tender humour, hand-made edges. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/ref_walex.jpg",
+"looks/ref_wdio.jpg"
+]
+},
+{
+"id": "diogenes_water_11b",
+"w": 704,
+"h": 1280,
+"seed": 9822,
+"prompt": "An illustration from a beautiful modern European picture book: loose lively brown ink line and luminous transparent watercolour washes on white textured paper, with plenty of white paper left empty. The same old man as in image 1, a funny old Greek philosopher with a huge nose, bushy white beard and wild white hair, wearing only a ragged faded blue cloth lies on his back in front of his big terracotta jar in a large blue shadow and waves one hand to the side, telling somebody to step away. At the edge of the picture stand the legs, sandals and red cloak of a young king. Warm ochre and terracotta, clear sky blue, soft yellow sunlight. Expressive, charming, simple shapes, tender humour, hand-made edges. Vertical composition, main subject in the upper two thirds, no text, no watermark.",
+"refs": [
+"looks/ref_wdio.jpg"
+]
+}
+]
