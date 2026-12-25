@@ -44,5 +44,5 @@ def sheet(folder, story, out, n=3, only=None):
 
 if __name__ == "__main__":
     do, *a = sys.argv[1:]
-    if do == "cuts": print(",".join("%.3f" % t for t in cuts(a[0])))
+    if do == "cuts": print(",".join("%.4f" % (round(t * FPS) / FPS) for t in cuts(a[0])))          # the picture at which the film really cuts
     else: dict(film=film, sheet=sheet)[do](*a)
