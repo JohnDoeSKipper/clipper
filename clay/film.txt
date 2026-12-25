@@ -1,1 +1,1 @@
-nap_clay 36 1080 14
+box_clay 9 270 5
