@@ -4,6 +4,7 @@ python pilots/clips4.py ... <out.jpg> <seconds ...>"""
 import json, os, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 import cv2, numpy as np, skia
+cv2.setNumThreads(1)   # before anything is drawn: four helpers start later, and they hang if OpenCV already runs threads of its own
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, f"{HERE}/../looks"]
 from join4 import H, LOOKS, W, Text, captions, lay
 from smooth import Smooth
@@ -14,7 +15,7 @@ LOOKS.update(diogenes_water=dict(font="PlaypenSans-800", size=80, fill="#3a2a20"
 # hold: poses are held for this many frames, like drawings and puppets. zoom: how far the camera eases in. bloom: the seconds a picture takes to arrive on the paper. page: how large and how low each picture stands on the page. wash: scenes in the shadow, with the second it arrives and the second it leaves.
 # shade: the same for the wool puppets, as a real shadow.
 # shots, for single scenes: keep = only the first frames are good, at = where in the clip it begins, back = played backwards, loop = there and back again, rate = pictures a second, still = a part of the picture that stays as it was in the first one
-SET = dict(diogenes_water=dict(hold=2, zoom=.0, bloom=.5, wash={3: (.62,), 10: (-9,), 11: (-9,), 17: (.95,), 18: (-9, 1.35)}, page={11: (.90, -60), 16: (.84, -20), 3: (.95, -110), 4: (.86, -130), 5: (.92, -190), 6: (.95, -480), 8: (.86, -73), 10: (.93, -20), 12: (1.0, -322), 13: (.90, -20), 14: (.86, -215), 17: (.86, -60)}, shots={2: dict(keep=23, still=(0, 0, 1080, 772)), 5: dict(keep=31), 7: dict(keep=20, still=(0, 0, 1080, 690)), 12: dict(keep=13, loop=1), 17: dict(keep=24)}), diogenes_felt=dict(hold=2, zoom=.0, sewn=True, shade={3: (.62,), 10: (-9,), 11: (-9,), 17: (.95,), 18: (-9, 1.35)}), dionysus_cinema=dict(hold=1, zoom=.05, film=True, shots={4: dict(at=2, keep=32, crop=(1.45, 1, .52)), 10: dict(keep=19, sky=410), 13: dict(pick=[28, 24, 22, 20, 18, 16, 14, 12, 11, 10, 8, 6, 4, 2, 0]), 15: dict(keep=15)}))
+SET = dict(diogenes_water=dict(hold=2, zoom=.0, bloom=.5, wash={3: (.62,), 10: (-9,), 11: (-9,), 17: (.95,), 18: (-9, 1.35)}, page={11: (.90, -60), 16: (.84, -20), 3: (.95, -110), 4: (.86, -130), 5: (.92, -190), 6: (.95, -480), 8: (.86, -73), 10: (.93, -20), 12: (1.0, -322), 13: (.90, -20), 14: (.86, -215), 17: (.86, -60)}, shots={2: dict(keep=23, still=(0, 0, 1080, 772)), 5: dict(keep=31), 7: dict(keep=20, still=(0, 0, 1080, 690)), 12: dict(keep=13, loop=1), 17: dict(keep=24)}), diogenes_felt=dict(hold=2, zoom=.0, sewn=True, shade={3: (.62,), 10: (-9,), 11: (-9,), 17: (.95,), 18: (-9, 1.35)}), dionysus_cinema=dict(hold=1, zoom=.05, film=True, shots={2: dict(keep=29), 4: dict(at=2, keep=32, crop=(1.45, 1, .52)), 10: dict(keep=19, sky=410), 13: dict(pick=[28, 24, 22, 20, 18, 16, 14, 12, 11, 10, 8, 6, 4, 2, 0]), 15: dict(keep=15)}))
 look, clips, out, *ts = sys.argv[1:]; K = SET[look]; ch = look.split("_")[0]; S = json.load(open(f"{HERE}/work/{ch}_four.json")); SHOTS = json.load(open(f"{HERE}/../looks/shots4.json"))[look]; USE = json.load(open(f"{HERE}/../looks/newstyles.json"))[look].get("use", {}); OPT = K.get("shots", {}); total = S["total"]
 cut = []
 for i, s in enumerate(SHOTS):   # a hair before its sentence, or before a word in it
