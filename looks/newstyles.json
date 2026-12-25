@@ -262,5 +262,48 @@
     "looks/ref_nap.jpg"
    ]
   }
+ },
+ "diogenes_felt": {
+  "shots": "shots4.json",
+  "lead": "Macro photograph of a handmade stop-motion puppet film in which everything is made of needle-felted wool, felt, yarn and fabric.",
+  "style": "Pale blue wool sky with cotton clouds, soft daylight, shallow depth of field, visible wool fibres, bright cheerful colours, adorable and funny.",
+  "move": "Handmade stop-motion film with needle-felted wool puppets, only the puppets move. The camera is still.",
+  "moves": {},
+  "refs": {
+   "0": [
+    "looks/ref_fdio.jpg"
+   ],
+   "3": [
+    "looks/ref_fdio.jpg"
+   ],
+   "4": [
+    "looks/ref_falex.jpg"
+   ],
+   "5": [
+    "looks/ref_falex.jpg"
+   ],
+   "7": [
+    "looks/ref_fdio.jpg"
+   ],
+   "8": [
+    "looks/ref_falex.jpg",
+    "looks/ref_fdio.jpg"
+   ],
+   "10": [
+    "looks/ref_fdio.jpg"
+   ],
+   "11": [
+    "looks/ref_fdio.jpg"
+   ],
+   "13": [
+    "looks/ref_falex.jpg"
+   ],
+   "14": [
+    "looks/ref_falex.jpg"
+   ],
+   "16": [
+    "looks/ref_fdio.jpg"
+   ]
+  }
  }
 }

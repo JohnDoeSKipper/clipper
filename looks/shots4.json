@@ -428,5 +428,204 @@
 0.38
 ]
 }
+],
+"diogenes_felt": [
+{
+"line": 0,
+"img": "The same old wool puppet as in image 1, a philosopher with a round pink felt nose, big glassy eyes, white wool beard and hair and a ragged blue-grey cloak with big stitches, lies on his back on yellow felt sand, fast asleep with closed woollen eyelids, his hands folded on his belly, in front of a huge round terracotta felt jar that lies on its side. A tiny yellow felt butterfly sits on his nose.",
+"move": "The old wool puppet sleeps, its belly and its white beard rise and fall slowly, the tiny felt butterfly on its nose opens and closes its wings.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 1,
+"img": "Three handmade things side by side on yellow felt sand in front of a pale blue wool sky: a ragged blue-grey cloak with big stitches hangs on a little wooden hook, a crooked wooden stick with a tiny fabric bag, and a big round terracotta felt jar.",
+"move": "The little cloak sways, the tiny bag on the stick swings, nothing else moves.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 1,
+"word": "The",
+"img": "An enormous round terracotta felt jar lies on its side in the middle of a small Greek town square made of felt, with a white fabric temple and green knitted cypress trees behind. Two bare felt feet stick out of the round opening of the jar. A small orange felt cat sits on top of the jar.",
+"move": "The two felt feet wiggle, the orange felt cat swings its tail.",
+"frames": 37,
+"focus": [
+0.5,
+0.45
+]
+},
+{
+"line": 2,
+"img": "Close-up of the face of the same old wool puppet as in image 1, a philosopher with a round pink felt nose, big glassy eyes, white wool beard and hair and a ragged blue-grey cloak with big stitches, lying on the ground. One half of the face is in bright yellow light, the other half in deep blue shadow. One glassy eye is open and looks up, annoyed, the other woollen eyelid is still closed.",
+"move": "The blue shadow slides slowly over the face of the wool puppet, its one open eye looks up, its white woollen eyebrow rises.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 3,
+"img": "Seen from low on the ground: the same wool puppet as in image 1, a young king with thick golden yarn curls, big glassy eyes, a red wool cloak and golden sequin armour, stands tall above us with his hands on his hips and looks down with a self-satisfied smile. A big round yellow felt sun with a stitched edge is right behind his head.",
+"move": "The golden-haired wool puppet lifts its chin proudly, its red cloak blows in the wind, its yarn curls bounce.",
+"frames": 37,
+"focus": [
+0.5,
+0.35
+]
+},
+{
+"line": 3,
+"word": "Twenty",
+"img": "The same wool puppet as in image 1, a young king with thick golden yarn curls, big glassy eyes, a red wool cloak and golden sequin armour, kneels on a huge embroidered map of green felt land and blue felt sea and pushes a row of tiny wooden ships and tiny felt soldiers forward with one hand.",
+"move": "The hand of the puppet pushes the tiny ships slowly across the blue felt sea, its yarn curls bounce.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 4,
+"img": "A long row of small round felt townspeople puppets in Greek robes of ochre, blue, red and green fabric bow very low, all at the same time, seen from the side, their round bottoms in the air. One of them peeks up with big glassy eyes.",
+"move": "All the felt puppets bow lower together, one of them peeks up and quickly looks down again.",
+"frames": 37,
+"focus": [
+0.5,
+0.45
+]
+},
+{
+"line": 4,
+"word": "Only",
+"img": "The same old wool puppet as in image 1, a philosopher with a round pink felt nose, big glassy eyes, white wool beard and hair and a ragged blue-grey cloak with big stitches, lies comfortably on his side on yellow felt sand in front of a huge terracotta felt jar, his head resting on one hand, his eyes half closed, bored.",
+"move": "The old wool puppet blinks slowly, its white beard moves, its bare felt foot wiggles.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 5,
+"img": "The golden-haired wool puppet king from image 1, with his red cloak and golden sequin armour, leans down with both arms spread wide and a generous smile over the old wool puppet from image 2, with his white wool beard and blue-grey cloak, who lies on the ground in front of a big terracotta felt jar and looks up at him, unimpressed.",
+"move": "The golden-haired puppet opens its arms wider and nods, its red cloak sways, the old puppet on the ground only blinks.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 6,
+"img": "A splendid golden palace made of sequins, gold thread and fabric, with red felt roofs, towers and tiny flags, floats on soft pink cotton clouds in a pale blue wool sky.",
+"move": "The tiny flags flutter, the cotton clouds drift slowly, the golden sequins glitter.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 7,
+"img": "Close-up of the face of the same old wool puppet as in image 1, a philosopher with a round pink felt nose, big glassy eyes, white wool beard and hair and a ragged blue-grey cloak with big stitches, looking straight at us from the ground, one white woollen eyebrow raised high, a small dry smile in his beard.",
+"move": "The mouth of the wool puppet opens and closes as it says one word, its white eyebrow rises, it looks straight at us.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 7,
+"word": "Move",
+"img": "The same old wool puppet as in image 1, a philosopher with a round pink felt nose, big glassy eyes, white wool beard and hair and a ragged blue-grey cloak with big stitches, lies on his back in front of his big terracotta felt jar in a large blue shadow and waves one hand to the side. At the edge of the picture stand the red felt legs, black felt shoes and red cloak of a king.",
+"move": "The old wool puppet waves its hand to the side again and again, its white beard shakes.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 8,
+"img": "Three round felt soldier puppets with shiny bronze armour, knitted helmets with red and blue wool crests, and big felt noses throw their heads back and laugh with wide open mouths, holding their bellies.",
+"move": "The three felt soldiers rock with laughter, their round bellies shake, the wool crests on their helmets bounce.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 8,
+"word": "Alexander",
+"img": "Close-up of the face of the same wool puppet as in image 1, a young king with thick golden yarn curls, big glassy eyes, a red wool cloak and golden sequin armour, He does not laugh. His mouth is one small straight stitch and his big glassy eyes look down, thoughtful. A big round yellow felt sun behind his curls.",
+"move": "The golden-haired puppet blinks slowly and looks down, thinking, its yarn curls move in the wind.",
+"frames": 37,
+"focus": [
+0.5,
+0.38
+]
+},
+{
+"line": 9,
+"img": "The same wool puppet as in image 1, a young king with thick golden yarn curls, big glassy eyes, a red wool cloak and golden sequin armour, walks away along a sandy felt road and looks back over his shoulder with longing. Behind him, small in the distance, an old felt puppet with a white beard lies in a circle of bright yellow light beside a big terracotta jar.",
+"move": "The golden-haired puppet walks slowly and turns its head back over its shoulder, its red cloak swings.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 10,
+"img": "Many small felt hands in every colour, in knitted sleeves, reach up from the bottom of the picture towards a rain of shiny golden buttons.",
+"move": "The golden buttons fall and tumble down, the felt hands stretch and try to catch them.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 10,
+"word": "Except",
+"img": "The same old wool puppet as in image 1, a philosopher with a round pink felt nose, big glassy eyes, white wool beard and hair and a ragged blue-grey cloak with big stitches, lies on his back in bright golden light with both hands behind his head, eyes closed, a happy smile in his beard, his bare felt feet crossed, beside his huge terracotta felt jar, a tiny yellow felt butterfly above him.",
+"move": "The old wool puppet smiles with closed eyes, its crossed foot bobs up and down, the tiny butterfly flutters above it.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 11,
+"img": "Today, in a small office built of felt: a big smiling salesman puppet in a dark blue wool suit and red tie leans over a desk and holds out a shiny golden gift box. He stands in front of the window and blocks the sun, his blue shadow falls over a young felt puppet with messy brown yarn hair and a knitted yellow hoodie who sits at the desk.",
+"move": "The big salesman puppet leans closer and holds out the golden box, the small puppet with the yellow hoodie looks up at it.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 11,
+"word": "check",
+"img": "Today, in a small office built of felt: a young felt puppet with messy brown yarn hair and a knitted yellow hoodie leans far to the side at the desk and looks past the dark blue wool suit of a big salesman puppet towards the window. A beam of warm yellow sunlight falls on the smiling face.",
+"move": "The puppet with the yellow hoodie leans further to the side, the warm sunlight grows brighter on its face, it smiles.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+}
 ]
 }
