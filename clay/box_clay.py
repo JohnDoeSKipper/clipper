@@ -135,7 +135,7 @@ ROW = lambda i, x, y, turn, **k: dict(x=x, y=y, turn=turn, lid=.28, mouth="smile
 def gait(a, b, n, x0, x1, t0=0.0): return (t0, a, dict(gait=n, x=x1), "lin")
 SHOTS = [
  # 0 You've got a box. / And nobody but you can ever look inside.
- dict(at="0", act={Y: [dict(nod=26, ly=-.7, lid=.44, mouth="smile", bz=.05), (.55, .9, dict(bz=.42, by=-.25, btilt=6)), (1.35, .45, dict(nod=8, ly=.05, lid=.22, brow=.5)), ("blink", 1.2)]}, cam=((1.0, -6.6, 3.5), (.02, -1.35, 2.25), 50, 1.6), to=((.35, -9.6, 4.1), (0, -.3, 3.55)), sets=TOWN),
+ dict(at="0", act={Y: [dict(nod=26, ly=-.7, lid=.44, mouth="smile", bz=.05), (.55, .9, dict(bz=.42, by=-.25, btilt=6)), (1.35, .45, dict(nod=8, ly=.05, lid=.22, brow=.5)), ("blink", 1.2)]}, cam=((.70, -5.95, 2.75), (.02, -1.30, 1.72), 50, 2.0), to=((.35, -9.6, 4.1), (0, -.3, 3.55)), sets=TOWN),
  dict(at="0:nobody-.1", act={Y: [dict(PEEK, bturn=180, bz=.18, by=-.05, mouth="line", yaw=-6), (.10, .55, dict(open=.60, glow=1.6, brow=.9, lid=.12, mouth="smile")), (1.3, .4, dict(tip=7, lid=.25)), ("blink", 1.35)]}, cam=((-1.6, -9.2, 5.0), (0, -.5, 3.80), 54, 1.4), to=((-1.1, -8.0, 5.1), (0, -.5, 3.95)), light="mid", sets=TOWN),
  # 1 There's a beetle in it. / That's what you call it, anyway.
  dict(at="1", act={"beetle": [dict(y=.62, z=.32, turn=16, k=1.25, nod=-4), (.25, .55, dict(turn=-8, nod=-12, lift=1)), (1.05, .5, dict(turn=4, nod=0, lift=.2))]}, cam=((.3, -5.6, 7.4), (0, .15, .75), 47, 2.0), to=((.15, -4.9, 6.4), (0, .10, .85)), light="macro", sets=["in_red"]),
