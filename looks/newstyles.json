@@ -186,5 +186,55 @@
  "daedalus_clearline": {
   "lead": "A stunning wide panel from a French science-fiction clear-line comic.",
   "style": "Precise clean ink outlines of even weight, flat luminous colours with subtle gradients, tiny dots and fine contour lines, vast imaginative architecture and beautifully explained machinery, cutaway view into the mechanism, expressive people, palette of coral, turquoise, sand and lilac, bright clear daylight, great depth."
+ },
+ "diogenes_water": {
+  "shots": "shots4.json",
+  "lead": "An illustration from a beautiful modern European picture book: loose lively brown ink line and luminous transparent watercolour washes on white textured paper, with plenty of white paper left empty.",
+  "style": "Warm ochre and terracotta, clear sky blue, soft yellow sunlight. Expressive, charming, simple shapes, tender humour, hand-made edges.",
+  "move": "It stays a watercolour and ink picture-book illustration on white paper, only the drawn figures move, the white paper stays still. The camera is still.",
+  "moves": {},
+  "refs": {
+   "0": [
+    "looks/ref_wdio.jpg"
+   ],
+   "3": [
+    "looks/ref_wdio.jpg"
+   ],
+   "4": [
+    "looks/ref_walex.jpg"
+   ],
+   "5": [
+    "looks/ref_walex.jpg"
+   ],
+   "7": [
+    "looks/ref_wdio.jpg"
+   ],
+   "8": [
+    "looks/ref_walex.jpg",
+    "looks/ref_wdio.jpg"
+   ],
+   "10": [
+    "looks/ref_wdio.jpg"
+   ],
+   "11": [
+    "looks/ref_wdio.jpg"
+   ],
+   "13": [
+    "looks/ref_walex.jpg"
+   ],
+   "14": [
+    "looks/ref_walex.jpg"
+   ],
+   "16": [
+    "looks/ref_wdio.jpg"
+   ]
+  }
+ },
+ "dionysus_cinema": {
+  "shots": "shots4.json",
+  "lead": "A still from an epic historical feature film shot on 65mm film, photorealistic, natural light, shallow depth of field, subtle film grain.",
+  "style": "Year 1807, no modern objects.",
+  "move": "Realistic epic feature film, natural movement, 65mm film look.",
+  "moves": {}
  }
 }

@@ -3,8 +3,8 @@ Each shot starts from its picture (pic_<look>_<n>.png on the pilot-assets releas
 A look id may name single shots, as in diogenes_ember:3,5"""
 import json, os, subprocess, sys, time, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sd, *rest = sys.argv[1:]; ids = rest if sd == "count" else rest[2:]   # "count" only says how many shots there are
-S = json.load(open(f"{HERE}/shots2.json")); K = json.load(open(f"{HERE}/newstyles.json"))
-J = [(l.split(":")[0], k, s) for l in ids for k, s in enumerate(S[l.split("_")[0]]) if ":" not in l or str(k) in l.split(":")[1].split(",")]
+S = json.load(open(f"{HERE}/shots2.json")); S.update(json.load(open(f"{HERE}/shots4.json"))); K = json.load(open(f"{HERE}/newstyles.json"))
+J = [(l.split(":")[0], k, s) for l in ids for k, s in enumerate(S.get(l.split(":")[0]) or S[l.split("_")[0]]) if ":" not in l or str(k) in l.split(":")[1].split(",")]
 if sd == "count": print(len(J)); sys.exit()
 from huggingface_hub import hf_hub_download, list_repo_files
 shard, out = rest[:2]; i, n = map(int, shard.split("/")); os.makedirs(out, exist_ok=True)

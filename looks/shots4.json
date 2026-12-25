@@ -1,0 +1,432 @@
+{
+"diogenes_water": [
+{
+"line": 0,
+"img": "The same old man as in image 1, a funny old Greek philosopher with a huge nose, bushy white beard and wild white hair, wearing only a ragged faded blue cloth lies on his back on warm sand, fast asleep in the sun, mouth a little open, his hands folded on his belly, his head on a red cushion at the round mouth of a huge terracotta jar that lies on its side. A tiny yellow butterfly sits on the tip of his nose.",
+"move": "He breathes slowly, his belly and beard rise and fall, the little butterfly on his nose opens and closes its wings.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 1,
+"img": "Three things side by side on empty white paper, like a page of belongings: a ragged faded blue cloak hanging from a nail, a crooked wooden walking stick with a small bag, and a huge round terracotta jar.",
+"move": "The blue cloak sways softly in the breeze, the small bag on the stick swings, nothing else moves.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 1,
+"word": "The",
+"img": "Wide sunny Greek square with a white temple and cypress trees far behind. In the middle an enormous terracotta jar lies on its side, and two bare feet of an old man stick out of its round opening. A cat sits on top of the jar.",
+"move": "The toes of the two bare feet wiggle, the cat's tail swings slowly, small birds fly across the sky.",
+"frames": 37,
+"focus": [
+0.5,
+0.45
+]
+},
+{
+"line": 2,
+"img": "Close-up of the face of the same old man as in image 1, a funny old Greek philosopher with a huge nose, bushy white beard and wild white hair, wearing only a ragged faded blue cloth, lying asleep. A large soft blue shadow covers half of his face, the other half is in bright yellow sunlight. One eye is just opening, annoyed.",
+"move": "The blue shadow slides slowly across his face, his one eye opens and looks up, his bushy eyebrow rises.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 3,
+"img": "Seen from low on the ground, the same young king as in image 1, Alexander with curly golden hair, a red cloak and bronze armour stands tall above us with his hands on his hips, looking down with a self-satisfied smile, a big round yellow sun right behind his head, his cloak blowing.",
+"move": "His red cloak and golden curls blow in the wind, he lifts his chin and smiles wider, the sun glows.",
+"frames": 37,
+"focus": [
+0.5,
+0.35
+]
+},
+{
+"line": 3,
+"word": "Twenty",
+"img": "the same young king as in image 1, Alexander with curly golden hair, a red cloak and bronze armour, kneels like a boy at play on an enormous painted map of land and blue sea and pushes a tiny toy army of soldiers and ships across it with one finger.",
+"move": "His finger pushes the tiny ships forward over the painted sea, he grins, his curls bounce.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 4,
+"img": "A long row of townspeople in simple Greek robes of ochre, blue and red bow very low, all at the same time, seen from the side, bald heads and bottoms in the air, one tall man peeks up.",
+"move": "All the people slowly bow lower, one of them peeks up and quickly looks down again.",
+"frames": 37,
+"focus": [
+0.5,
+0.45
+]
+},
+{
+"line": 4,
+"word": "Only",
+"img": "The same old man as in image 1, a funny old Greek philosopher with a huge nose, bushy white beard and wild white hair, wearing only a ragged faded blue cloth lies comfortably on his side on the warm sand in front of a huge terracotta jar, his head resting on one hand, bored, scratching his belly.",
+"move": "He scratches his belly, yawns slowly and blinks, his beard moves.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 5,
+"img": "the same young king as in image 1, Alexander with curly golden hair, a red cloak and bronze armour leans down with both arms spread wide and a generous smile, over the same old man as in image 2, a funny old Greek philosopher with a huge nose, bushy white beard and wild white hair, wearing only a ragged faded blue cloth, who lies on the ground in front of his big terracotta jar and looks up at him, unimpressed.",
+"move": "The golden-haired king opens his arms wider and nods, his cloak sways, the old man on the ground only blinks.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 6,
+"img": "A dream painted in the sky: a splendid golden palace with red roofs, towers, fountains and little flags floats on soft pink and yellow clouds.",
+"move": "The little flags flutter, the fountains splash, the clouds drift slowly under the palace.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 7,
+"img": "Close-up of the face of the same old man as in image 1, a funny old Greek philosopher with a huge nose, bushy white beard and wild white hair, wearing only a ragged faded blue cloth, looking up at us from the ground in blue shade, one bushy eyebrow raised high, dry little smile inside his beard.",
+"move": "His lips move as he speaks one word, his raised eyebrow twitches, he looks straight at us.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 7,
+"word": "Move",
+"img": "The same old man as in image 1, a funny old Greek philosopher with a huge nose, bushy white beard and wild white hair, wearing only a ragged faded blue cloth lies on his back in front of his big terracotta jar in a large blue shadow and waves one hand to the side, telling somebody to step away. At the edge of the picture stand the legs, sandals and red cloak of a young king.",
+"move": "He waves his hand to the side again and again, impatient, his beard shakes while he talks.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 8,
+"img": "Three Greek soldiers with bronze helmets, red and blue crests, big noses and round bellies burst out laughing, heads thrown back, holding their bellies, tears in their eyes.",
+"move": "The three soldiers rock with laughter, their shoulders shake, the crests of their helmets bounce.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 8,
+"word": "Alexander",
+"img": "Close-up portrait of the same young king as in image 1, Alexander with curly golden hair, a red cloak and bronze armour. He does not laugh. He looks down, quiet and thoughtful, mouth closed, a big yellow sun behind his curls.",
+"move": "He stops smiling, blinks slowly and looks down, thinking, his curls move in the wind.",
+"frames": 37,
+"focus": [
+0.5,
+0.38
+]
+},
+{
+"line": 9,
+"img": "the same young king as in image 1, Alexander with curly golden hair, a red cloak and bronze armour walks away along a sandy road and looks back over his shoulder with longing. Behind him, small in the distance, the old man lies in a pool of golden sunlight beside his big jar.",
+"move": "He walks slowly away and turns his head back over his shoulder, his red cloak swings behind him.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 10,
+"img": "Many outstretched hands of every skin colour, in colourful sleeves, reach up from the bottom of the picture towards a rain of golden coins.",
+"move": "The golden coins fall and tumble, the hands stretch and try to catch them.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 10,
+"word": "Except",
+"img": "The same old man as in image 1, a funny old Greek philosopher with a huge nose, bushy white beard and wild white hair, wearing only a ragged faded blue cloth lies on his back in bright golden sunlight with both hands behind his head and a blissful smile, his bare feet crossed, beside his huge terracotta jar, a tiny yellow butterfly above him.",
+"move": "He smiles with closed eyes, his crossed foot bobs up and down, the little butterfly flutters over him.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 11,
+"img": "Today, in a small office: a big smiling salesman in a dark blue suit and red tie leans over a desk and holds out a golden gift box and a long contract. He stands right in front of the window and blocks the sun, his big blue shadow falls over a young person with messy brown hair and a yellow hoodie who sits at the desk.",
+"move": "The salesman leans closer and holds out the golden box, grinning, the young person looks up at him.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 11,
+"word": "check",
+"img": "Today, in a small office: a young person with messy brown hair and a yellow hoodie leans far to the side at the desk and looks past the dark blue suit of a big salesman towards the window. A beam of warm yellow sunlight falls on the smiling face.",
+"move": "The young person leans further to the side, the sunlight grows brighter on the face, a slow happy smile.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+}
+],
+"dionysus_cinema": [
+{
+"line": 0,
+"img": "Medium shot from the front: the emperor Napoleon, a short stocky man of thirty-seven with a pale round clean-shaven face, a strong straight nose, dark brown hair combed forward, a wide black bicorne hat worn side to side, a dark green uniform coat with red collar and gold epaulettes, a white waistcoat, white breeches and high black riding boots runs straight towards us across a sunlit meadow in blind panic, mouth open, eyes wide, coat tails flying, one hand holding his hat, dust behind him.",
+"move": "He runs towards us in panic, arms pumping, coat tails flying, grass and dust fly up.",
+"frames": 37,
+"focus": [
+0.5,
+0.36
+]
+},
+{
+"line": 1,
+"img": "Wide shot from the front: hundreds and hundreds of brown and white rabbits charge across a sunlit meadow in clouds of golden dust, and in front of them the emperor Napoleon, a short stocky man of thirty-seven with a pale round clean-shaven face, a strong straight nose, dark brown hair combed forward, a wide black bicorne hat worn side to side, a dark green uniform coat with red collar and gold epaulettes, a white waistcoat, white breeches and high black riding boots runs for his life towards us. Tall trees behind.",
+"move": "The hundreds of rabbits leap and run towards us through the dust, he runs in front of them.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 2,
+"img": "The emperor Napoleon, a short stocky man of thirty-seven with a pale round clean-shaven face, a strong straight nose, dark brown hair combed forward, a wide black bicorne hat worn side to side, a dark green uniform coat with red collar and gold epaulettes, a white waistcoat, white breeches and high black riding boots stands proud and calm on a grassy hill at sunrise with one hand tucked into his waistcoat, behind him rows of white army tents, soldiers and blue, white and red flags in golden mist.",
+"move": "The flags wave slowly in the wind, mist drifts over the tents, he breathes calmly and lifts his chin.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 2,
+"word": "To",
+"img": "A French marshal of 1807, a man of fifty with a big head of frizzy dark curls, a dark blue uniform coat with rich gold embroidery and a red sash, smiles proudly and lifts a brown rabbit in both hands for us to see. Stacks of wooden cages stand on the grass behind him.",
+"move": "He smiles and lifts the rabbit a little higher, the rabbit twitches its nose and moves its ears.",
+"frames": 37,
+"focus": [
+0.5,
+0.38
+]
+},
+{
+"line": 3,
+"img": "A long wall of old wooden cages stacked on a green meadow in golden morning light, in every cage several brown and white rabbits look out between the bars. The hands of soldiers in blue sleeves lift the wooden doors.",
+"move": "The wooden doors slide up, the rabbits push forward and hop out into the grass.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 4,
+"img": "Low camera in the grass: dozens of brown and white rabbits sit perfectly still in a sunlit meadow, all with their ears up, all staring straight at us.",
+"move": "The rabbits sit still and stare at us, their noses twitch, their ears turn towards us.",
+"frames": 37,
+"focus": [
+0.5,
+0.45
+]
+},
+{
+"line": 4,
+"word": "They",
+"img": "Low camera in the grass: a great crowd of brown and white rabbits leaps straight at the camera, paws and ears in the air, grass flying, golden backlight, very dynamic.",
+"move": "The rabbits leap and bound straight towards the camera, grass flies up.",
+"frames": 37,
+"focus": [
+0.5,
+0.45
+]
+},
+{
+"line": 5,
+"img": "Three French generals of 1807 in dark blue uniform coats with gold epaulettes and black bicorne hats with feathers throw their heads back and laugh loudly on a sunny meadow, one slaps his knee.",
+"move": "The three generals laugh hard, their shoulders shake, one slaps his knee, the feathers on their hats bounce.",
+"frames": 37,
+"focus": [
+0.5,
+0.38
+]
+},
+{
+"line": 5,
+"word": "Until",
+"img": "Close-up near the ground: two high polished black riding boots stand in the grass, brown and white rabbits crowd around them, several stand on their hind legs with their front paws on the leather, sniffing.",
+"move": "The rabbits climb up the boots with their front paws, sniff and push, more rabbits hop in.",
+"frames": 37,
+"focus": [
+0.5,
+0.45
+]
+},
+{
+"line": 5,
+"word": "legs",
+"img": "The emperor Napoleon, a short stocky man of thirty-seven with a pale round clean-shaven face, a strong straight nose, dark brown hair combed forward, a wide black bicorne hat worn side to side, a dark green uniform coat with red collar and gold epaulettes, a white waistcoat, white breeches and high black riding boots leans back in alarm with raised arms while many brown and white rabbits climb up his white breeches, hang on to his green coat and sit on his arms, one rabbit sits on top of his black hat.",
+"move": "The rabbits climb higher and wriggle on his coat, he twists and leans back with raised arms, eyes wide.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 6,
+"img": "Low angle: the emperor Napoleon, a short stocky man of thirty-seven with a pale round clean-shaven face, a strong straight nose, dark brown hair combed forward, a wide black bicorne hat worn side to side, a dark green uniform coat with red collar and gold epaulettes, a white waistcoat, white breeches and high black riding boots swings a long riding whip high over his head with one arm, furious, coat flying, golden dust in the air, rabbits in the grass around him.",
+"move": "He swings the whip in a circle over his head, his coat flies, dust swirls.",
+"frames": 37,
+"focus": [
+0.5,
+0.38
+]
+},
+{
+"line": 6,
+"word": "So",
+"img": "Seen from high above, straight down on a green meadow: a huge stream of hundreds of brown and white rabbits splits into two curved streams that flow around one small man in a dark green coat and black hat who stands alone in the middle.",
+"move": "The two streams of rabbits flow around the small man on both sides and close in behind him.",
+"frames": 37,
+"focus": [
+0.5,
+0.45
+]
+},
+{
+"line": 7,
+"img": "A general's campaign map of 1807 on a dark wooden table in candlelight, seen from above. A small black toy bicorne hat stands in the middle of the map, and two long curved rows of small red wooden soldiers close in on it from the left and from the right.",
+"move": "The candlelight flickers over the map, the shadows of the small red soldiers move, the camera glides slowly closer.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 8,
+"img": "The emperor Napoleon, a short stocky man of thirty-seven with a pale round clean-shaven face, a strong straight nose, dark brown hair combed forward, a wide black bicorne hat worn side to side, a dark green uniform coat with red collar and gold epaulettes, a white waistcoat, white breeches and high black riding boots throws himself head first through the open door of a dark green imperial carriage with gold ornaments, his legs in black boots kick in the air, on a sunny meadow.",
+"move": "He scrambles into the carriage head first, his legs kick, the carriage rocks on its wheels.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 8,
+"word": "They",
+"img": "Many brown and white rabbits leap high through the air into the open door of a dark green imperial carriage with gold ornaments, on a sunny meadow, golden dust.",
+"move": "Rabbit after rabbit jumps up through the open door into the carriage, the carriage rocks.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 9,
+"img": "Inside a carriage with buttoned red velvet walls: the emperor Napoleon, a short stocky man of thirty-seven with a pale round clean-shaven face, a strong straight nose, dark brown hair combed forward, a wide black bicorne hat worn side to side, a dark green uniform coat with red collar and gold epaulettes, a white waistcoat, white breeches and high black riding boots sits stiffly squeezed into the corner of the seat, afraid to move, surrounded by calm brown and white rabbits who sit on the seat, on his lap and on his shoulder and all look at him.",
+"move": "He sits frozen and only his eyes move from side to side, the rabbits twitch their noses and look at him.",
+"frames": 37,
+"focus": [
+0.5,
+0.38
+]
+},
+{
+"line": 9,
+"word": "They",
+"img": "A French farmyard of 1807 in warm evening light: an old farmer with a straw hat, a blue smock and a kind smile carries a basket full of green lettuce through a gate, dozens of brown and white rabbits run to him and stand up on their hind legs.",
+"move": "The farmer walks towards us and smiles, the rabbits hop around his feet and stretch up to the basket.",
+"frames": 37,
+"focus": [
+0.5,
+0.38
+]
+},
+{
+"line": 10,
+"img": "Extreme close-up of the face of a brown rabbit in the grass, one large dark shining eye, in the eye the tiny reflection of a man on a meadow, soft golden light, every hair visible.",
+"move": "The rabbit's nose twitches, its whiskers tremble, it blinks once, its ear turns.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 10,
+"word": "man",
+"img": "Seen from very low through tall blurred grass, from the eyes of a rabbit: far away the dark silhouette of a man with a wide hat walks across a golden field towards us, huge evening sun behind him.",
+"move": "The man walks slowly towards us through the field, the blurred grass sways in front.",
+"frames": 37,
+"focus": [
+0.5,
+0.4
+]
+},
+{
+"line": 11,
+"img": "Funny close-up portrait of a fluffy brown rabbit in the grass staring straight at us with huge hopeful eyes, mouth open, a piece of green lettuce hanging from its mouth, golden light.",
+"move": "The rabbit chews quickly, the lettuce leaf gets shorter, its nose twitches.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 12,
+"img": "A dark green imperial carriage with gold ornaments drives away from us down a country road between fields in golden evening light, a long joyful crowd of hundreds of brown and white rabbits hops after it, dust in the sun.",
+"move": "The carriage rolls away down the road, the rabbits hop after it, golden dust rises.",
+"frames": 37,
+"focus": [
+0.5,
+0.42
+]
+},
+{
+"line": 12,
+"word": "He",
+"img": "The emperor Napoleon, a short stocky man of thirty-seven with a pale round clean-shaven face, a strong straight nose, dark brown hair combed forward, a wide black bicorne hat worn side to side, a dark green uniform coat with red collar and gold epaulettes, a white waistcoat, white breeches and high black riding boots sits on the grass of a sunny meadow, tired, and holds out a fresh green lettuce leaf to a brown rabbit on his lap, brown and white rabbits sit all around him and eat lettuce, a small gentle smile on his face.",
+"move": "The rabbit on his lap nibbles the leaf, he looks down at it and smiles a little, the rabbits around him chew.",
+"frames": 37,
+"focus": [
+0.5,
+0.38
+]
+}
+]
+}
