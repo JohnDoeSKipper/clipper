@@ -18,9 +18,14 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6          # only for the davinci narrator (engine/narrator.py)
+        id: py312
+        with:
+          python-version: '3.12'
+          update-environment: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
@@ -29,7 +34,7 @@ jobs:
         with:
           node-version: 24
       - name: System packages
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 sox libsndfile1
       - name: Voice model, piano samples, scores (downloaded once, then cached)
         uses: actions/cache@v5
         with:
@@ -46,6 +51,20 @@ jobs:
           { pip install -q -r requirements.txt && (cd engine/stage && npm install --no-audit --no-fund --silent); } 2>&1 | tee -a "$RUNNER_TEMP/run.log"
       - name: Download fixed assets
         run: set -o pipefail; python engine/fetch.py base 2>&1 | tee -a "$RUNNER_TEMP/run.log"
+      - name: What the narrator has read already (after a run that broke off)
+        uses: actions/cache@v5
+        with:
+          path: cache/takes
+          key: takes-${{ hashFiles('specs/queue/*.json') }}
+      - name: The davinci narrator reads the Paintings scripts
+        # half an hour a script. If it fails, the Philosophy videos are still made, and the painting lands in specs/failed with the reason
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          shopt -s nullglob
+          specs=(specs/queue/*.json)
+          if [ ${#specs[@]} -eq 0 ]; then echo "Nothing in the queue."; exit 0; fi
+          sh scripts/narrator.sh "${{ steps.py312.outputs.python-path }}" "${specs[@]}" 2>&1 | tee -a "$RUNNER_TEMP/run.log"
       - name: Render everything in the queue
         id: render
         run: |

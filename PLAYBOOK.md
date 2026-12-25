@@ -3,6 +3,19 @@
 For the daily writer (Claude). Read this file fully at the start of every run; read nothing else unless a step says so.
 The owner is Jared. He reviews videos and gives corrections; every correction is added to "What Jared has asked for" at the bottom.
 
+## The four channels
+
+What each channel is for, in Jared's words of 2026-12-25, and how it looks. A look is chosen once and kept for good: never vary it.
+
+| Channel | What it is for | Look and voice |
+|---|---|---|
+| **davinci decode** (`"channel": "paintings"`) | One painting, and the story inside it. | **Locked** ("I love it. lock it down. for all videos for this channel from now on, i want to use this exact style and setup and everything"): one long look, see Paintings channel. |
+| **diogenes decode** (`"channel": "philosophy"`) | **Thought experiments.** Every video puts the viewer inside one. No lives of philosophers, no laboratory studies, no famous quotes as the subject; they may only come in as proof or as a turn. | Smooth clay is being finished for him to see. Until it is wired in, the stage in this file. |
+| **dionysus decode** (not live yet) | **Introduces historical figures, and tells famous stories from history.** | Smooth clay, being finished. |
+| **daedalus decode** (not live yet) | How things around us work. Be brave: **complex, underrated, often overlooked mechanisms and ideas**, not the ones everybody has seen explained. | The white model, being finished. |
+
+Ideas for the two new channels wait in `topics/history.md` and `topics/engineering.md`.
+
 ## What you do each day
 
 **No approval step (Jared, 2026-11-22).** You write each script straight into `specs/queue/`; your push makes GitHub render it, and it is posted on a coming evening. Nobody reads it before it is made, so your own checks are the only gate: be strict. Jared watches every video after it is made; his feedback arrives in `feedback/inbox.md` and must improve the next videos.
@@ -16,7 +29,7 @@ Output per day: up to **1 Paintings video + 1 Philosophy video**, plus picture r
 5. **Paintings.** In `topics/paintings.md`:
    - A line marked `inbox` has pictures waiting in `inbox/<id>/`. Take the one with the best story (see "One scene, told well"; the oldest if they tie): write its spec (see Writing the script, then Paintings), save it as `specs/queue/<id>.json`, mark the line `made` (older lines marked `drafted` count as made).
    - Count lines marked `inbox` or `requested`. If fewer than 2, write `requests/<id>.json` for the next `todo` lines and mark them `requested`. (A `requested` line whose `inbox/<id>/meta.json` now exists becomes `inbox`.)
-6. **Philosophy.** Philosophy videos show real pictures too (see "Show what you say"), so they also request pictures a day ahead: in `topics/philosophy.md` keep the next two `todo` lines `requested` (a request with only `look_for`, no `painting`; a `requested` line whose `inbox/<id>/meta.json` exists becomes `inbox`). Take the `inbox` line with the best story (the oldest if they tie) (or, if none has arrived yet, request it, wait for it as described under Remaking, then go on), write its spec as `specs/queue/<id>.json`, mark it `made`.
+6. **Philosophy** (thought experiments only, Jared 2026-12-25; lines marked `parked` are not, leave them). Philosophy videos show real pictures too (see "Show what you say"), so they also request pictures a day ahead: in `topics/philosophy.md` keep the next two `todo` lines `requested` (a request with only `look_for`, no `painting`; a `requested` line whose `inbox/<id>/meta.json` exists becomes `inbox`). Take the `inbox` line with the best story (the oldest if they tie) (or, if none has arrived yet, request it, wait for it as described under Remaking, then go on), write its spec as `specs/queue/<id>.json`, mark it `made`.
 7. **Check before you push.** For each new spec: `python engine/build.py specs/queue/<id>.json --draft`. Fix every `WARNING`. Look at `out/<id>_sheet.jpg` **once**; fix what is wrong; redraw and look once more only if you changed staging. Re-read the script once against the self-check below. Then add the script to the top of `catalog/approved-scripts.md` (same format, with its story shape after the date; keep the newest 12).
 8. Write the report to `notes/<date>.md` (Malaysia date, `TZ=Asia/Kuala_Lumpur date +%F`), at most five short lines: what was made (with its story shape; with the Philosophy style and why, in five words), what feedback you applied, what was requested, and anything Jared should know (first use of a music piece, a new prop, a problem you could not fix).
 9. `git add -A && git commit -m "<date>: <ids>" && git push`. The push starts the render. End the run with the same report.
@@ -90,7 +103,7 @@ The best short-form storytellers (Clayrified: 500K followers, 200M views with 75
 How the beats map onto a story: hook = the moment · question = what's at stake / what we're about to find out · reveal1-3 = events that escalate (each happens *to* someone; never a free-standing fact) · turn = the twist line · mirror = the viewer's life · payoff = the answer + the callback.
 
 **Signature openers** (Jared, 2026-12-08: every video must be recognisable as its channel). Each channel opens its own way, every time; vary everything after the first words, and the hook rules still apply:
-- davinci decode: sentence 1 points at the detail on screen with "This" or "That" and makes it a story ("This pearl has no hook." · "That tiny boat is about to be crushed.").
+- davinci decode: sentence 1 says something startling about the painting that is on the screen, whole ("Somebody is drowning in this painting."). The next one or two invite us to look for it ("Take a good look. Can you find him?").
 - diogenes decode: sentence 1 puts the viewer inside the scene, second person, present tense ("You're standing next to a lever." · "You wake up wired to a stranger's kidneys.").
 - Planned channels (not live yet): dionysus decode opens "This is <Name>." plus the snap; daedalus decode opens "Every time you <everyday action>, ...".
 
@@ -132,15 +145,16 @@ Every sentence in the spec carries `"beat"` and (from the second sentence on) `"
 
 There is no link for "and also" or "now, a different thing": if a sentence can only be joined with "and", cut it or move it. A new beat always starts with `but`, `so`, `because` or `answer`. In the words themselves, pick up something from the sentence before (its object, number or person) so the ear follows the thread. Write the connecting word only when the link would be lost without it ("One scene, told well", rule 6).
 
-**On-screen hook.** `"hook_text"`: 3-7 words shown big at the top while the hook is spoken (about 2.5-6 s). It sharpens the spoken line; it does not repeat it. For "This print cost about two bowls of noodles" the text is "SOLD FOR $2.76 MILLION"; for a thought experiment, the dilemma in a phrase.
+**On-screen hook** (Philosophy only; davinci decode shows no text but the captions). `"hook_text"`: 3-7 words shown big at the top while the hook is spoken (about 2.5-6 s). It sharpens the spoken line; it does not repeat it. For "This print cost about two bowls of noodles" the text is "SOLD FOR $2.76 MILLION"; for a thought experiment, the dilemma in a phrase.
 
 **Pacing is automatic.** With beats set, the generator breathes for you: one take per one or two sentences, a short pause inside a beat, a longer one between beats, the longest before the turn and the payoff, and 1.6 s held after the last word. Do not write `passages`; write a `"gap"` only to override one pause.
 
 ### 3b. Show what you say (every sentence, both channels)
+*Paintings: here the painting itself does the showing. See Paintings channel; at most two other pictures in a video.*
 Jared (2026-11-23): *add as many reference pictures as needed, source them all, and always make sure the video shows what the script is saying.*
 - **Name it, show it.** Whenever a sentence names a real person, place, object, document, event or another artwork, the screen shows a real picture of it while it is said: a portrait, a photograph, the letter, the other painting, the building, the map. Find them on Wikimedia Commons (public-domain and CC files only; credits are added automatically). An illustration, map or stage prop is the fallback only when no real picture exists.
-- **Request as many as the script needs**, usually 5-8 per video. Plan them from the beat sheet: one `look_for` entry per thing the script names. If a search returns nothing usable, try a second wording before you give up on the picture.
-- **Paintings:** every sentence of the reveals and the turn shows something specific: a ring on the exact detail it talks about (starting as the sentence starts, not on its last word) or an insert picture of what it names. At least 4 inserts.
+- **Philosophy: request as many as the script needs**, usually 5-8 per video. Plan them from the beat sheet: one `look_for` entry per thing the script names. If a search returns nothing usable, try a second wording before you give up on the picture.
+- **Paintings:** the camera is on the exact place a sentence talks about as the word is spoken. Another picture only when the story cannot be told without it: never more than two.
 - **Philosophy:** every sentence starts something new on screen (a prop action, an overlay, a photo or a new angle), and every real person, place, study or event named gets a `photo` overlay.
 - The draft check enforces this: `sentence N shows only the plain painting`, `nothing on screen changes`, `no real pictures`. Fix every one.
 
@@ -149,14 +163,14 @@ Jared (2026-11-23): *add as many reference pictures as needed, source them all, 
 2. Angle, answer, logline (step 2), plus the motif and the one real quote you will use.
 3. Beat sheet in your scratch work: one line per beat saying which fact goes there and how it links to the next ("reveal1: the new Prussian blue, so publishers advertised it" → "but: popular prints wore out their blocks").
 4. Write the sentences beat by beat, tagging `beat` and `link`. Spoken English, 6-16 words each, varied length; one idea per sentence; the story in the present tense.
-5. Write the hook **last**, with the channel's signature opener, then `hook_text` and two alternative hooks in `"hooks"`.
+5. Write the hook **last**, with the channel's signature opener, then two alternative hooks in `"hooks"` (and, for Philosophy, `hook_text`).
 6. Read the whole script once as one paragraph, aloud in your head, as a viewer. Mark the exact sentence where you would swipe away; fix it. Check: does each sentence come out of the one before? Does the payoff answer the question asked at the start?
 7. Run the draft check. It prints the beat map (`beats: hook 0-4s | question 4-9s | ...`) and a WARNING for anything that breaks the spine; fix every one.
 
 ### 5. Depth (the "complex enough" test)
 - Depth comes from going further into one thing, not from adding things: 3-4 facts a curious adult would not already know (surprise 4-5), and at least **one real explanation of why or how** (a cause and its effect) that the story depends on.
 - **Myth-check:** if the topic has a popular story, find out whether it is true. A popular belief the evidence overturns makes an excellent `but`.
-- **Paintings:** choose the thread from: the human story (the artist's situation and what they risked); how it was made (material or technique, and why that choice mattered); a detail the eye misses; the context that changes its meaning (history, politics, science, money); what happened to it afterwards. Show what you say: every reveal gets a highlight or an insert.
+- **Paintings:** choose the thread from: the human story (the artist's situation and what they risked); how it was made (material or technique, and why that choice mattered); a detail the eye misses; the context that changes its meaning (history, politics, science, money); what happened to it afterwards. The best thread is one the viewer can *see* in the painting: they look at it again at the end, and it has changed.
 - **Philosophy:** choose the one or two that belong in the scene: who proposed it and what it cost them; the strongest case for the other side; a real case where it happened; the move most people miss. Never all of them. End on a question harder than the one you started with.
 - No filler. Cut "very", "really", "iconic", "masterpiece", "little did he know", "in this video", "but that's not all".
 
@@ -184,13 +198,23 @@ The word must appear in that sentence's `text` exactly (punctuation and case ign
 
 ## Paintings channel (davinci decode)
 
-Look approved by Jared: the framed painting on a blurred backdrop, slow continuous camera, white serif captions, a classical piano piece under a calm British female voice. **65-88 s, 150-180 words, 16-22 sentences.**
+**Locked by Jared on 2026-12-25, for every video of this channel from now on. Never change the look, the voice, the captions or the sound.** He calls it perfect; its name is "One long look". The whole painting first; then one camera that never cuts and never hurries goes to the places the story talks about; a warm male storyteller; a quiet piano; white serif captions. *"It just has to be simple. The painting itself should be the main attention."* What he turned down, so that it never comes back: many cuts and transitions, many inserted pictures, rings, labels, arrows, maps, text on the screen, props, effects.
 
-Staging the structure: the hook over the opening pull-back from a detail → context with a photo of the place, person or object (**photo first**, map or illustration only when no usable photo exists) → each reveal found by the camera (ring, then zoom) or shown as an insert → the turn → the payoff on the whole painting.
+The engine does all of it (`engine/calm.py`, `engine/narrator.py`). A spec only says what is told, where the camera looks and when.
 
-**Never show only the painting.** Every video needs at least 2 inserts, ideally 3, (things that are not the painting): the place, the artist, the model, a sketch, the object depicted, the room it hangs in.
+**The model is `catalog/locked/fall-of-icarus.json`: the film he approved, written as a spec.** Read it before every painting. Copy its way of telling, never its words.
 
-**Never cut into a detail.** A highlight always goes: whole painting → ring drawn around the detail → camera glides in. The engine does this; you only give the region and the cue words.
+**65-88 s, 150-185 words, 20-30 short sentences** (most of them 3-9 words; one thing to look at in each).
+
+### How it is told
+1. **The whole painting**, untouched, for at least the first 4 seconds. Over it: sentence 1, startling and true, about this painting ("Somebody is drowning in this painting.").
+2. **An invitation to look** (`question`), and then silence (`"gap"` 1.4-1.6), so that they really do.
+3. **A walk through the painting**, one place per sentence, each found by the camera as its word is spoken. Name what we see in plain words. End the walk on the detail that starts the story.
+4. **The story behind it**: who, what happened, what the painter did differently, and why. Here, and only here, one other real picture may help (another painter's version, the real person, the earlier state). Most videos need one; never more than two; each stays 2.5-7 s.
+5. **Back to places we have already seen**, which now mean something else. This is where the best fact lives.
+6. **The turn over the whole painting**, in one or two lines ("So this isn't a painting of a boy who fell. It's a painting of everyone who didn't notice."), a long silence, and a last slow look at one place while the last line is said. The last line belongs to the viewer.
+
+Silences matter as much as words: leave `"gap"` 0.5-0.9 after a sentence the viewer has to take in, 1.0-1.3 before the last line. Without a `gap` the narrator uses 0.5 inside a beat and 0.8 between beats.
 
 ### Step 1: request pictures (a day ahead)
 
@@ -198,44 +222,42 @@ Staging the structure: the hook over the opening pull-back from a detail → con
 ```json
 {"items": [{"id": "girl-pearl-earring",
   "painting": "File:1665 Girl with a Pearl Earring.jpg",
-  "look_for": {"delft": "View of Delft Vermeer painting", "museum": "Mauritshuis The Hague exterior", "artist": "Johannes Vermeer The Procuress self-portrait detail"}}]}
+  "look_for": {"tronie": "Vermeer Study of a Young Woman Metropolitan Museum"}}]}
 ```
-`painting` is an exact Wikimedia Commons file title if you are sure of it, otherwise search words ("Girl with a Pearl Earring Vermeer Mauritshuis"). `look_for` holds 3-5 searches; each returns up to 3 candidates. Ask for real photos and period images; prefer the artist's own works and museum photographs. Only public-domain and CC-licensed files are returned, and credits are added automatically.
+`painting` is an exact Wikimedia Commons file title if you are sure of it, otherwise search words ("Girl with a Pearl Earring Vermeer Mauritshuis"). **Take the largest good scan** (8,000 pixels or more across): the camera goes close, and never closer than the scan is sharp. `look_for` holds one or two searches, for the one or two other pictures the story needs; each returns up to 3 candidates. Only public-domain and CC-licensed files are returned, and credits are added automatically.
 
 **When Wikimedia's search is busy** (a request takes over 5 minutes, or `status/fetch.txt` says cancelled: the job stops at 20 minutes and saves nothing): find exact file names with a web search limited to commons.wikimedia.org and request those, several joined by `|` (`"lemon": "File:Lemon juice.jpg|File:Limonu.jpg"`). That skips the search and takes under a minute. Files under 1000 px wide are dropped. Never put more than two ids in one push.
 
 ### Step 2: write the spec (when the inbox has arrived)
 
-Look once at `inbox/<id>/painting_preview.jpg` (to place highlights) and once at `inbox/<id>/inserts_preview.jpg` (tiles labelled `key #n`). `meta.json` lists titles and descriptions if you need to tell candidates apart. If the painting preview is the wrong picture, re-request with a better title and take the next inbox instead.
+Look once at `inbox/<id>/painting_preview.jpg` (to measure places) and once at `inbox/<id>/inserts_preview.jpg` (tiles labelled `key #n`). `meta.json` lists titles and descriptions. If the painting preview is the wrong picture, re-request with a better title and take the next inbox instead.
 
 ```json
-{"id": "girl-pearl-earring", "channel": "paintings",
- "angle": "Why is a painting of a nameless girl one of the most famous faces in art?",
- "story": {"who": "...", "wants": "...", "moment": "...", "obstacle": "...", "change": "...", "shape": "secret"},
- "hooks": ["<other opening line>", "<other opening line>"],
- "painting": {"title": "Girl with a Pearl Earring", "artist": "Johannes Vermeer", "year": "c. 1665", "museum": "Mauritshuis, The Hague"},
- "script": [{"text": "...", "gap": 0.7}, {"text": "..."}],
- "passages": [[0], [1, 2], [3], [4, 5], [6]],
- "music": {"piece": "bach-goldberg-aria"},
+{"id": "...", "channel": "paintings", "angle": "...", "logline": "...", "story": {"...": "..."}, "hooks": ["...", "..."],
+ "painting": {"title": "Landscape with the Fall of Icarus", "artist": "Pieter Bruegel the Elder", "year": "about 1560", "museum": "Royal Museums of Fine Arts of Belgium, Brussels"},
+ "script": [{"text": "Somebody is drowning in this painting.", "beat": "hook", "gap": 0.6}, {"text": "Can you find him?", "beat": "question", "link": "so", "gap": 1.6}],
+ "music": {"piece": "mussorgsky-old-castle"},
  "timeline": [
-  {"type": "reveal", "from": [0.5, 0.4, 2.6], "until": 3.2},
-  {"type": "insert", "kind": "image", "pick": ["delft", 0], "caption": "Delft, painted by Vermeer himself", "at": "1", "to": "2-0.3"},
-  {"type": "insert", "kind": "map", "place": "Delft", "sub": "Dutch Republic, 1665", "lat": 52.01, "lon": 4.36, "at": "2", "to": "3-0.3"},
-  {"type": "highlight", "region": [0.56, 0.62, 0.05, 0.05], "ring": "3:pearl", "zoom": "3:pearl+0.5", "label": "NO HOOK, NO LOOP", "labelAt": "3:hook", "out": "4-0.4"},
-  {"type": "highlight", "region": [0.5, 0.25, 0.2, 0.12], "ring": "4:turban", "zoom": "4:turban+0.4", "out": "5-0.4",
-   "then": {"region": [0.47, 0.45, 0.04, 0.03], "ring": "4:eyes", "zoom": "4:eyes+0.4", "label": "...", "labelAt": "4:light"}},
-  {"type": "highlight", "region": [0.5, 0.5, 0.1, 0.4], "ring": "5:dark", "zoom": "5:dark+0.3", "out": "6-0.4",
-   "tilt": {"start": [0.5, 0.8], "to": [0.5, 0.2], "from": "5:rises", "until": "5:top+0.5"}}
- ],
- "sources": ["https://..."],
- "post": {"caption": "...", "tags": ["#vermeer", "#arthistory"]}}
+  {"type": "look", "at": "3:farmer", "to": "3:ploughing+0.5", "region": [0.38, 0.67, 0.16, 0.13]},
+  {"type": "picture", "at": "9:Other", "to": "10", "pick": ["gowy", 0], "title": "The Fall of Icarus", "by": "Jacob Peter Gowy · about 1637"},
+  {"type": "whole", "at": "11:ploughman", "to": "11:up+0.3"},
+  {"type": "light", "at": "11:ploughman", "to": "12", "region": [0.43, 0.65, 0.08, 0.20]},
+  {"type": "look", "at": "27:that+1.0", "to": "end", "region": [0.85, 0.76, 0.1, 0.09]}],
+ "sources": ["https://..."], "post": {"...": "..."}}
 ```
-- `region` = `[centre x, centre y, half-width, half-height]` as fractions of the painting (0,0 = top-left). Measure on the preview. Keep the ring a little larger than the detail.
-- `reveal.from` = `[x, y, zoom]`: the video opens close on that point and pulls back to the whole painting by `until` (3-3.5 s). Open on the most striking detail.
-- `highlight`: `ring` (ring starts drawing; the whole painting must be on screen), `zoom` (camera starts moving in, 0.3-0.6 s after `ring`), `out` (camera has left; must be before the next event). Optional `label` (2-4 words, CAPITALS) at `labelAt`; `labelSide` 1/-1 to move it right/left; `then` = a second, smaller detail inside the first; `tilt` = a slow pan from `start` to `to` while zoomed (for tall things). `scale` is automatic; set it only to override.
-- `insert` kinds: `image` (`pick`: `[key, n]` from the inbox, plus a short `caption`), `map` (`place`, `sub`, `lat`, `lon`; the last resort for "where"), `window` (barred asylum window; Van Gogh only). An insert covers the screen from `at` to `to`; leave 0.3 s before the next highlight's `ring`.
-- Events must not overlap, and are listed in time order. Between events the whole painting is shown.
-- **Music**: choose from `catalog/music.json` by matching the painting's mood and era to `mood` and `fits`. Pick the piece that is *right for this painting*, not the nearest familiar one; do not use the same piece on consecutive days. Pieces with `"approved": false` have not been heard by Jared yet: fine to use, but say so in your report the first time.
+- `region` = `[centre x, centre y, half-width, half-height]` as fractions of the painting (0,0 = top left). Measure on the preview, a little larger than the thing itself.
+- `look`: the camera **is there** at `at` (it leaves in time by itself) and stays until `to`; without `to` it stays until it has to leave for the next place. It drifts closer while it stays; `"pan": [x, y]` lets it drift to a second point (along a plough, down a sleeve). Set `at` on the word that names the thing.
+- `whole`: back to the whole painting. Use it when the story steps back, and for the turn.
+- `light`: the named place stays lit while the rest dims a little; `at` / `to`. For pointing at two or three places while the whole painting is on the screen. Sparingly: one or two moments in a video.
+- `picture`: another real picture, fading in and out over the camera. `title` and `by` are shown small.
+- The painting's title and painter appear by themselves while the first sentence of `reveal1` is spoken; move them with `{"type": "title", "at": ..., "to": ...}`.
+- 8-16 looks in a video. A look lasts at least 1.2 s, most of them 2-5 s. If two places are asked for too quickly, the draft check says `the camera reaches the place ... late`: take one look out, or let the one before it end sooner.
+- The first event comes after the whole painting has been on the screen for 4 seconds; let the story begin with the painting, not with a detail.
+- **Music**: always `mussorgsky-old-castle`, the piece in the film he approved.
+- **Voice**: the narrator is fixed. Use `"say"` for names he may misread (`"Broygel gave him this."`).
+
+### What the draft check looks at
+`python engine/build.py specs/queue/<id>.json --draft` prints the beats, the estimated length and a `WARNING` for everything that breaks the look (camera late, more than two other pictures, the painting not whole at the start, a sentence whose place the camera is not looking at). Fix them all, then look once at `out/<id>_sheet.jpg`: is every place in the frame, and is it the right one?
 
 ---
 
@@ -312,18 +334,22 @@ Full working examples: `specs/examples/trolley-problem.json` (hand-set cameras, 
 ## What Jared has asked for (do not break these)
 
 Paintings
-- Whole painting first, then circle the detail, then zoom. No sudden cuts into details.
-- Do not show only the painting: bring in photos of the place, the view, the people, related works. Use an exact photo when one exists; an illustration or map only as a last resort.
-- Classical music on every video, chosen to suit the painting; quiet, slow, good quality. It sits about 12 dB under the voice. (Engine default; do not raise `under_db`.)
-- Subtitles: plain white, classy serif, no coloured background, soft shadow only.
-- Narration is slow and unhurried. Jared wants a warm male storyteller voice with real emotion, like Clayrified's (2026-12-08); it arrives after the voice test. Until then keep the engine default: do not set `voice` in specs.
-- The channel is **davinci decode**: the watermark is the engine default (do not set `brand`).
+- **The look is locked (2026-12-25): "for davinci decode the style and everything is perfect. I love it. lock it down. for all videos for this channel from now on, i want to use this exact style and setup and everything."** One long look, the same narrator, the same piano, the same captions, in every video (Paintings channel). This replaces everything asked for this channel before.
+- Simple: "no need to overdo it. it just has to be simple. the painting itself should be the main attention." No "too many cuts", "transitions" or "animations"; nothing choppy or confusing.
+- The full painting first, then zoom into parts of it and tell their story and what is interesting about them. Other real pictures are allowed, but "don't do them too often".
+- The channel is **davinci decode**: the watermark is part of the look (do not set `brand`).
 
 Philosophy
-- Clay and PS2 styles are both approved; choose per idea.
+- **The channel is for thought experiments** (2026-12-25: "I need to also remind you that the diogenes decode channel is for thought experiments"). Pick only those from the topics file.
+- Clay and PS2 styles are both approved; choose per idea. (His new smooth clay look replaces both once he has approved it.)
 - Subtitles: plain white serif with shadow, no background plate.
 - Sound effects on actions (a train gets its whistle).
 - Voice: its own warm male storyteller voice with real emotion (2026-12-08); it arrives after the voice test. Until then keep the engine default: do not set `voice` in specs.
+
+The two new channels
+- **dionysus decode introduces historical figures and tells famous stories from history** (2026-12-25). It opens "This is <Name>."
+- **daedalus decode**: "remember to have more complex ideas also. remember to be more brave and introduce more underrated, interesting and often overlooked mechanisms and ideas" (2026-12-25, after a film about how a lock works, which was too simple). It must still be easy to follow: one mechanism, taken apart step by step.
+- Clay (2026-12-25): figures never tremble, movement is smooth, never choppy; the clay is smooth with only a little unevenness.
 
 General
 - No approval step (2026-11-22): scripts go straight to `specs/queue/` and are made. Jared watches every video and his feedback (in `feedback/inbox.md` or a chat) shapes the next ones.
@@ -331,8 +357,8 @@ General
 - Longer videos on both channels, built on surprising, little-known facts, never padding (2026-12-22: 65-88 s and 3-4 facts lived through, instead of six or more listed).
 - One video per channel every day: `kit.yml` builds the posting page at 7 pm and Jared posts by hand at 8 pm Malaysia time. Keep 1-3 videos ready per channel.
 - Every finished video also has its own page at `https://johndoeskipper.github.io/clipper/v/<id>/` (preview, save to phone, copy caption, copy YouTube title, channel, date), listed newest first by channel on **All videos** (`/v/`, with a per-phone "Posted" tick). `engine/kit.py` rebuilds them on every kit run, including right after each render; the newest videos (and tonight's) are kept on Pages within ~850 MB, older pages save from the Releases asset.
-- Every script follows the spine: hook (≤12 words, on-screen hook text) → question → three escalating reveals → turn → payoff that answers the question; every sentence linked to the one before with but / so / because / detail / answer; 3-4 facts told properly rather than many facts listed.
-- Show what you say: every person, place, object, document or artwork the script names is shown with a real picture while it is said (as many pictures as needed, usually 5-8, all sourced and credited); every sentence puts something on screen that matches it. Philosophy videos use `photo` overlays for this.
+- Every script follows the spine: hook (≤12 words; Philosophy with on-screen hook text) → question → three escalating reveals → turn → payoff that answers the question; every sentence linked to the one before with but / so / because / detail / answer; 3-4 facts told properly rather than many facts listed.
+- Show what you say: every sentence puts something on screen that matches it. Philosophy: every person, place, object, document or artwork the script names is shown with a real picture while it is said (`photo` overlays, usually 5-8, all sourced and credited). Paintings: the camera is on the place that is talked about.
 - Prove first (2026-12-08): free tools and free trials while the idea is being proven; a paid tool only once Jared has approved it.
 - Storytelling (2026-12-08): every video is one story about one person in one moment, told by a storyteller (the story engine), opening with the channel's signature opener.
 - Quality first, token use second: spend effort on research and writing; save it everywhere else.
@@ -350,3 +376,5 @@ Add dated one-line entries here whenever Jared corrects a video, and fold lastin
 - 2026-11-24: Jared (chat) asked for 3 extra videos per channel and 4 posts per channel tonight: made mona-lisa, night-watch, las-meninas, chinese-room, platos-cave, drowning-child; `catalog/posting.json` "tonight" {date: n} now sets how many videos per account the kit hands out that night (default 1). One-off, not a new daily rate.
 - 2026-12-08: Jared (chat): the storytelling is still lacking; he wants Clayrified-level story, voice and animation, each channel recognisable. Added the story engine (protagonist, opening inside the moment, present tense, real quotes, a motif, a one-line turn, the optional `mirror` beat, a callback ending) and a signature opener per channel. The Paintings channel is now davinci decode (watermark changed in the engine). Male storyteller voices, one per channel, come after the voice test. Two channels are planned: daedalus decode (engineering) and dionysus decode (history figures).
 - 2026-12-22: Jared (chat): the storytelling in both channels is still lacking; find a formula. Checked the six scripts made since 12-08: still lists (too many years, studies and connecting words). Added "One scene, told well" (story card, six shapes, 3-4 facts, one time jump, short punches, endings that happen), fixed model scripts in `catalog/model-scripts.md`, and story checks in `engine/story.py`. Length is now 65-88 s.
+- 2026-12-25: Jared (chat), after twelve pilots: davinci decode is locked, "One long look", exactly as in the film about the fall of Icarus, for every video from now on. New engine (`engine/calm.py`), new narrator (`engine/narrator.py`), new Paintings chapter in this file, the film as a model in `catalog/locked/`. The old rules for this channel (rings, labels, four or more inserted pictures, on-screen hook, a new piano piece each time) no longer hold.
+- 2026-12-25: Jared (chat): diogenes decode is for thought experiments; dionysus decode introduces historical figures and famous stories from history; daedalus decode must be braver: more complex, underrated, overlooked mechanisms. Added "The four channels", parked the topics that are not thought experiments, started `topics/history.md` and `topics/engineering.md`.
