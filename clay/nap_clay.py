@@ -144,7 +144,7 @@ def picnic(s, t, D, k):
 N = "napoleon"
 def runs(a, b, d, cycles, **k): return [dict(RUN, **a, **k), (0, d, b, "lin"), (0, d, dict(gait=cycles), "lin")]
 SHOTS = [
- dict(at="0", act={N: [dict(PROUD, turn=8, lx=-.65, ly=.15, yaw=-10, nod=-8), (1.55, .5, dict(yaw=0, nod=-4)), (1.65, .3, dict(lx=0, ly=-.05)), (2.05, .35, dict(brow=.8, lid=.36)), ("blink", 1.5)]}, cam=((2.7, -8.2, 1.0), (0, 0, 1.3), 38, 2.0), to=((1.1, -11.4, 4.2), (.05, 0, 4.35)), sets=[M]),
+ dict(at="0", act={N: [dict(PROUD, turn=8, lx=-.65, ly=.15, yaw=-10, nod=-8), (1.55, .5, dict(yaw=0, nod=-4)), (1.65, .3, dict(lx=0, ly=-.05)), (2.05, .35, dict(brow=.8, lid=.36)), ("blink", 1.5)]}, cam=((2.2, -7.3, 2.9), (.10, 0, 4.72), 38, 2.0), to=((1.0, -11.6, 4.0), (.05, 0, 4.30)), sets=[M]),
  dict(at="0:The", act={N: [dict(PROUD, y=-2.2, nod=-9, bow=-3, lid=.45, lx=0, ly=-.1), (1.2, .4, dict(lx=.7, ly=-.35, yaw=9)), ("blink", .5)], **{f"g{i}": [dict(x=(-4.45, 4.55, -7.6)[i], y=(2.8, 3.1, 6.4)[i], turn=(26, -28, 18)[i], lid=.3, mouth="line", hlk="rest", hrk="rest"), (.10 + .14 * i, .8, BOW)] for i in range(3)}}, cam=((-.5, -19.5, 2.2), (0, 0, 3.9), 41, 2.8, 17), to=((-.3, -17.6, 2.4), (0, 0, 4.0), 41), sets=[M]),
  dict(at="0:and", act={N: runs(dict(y=2), dict(y=-6.2), .98, 1.9)}, cam=((-.6, -7.4, 4.3), (0, 2, 4.85), 40, 1.4), to=((-.6, -15.0, 4.3), (0, -6.2, 4.85)), ease="lin", sets=[M]),
  dict(at="0:for", act={N: runs(dict(x=-8.6, turn=78), dict(x=9.4), 3.0, 5.7)}, cam=((0, -40, 8.5), (0, 0, 7.2), 42, 5.6), fx=rush_right, sets=[M, HD]),
