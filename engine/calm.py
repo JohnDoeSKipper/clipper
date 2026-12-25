@@ -16,6 +16,7 @@ W, H, FPS = 1080, 1920, 30
 FY = 800                    # the place the camera looks at sits at this height on the screen
 U = 1500.0                  # the painting is measured in units: 1500 across
 TALL = 1180                 # a tall painting, seen whole, is at most this many pixels high
+PTALL = 1040                # and any other picture this many, so that its title has room above it
 CREAM, SAND, GOLD = (255, 250, 238), (235, 224, 200), (240, 222, 178)
 
 
@@ -204,7 +205,7 @@ class Film:
         self.TL, self.total, self.late = TL, TL[-1]["scene_end"], []
         p = spec["painting"]
         im = load(os.path.join(root, p["file"]))
-        self.sharp = im.shape[1] / U                                       # pixels of the scan per unit
+        self.sharp = p.get("px", im.shape[1]) / U                           # pixels of the scan per unit (a draft draws a small preview, but moves as the real film will)
         self.P, self.PH = pyramid(grade(im)), U * im.shape[0] / im.shape[1]
         self.full = max(U, self.PH * W / TALL)
         self.whole = (U / 2, self.PH / 2)
@@ -310,7 +311,7 @@ class Film:
             if k > 0:
                 ow, oh = p["w"], p["h"]
                 z = 1.02 + .05 * seg(t, p["a"], p["b"] + 1.4)
-                wide = max(ow, oh * W / TALL) / z                              # units across: a tall picture stays whole
+                wide = max(ow, oh * W / PTALL) / z                             # units across: a tall picture stays whole
                 v = draw(p["P"], ow / 2, oh * .47, wide, ow)
                 x0, x1 = int(round(W / 2 - ow / 2 * W / wide)), int(round(W / 2 + ow / 2 * W / wide))
                 y0, y1 = int(FY - oh * .47 * W / wide), int(FY + oh * .53 * W / wide)

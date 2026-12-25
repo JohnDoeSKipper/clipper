@@ -1,1 +1,2 @@
-catalog/locked/fall-of-icarus.json
+pilots/remakes/american-gothic.json
+pilots/remakes/van-meegeren.json

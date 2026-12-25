@@ -209,6 +209,8 @@ def draft_assets(spec):
         if not os.path.exists(os.path.join(ROOT, p["file"])):
             raise FileNotFoundError(f'{p["file"]} is missing: push requests/{spec["id"]}.json first and wait for the inbox')
     meta = json.load(open(os.path.join(ROOT, d, "meta.json"))) if os.path.exists(os.path.join(ROOT, d, "meta.json")) else {"inserts": {}}
+    if (meta.get("painting") or {}).get("width"):
+        p["px"] = min(12300, meta["painting"]["width"])
     for ev in spec["timeline"]:
         if ev.get("type") == "picture" and not os.path.exists(os.path.join(ROOT, ev.get("file", "__none__"))):
             key, n = ev["pick"]
