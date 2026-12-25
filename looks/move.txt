@@ -1,1 +1,1 @@
-diogenes_felt:10
+diogenes_felt:6

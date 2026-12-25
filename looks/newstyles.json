@@ -271,7 +271,9 @@
   "lead": "Macro photograph of a handmade stop-motion puppet film in which everything is made of needle-felted wool, felt, yarn and fabric.",
   "style": "Pale blue wool sky with cotton clouds, soft daylight, shallow depth of field, visible wool fibres, bright cheerful colours, adorable and funny.",
   "move": "Handmade stop-motion film with needle-felted wool puppets, only the puppets move. The camera is still.",
-  "moves": {},
+  "moves": {
+   "6": "All the wool puppets in the long row bend forward together and bow deeply, their round heads go down low, the nearest one peeks up with its big glassy eyes and quickly bows again. Only the puppets move."
+  },
   "refs": {
    "0": [
     "looks/ref_fdio.jpg"
