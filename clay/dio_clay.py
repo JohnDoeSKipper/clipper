@@ -59,7 +59,7 @@ NEAR = ["street", "shadow"]; BACK = ["street", "southsky", "sun"]
 SHOTS = [
  dict(at="0", act={D1: [SLEEP, *snore()]}, cam=FACE, to=((-1.6, -5.8, 7.2), (.1, -.35, 2.05)), sets=["street"]),
  dict(at="0:sleeping", act={D1: [SLEEP, *snore(.2)]}, cam=((-7.2, -17, 5.2), (.2, -1.4, 2.7), 43, 2.2), to=((-6.6, -15.6, 4.9), (.2, -1.4, 2.7)), sets=["street", "stick", "home"]),
- dict(at="1", act={D1: [dict(SLEEP, hlk="grip", hlx=-.55, hly=-1.05, hlz=2.9), (.35, .3, dict(hlx=-.15, hlz=3.35, hly=-1.0)), (.8, .3, dict(hlx=-.05, hlz=3.2))]}, cam=((-3.4, -8.6, 6.0), (.1, -2.2, 1.9), 62, 1.1), sets=["street"]),
+ dict(at="1", act={D1: [SLEEP, (.40, .17, dict(hry=-1.55, hrz=2.25)), (.58, .12, dict(hry=-1.0, hrz=2.1)), (.78, .17, dict(hry=-1.5, hrz=2.2)), (.96, .12, dict(hry=-1.0, hrz=2.1))]}, cam=((-3.0, -9.4, 6.2), (.1, -2.7, 1.7), 58, 1.1), sets=["street"]),   # he pats his cloak, twice
  dict(at="1:stick", act={D1: [SLEEP]}, cam=((-.6, -9.5, 3.6), (2.8, .2, 3.0), 52, 1.0), sets=["street", "stick"]),
  dict(at="1:big", act={D1: [SLEEP, *snore()]}, cam=((8.6, -13.5, 7.4), (.2, 1.0, 2.6), 41, 2.0), to=((7.6, -12.4, 6.6), (.2, 1.0, 2.6)), sets=["street", "stick", "home"]),
  dict(at="1:The", act={D1: [dict(SLEEP, nod=34), (.1, .2, dict(flp=-30, frp=20)), (.45, .2, dict(flp=10, frp=-16)), (.8, .2, dict(flp=-24, frp=18)), (1.15, .2, dict(flp=4, frp=-6))]}, cam=((.1, -15.5, 3.0), (.1, -2.5, 2.3), 50, 1.6), to=((.1, -14.3, 2.9), (.1, -2.5, 2.3)), sets=["street", "home", "stick"]),
