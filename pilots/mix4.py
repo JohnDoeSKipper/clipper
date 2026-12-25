@@ -87,8 +87,107 @@ def daedalus():
     [put(word(3, "cut", 1) + .1 + j * .20, tap(1500, 5000, .07, 90), .10, (j - 2) * .2) for j in range(5)]; put(word(6, "straight") - .1, swish(.7, 900, 7000), .07); put(turns + .10, clunk(), .42); put(turns + .55, clunk(), .22)
     w = K.word; put(w(8, "ones") + .1, norm(knock(260) + 0), .30); put(w(8, "ones") + .62, knock(210), .26); put(w(8, "made") + .15, band(N(.9) * (.5 + .5 * np.sin(2 * np.pi * 19 * T(.9)) ** 2), 160, 1300) * np.sin(np.pi * T(.9) / .9) ** .6, .13); put(w(8, "made") + 1.0, norm(knock(150, .2)), .36); put(A[8] - .4, swish(.8, 200, 1500), .06)
     put(w(8, "Some") + .15, swish(.5, 300, 2400), .06); put(w(9, "Smaller") - .55, swish(.5, 400, 3500), .10); put(w(9, "pocket") + .08, thud(120, .25, 20), .30)
+    if look == "flat": put(A[7] - .15, norm(knock(120, .3)), .22); put(A[7] - .05, swish(1.4, 120, 900), .10)          # the door opens
     [put(w(9, "pocket") + .06 + j * .055, clink(r.uniform(3000, 4600), .22), .05, .15 * (-1) ** j) for j in range(4)]; return m, -13.5
-MUSIC = dict(davinci=davinci, daedalus=daedalus)
+def fanfare(b, t, notes, v=92, inst="tpt"):
+    for d, p, l in notes: b.n(inst, t + d, p, l, v)
+def snore(d=1.5): t = T(d); return norm(band(N(d), 90, 700) * (.35 + .65 * (np.sin(2 * np.pi * np.cumsum(27 + 7 * t / d) / SR) > .2)) * np.sin(np.pi * t / d) ** 1.4)
+def whistle(d=1.0, a=880, z=620): t = T(d); return np.sin(2 * np.pi * np.cumsum(a + (z - a) * (t / d) ** .7 + 9 * np.sin(2 * np.pi * 6 * t)) / SR) * np.sin(np.pi * t / d) ** 1.5
+def bird(f=3300): t = T(.16); return np.sin(2 * np.pi * np.cumsum(f + 700 * np.sin(np.pi * t / .16)) / SR) * np.sin(np.pi * t / .16) ** 2
+def crowd(d, lo=220, hi=1100): t = T(d); return norm(band(N(d), lo, hi) * (1 + .5 * np.sin(2 * np.pi * 2.3 * t) * np.sin(2 * np.pi * 1.1 * t)) * np.sin(np.pi * t / d) ** .5)
+def diogenes():
+    """a lazy tune in the sun on a plucked lute, a pompous little fanfare for the king; everything stops for the one word that matters"""
+    b = Band(); b.ins("lute", 24, 98, 52, 70); b.ins("bouz", 25, 66, 84, 70); b.ins("bass", 32, 92, 60); b.ins("fl", 75, 88, 78, 90); b.ins("tpt", 56, 78, 50, 80); b.ins("tuba", 58, 90, 70, 70); b.ins("str", 48, 66, 64, 100); b.ins("harp", 46, 86, 90, 100); b.ins("bsn", 70, 92, 58, 70); b.ins("cel", 8, 60, 96, 100); b.ins("dr", 0, 78, drum=True); w = word
+    scale = [62, 64, 66, 67, 69, 71, 73, 74, 76, 78]; q = .34
+    def lazy(a, z, v=74, tune=True):   # D major, two chords, a bass that strolls
+        t = a; i = 0; mel = [9, None, 7, 6, 4, None, 6, None, 7, None, 6, 4, 2, None, 0, None]
+        while t < z - .1:
+            c = [(38, (57, 62, 66)), (43, (59, 62, 67)), (38, (57, 62, 66)), (45, (57, 61, 64))][(i // 8) % 4]
+            if i % 8 in (0, 4): b.n("bass", t, c[0] + (7 if i % 8 == 4 and c[0] < 44 else 0), .55, v + 6)
+            if i % 8 in (2, 6): b.n("lute", t, c[1], .5, v - 14)
+            if i % 8 in (3, 7): b.n("lute", t, c[1][2], .3, v - 22)
+            if tune and mel[i % 16] is not None: b.n("fl" if (i // 16) % 2 else "lute", t, scale[mel[i % 16]] + (12 if (i // 16) % 2 else 0), .55, v)
+            t += q; i += 1
+        return t
+    lazy(.35, A[2] - .15); s = A[2] + .5; b.n("str", s, (38, 45, 50), E[2] + .55 - s, 78); b.n("bsn", s + .1, 38, 1.4, 70); b.n("dr", s, 41, .8, 60)                                  # the shadow
+    a = A[3]; fanfare(b, a - .05, [(0, 62, .16), (.17, 62, .16), (.34, 62, .16), (.51, 69, .55), (1.10, 66, .16), (1.27, 69, .16), (1.44, 74, .9)], 88); b.n("tuba", a + .5, 38, .5, 88); b.n("tuba", a + 1.44, 38, .9, 88); [b.n("dr", a - .05 + d, 38, .1, 66 + 2 * k) for k, d in enumerate((0, .17, .34, .51, 1.1, 1.27, 1.44))]; b.n("dr", a + 1.44, 49, 1.2, 64)
+    t = a + 2.5; i = 0
+    while t < w(4, "Only") - .35:   # he struts
+        c = [(38, (62, 66, 69)), (45, (61, 64, 69)), (38, (62, 66, 69)), (43, (59, 62, 67))][(i // 8) % 4]
+        if i % 2 == 0: b.n("tuba", t, c[0] if i % 4 == 0 else c[0] + (7 if c[0] < 42 else -5), .24, 84); b.n("dr", t, 36, .1, 60)
+        else: b.n("bsn", t, [x - 12 for x in c[1][:2]], .16, 66); b.n("dr", t, 38, .1, 44)
+        m = [74, None, 74, 78, 76, None, 73, None, 74, 73, 71, None, 69, None, 71, 73][i % 16]
+        if m and i >= 4: b.n("tpt", t, m, .2, 62)
+        t += .27; i += 1
+    b.n("dr", w(4, "Only") - .32, 49, .6, 50); lazy(w(4, "Only") + .05, A[5] - .2, 70, False); b.n("bsn", w(4, "bed") + .2, 45, .3, 80); b.n("bsn", w(4, "bed") + .45, 38, .5, 80)
+    for k, p in enumerate((50, 57, 62, 66, 69, 74, 78, 81, 86, 90)): b.n("harp", A[5] + 1.5 + k * .09, p, 2, 66)                          # ask me for anything
+    b.n("str", A[5], (50, 57, 62, 66), E[5] - A[5] + .4, 72); b.n("str", A[6] - .15, (55, 59, 62, 67), E[6] - A[6] + .6, 78)
+    for k, p in enumerate((79, 83, 86, 91, 86, 83, 86, 91, 95)): b.n("cel", A[6] + .55 + k * .12, p, 1, 66)
+    m = w(7, "Move") - .12; b.n("bass", E[7] + .16, 38, .5, 100); b.n("lute", E[7] + .16, (50, 57, 62), .5, 92)                                                                   # silence, then one dry pluck
+    a = A[8]; z = w(8, "Alexander") - .25; t = a; i = 0
+    while t < z:   # laughter: bassoon, clarinet-like flute and trumpet giggle downwards
+        for k, p in enumerate((74, 73, 71, 69)): b.n("bsn", t + k * .11, p - 12, .07, 92); b.n("fl", t + .055 + k * .11, p + 12 - (i % 2) * 2, .06, 82); b.n("tpt", t + k * .11, p, .05, 60)
+        b.n("tuba", t, 38 if i % 2 == 0 else 45, .2, 90); b.n("dr", t, 39, .1, 62); t += .54; i += 1
+    b.n("str", z + .35, (38, 50, 57, 62), E[8] - z + .5, 58); t = A[9]; i = 0
+    for d, c in ((0, (50, 57, 62, 66)), (2.2, (47, 54, 62, 66)), (A[10] - t, (43, 55, 59, 62)), (A[10] - t + 2.2, (45, 52, 61, 64)), (w(10, "Except") - t + .2, (38, 50, 57, 66))): b.n("str", t + d, c, 2.5, 66); b.n("bass", t + d, c[0] - 12 if c[0] > 47 else c[0], 1.6, 70)
+    for k, (d, p) in enumerate(((.2, 78), (.9, 76), (1.3, 74), (2.4, 71), (3.1, 74), (3.9, 73))): b.n("fl", t + d, p, .75, 66)
+    t = A[10]; [b.n("lute", t + k * .34, p, .6, 62) for k, p in enumerate((67, 71, 74, 71, 67, 71, 74, 71, 66, 69, 74, 69, 78))]
+    lazy(A[11] - .1, w(11, "check") - .15, 68); b.n("str", w(11, "check") - .05, (45, 57, 61, 64), 1.5, 62); e = E[11] - .05
+    for k, p in enumerate((50, 57, 62, 66, 69, 74)): b.n("lute", e + k * .055, p, 2.4, 84)
+    b.n("bass", e, 38, 2.4, 90); b.n("fl", e + .55, 86, 1.6, 62); b.n("cel", e + .9, 90, 1.5, 60); x = b.play()
+    put(.05, snore(1.3), .055); put(1.5, whistle(.8, 700, 520), .016); put(2.55, snore(1.3), .045); [put(t_, bird(f), .022, p) for t_, f, p in ((.6, 3300, .5), (.82, 3600, .5), (6.9, 3400, -.5), (7.08, 3200, -.5), (7.26, 3700, -.5), (E[11] + 1.6, 3300, .4), (E[11] + 1.8, 3650, .4))]
+    put(A[2] + .45, swish(1.3, 90, 700), .12); [put(A[3] - .5 + k * .24, thud(70, .2, 18), .10, .3 * (-1) ** k) for k in range(3)]; put(w(4, "bow") - .3, swish(.9, 300, 2600), .07); put(A[4] + .2, crowd(2.6), .025); put(w(7, "Move") + .2, swish(.35, 500, 4200), .05); put(w(7, "sun", 0, True) + .15, thud(60, .4, 12), .12); put(w(8, "burst") + .1, crowd(2.0, 300, 2400), .045); put(w(10, "buy") + .1, norm(sum(np.pad(ting(f, .5, 9), (int(k_ * SR), int((1.3 - k_) * SR)))[:int(1.8 * SR)] for k_, f in zip(np.sort(r.uniform(0, 1.2, 14)), r.uniform(2600, 5200, 14)))), .06)
+    return x, -15.5
+def dionysus():
+    """a little army band that takes itself very seriously, and then the rabbits: a galop that runs faster and faster"""
+    b = Band(); b.ins("sn", 0, 92, drum=True); b.ins("fife", 72, 84, 80, 80); b.ins("tpt", 56, 84, 48, 80); b.ins("tuba", 58, 94, 64, 70); b.ins("piz", 45, 100, 52, 60); b.ins("clar", 71, 90, 76, 70); b.ins("bsn", 70, 96, 56, 70); b.ins("str", 48, 78, 64, 100); b.ins("tim", 47, 100, 60, 90); b.ins("glo", 9, 56, 92, 90); b.ins("acc", 21, 74, 46, 70); b.ins("cb", 43, 90, 60, 60); w = word
+    G = [(43, (62, 67, 71)), (43, (62, 67, 71)), (50, (60, 66, 69)), (43, (62, 67, 71))]; run = [79, 78, 79, 81, 79, 78, 76, 74, 76, 78, 79, 83, 81, 79, 78, 76]
+    def galop(a, z, q=.125, v=80, fast=0.):
+        t = a; i = 0
+        while t < z - .05:
+            c = G[(i // 16) % 4]; d = max(.092, q - fast * (t - a))
+            if i % 4 == 0: b.n("cb", t, c[0], .12, v + 10); b.n("tuba", t, c[0], .10, v - 6)
+            if i % 4 == 2: b.n("piz", t, c[1], .1, v)
+            b.n("piz" if i % 2 else "clar", t, run[i % 16] - 12, .09, v + (6 if i % 4 == 0 else -8)); b.n("sn", t, 38, .05, 30 + 14 * (i % 4 == 0)); t += d; i += 1
+        return t
+    def march(a, z, q=.27, v=76, tune=True):
+        t = a; i = 0; m = [67, None, 67, 71, 74, None, 71, None, 72, None, 71, 69, 67, None, 62, None]
+        while t < z - .1:
+            c = G[(i // 8) % 4]
+            if i % 2 == 0: b.n("tuba", t, c[0] if i % 4 == 0 else c[0] - 5, .22, v + 8)
+            else: b.n("bsn", t, [x - 12 for x in c[1][:2]], .14, v - 12)
+            for k, h in ((0, 0), (.5, 1), (.75, 1)) if i % 2 else ((0, 0),): b.n("sn", t + k * q, 38, .05, (58 if h == 0 else 34))
+            if tune and m[i % 16]: b.n("fife", t, m[i % 16] + 12, .22, v); b.n("tpt", t, m[i % 16], .2, v - 12)
+            t += q; i += 1
+        return t
+    galop(.2, w(0, "life") + .1, .135, 82, .004); b.n("tim", w(0, "life") + .25, 43, .5, 96)                                                                                         # running for his life
+    b.n("bsn", w(1, "rabbits") + .55, 55, .13, 96); b.n("bsn", w(1, "rabbits") + .72, 50, .13, 92); b.n("bsn", w(1, "rabbits") + .89, 43, .35, 98)
+    march(A[2] - .15, E[2] + .1); b.n("piz", A[3] - .05, (55, 62, 67), .3, 80); [b.n("clar", A[3] + k * .16, p, .12, 66) for k, p in enumerate((62, 64, 66, 67, 69, 71, 72, 74))]; b.n("str", w(3, "cages") - .1, (43, 50, 55), 1.2, 66)
+    b.n("str", A[4], (43, 55, 58, 62), w(4, "They") - A[4] - .1, 54); [b.n("cb", A[4] + k * .52, 43, .12, 66) for k in range(4)]; galop(w(4, "They") - .05, E[4] + .45, .13, 84, .006)
+    t = A[5]; i = 0
+    while t < w(5, "Until") - .25:   # the generals laugh
+        for k, p in enumerate((79, 78, 76, 74)): b.n("clar", t + k * .10, p, .06, 92); b.n("bsn", t + .05 + k * .10, p - 24, .06, 92); b.n("tpt", t + k * .10, p - 12, .05, 60)
+        b.n("tuba", t, 43, .16, 90); t += .47; i += 1
+    for a, p in ((w(5, "boots"), 0), (w(5, "legs"), 1), (w(5, "coat"), 2)): b.n("piz", a + .02, [x + p for x in (55, 58, 62)], .25, 90); b.n("cb", a + .02, 43 + p, .3, 94); b.n("tim", a + .02, 43 + p, .4, 70 + 10 * p)          # one step higher each time
+    b.n("str", w(5, "Until") - .1, (43, 55, 58), A[6] - w(5, "Until"), 52); b.swell("str", w(5, "Until"), A[6], 60, 118); b.swell("str", A[6], A[6] + .1, 118, 100)
+    galop(A[6] - .05, w(6, "split") - .1, .125, 86); t = w(6, "split") - .05
+    while t < E[6] + .15: [b.n("sn", t + k * .09, 38, .05, 44 + 22 * (k == 0)) for k in range(3)]; b.n("tim", t, 43, .25, 78); b.n("str", t, (43, 50, 58), .24, 84); t += .29                                       # from both sides
+    fanfare(b, A[7] - .02, [(0, 67, .14), (.15, 67, .14), (.30, 67, .14), (.45, 72, .4), (.9, 71, .14), (1.05, 72, .14), (1.2, 74, .75)], 96); b.n("tuba", A[7] + .45, 48, .4, 94); b.n("tuba", A[7] + 1.2, 43, .7, 94); [b.n("sn", A[7] - .02 + d, 38, .05, 74) for d in (0, .15, .3, .45, .9, 1.05, 1.2)]; b.n("sn", A[7] + 1.2, 49, .8, 66)
+    galop(A[8] - .05, E[8] + .25, .118, 88, .003); b.n("tim", E[8] + .3, 43, .6, 100); b.n("sn", E[8] + .3, 49, .8, 74)
+    t = A[9] - .05; [b.n("clar", t + k * .42, p, .4, 64) for k, p in enumerate((74, 71, 67, 71, 74, 76, 74, 71, 72))]; [b.n("glo", t + .21 + k * .84, p, .8, 56) for k, p in enumerate((79, 83, 86, 83, 79))]; [b.n("piz", t + k * .84, c, .3, 58) for k, c in enumerate(((43, 59, 62), (50, 60, 66), (43, 59, 62), (48, 60, 64), (43, 59, 62)))]        # they are lambs, really
+    t = A[10]; [b.n("cb", t + k * .47, 43 if k % 2 == 0 else 50, .2, 62) for k in range(int((E[10] - t) / .47) + 1)]; b.n("str", t, (55, 62, 67), E[10] - t, 52); b.swell("str", t, E[10], 60, 112)
+    for k, p in enumerate((67, 71, 74, 79)): b.n("glo", A[11] + .02 + k * .05, p + 12, 1.6, 86)
+    b.swell("str", A[12] - .4, A[12] - .3, 100, 88); t = A[12] - .15; i = 0; WZ = [(43, (59, 62, 67)), (43, (59, 62, 67)), (50, (60, 66, 69)), (43, (59, 62, 67))]; M_ = [(0, 74, 2), (2, 71, 1), (3, 74, 2), (5, 79, 1), (6, 78, 2), (8, 76, 1), (9, 74, 3), (12, 71, 1), (13, 74, 1), (14, 79, 2)]; bt = .34
+    while t + i * bt < total - 1.7:   # a waltz for dinner
+        c = WZ[(i // 3) % 4]; b.n("cb" if i % 3 == 0 else "acc", t + i * bt, c[0] if i % 3 == 0 else c[1], .3 if i % 3 == 0 else .16, 80 if i % 3 == 0 else 58); i += 1
+    [b.n("acc", t + a * bt, p, d * bt * .95, 78) for a, p, d in M_]; b.n("acc", total - 1.75, (55, 62, 67, 71, 79), 1.2, 74); b.n("cb", total - 1.75, 43, 1.2, 92); b.n("glo", total - 1.7, (91, 95), 1.2, 60); x = b.play()
+    patter = lambda d, n, lo=90, hi=520: norm(sum(np.pad(tap(lo * u, hi * u, .06, 80) * g, (int(k * SR), int(d * SR) - int(k * SR) - int(.06 * SR))) for k, u, g in zip(r.uniform(0, d - .07, n), r.uniform(.7, 1.5, n), r.uniform(.3, 1, n))))
+    for a, z, n, g in ((.1, A[1] - .2, 150, .16), (w(4, "They"), E[4] + .5, 90, .17), (w(6, "split"), E[6] + .3, 160, .15), (w(8, "They") - .1, E[8] + .3, 60, .16), (w(12, "He") - 2.0, w(12, "He") - .2, 50, .07)): put(a, patter(z - a, int(n * (z - a) / 2.2)), g)
+    whip = lambda: norm(np.concatenate([swish(.26, 500, 6000) * .28, band(N(.16) * np.exp(-T(.16) * 60), 900, 12000)])); put(w(6, "whip") - .15, whip(), .34, .2); put(w(6, "whip") + .42, whip(), .2, -.2)
+    put(w(3, "open") - .1, norm(knock(230) + 0), .22, -.3); put(w(3, "open") + .08, knock(260), .20, .1); put(w(3, "open") + .22, knock(240), .2, .35); put(w(8, "carriage", 0, True) + .1, norm(thud(62, .5, 9) + np.pad(tap(200, 1800, .16, 34), (0, int(.5 * SR) - int(.16 * SR)))), .42); [put(E[8] - .75 + k * .21, thud(84, .2, 18), .22, .2 * (-1) ** k) for k in range(5)]
+    put(w(5, "generals") + .3, crowd(1.6, 300, 2300), .045); put(A[11] - .02, ting(2093, 2.2, 2), .12); put(w(12, "He") - 2.1, band(N(2.4) * (.6 + .4 * np.sin(2 * np.pi * 7 * T(2.4))), 60, 520) * np.sin(np.pi * T(2.4) / 2.4), .06); [put(w(12, "lettuce") + .25 + k * .15, tap(1400, 6500, .07, 70), .06) for k in range(7)]; put(w(2, "Russia") + .1, thud(44, 1.1, 5), .16)
+    return x, -15
+MUSIC = dict(davinci=davinci, daedalus=daedalus, diogenes=diogenes, dionysus=dionysus)
 
 def track():
     v, sr = sf.read(f"{HERE}/work/{ch}_four.flac", dtype="float32"); v = v if v.ndim == 1 else v.mean(1)
