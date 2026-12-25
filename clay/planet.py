@@ -317,7 +317,7 @@ class Film:
         for o, lam, v, h, k in s.clouds: a = lam - th + .03 * t; o.hide_render = abs(a) > 1.8; o.matrix_world = Matrix.Rotation(a, 4, "Y") @ Matrix.Rotation(v, 4, "X") @ Matrix.Translation((0, 0, R + h)) @ Matrix.Rotation(-a * .85, 4, "Y") @ Matrix.Rotation(-v * .8, 4, "X") @ Matrix.Diagonal((k, k, k, 1))
         off = lambda e: vis(e, False); [off(x) for x in (s.bear.flag, s.nap.root, s.nap2.root, s.ber.root, s.farmer.root, s.hero.root, s.bear.root, s.sign, s.big, s.coach.root, s.coach.horse.root, *[g.root for g in s.gens])]
         for o in (s.whip, *s.arrows, s.basket, *s.leaves, *[c[0] for c in s.conf]): o.hide_render = True
-        s.moon.hide_render = t < 55; N = s.nap; at_ = lambda g, u, v, h=0, z=0: at(u, v, h, z, S[g]); blink = "shut" if (t * 24) % 74 < 3 else "dot"
+        s.moon.hide_render = t < 55; s.moon.scale = (ramp(t, 55, .5),) * 3; N = s.nap; at_ = lambda g, u, v, h=0, z=0: at(u, v, h, z, S[g]); blink = "shut" if (t * 24) % 74 < 3 else "dot"
         # 1. running for his life
         if t < 6.7:
             a0 = -max(0, th - s.om * s.T0) if t > s.T0 else 0; g = t * 2.7; back_ = ramp(t, W("0:running") - .1, .25) * (1 - ramp(t, W("0:life") + .25, .2)); wild = .5 + .5 * math.sin(t * 17); vis(s.nap2.root, True); s.nap2.pose(at(0, 0, 90, 0, a0), leg=runlegs(g, 58), arm=((34 * math.sin(g * 6.283), 118 + 16 * math.sin(t * 19)), (-34 * math.sin(g * 6.283), 118 - 16 * math.sin(t * 19))), lean=13, bob=.13 * abs(math.sin(g * 2 * math.pi)), head=(-52 * back_, -4, 4 * math.sin(t * 19)), eyes="wide", mouth="yell", brow=(1, 14), hat=.05 + .06 * abs(math.sin(g * 2 * math.pi)), hatturn=5 * math.sin(t * 13)); t1 = W("1") - .30
