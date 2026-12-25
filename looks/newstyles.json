@@ -235,6 +235,32 @@
   "lead": "A still from an epic historical feature film shot on 65mm film, photorealistic, natural light, shallow depth of field, subtle film grain.",
   "style": "Year 1807, no modern objects.",
   "move": "Realistic epic feature film, natural movement, 65mm film look.",
-  "moves": {}
+  "moves": {},
+  "refs": {
+   "0": [
+    "looks/ref_nap.jpg"
+   ],
+   "1": [
+    "looks/ref_nap.jpg"
+   ],
+   "2": [
+    "looks/ref_nap.jpg"
+   ],
+   "9": [
+    "looks/ref_nap.jpg"
+   ],
+   "10": [
+    "looks/ref_nap.jpg"
+   ],
+   "13": [
+    "looks/ref_nap.jpg"
+   ],
+   "15": [
+    "looks/ref_nap.jpg"
+   ],
+   "21": [
+    "looks/ref_nap.jpg"
+   ]
+  }
  }
 }
