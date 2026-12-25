@@ -83,7 +83,7 @@ def alexander(name="alexander"):
         if h[0] is None: continue
         n = h[1]; t = n.cross(Vector((0, 0, 1))); t = t.normalized() if t.length > .1 else Vector((1, 0, 0)); b = n.cross(t); q = rnd.uniform(0, 6.28); cr = rnd.uniform(.085, .120); o = h[0] + n * .06; P = [o + (t * math.cos(q + k * 1.15) + b * math.sin(q + k * 1.15)) * cr * (1.25 - k * .17) + n * (k * .024) for k in range(6)]
         R.append((P, [.066, .080, .080, .072, .062, .035]))
-    p.tufts(R, gold, "hair", .021, n=4, smooth=1, seed=2)
+    p.tufts(R, gold, "hair", .021, n=4, smooth=1, seed=2); p.attach(ball(1, (0, .16, .17), (.955, .85, 1.055), sub=5, mat=gold, name=name + "_hairbed")); p.attach(ball(1, (0, .22, -.10), (.935, .80, .62), sub=5, mat=gold, name=name + "_hairbed2"))   # gold under the curls, so that no dark holes show between them
     for q in (-1, 1): p.attach(tube([p.on_face(q * .93, .1, .02) + Vector((0, .12, 0)), p.on_face(q * .90, -.12, .02) + Vector((q * .02, .10, 0)), p.on_face(q * .86, -.30, .01) + Vector((0, .08, 0))], [.07, .06, .02], mat=gold, name=name + "_side"))
     br = clay("#c08a35", prints=.4, size=.8, rough=.36, shine=.8); p.bronze = br; red = clay("#b5302a", prints=.6, size=.9); p.red = red; lea = clay("#7b4a2a", size=.6)
     P = [ball(1, (0, 0, 3.15), (.86, .66, 1.0), sub=5), ball(1, (0, .0, 3.75), (.98, .64, .46), sub=4)]
@@ -103,12 +103,12 @@ def alexander(name="alexander"):
         for i in range(nu): a = j * (nu + 1) + i; F.append((a, a + 1, a + nu + 2, a + nu + 1))
     ck = obj(name + "_cloak", V, F, red, True, p.body); so = ck.modifiers.new("s", "SOLIDIFY"); so.thickness = .09; so.offset = 0; sb = ck.modifiers.new("b", "SUBSURF"); sb.levels = 1; sb.render_levels = 1
     def flow(st):
-        t = st.get("t", 0); wind = st.get("wind", .35); W = []
+        t = st.get("t", 0); wind = st.get("wind", .35); dr = st.get("drape", 0); W = []
         for j in range(nv + 1):
             v = j / nv
             for i in range(nu + 1):
-                u = i / nu * 2 - 1; wd = .92 + .50 * v; fold = math.sin(u * 9 + 1.3 + v * 1.2 + t * 1.6 * wind) * .13 * v ** .6 + math.sin(u * 4 - t * 2.1 * wind + v * 3) * .16 * v * wind
-                W.append((u * wd + math.sin(t * 1.3) * .10 * v * v * wind, .74 + .22 * v + .95 * v * v * wind + fold - .30 * abs(u) ** 3 * (1 - v * .6), 4.22 - v * 3.55 - .20 * u * u * (1 - v) + .10 * math.sin(u * 7 + t) * v * wind))
+                u = i / nu * 2 - 1; wd = .92 + .50 * v - .12 * dr * (1 - v); fold = math.sin(u * 9 + 1.3 + v * 1.2 + t * 1.6 * wind) * .13 * v ** .6 * (1 + dr) + math.sin(u * 4 - t * 2.1 * wind + v * 3) * .16 * v * wind + dr * .07 * math.sin(u * 14 + .8 + v * .8) * v ** .3
+                W.append((u * wd + math.sin(t * 1.3) * .10 * v * v * wind, .74 + .22 * v + .95 * v * v * wind + fold - .30 * abs(u) ** 3 * (1 - v * .6), 4.22 - v * 3.55 - .20 * u * u * (1 - v) + dr * (.24 * (1 - u * u) - .22 * u ** 6) * (1 - v) ** 2 + .10 * math.sin(u * 7 + t) * v * wind))
         ck.data.vertices.foreach_set("co", np.array(W, np.float32).ravel()); ck.data.update()
     p.moving.append(flow); tube([(-.80, -.26, 4.02), (-.40, -.62, 4.02), (0, -.70, 3.96), (.40, -.62, 4.02), (.80, -.26, 4.02)], [.14, .10, .08, .10, .14], mat=red, name=name + "_collar", parent=p.body); p.attach(ball(.13, (0, -.80, 3.95), (1, .5, 1), mat=br, name=name + "_clasp"), "body")
     cr = tube([(math.sin(a) * .93, -math.cos(a) * .90 + .02, .62 + .10 * math.cos(a)) for a in np.linspace(0, 2 * math.pi, 28)], .055, seg=10, n=3, mat=br, name=name + "_crown", cap=False); p.attach(cr)

@@ -11,7 +11,8 @@ def home():
     with Set("home") as S: box((2.6, 1.3, .16), (-1.2, -6.9, .10), clay("#7a8f4a", size=.8), "mat", r=.05, rot=(0, 0, .1)); o = turned([(.2, 0), (.42, .25), (.30, .5)], clay("#3f8f86", size=.6), "lamp", seg=36, thick=.06, lumps=.01); o.location = (-2.5, -3.6, .05)
 def maphand():
     with Set("maphand") as S:
-        S.e = empty("maphand"); h = hand("grip", clay("#d59a70", sss=.1), "maph", 1, 1.8); h.parent = S.e; tube([(0, 0, 0), (0, .1, 1.8)], [.36, .42], mat=clay("#d59a70", sss=.1), name="maparm", parent=S.e); tube([(0, .08, 1.3), (0, .2, 5.5)], [.62, .85], mat=clay("#b5302a", size=.9), name="mapsleeve", parent=S.e)
+        S.e = empty("maphand"); sk = clay("#d59a70", sss=.1); h = hand("grip", sk, "maph", 1, 1.9); h.parent = S.e; tube([(0, 0, .05), (0, .02, 1.7)], [.30, .40], mat=sk, name="maparm", parent=S.e)
+        tube([(0, .02, 1.05), (0, .03, 1.42)], [.42, .45], mat=clay("#c08a35", prints=.4, size=.8, rough=.36, shine=.8), name="mapband", parent=S.e); tube([(0, .03, 1.75), (0, .06, 3.4), (0, .1, 9.5)], [.66, .74, .95], mat=clay("#b5302a", size=.9), name="mapsleeve", parent=S.e)
 def gold():
     """what the boss holds out: a contract and a bar of gold"""
     with Set("gold") as S: g = clay("#e6a92f", size=.6, prints=.2, rough=.34, shine=.9); S.ob = box((1.5, .62, .52), (.25, -3.25, 4.0), g, "bar", r=.10, rot=(.25, 0, .05)); box((1.1, .42, .06), (.25, -3.23, 4.29), clay("#c98a1e", size=.4), "stamp", r=.02, rot=(.25, 0, .05))
@@ -34,7 +35,7 @@ def shadow_in(s, t, D, k): e = ease(min(1, max(0, (t - s.clock("2:shadow") + s.T
 def in_shadow(s, t, D, k): block(HEAD, SUN, 0)
 def shadow_out(s, t, D, k): e = ease(min(1, max(0, (t - .25) / .45)), "soft"); block(HEAD, SUN, -1.3 * e)
 def flags(s, t, D, k):
-    F = SETS["map"].flags; H = SETS["maphand"].e; n = 4; step = D / (n + .4); i = min(n - 1, int(t / step)); p = (t - i * step) / step; order = [2, 3, 4, 5]; a = Vector((6.5, -7, 3.2)) if i == 0 else F[order[i - 1]].location + Vector((0, 0, 2.9)); b = F[order[i]].location + Vector((.05, 0, 2.55)); q = ease(min(1, p / .45), "soft"); pos = a.lerp(b, q) + Vector((0, 0, math.sin(q * math.pi) * 1.2)); pos.z -= .15 if .45 <= p < .6 else 0; H.location = pos; H.rotation_euler = (.55, -.35, .5)
+    F = SETS["map"].flags; H = SETS["maphand"].e; n = 4; step = D / (n + .4); i = min(n - 1, int(t / step)); p = (t - i * step) / step; order = [2, 3, 4, 5]; a = Vector((6.5, -7, 3.2)) if i == 0 else F[order[i - 1]].location + Vector((0, 0, 2.9)); b = F[order[i]].location + Vector((.05, 0, 2.55)); q = ease(min(1, p / .45), "soft"); pos = a.lerp(b, q) + Vector((0, 0, math.sin(q * math.pi) * 1.2)); pos.z -= .15 if .45 <= p < .6 else 0; H.location = pos + Vector((.85, -.236, .471)) * .62; H.rotation_euler = (1.08, 0, 1.30)
     for j, f in enumerate(F): on = j < 2 or (j in order and order.index(j) < i) or (j in order and order.index(j) == i); f.scale = (1.7,) * 3 if on else (.001,) * 3
     if p < .45: F[order[i]].location, keep = F[order[i]].location, None; f = F[order[i]]; f.delta_location = pos - b + Vector((0, 0, 0))
     else: F[order[i]].delta_location = (0, 0, 0)
@@ -69,7 +70,7 @@ SHOTS = [
  dict(at="4", act=CROWD, cam=((-4.6, -10.5, 4.6), (-6.7, 4.8, 3.0), 40, 2.0), sets=["street"]),
  dict(at="4:Only", act={D1: [dict(LAZY, lid=.55, ly=.35, lx=-.4, mouth="grump"), (.35, .2, dict(hlx=-.25, hlz=2.2)), (.55, .2, dict(hlx=-.5, hlz=2.5)), (.75, .2, dict(hlx=-.25, hlz=2.2)), (.95, .2, dict(hlx=-.5, hlz=2.5)), ("blink", 1.1)]}, cam=((3.6, -10.5, 8.4), (.1, -2.3, 1.9), 46, 1.5), sets=["street", "home"]),
  dict(at="5", act={A1: [dict(ALEX, mouth="smile", nod=14), ("5:Ask-.15", .3, dict(hlk="open", hlx=-1.75, hly=-1.0, hlz=3.9, hrk="open", hrx=1.75, hry=-1.0, hrz=3.9, brow=.8)), *flap(["5:Ask", "5:me", "5:for"], shut="smile")]}, cam=((1.0, .1, 3.2), (-1.9, -6.4, 4.6), 40, 1.8), halo=((-1.95, -6.4, 5.75), 1.5, 46), light="back", sets=BACK),
- dict(at="5:anything", act={A1: [dict(ALEX, hlk="open", hlx=-1.75, hly=-1.0, hlz=3.7, hrk="open", hrx=1.75, hry=-1.0, hrz=3.7)], D1: [dict(LAZY, lid=.5, lidr=.5, lx=-.35, ly=.5, mouth="line", brow=.1)]}, cam=((-6.4, -12.6, 7.6), (-.6, -2.6, 2.7), 41, 1.4, 11.5), sets=["street", "home"]),
+ dict(at="5:anything", act={A1: [dict(ALEX, drape=1, hlk="open", hlx=-1.75, hly=-1.0, hlz=3.7, hrk="open", hrx=1.75, hry=-1.0, hrz=3.7)], D1: [dict(LAZY, lid=.5, lidr=.5, lx=-.35, ly=.5, mouth="line", brow=.1)]}, cam=((-6.4, -12.6, 7.6), (-.6, -2.6, 2.7), 41, 1.4, 11.5), sets=["street", "home"]),
  dict(at="6", cam=((0, -17, 4.2), (0, 0, 2.3), 48, 2.5), light="dream", fx=dream, sets=["palace"]),
  dict(at="7", act={D1: [dict(LAZY, lid=.42, lx=-.40, ly=.55, mouth="line", nod=32, brow=.2, angry=.1), ("7:Yes", 0, dict(mouth="talk")), ("7:Yes+.25", 0, dict(mouth="line")), ("7:says", .25, dict(lid=.55, tip=5)), ("blink", "7:says")]}, cam=((-1.4, -5.6, 6.7), (.1, -.35, 2.0), 70, .9), light="shade", fx=in_shadow, sets=NEAR),
  dict(at="7:Move", act={D1: [dict(LAZY, lid=.35, lx=-.40, ly=.55, mouth="talk", angry=.5, hlk="stop", hlx=-1.35, hly=-1.75, hlz=2.65, hl=(-50, 0, 20)), (.18, .16, dict(hlx=-2.15, hlz=2.95)), (.36, .16, dict(hlx=-1.3, hlz=2.6, mouth="line")), (.54, .16, dict(hlx=-2.15, hlz=2.95)), (.72, .16, dict(hlx=-1.3, hlz=2.6)), *flap(["7:You're", "7:my"]), ("7:sun", 0, dict(mouth="oh")), ("7:sun+.25", 0, dict(mouth="grump"))]}, cam=((-2.2, -9.6, 6.6), (-.45, -1.0, 2.4), 47, 1.2), light="shade", fx=in_shadow, sets=NEAR),
