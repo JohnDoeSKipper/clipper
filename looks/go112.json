@@ -1,0 +1,38 @@
+[
+{
+"id": "six_b03",
+"pic": "looks/in/pic_six_b03n.jpg",
+"w": 704,
+"h": 1280,
+"p": "He plays, the bow moves slowly down over the strings, his eyes stay on somebody at the side. The men behind him look the same way, one of them blinks. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 7
+},
+{
+"id": "six_b06",
+"pic": "looks/in/pic_six_b06.jpg",
+"w": 704,
+"h": 1280,
+"p": "Behind the ear, out of focus, the bows of the violins move up and down. The ear does not move. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 10
+},
+{
+"id": "six_b26",
+"pic": "looks/in/pic_six_b26n.jpg",
+"w": 704,
+"h": 1280,
+"p": "The small hand closes around the green sleeve and pulls it gently to one side. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 29,
+"seed": 30
+},
+{
+"id": "six_b32",
+"pic": "looks/in/pic_six_b32.jpg",
+"w": 704,
+"h": 1280,
+"p": "His eyes fill with tears, one tear runs down slowly. He blinks. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 37
+}
+]
