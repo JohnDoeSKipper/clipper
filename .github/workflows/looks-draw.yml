@@ -1,5 +1,5 @@
 name: Draw look tests
-# looks/draw.txt: "<jobs file> <klein|zimage>". Never runs on main.
+# looks/draw.txt: "<jobs file> <klein|zimage> [machines]". Never runs on main.
 on:
   push:
     branches: ['claude/**']
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v6
       - id: p
         run: |
-          read f m < looks/draw.txt; n=$(jq 'length | if . > 38 then 38 else . end' looks/$f.json); echo "n=$n" >> $GITHUB_OUTPUT; echo "parts=$(jq -nc "[range($n)]")" >> $GITHUB_OUTPUT
+          read f m k < looks/draw.txt; k=${k:-38}; n=$(jq "length | if . > $k then $k else . end" looks/$f.json); echo "n=$n" >> $GITHUB_OUTPUT; echo "parts=$(jq -nc "[range($n)]")" >> $GITHUB_OUTPUT
   draw:
     needs: plan
     runs-on: ubuntu-24.04
@@ -32,4 +32,4 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: bash looks/sd.sh && pip install -q huggingface_hub pillow --break-system-packages
-      - run: read f m < looks/draw.txt; python3 looks/draw.py /tmp/sd/sd-cli looks/$f.json ${{ matrix.part }}/${{ needs.plan.outputs.n }} out $m
+      - run: read f m k < looks/draw.txt; python3 looks/draw.py /tmp/sd/sd-cli looks/$f.json ${{ matrix.part }}/${{ needs.plan.outputs.n }} out $m
