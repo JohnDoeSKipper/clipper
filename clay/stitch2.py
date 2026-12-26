@@ -3,14 +3,24 @@ python stitch2.py sheet <out.jpg> <width> <samples> <seconds ...>      python st
 import stitch as st
 from stitch import *
 T2 = json.load(open(f"{HERE}/../pilots/work/daedalus_six.json")); L2 = T2["lines"]; ROOM = "#1d2025"
-st.C.update(white="#efece6", steel="#d2d5da", red="#8a0f08", blue="#d9a441", yellow="#c08a34", green="#8f969e", grey="#d8d6d1", mid="#bdbdbb"); st.PLAN = ROOM
+st.C.update(white="#efece6", steel="#d2d5da", red="#75090a", blue="#d9a441", yellow="#c08a34", green="#8f969e", grey="#d8d6d1", mid="#bdbdbb"); st.PLAN = ROOM
 def w2(i, w, n=0, end=False): return [x[2 if end else 1] for x in L2[i]["words"] if x[0].strip(".,!?:;\"'").lower() == w.lower()][n]
-def weave(m, scale=26., depth=.012, rough=.95):
-    """cloth: two crossing waves, so that even very close it is woven"""
-    nt = m.node_tree; N, K = nt.nodes, nt.links; bs = N["Principled BSDF"]; tc = N.new("ShaderNodeTexCoord").outputs["Object"]; h = []
-    for d in ("X", "Y", "Z"): v = N.new("ShaderNodeTexWave"); v.bands_direction = d; v.inputs["Scale"].default_value = scale; v.inputs["Distortion"].default_value = .7; v.inputs["Detail"].default_value = 2; v.inputs["Detail Scale"].default_value = 3; K.new(tc, v.inputs["Vector"]); h.append(v.outputs["Fac"])
-    a = N.new("ShaderNodeMath"); a.operation = "MULTIPLY"; K.new(h[0], a.inputs[0]); K.new(h[1], a.inputs[1]); b = N.new("ShaderNodeMath"); b.operation = "ADD"; K.new(a.outputs[0], b.inputs[0]); K.new(h[2], b.inputs[1])
-    u = N.new("ShaderNodeBump"); u.inputs["Strength"].default_value = 1; u.inputs["Distance"].default_value = depth; K.new(b.outputs[0], u.inputs["Height"]); K.new(u.outputs[0], bs.inputs["Normal"]); q = N.new("ShaderNodeMapRange"); q.inputs[1].default_value = .1; q.inputs[2].default_value = 1.3; q.inputs[3].default_value = .42; q.inputs[4].default_value = 1; K.new(b.outputs[0], q.inputs[0]); g = N.new("ShaderNodeMix"); g.data_type = "RGBA"; g.blend_type = "MULTIPLY"; g.inputs[0].default_value = 1; g.inputs[6].default_value = bs.inputs["Base Color"].default_value; K.new(q.outputs[0], g.inputs[7]); K.new(g.outputs[2], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = rough; bs.inputs["Specular IOR Level"].default_value = .2; bs.inputs["Sheen Weight"].default_value = .25
+def weave(m, period=.105, depth=.034, rough=.95):
+    """cloth from very close: round yarns that go over and under each other"""
+    nt = m.node_tree; N, K = nt.nodes, nt.links; bs = N["Principled BSDF"]; tc = N.new("ShaderNodeTexCoord")
+    def M(op, *v):
+        n = N.new("ShaderNodeMath"); n.operation = op
+        for i, x in enumerate(v):
+            if isinstance(x, (int, float)): n.inputs[i].default_value = x
+            else: K.new(x, n.inputs[i])
+        return n.outputs[0]
+    ns = N.new("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = .8 / period; ns.inputs["Detail"].default_value = 1; K.new(tc.outputs["Object"], ns.inputs["Vector"]); wob = N.new("ShaderNodeVectorMath"); wob.operation = "MULTIPLY_ADD"; K.new(ns.outputs["Color"], wob.inputs[0]); wob.inputs[1].default_value = (period * .32,) * 3; K.new(tc.outputs["Object"], wob.inputs[2])       # no yarn is quite straight
+    P, Q = N.new("ShaderNodeSeparateXYZ"), N.new("ShaderNodeSeparateXYZ"); K.new(wob.outputs[0], P.inputs[0]); K.new(tc.outputs["Normal"], Q.inputs[0]); top = M("GREATER_THAN", M("ABSOLUTE", Q.outputs[2]), .6); side = M("GREATER_THAN", M("ABSOLUTE", Q.outputs[0]), .6)
+    mix = lambda f, a, b: M("ADD", M("MULTIPLY", M("SUBTRACT", 1., f), a), M("MULTIPLY", f, b)); per = mix(top, period * .36, period); U = M("DIVIDE", mix(side, P.outputs[0], P.outputs[1]), per); V = M("DIVIDE", mix(top, P.outputs[2], P.outputs[1]), per)      # where it is cut, the yarns are seen from their ends: smaller
+    mid = lambda x: M("SUBTRACT", M("MULTIPLY", M("FRACT", x), 2.), 1.); a, b = mid(U), mid(V); yarn_ = lambda x: M("SQRT", M("MAXIMUM", M("SUBTRACT", 1., M("MULTIPLY", x, x)), 0.)); dome = lambda x: M("COSINE", M("MULTIPLY", x, math.pi / 2)); over = M("SUBTRACT", M("MULTIPLY", M("FLOORED_MODULO", M("ADD", M("FLOOR", U), M("FLOOR", V)), 2.), 1.), .5)
+    h = M("MAXIMUM", M("ADD", M("MULTIPLY", yarn_(a), .5), M("MULTIPLY", over, dome(b))), M("SUBTRACT", M("MULTIPLY", yarn_(b), .5), M("MULTIPLY", over, dome(a))))
+    fine = N.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 9 / period; fine.inputs["Detail"].default_value = 3; K.new(tc.outputs["Object"], fine.inputs["Vector"]); u = N.new("ShaderNodeBump"); u.inputs["Strength"].default_value = 1; K.new(M("MULTIPLY", per, depth / period), u.inputs["Distance"]); K.new(M("ADD", h, M("MULTIPLY", fine.outputs["Fac"], .16)), u.inputs["Height"]); K.new(u.outputs[0], bs.inputs["Normal"])
+    q = N.new("ShaderNodeMapRange"); q.inputs[1].default_value = -.05; q.inputs[2].default_value = .85; q.inputs[3].default_value = .30; q.inputs[4].default_value = 1; K.new(h, q.inputs[0]); g = N.new("ShaderNodeMix"); g.data_type = "RGBA"; g.blend_type = "MULTIPLY"; g.inputs[0].default_value = 1; g.inputs[6].default_value = bs.inputs["Base Color"].default_value; K.new(q.outputs[0], g.inputs[7]); K.new(g.outputs[2], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = rough; bs.inputs["Specular IOR Level"].default_value = .2; bs.inputs["Sheen Weight"].default_value = .25
 class Fibres:
     """what makes a thread a thread from very close: three strands wound around each other, thousands of fine fibres lying on them, and some that stand off"""
     D, Q = .50, .52             # how far the strands lie from the middle, how thick they are (in radii of the thread)
@@ -72,13 +82,13 @@ def view(F, u, K, side=-1, fill=1., rim=1., dim=1., glow=1., card=0.):
     turn_ = Matrix.Rotation(-a * .6, 3, "Z")        # the lamps come along with the camera, half way
     for l, off, e, sz, col in ((F.keyl, (6.8 * side, -4.2, 8.5), 1750 * dim, 2.6, "#ffe9d2"), (F.fill, (-8 * side, -11, 2.5), 45 * fill * dim, 9, "#b9cdf0"), (F.rim, (-5.5 * side, 8.5, 6.5), 1500 * rim * dim, 3.2, "#dbe6ff")):
         o = turn_ @ Vector(off); l.location = at + o * k; l.rotation_euler = (-o).to_track_quat("-Z", "Y").to_euler(); l.data.energy = e * k * k; l.data.size = sz * k; l.data.color = rgb(col)
-    wall = F.floor.location.y + 15; F.glow.location = at + Vector((-side * wide * .25, max(3., (wall - at.y) * .45), wide * .10)); F.glow.rotation_euler = Vector((0, 1, 0)).to_track_quat("-Z", "Y").to_euler(); g = wall - F.glow.location.y; F.glow.data.energy = 26 * glow * dim * g * g; F.glow.data.size = 2.5       # a soft cold glow on the wall behind, so that dark things stand out
+    wall = F.floor.location.y + 15; F.glow.location = at + Vector((-side * wide * .25, max(3., (wall - at.y) * .45), wide * .10)); F.glow.rotation_euler = Vector((0, 1, 0)).to_track_quat("-Z", "Y").to_euler(); g = wall - F.glow.location.y; F.glow.data.energy = 34 * glow * dim * g * g; F.glow.data.size = 2.5       # a soft cold glow on the wall behind, so that dark things stand out
     o = turn_ @ Vector((3.2 * side, -7, 1.0)); F.card.location = at + o * k; F.card.rotation_euler = (-o).to_track_quat("-Z", "Y").to_euler(); F.card.data.energy = 330 * card * dim * k * k; F.card.data.size = 5.5 * k; F.card.hide_render = card <= 0; F.card.data.color = rgb("#f2f4ff")       # a big white card for steel to mirror
     F.cam.data.dof.focus_distance = (at - F.cam.location).length; F.cam.data.dof.aperture_fstop = .60 / wide
 class Film2(st.Film):
     def __init__(s, w, spp, only_=None):
         super().__init__(w, spp, only_); bg = s.sc.world.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*rgb("#8fa0b8"), 1); bg.inputs[1].default_value = .035; b = s.floor.data.materials[0].node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*rgb(ROOM), 1); b.inputs["Emission Strength"].default_value = .0; b.inputs["Roughness"].default_value = .9
-        s.rim, s.glow, s.card = [link(bpy.data.objects.new(n, bpy.data.lights.new(n, "AREA"))) for n in ("rim", "glow", "card")]; s.glow.data.color = rgb("#9db4d8"); s.glow.visible_glossy = False; v = s.sc.view_settings; v.view_transform = "AgX"; v.look = "AgX - Medium High Contrast"; v.exposure = .62; s.cam.data.dof.use_dof = True; s.sc.cycles.glossy_bounces = 4
+        s.rim, s.glow, s.card = [link(bpy.data.objects.new(n, bpy.data.lights.new(n, "AREA"))) for n in ("rim", "glow", "card")]; s.glow.data.color = rgb("#9db4d8"); s.glow.visible_glossy = False; v = s.sc.view_settings; v.view_transform = "AgX"; v.look = "AgX - Medium High Contrast"; v.exposure = .85; s.cam.data.dof.use_dof = True; s.sc.cycles.glossy_bounces = 4
         if "stitch" in s.sets:
             q = s.sets["stitch"]; [weave(q.m[n]) for n in ("top", "low", "topc", "lowc")]; spin(q.red, q.m["red"]); spin(q.blue, q.m["blue"], seed=5); yarn(q.m["red"]); yarn(q.m["blue"])
             s.big = obj("bigcloth", [(-9, -14, TOP + .0006), (9, -14, TOP + .0006), (9, -1.95, TOP + .0006), (-9, -1.95, TOP + .0006)], [(0, 1, 2, 3)], q.m["top"], False)
@@ -86,7 +96,8 @@ class Film2(st.Film):
             b = q.m["hook"].node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = .0; b.inputs["Roughness"].default_value = .30; s.hookm = b
         if "pair" in s.sets:
             q = s.sets["pair"]; spin(q.t1, q.m["red"], lie=1800, off=400); spin(q.t2, q.m["red"], lie=2600, off=600, seed=5); yarn(q.m["red"]); b = q.m["steel"].node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = .20
-        if "whole" in s.sets: weave(s.sets["whole"].a.m["cloth"], 12)
+        if "whole" in s.sets:
+            a = s.sets["whole"].a; weave(a.m["cloth"], .085, .026); a.m["red"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*rgb(C["red"]), 1); bpy.data.objects.remove(a.thread.o); a.thread = st.Thread(a.m["red"], .040, 2600, 18, 2.6, a.root); spin(a.thread, a.m["red"], lie=5200, off=1100); yarn(a.m["red"]); b = a.m["metal"].node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = .22
     def total(s): return math.ceil(END * FPS)
     def pose(s, n):
         t = n / FPS; q = max(i for i in range(len(CUT) - 1) if CUT[i] <= t + 1e-6); SHOTS[q][2](s, t - CUT[q], CUT[q + 1] - CUT[q])
@@ -106,7 +117,7 @@ def film(mode, *a):
         for i, t in enumerate(ts): t0 = time.time(); p = f"/tmp/stitch2_{os.getpid()}_{i}.jpg"; F.shoot(round(t * FPS), p); I.append(Image.open(p).convert("RGB")); print(round(t, 2), round(time.time() - t0, 1), "s", flush=True)
         n = min(6, len(I)); W_, H_ = I[0].size; X = Image.new("RGB", (W_ * n, H_ * -(-len(I) // n))); [X.paste(x, (W_ * (i % n), H_ * (i // n))) for i, x in enumerate(I)]; X.save(out, quality=90)
     else:
-        part, out, w, spp = a; i, n = map(int, part.split("/")); os.makedirs(out, exist_ok=True); N = [k for k in range(math.ceil(END * FPS))][i::n]; F = None; have = None; t0 = time.time()
+        part, out, w, spp = a; i, n = map(int, part.split("/")); os.makedirs(out, exist_ok=True); some = [x for x in os.environ.get("ONLY", "").split(",") if x]; name = lambda k: SHOTS[max(j for j in range(len(CUT) - 1) if CUT[j] <= k / FPS + 1e-6)][2].__name__; N = [k for k in range(math.ceil(END * FPS)) if not some or name(k) in some][i::n]; F = None; have = None; t0 = time.time()
         for k in N:
             if need(k / FPS) != have: have = need(k / FPS); F = Film2(int(w), int(spp), {have})
             F.shoot(k, f"{out}/f_{k:05d}.jpg"); print(k, round(time.time() - t0), "s", flush=True)

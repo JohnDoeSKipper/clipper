@@ -1,0 +1,97 @@
+[
+{
+"id": "six_p01",
+"prompt": "The same white plaster man as in image 1, with swept-back hair, a heavy moustache, a plain waistcoat and rolled up shirt sleeves bends over a small table at night and works with a thin screwdriver on a small early sewing machine of smooth white plaster as in image 2. A thin red thread hangs from its needle. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 100,
+"refs": [
+"looks/ref_hunt.jpg",
+"looks/ref_mach.jpg"
+]
+},
+{
+"id": "six_p02",
+"prompt": "A narrow street of New York in the 1830s at night, built as a model of smooth white plaster: high narrow houses with stairs, white cobblestones, one single window high up is lit warm yellow. Two white plaster figures in long coats walk away from us. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 101
+},
+{
+"id": "six_p03",
+"prompt": "A small early sewing machine of smooth white plaster as in image 1 stands alone on a dark table, one thin red thread hangs from it. Behind it rises an enormous mountain of white plaster coins up to the top of the picture. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 102,
+"refs": [
+"looks/ref_mach.jpg"
+]
+},
+{
+"id": "six_p04",
+"prompt": "Extreme close-up of the face of the same white plaster man as in image 1, with swept-back hair, a heavy moustache, a plain waistcoat and rolled up shirt sleeves. Light falls on it from below as if from something precious on the table in front of him. He looks down at it and hardly dares to breathe. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 103,
+"refs": [
+"looks/ref_hunt.jpg"
+]
+},
+{
+"id": "six_p05",
+"prompt": "The same white plaster man as in image 1, with swept-back hair, a heavy moustache, a plain waistcoat and rolled up shirt sleeves stands at a table and shows a small early sewing machine of smooth white plaster as in image 2 to the same white plaster girl of about fifteen as in image 3, with her hair in a bun and a plain dress; she stands beside him, leans over the table and looks at the needle. A thin red thread runs from the needle over the table. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 104,
+"refs": [
+"looks/ref_hunt.jpg",
+"looks/ref_mach.jpg",
+"looks/ref_girl.jpg"
+]
+},
+{
+"id": "six_p10",
+"prompt": "Two hands of white plaster with rolled up shirt sleeves pull a heavy white cloth over a small early sewing machine of smooth white plaster as in image 1; half of the machine is already covered. One red thread still hangs out from under the cloth. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 109,
+"refs": [
+"looks/ref_mach.jpg"
+]
+},
+{
+"id": "six_p12",
+"prompt": "Macro: white plaster coins pour in a stream into an open hand of white plaster with a fine cuff and a cuff link, the hand is already full and coins fall down over the fingers. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 111
+},
+{
+"id": "six_p14",
+"prompt": "The same white plaster man as in image 1, with swept-back hair, a heavy moustache, a plain waistcoat and rolled up shirt sleeves stands in front of us in the dark and holds out both open hands: on his right palm stands a small early sewing machine of smooth white plaster as in image 2, very small, on his left palm lies a round loaf of bread of white plaster with a cross cut into its crust. He looks from one to the other. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 113,
+"refs": [
+"looks/ref_hunt.jpg",
+"looks/ref_mach.jpg"
+]
+},
+{
+"id": "six_p15",
+"prompt": "Macro: a round loaf of bread of white plaster with a cross cut into its crust and a little flour on it lies on an open palm of white plaster, thumb beside it. Darkness behind. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 114
+},
+{
+"id": "six_p17",
+"prompt": "A small early sewing machine of smooth white plaster as in image 1 stands alone and very small on a big empty dark table, one thin red thread runs from its needle over the table and out of the picture. Far behind it, completely out of focus, a man of white plaster walks away into the dark. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 116,
+"refs": [
+"looks/ref_mach.jpg"
+]
+}
+]

@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FILM = " Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine"
 FACE = FILM + ": skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark."
 THING = FILM + " with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark."
+HAND = FILM + ". The hands are the hands of clay puppets: thick, simplified, slightly lumpy fingers with round ends, modelled from smooth matte plasticine in one even skin colour, with small flat nails pressed in with a tool, wide shallow thumb dents and a few faint fingerprints on the surface of the clay. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark."
 PLASTER = " Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark."
 KEEP = " Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly."
 WHO = dict(shep=("looks/ref_shep.jpg", "the same shepherd as in image {n}, a man of about forty with long dark brown ropes of hair, no beard, a very long soft nose, sunburnt skin and a rough undyed wool tunic"),
@@ -110,8 +111,26 @@ S["dionysus"] = [
  ("b41", "13:", "Close-up of a serious boy of ten with messy brown hair who stands in a doorway in the evening and looks at somebody. Warm kitchen light on one side of his face, dark hall behind him.", [], "He looks at somebody, takes a breath and makes one small step forward."),
  ("b42", "13:Take", "Extreme macro: the small hand of a boy takes hold of the grey wool sleeve of a woman's cardigan. Warm kitchen light, drops of water on her wet hand.", [], "The small hand closes around the grey sleeve and pulls it gently.", THING),
  ("b43", "13:sleeve", "A woman of forty with short dark hair and a grey cardigan turns around from the kitchen sink with wet hands and looks down at somebody small in front of her, surprised, her eyes begin to shine. Warm kitchen light.", [], "She turns her head and looks down, her face becomes soft, her eyes shine.")]
-HUNT = "a man of about forty with a high forehead, side whiskers, a plain 1830s waistcoat and rolled up shirt sleeves"
-S["daedalus"] = []
+MACH = "a small early sewing machine of smooth white plaster as in image {n}"
+WHO.update(hunt=("looks/ref_hunt.jpg", "the same white plaster man as in image {n}, with swept-back hair, a heavy moustache, a plain waistcoat and rolled up shirt sleeves"), girl=("looks/ref_girl.jpg", "the same white plaster girl of about fifteen as in image {n}, with her hair in a bun and a plain dress"), mach=("looks/ref_mach.jpg", MACH))
+S["daedalus"] = [       # only the people; the machine itself is filmed by clay/stitch2.py. "=file" is a picture that is there already
+ ("p01", "8:", "{hunt} bends over a small table at night and works with a thin screwdriver on {mach}. A thin red thread hangs from its needle.", ["hunt", "mach"], "He slowly turns the little screwdriver, his eyes follow it. The red thread swings a little."),
+ ("p02", "8:in", "A narrow street of New York in the 1830s at night, built as a model of smooth white plaster: high narrow houses with stairs, white cobblestones, one single window high up is lit warm yellow. Two white plaster figures in long coats walk away from us.", [], "The two figures walk slowly away from us, thin fog drifts through the street, the light in the window flickers."),
+ ("p03", "8:It", "{mach} stands alone on a dark table, one thin red thread hangs from it. Behind it rises an enormous mountain of white plaster coins up to the top of the picture.", ["mach"], "A few coins slide slowly down the mountain of coins, the light moves slowly over them."),
+ ("p04", "8:one", "Extreme close-up of the face of {hunt}. Light falls on it from below as if from something precious on the table in front of him. He looks down at it and hardly dares to breathe.", ["hunt"], "He slowly lifts his eyes from the table and breathes in."),
+ ("p05", "9:", "{hunt} stands at a table and shows {mach} to {girl}; she stands beside him, leans over the table and looks at the needle. A thin red thread runs from the needle over the table.", ["hunt", "mach", "girl"], "He slowly turns the little wheel of the machine, the girl leans closer and looks at the needle."),
+ ("p06", "9:She", "=pic_pl_women.png", [], "All the women sew with slow small movements of their hands, their heads are bowed, the candles flicker."),
+ ("p07", "9:sewed", "=pic_pl_sewing.png", [], "The hand slowly pulls the needle with the red thread up out of the white cloth."),
+ ("p08", "9:And", "=pic_pl_ask.png", [], "The girl looks up at the man in front of her and slowly says something, then her lips close."),
+ ("p09", "9:happen", "=pic_pl_huntface.png", [], "He looks down at his hands and slowly closes his eyes, his thumbs rub against each other."),
+ ("p10", "10:", "Two hands of white plaster with rolled up shirt sleeves pull a heavy white cloth over {mach}; half of the machine is already covered. One red thread still hangs out from under the cloth.", ["mach"], "The two hands slowly pull the white cloth over the little machine until it is covered."),
+ ("p11", "10:Another", "=pic_pl_other.png", [], "He slowly lifts his chin and pulls at the collar of his coat. Behind him the needles of the machines go up and down."),
+ ("p12", "10:made", "Macro: white plaster coins pour in a stream into an open hand of white plaster with a fine cuff and a cuff link, the hand is already full and coins fall down over the fingers.", [], "White coins keep falling into the full hand and slide down over the fingers."),
+ ("p13", "11:", "=pic_pl_seam.png", [], "The arm slowly turns in the light, the cloth of the sleeve moves a little."),
+ ("p14", "11:He", "{hunt} stands in front of us in the dark and holds out both open hands: on his right palm stands {mach}, very small, on his left palm lies a round loaf of bread of white plaster with a cross cut into its crust. He looks from one to the other.", ["hunt", "mach"], "He slowly looks from one hand to the other and lifts the hand with the bread a little."),
+ ("p15", "11:and", "Macro: a round loaf of bread of white plaster with a cross cut into its crust and a little flour on it lies on an open palm of white plaster, thumb beside it. Darkness behind.", [], "The hand slowly closes a little around the loaf, a little flour falls."),
+ ("p16", "11:And#2", "=pic_pl_down.png", [], "The hand slowly sets the little white machine down on the dark table and lets go of it."),
+ ("p17", "11:down", "{mach} stands alone and very small on a big empty dark table, one thin red thread runs from its needle over the table and out of the picture. Far behind it, completely out of focus, a man of white plaster walks away into the dark.", ["mach"], "The man in the background slowly walks away into the darkness. The little machine does not move.")]
 
 def words(ch): return json.load(open(f"{HERE}/../pilots/work/{ch}_six.json"))
 def start(L, a):
@@ -121,7 +140,7 @@ def start(L, a):
     w, n = (w.split("#") + ["1"])[:2]; c = [x for x in l["words"] if x[0].strip(".,!?:;\"'“”").lower() == w.lower()]; assert len(c) >= int(n), (a, [x[0] for x in l["words"]]); return c[int(n) - 1][1]
 def cuts(ch):
     """[(shot, from, to)]"""
-    d = words(ch); T = [max(0., start(d["lines"], s[1]) - .07) for s in S[ch]]; T[0] = 0.; return [(s, a, b) for s, a, b in zip(S[ch], T, T[1:] + [d["total"]])]
+    d = words(ch); T = [max(0., start(d["lines"], s[1]) - .07) for s in S[ch]]; T[0] = 0. if ch != "daedalus" else T[0]; return [(s, a, b) for s, a, b in zip(S[ch], T, T[1:] + [d["total"]])]
 def picture(ch, s, k):
     p, who = s[2], s[3]; refs = []; names = {}
     for w in who:
@@ -130,9 +149,9 @@ def picture(ch, s, k):
     p = p.format(**names) if "{" in p else p; style = s[5] if len(s) > 5 and s[5] else PLASTER if ch == "daedalus" else FACE
     return dict(id="six_" + s[0], prompt=p[0].upper() + p[1:] + style, w=704, h=1280, seed=100 + k, **({"refs": refs} if refs else {}))
 if __name__ == "__main__":
-    what, out, ch, *ids = sys.argv[1:]; Q = [(k, s) for k, s in enumerate(S[ch]) if s[2] and (not ids or s[0] in ids)]
+    what, out, ch, *ids = sys.argv[1:]; Q = [(k, s) for k, s in enumerate(S[ch]) if s[2] and (not ids or s[0] in ids) and not (what == "draw" and s[2][0] == "=")]
     if what == "draw": J = [picture(ch, s, k) for k, s in Q]
     else:
         C = {}; [C.update({s[0]: max(C.get(s[0], 0), b - a)}) for s, a, b in cuts(ch)]; J = []
-        for k, s in Q: J.append(dict(id="six_" + s[0], pic=f"pic_six_{s[0]}.png", p=s[4] + KEEP, frames=min(49, max(25, 4 * -(-round(C[s[0]] * 24 * .86) // 4) + 1)), seed=5 + k))
+        for k, s in Q: J.append(dict(id="six_" + s[0], pic=s[2][1:] if s[2][0] == "=" else f"pic_six_{s[0]}.png", p=s[4] + (KEEP if ch != "daedalus" else KEEP.replace("Handmade clay film", "Elegant animated film with white plaster figures")), frames=min(49, max(25, 4 * -(-round(C[s[0]] * 24 * .86) // 4) + 1)), seed=5 + k))
     json.dump(J, open(out, "w"), indent=0, ensure_ascii=False); print(len(J), "jobs")
