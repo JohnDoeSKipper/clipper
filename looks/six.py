@@ -123,7 +123,7 @@ S["daedalus"] = [       # only the people; the machine itself is filmed by clay/
  ("p05", "9:", "{hunt} stands at a table and shows {mach} to {girl}; she stands beside him, leans over the table and looks at the needle. A thin red thread runs from the needle over the table.", ["hunt", "mach", "girl"], "He slowly turns the little wheel of the machine, the girl leans closer and looks at the needle."),
  ("p06", "9:She", "=pic_pl_women.png", [], "All the women sew with slow small movements of their hands, their heads are bowed, the candles flicker."),
  ("p07", "9:sewed", "=pic_pl_sewing.png", [], "The hand slowly pulls the needle with the red thread up out of the white cloth."),
- ("p08", "9:And", "=pic_pl_ask.png", [], "The girl looks up at the man in front of her and slowly says something, then her lips close."),
+ ("p08", "9:And", "=pic_pl_ask.png", [], "The young woman of white plaster looks up at the man in front of her and says one short sentence, her eyebrows are worried, then her lips close. Her fingers turn the red thread a little. The man in front stays still."),
  ("p09", "9:happen", "=pic_pl_huntface.png", [], "He looks down at his hands and slowly closes his eyes, his thumbs rub against each other."),
  ("p10", "10:", "Two hands of white plaster with rolled up shirt sleeves pull a heavy white cloth over {mach}; half of the machine is already covered. One red thread still hangs out from under the cloth.", ["mach"], "The two hands slowly pull the white cloth over the little machine until it is covered."),
  ("p11", "10:Another", "=pic_pl_other.png", [], "He slowly lifts his chin and pulls at the collar of his coat. Behind him the needles of the machines go up and down."),
