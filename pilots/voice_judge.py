@@ -3,7 +3,7 @@ UTMOS (the winner of the 2022 VoiceMOS challenge, MIT licence) guesses the mark 
 import glob, json, os, re, sys
 import numpy as np, soundfile as sf, torch
 from faster_whisper import WhisperModel
-d = sys.argv[1]; H = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(f"{H}/try.json")); mos = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True); W = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=os.cpu_count()); out = {}
+d = sys.argv[1]; H = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(f"{H}/try.json")); mos = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True, skip_validation=True); W = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=os.cpu_count()); out = {}
 norm = lambda s: re.sub(r"[^a-z' ]", " ", s.lower().replace("-", " ")).split()
 def errors(a, b):
     D = list(range(len(b) + 1))

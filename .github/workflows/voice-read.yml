@@ -38,4 +38,4 @@ jobs:
           R=${{ matrix.j.ref }}; D=${R%_*}; gh release download pilot-assets --pattern "$D.tgz" --dir ref && tar xzf ref/$D.tgz -C ref
           python pilots/voice_six.py pilots/${{ matrix.j.script }}.json ${{ matrix.j.ch }} ref/$R.wav "$(jq -r '.text["${{ matrix.j.text }}"]' pilots/try.json)" ${{ matrix.j.take }} out
           python pilots/voice_judge.py out || true; [ -f judged.json ] && cp judged.json out/judged.json      # how natural every part sounds, and what is heard
-          D=vox_${{ matrix.j.script }}_${{ matrix.j.ch }}_$R.take${{ matrix.j.take }}; mkdir -p "$D" && cp out/*.json "$D"/; for f in out/*.wav; do sox "$f" "$D/$(basename "${f%.wav}").flac"; done; bash looks/keep.sh "$D"
+          D=vox_${{ matrix.j.script }}_${{ matrix.j.ch }}_$R.take${{ matrix.j.take }}; mkdir -p "$D"; cp out/*.json "$D"/ || true; for f in out/*.wav; do sox "$f" "$D/$(basename "${f%.wav}").flac"; done; bash looks/keep.sh "$D"

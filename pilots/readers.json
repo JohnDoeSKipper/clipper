@@ -4,20 +4,20 @@
   "ch": "diogenes",
   "ref": "try_g4_4",
   "text": "g",
-  "takes": 3
+  "takes": 4
  },
  {
   "script": "six",
   "ch": "dionysus",
   "ref": "try_h2_2",
   "text": "h",
-  "takes": 3
+  "takes": 4
  },
  {
   "script": "six",
   "ch": "daedalus",
   "ref": "try_e2_2",
   "text": "e",
-  "takes": 3
+  "takes": 4
  }
 ]
