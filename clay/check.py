@@ -2,13 +2,14 @@
 python clay/check.py cuts <story>                                          the times at which a clay story cuts, in seconds
 python clay/check.py film <folder with f_00000.jpg ...> <story or cuts>    a line for every shot, then what to fix
 python clay/check.py sheet <folder> <story or cuts> <out.jpg> [pictures per shot] [only shots]"""
-import glob, json, os, re, sys
+import glob, json, math, os, re, sys
 from multiprocessing import Pool
 import cv2, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 30; WIDE = 270        # pictures are compared at this width
 TREMBLE, JUMP, FAST = .95, 2.2, 13                                            # what is too much: back and forth, sudden, pixels a picture (at 1080 wide)
 cv2.setNumThreads(1)
 
+def first(c): return math.ceil(c * FPS - .016)      # a shot begins with the first picture at or after its cut
 def cuts(story):
     """from the story's shots and the times of the spoken words, without Blender"""
     if "," in story: return [float(x) for x in story.split(",")]
@@ -26,14 +27,14 @@ def shot(q):
     return i, np.median(D), D.max(), np.median(J / (D[:-1] + D[1:] + 1e-6)), max(fast), sudden
 
 def film(folder, story):
-    F = sorted(glob.glob(folder + "/f_*.jpg")); T = [round(c * FPS) for c in cuts(story)]; T[-1] = min(T[-1], len(F)); Q = [(i, F[a:b], a) for i, (a, b) in enumerate(zip(T, T[1:]))]
+    F = sorted(glob.glob(folder + "/f_*.jpg")); T = [first(c) for c in cuts(story)]; T[-1] = min(T[-1], len(F)); Q = [(i, F[a:b], a) for i, (a, b) in enumerate(zip(T, T[1:]))]
     lost = sorted(set(range(T[-1])) - {int(f[-9:-4]) for f in F}); print(len(F), "pictures,", len(Q), "shots", f"MISSING {lost[:9]}" if lost else "")
     with Pool() as P: R = sorted(P.imap_unordered(shot, Q))
     for (i, mid, most, back, fast, sudden), (_, f, a) in zip(R, Q): print(f"shot {i:2d}  {a / FPS:6.2f}-{(a + len(f)) / FPS:6.2f} s  changes {mid:5.2f} (most {most:6.2f})  back and forth {back:.2f}  fastest {fast:5.1f} px", *[f"SUDDEN at {k / FPS:.2f} s" for k in sudden], "TREMBLES" if back > TREMBLE and mid > .5 else "")
     print("needs camera blur (pilots/shutter.py):", ",".join(str(r[0]) for r in R if r[4] > FAST) or "nothing")
 
 def sheet(folder, story, out, n=3, only=None):
-    T = [round(c * FPS) for c in cuts(story)]; I = []
+    T = [first(c) for c in cuts(story)]; I = []
     for i, (a, b) in enumerate(zip(T, T[1:])):
         if only and str(i) not in only.split(","): continue
         for j in range(int(n)):

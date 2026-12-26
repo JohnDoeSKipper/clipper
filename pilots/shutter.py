@@ -1,6 +1,6 @@
 """Motion blur for films that were drawn picture by picture: every picture is smeared along the way things move while a camera's shutter is open (half the time of a picture).
 python shutter.py <in folder> <out folder> <cuts in seconds, comma> <fps> [shots whose near things stand still while the background rushes by] [only shots]"""
-import sys, os, glob, cv2, numpy as np
+import sys, os, glob, math, cv2, numpy as np
 from multiprocessing import Pool
 OPEN = .5                                                   # how much of the time the shutter is open
 cv2.setNumThreads(1)
@@ -41,7 +41,7 @@ def one(q):
     cv2.imwrite(out % k, im, [1, 96]); return k
 if __name__ == "__main__":
     src, dst, cuts, fps = sys.argv[1], sys.argv[2], [float(x) for x in sys.argv[3].split(",")], float(sys.argv[4]); near = {int(x) for x in sys.argv[5].split(",") if x} if len(sys.argv) > 5 else set(); only = {int(x) for x in sys.argv[6].split(",")} if len(sys.argv) > 6 and sys.argv[6] else None
-    os.makedirs(dst, exist_ok=True); N = 1 + max(int(f[-9:-4]) for f in glob.glob(src + "/f_*.jpg")); T = [round(c * fps) for c in cuts[:-1]] + [N]; pick = [int(x) for x in os.environ.get("PICK", "").split(",") if x]
+    os.makedirs(dst, exist_ok=True); N = 1 + max(int(f[-9:-4]) for f in glob.glob(src + "/f_*.jpg")); T = [math.ceil(c * fps - .016) for c in cuts[:-1]] + [N]; pick = [int(x) for x in os.environ.get("PICK", "").split(",") if x]
     J = [(src + "/f_%05d.jpg", dst + "/f_%05d.jpg", k, a, b, i in near) for i, (a, b) in enumerate(zip(T, T[1:])) if only is None or i in only for k in range(a, b) if not pick or k in pick]
     with Pool(4) as P:
         for i, k in enumerate(P.imap_unordered(one, J, 4)): pass
