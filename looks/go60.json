@@ -1,0 +1,53 @@
+[
+ {
+  "id": "ad_crowd_a",
+  "pic": "pic_ad_beeth_crowd.png",
+  "p": "The whole audience waves white handkerchiefs from side to side, hats fly slowly up and fall down again, the chandelier light flickers warmly. The man in the middle stands still and slowly lifts his eyes. Handmade clay stop-motion film, filmed smoothly. The clay keeps its shape, faces and hands stay exactly the same. The camera is almost still.",
+  "frames": 33,
+  "seed": 5
+ },
+ {
+  "id": "ad_face_a",
+  "pic": "pic_ad_beeth_face.png",
+  "p": "The old composer slowly lowers his heavy eyelids, then opens them a little and looks up. His chest rises with one slow breath. Handmade clay stop-motion film, filmed smoothly. The clay keeps its shape, faces and hands stay exactly the same. The camera is almost still.",
+  "frames": 33,
+  "seed": 5
+ },
+ {
+  "id": "ad_ring_a",
+  "pic": "pic_ad_gyges_ring.png",
+  "p": "Two fingers slowly turn the gold ring around the other finger, the stone moves towards the palm. The firelight flickers on the hands. Handmade clay stop-motion film, filmed smoothly. The clay keeps its shape, faces and hands stay exactly the same. The camera is almost still.",
+  "frames": 33,
+  "seed": 5
+ },
+ {
+  "id": "ad_gface_a",
+  "pic": "pic_ad_gyges_face.png",
+  "p": "The shepherd's eyes slide slowly from one side to the other, his eyelids narrow with suspicion. The firelight flickers on his face. Handmade clay stop-motion film, filmed smoothly. The clay keeps its shape, faces and hands stay exactly the same. The camera is almost still.",
+  "frames": 33,
+  "seed": 5
+ },
+ {
+  "id": "ad_yface_a",
+  "pic": "pic_ad_you_face.png",
+  "p": "The man looks down, blinks slowly once and presses his lips together, ashamed. The cold light on his face changes softly. Handmade clay stop-motion film, filmed smoothly. The clay keeps its shape, faces and hands stay exactly the same. The camera is almost still.",
+  "frames": 33,
+  "seed": 5
+ },
+ {
+  "id": "ad_wide_a",
+  "pic": "pic_ad_beeth_wide.png",
+  "p": "The composer throws his arms up and beats time with large movements, the violinists draw their bows up and down. Handmade clay stop-motion film, filmed smoothly. The clay keeps its shape, faces and hands stay exactly the same. The camera is almost still.",
+  "frames": 33,
+  "seed": 5
+ },
+ {
+  "id": "ad_crowd_b",
+  "pic": "pic_ad_beeth_crowd.png",
+  "p": "The whole audience waves white handkerchiefs from side to side, hats fly slowly up and fall down again, the chandelier light flickers warmly. The man in the middle stands still and slowly lifts his eyes. Handmade clay stop-motion film, filmed smoothly. The clay keeps its shape, faces and hands stay exactly the same. The camera is almost still.",
+  "frames": 33,
+  "seed": 5,
+  "w": 480,
+  "h": 864
+ }
+]

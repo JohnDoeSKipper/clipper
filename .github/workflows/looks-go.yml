@@ -1,0 +1,36 @@
+name: Move pictures
+# looks/go.txt: "<jobs file> [machines]" (looks/<jobs file>.json). Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['looks/go.txt']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      f: ${{ steps.p.outputs.f }}
+      n: ${{ steps.p.outputs.n }}
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: p
+        run: |
+          read f m < looks/go.txt; n=$(jq length looks/$f.json); m=${m:-34}; n=$(( n > m ? m : n )); echo "f=$f" >> $GITHUB_OUTPUT; echo "n=$n" >> $GITHUB_OUTPUT; echo "parts=$(jq -nc "[range($n)]")" >> $GITHUB_OUTPUT
+  move:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 36
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash looks/sd.sh && pip install -q huggingface_hub onnx onnxruntime opencv-python-headless --break-system-packages && (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -qqy ffmpeg > /dev/null))
+      - run: python3 looks/go.py /tmp/sd/sd-cli looks/${{ needs.plan.outputs.f }}.json ${{ matrix.part }}/${{ needs.plan.outputs.n }} out
