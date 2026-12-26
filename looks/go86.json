@@ -1,0 +1,29 @@
+[
+{
+"id": "six_g04",
+"pic": "looks/in/pic_six_g04n.jpg",
+"w": 704,
+"h": 1280,
+"p": "Dust floats through the beam of light, the light moves slowly over the bronze horse. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 49,
+"seed": 9
+},
+{
+"id": "six_b39b",
+"pic": "looks/in/pic_six_b39bn.jpg",
+"w": 704,
+"h": 1280,
+"p": "The wet hands turn the plate slowly under the running water. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 45
+},
+{
+"id": "six_b42",
+"pic": "looks/in/pic_six_b42n.jpg",
+"w": 704,
+"h": 1280,
+"p": "The small hand closes around the grey sleeve and pulls it gently. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 21,
+"seed": 48
+}
+]
