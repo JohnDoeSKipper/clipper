@@ -34,8 +34,11 @@ jobs:
         with:
           python-version: '3.13'
       - run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 > /dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 ffmpeg > /dev/null
           pip install -q bpy==5.3.1 numpy pillow
       - run: cd clay && F="film3d.py ${{ matrix.part.s }}"; [ "${{ matrix.part.s }}" = stitch2 ] && F=stitch2.py; ONLY=${{ matrix.part.o }} python $F frames ${{ matrix.part.i }}/${{ matrix.part.n }} /tmp/out ${{ matrix.part.w }} ${{ matrix.part.q }} 2>&1 | grep -vE "Fra:|Saved|^$"
       - if: always()
-        run: O=$(tr -c 'A-Z0-9\n' - <<< "${{ matrix.part.o }}"); F=frames_${{ matrix.part.s }}_${{ matrix.part.i }}${O:+_$O}.tar; tar cf $F -C /tmp/out . && gh release upload pilot-assets $F --clobber
+        run: |      # the pictures go home as one short film (nearly lossless) and a list of their names; pilots/frames.sh takes them apart again
+          O=$(tr -c 'A-Z0-9\n' - <<< "${{ matrix.part.o }}"); F=/tmp/frames_${{ matrix.part.s }}_${{ matrix.part.i }}${O:+_$O}; (cd /tmp/out && ls f_*.jpg > $F.txt)
+          ffmpeg -v error -y -framerate 30 -pattern_type glob -i '/tmp/out/f_*.jpg' -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv444p10le -colorspace bt709 -color_range tv -c:v libx265 -x265-params log-level=error -preset slow -crf 14 $F.mp4
+          bash looks/keep.sh $F.mp4 $F.txt

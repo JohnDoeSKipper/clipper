@@ -122,7 +122,7 @@ def film(mode, *a):
         for i, t in enumerate(ts): t0 = time.time(); p = f"/tmp/stitch2_{os.getpid()}_{i}.jpg"; F.shoot(round(t * FPS), p); I.append(Image.open(p).convert("RGB")); print(round(t, 2), round(time.time() - t0, 1), "s", flush=True)
         n = min(6, len(I)); W_, H_ = I[0].size; X = Image.new("RGB", (W_ * n, H_ * -(-len(I) // n))); [X.paste(x, (W_ * (i % n), H_ * (i // n))) for i, x in enumerate(I)]; X.save(out, quality=90)
     else:
-        part, out, w, spp = a; i, n = map(int, part.split("/")); os.makedirs(out, exist_ok=True); some = [x for x in os.environ.get("ONLY", "").split(",") if x]; name = lambda k: SHOTS[max(j for j in range(len(CUT) - 1) if CUT[j] <= k / FPS + 1e-6)][2].__name__; N = [k for k in range(math.ceil(END * FPS)) if not some or name(k) in some][i::n]; F = None; have = None; t0 = time.time()
+        part, out, w, spp = a; i, n = map(int, part.split("/")); os.makedirs(out, exist_ok=True); some = [x for x in os.environ.get("ONLY", "").split(",") if x]; name = lambda k: SHOTS[max(j for j in range(len(CUT) - 1) if CUT[j] <= k / FPS + 1e-6)][2].__name__; N = [k for k in range(math.ceil(END * FPS)) if not some or name(k) in some]; c = np.cumsum([4.5 if name(k) == "H3" else 1 for k in N]); N = [k for k, x in zip(N, c) if i <= (x - .5) / c[-1] * n < i + 1]; F = None; have = None; t0 = time.time()      # pictures in a row, the same amount of work for every machine (a fast picture is many pictures)
         for k in N:
             if need(k / FPS) != have: have = need(k / FPS); F = Film2(int(w), int(spp), {have})
             F.shoot(k, f"{out}/f_{k:05d}.jpg"); print(k, round(time.time() - t0), "s", flush=True)
