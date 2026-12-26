@@ -2,7 +2,7 @@
 python looks/six.py draw <out.json> <film> [shot ids ...]      jobs for looks/draw.py
 python looks/six.py go   <out.json> <film> [shot ids ...]      jobs for looks/go.py (needs the word times: pilots/work/<channel>_six.json)
 A shot: (id, where it starts, the picture, people, how it moves[, options]). Where it starts = "line:word" of pilots/six.json, or "line:" for the first word of a line; word#2 = the second time that word comes."""
-import json, os, sys
+import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILM = " Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine"
 FACE = FILM + ": skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark."
@@ -157,5 +157,5 @@ if __name__ == "__main__":
     if what == "draw": J = [picture(ch, s, k) for k, s in Q]
     else:
         C = {}; [C.update({s[0]: max(C.get(s[0], 0), b - a)}) for s, a, b in cuts(ch)]; J = []
-        for k, s in Q: J.append(dict(id="six_" + s[0], pic=file(s), p=s[4] + (KEEP if ch != "daedalus" else KEEP.replace("Handmade clay film", "Elegant animated film with white plaster figures")), frames=min(49, max(25, 4 * -(-round(C[s[0]] * 24 * .86) // 4) + 1)), seed=5 + k))
+        for k, s in Q: J.append(dict(id="six_" + s[0], pic=file(s), p=s[4] + (KEEP if ch != "daedalus" else KEEP.replace("Handmade clay film", "Elegant animated film with white plaster figures")), frames=min(49, max(21, 4 * math.ceil((C[s[0]] * 24 * .86 * 1.08 + 3) / 4) + 1)), seed=5 + k))
     json.dump(J, open(out, "w"), indent=0, ensure_ascii=False); print(len(J), "jobs")
