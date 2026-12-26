@@ -1,0 +1,26 @@
+[
+{
+"id": "six_p17a",
+"prompt": "Seen from behind: a grown man of white plaster, about forty years old, walks slowly away from us into the darkness. We see only his back, the back of his head with thick combed-back hair, his waistcoat with the small strap across the back, his shirt with the sleeves rolled up to the elbows, his arms hanging down, his head a little lowered; one foot is in front of the other. His face cannot be seen. The whole figure stands free in the middle of the picture, from the head to the shoes, in front of a completely black background, soft cold light from the left side draws the edge of his shoulder and arm. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. There is no colour anywhere in the picture. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 411
+},
+{
+"id": "six_p17b",
+"prompt": "Seen from behind: a grown man of white plaster, about forty years old, walks slowly away from us into the darkness. We see only his back, the back of his head with thick combed-back hair, his waistcoat with the small strap across the back, his shirt with the sleeves rolled up to the elbows, his arms hanging down, his head a little lowered; one foot is in front of the other. His face cannot be seen. The whole figure stands free in the middle of the picture, from the head to the shoes, in front of a completely black background, soft cold light from the left side draws the edge of his shoulder and arm. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. There is no colour anywhere in the picture. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 523
+},
+{
+"id": "six_p17c",
+"prompt": "The same man of white plaster as in image 1, but seen from behind while he walks slowly away from us into the darkness: the same combed-back hair, the same waistcoat, now with its small strap across the back, the same rolled-up shirt sleeves. He turns his back to us, his face cannot be seen, his head is a little lowered, his arms hang down. The whole figure stands free in the middle of the picture, from the head to the shoes, in front of a completely black background, soft cold light from the left side. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. There is no colour anywhere in the picture. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 77,
+"refs": [
+"looks/ref_hunt.jpg"
+]
+}
+]
