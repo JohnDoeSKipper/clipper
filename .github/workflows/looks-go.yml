@@ -33,4 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: bash looks/sd.sh && pip install -q huggingface_hub onnx onnxruntime opencv-python-headless --break-system-packages && (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -qqy ffmpeg > /dev/null))
-      - run: python3 looks/go.py /tmp/sd/sd-cli looks/${{ needs.plan.outputs.f }}.json ${{ matrix.part }}/${{ needs.plan.outputs.n }} out
+      - run: |      # the film model fills the memory of a machine almost completely: without this extra room about one machine in seven was shut down after an hour
+          f=/mnt/more.swap; sudo fallocate -l 9G $f 2>/dev/null || { sudo rm -f $f; f=/more.swap; sudo fallocate -l 9G $f; }; sudo chmod 600 $f && sudo mkswap $f > /dev/null && sudo swapon $f || true; free -m; df -h / /mnt
+          (while sleep 180 > /dev/null 2>&1; do echo "$(date +%T) memory $(free -m | awk '/^Mem/{print $3" of "$2} /^Swap/{print "extra "$3" of "$2}' | tr '\n' ' ')"; done) & trap "kill $!" EXIT
+          nice -n 5 python3 looks/go.py /tmp/sd/sd-cli looks/${{ needs.plan.outputs.f }}.json ${{ matrix.part }}/${{ needs.plan.outputs.n }} out
