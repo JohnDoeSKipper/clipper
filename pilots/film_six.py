@@ -26,10 +26,12 @@ def read(path):
 def soft(x): x = min(1., max(0., x)); return x * x * (3 - 2 * x)
 def shot(job):
     """one shot, from its first to its last picture"""
-    from smooth import Smooth
+    from smooth import Smooth; from crisp import Crisp
     k, sid, pic, a, b, folder, out = job; o = CUT.get(sid, {}); n0, n1 = math.ceil(a * FPS - 1e-6), math.ceil(b * FPS - 1e-6); clip = f"{folder}/clip_six_{sid}.mp4"; F = read(clip) if os.path.exists(clip) and not o.get("still") else []; d = (n1 - n0) / FPS
+    p = f"{folder}/{pic}"; im = cv2.imread(p) if os.path.exists(p) else None
+    if F and im is not None and not o.get("plain"): c = Crisp(im, F, amount=o.get("surface", 1.)); F = [c.at(q)[0] for q in range(len(F))]
     if not F:
-        p = f"{folder}/{pic}"; im = cv2.imread(p) if os.path.exists(p) else np.full((1280, 704, 3), 40, np.uint8); F = [cv2.resize(im, (W, round(W * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_CUBIC)]
+        im = im if im is not None else np.full((1280, 704, 3), 40, np.uint8); F = [cv2.resize(im, (W, round(W * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_CUBIC)]
     N = len(F); v = o.get("speed", min(1., (N - 1) / 24 / max(d, .01)) if N > 1 else 0); free = max(0, N - 1 - (n1 - n0 - 1) / FPS * 24 * v); x0 = o.get("from", min(free, 4 + free * .35) if N > 1 else 0); z0, z1 = o.get("zoom", [1.012, 1.012 + min(.075, .026 * d + .012)]); cx, cy = o.get("at", [.5, .42]); S = Smooth(F) if N > 1 else None; h, w = F[0].shape[:2]; base = max(W / w, H / h)
     for n in range(n0, n1):
         u = (n - n0) / FPS; f = S.at(x0 + u * 24 * v) if S else F[0]; z = base * (z0 + (z1 - z0) * u / max(d, .01)); vw, vh = W / z, H / z; x = min(max(cx * w - vw / 2, 0), w - vw); y = min(max(cy * h - vh / 2, 0), h - vh)
@@ -45,10 +47,10 @@ def frames(ch, folder, out, *only):
         for r in P.imap_unordered(shot, sorted(J, key=lambda j: j[3] - j[4])): print(*r, flush=True)
 class Film:
     def __init__(s, ch, folder):
-        import join4 as J; s.J = J; s.ch = ch; s.dir = folder; s.look = "stone" if ch == "daedalus" else "clay"; J.LOOKS[s.look] = LOOK[s.look]; s.tx = J.Text(s.look); s.k = LOOK[s.look]; s.caps, s.total = J.captions(ch); s.end = s.caps[-1][1] + .10; s.last = None
-        s.small = J.Text(s.look)
+        import join4 as J; s.J = J; s.ch = ch; s.dir = folder; s.look = "stone" if ch == "daedalus" else "clay"; J.LOOKS[s.look] = LOOK[s.look]; s.tx = J.Text(s.look); s.k = LOOK[s.look]; s.caps, s.total = J.captions(ch); s.end = s.caps[-1][1] + .10; s.last = None; s.small = J.Text(s.look)
+        y = np.arange(H, dtype=np.float32); y = np.clip((y - 1130) / 430, 0, 1); s.dusk = ((1 - .52 * y * y * (3 - 2 * y)) * 256).astype(np.uint16)[:, None, None] if s.look == "stone" else None       # white cloth gets darker towards the bottom, so that the words can be read
     def at(s, n):
-        p = f"{s.dir}/f_{n:05d}.jpg"; s.last = p if os.path.exists(p) else s.last; im = cv2.imread(s.last) if s.last else np.zeros((H, W, 3), np.uint8); im = im if im.shape[1] == W else cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC); im = im[:, :, ::-1].copy(); t = n / FPS; k = s.k; c, a, y, q = k["brand"]; name = [f"{s.ch} decode"]; lay = s.J.lay
+        p = f"{s.dir}/f_{n:05d}.jpg"; s.last = p if os.path.exists(p) else s.last; im = cv2.imread(s.last) if s.last else np.zeros((H, W, 3), np.uint8); im = im if im.shape[1] == W else cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC); im = im[:, :, ::-1].copy(); im = im if s.dusk is None else (im * s.dusk >> 8).astype(np.uint8); t = n / FPS; k = s.k; c, a, y, q = k["brand"]; name = [f"{s.ch} decode"]; lay = s.J.lay
         if t < s.end:
             lay(im, s.tx.draw(name, 1, a, q, y, c, False))
             for t0, t1, lines in s.caps:

@@ -190,7 +190,7 @@ def dionysus():
 MUSIC = dict(davinci=davinci, daedalus=daedalus, diogenes=diogenes, dionysus=dionysus)
 if SET != "four": exec(compile(open(f"{HERE}/tunes_{SET}.py").read(), f"tunes_{SET}.py", "exec"))      # other stories, other music: SET=five
 
-DUCK, DUCKFX = [float(x) for x in os.environ.get("DUCK", ".60,.25" if SET == "four" else ".68,.50").split(",")]      # how far music and sounds step back while somebody speaks
+DUCK, DUCKFX = [float(x) for x in os.environ.get("DUCK", {"four": ".60,.25", "six": ".22,.30"}.get(SET, ".68,.50")).split(",")]      # how far music and sounds step back while somebody speaks
 def track():
     v, sr = sf.read(f"{HERE}/work/{ch}_{SET}.flac", dtype="float32"); v = v if v.ndim == 1 else v.mean(1)
     if sr != SR: a, b = tempfile.mktemp(".wav"), tempfile.mktemp(".wav"); sf.write(a, v, sr); subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-ar", str(SR), "-c:a", "pcm_f32le", b]); v, _ = sf.read(b, dtype="float32")
