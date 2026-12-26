@@ -15,5 +15,5 @@ def errors(a, b):
 for f in sorted(glob.glob(f"{d}/*.wav")):
     x, sr = sf.read(f, dtype="float32"); x = x if x.ndim == 1 else x.mean(1); k = os.path.basename(f)[:-4]; m = []
     for a in range(0, max(1, len(x) - 3 * sr), 6 * sr): m.append(float(mos(torch.from_numpy(x[a:a + 8 * sr])[None], sr)))      # it was trained on single sentences
-    seg, _ = W.transcribe(f, beam_size=5, language="en"); heard = " ".join(s.text for s in seg); g = k.split("_")[1]; want = T["text"][T["designs"][g][1]] if g in T["designs"] else ""; out[k] = dict(mos=round(float(np.mean(m)), 3), low=round(min(m), 3), wrong=errors(norm(want), norm(heard)) if want else -1, secs=round(len(x) / sr, 1), heard=heard); print(k, {a: b for a, b in out[k].items() if a != "heard"}, flush=True)
+    import torchaudio; y = torchaudio.functional.resample(torch.from_numpy(x), sr, 16000).numpy(); seg, _ = W.transcribe(y, beam_size=5, language="en"); heard = " ".join(s.text for s in seg); g = k.split("_")[1]; want = T["text"][T["designs"][g][1]] if g in T["designs"] else ""; out[k] = dict(mos=round(float(np.mean(m)), 3), low=round(min(m), 3), wrong=errors(norm(want), norm(heard)) if want else -1, secs=round(len(x) / sr, 1), heard=heard); print(k, {a: b for a, b in out[k].items() if a != "heard"}, flush=True)
 json.dump(out, open("judged.json", "w"), indent=1)
