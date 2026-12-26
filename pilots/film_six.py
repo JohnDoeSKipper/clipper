@@ -3,7 +3,7 @@ python pilots/film_six.py <channel> frames <folder with clip_*.mp4, pic_*.png, f
 python pilots/film_six.py <channel> join   <outdir> <silent.mp4>                                                 captions, the channel's name, the last card. Then: SET=six pilots/mix4.py
 python pilots/film_six.py <channel> look   <outdir> <out.jpg> <seconds ...>                                      a few moments side by side
 python pilots/film_six.py <channel> cuts                                                                         where the film cuts, in seconds
-How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true, "light": [78, 0.7], "until": 20, "back": true}}   (until: only the first pictures of the clip, back: it runs backwards, shapes: [y0, y1, k] a crowd becomes dark shapes)
+How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true, "light": [78, 0.7], "until": 20, "back": true}}   (until: only the first pictures of the clip, back: it runs backwards, swing: [first, last, times] it goes from the first to the last picture and back again, like a conductor's beat, shapes: [y0, y1, k] a crowd becomes dark shapes)
 "card": {"daedalus": [1440, 1550, .3]}: the name and the line of the last card stand somewhere else in this film, and how much of the light goes away behind them (normally where the captions stand, so that the last picture stays visible)"""
 import importlib.util, json, math, os, subprocess, sys
 from multiprocessing import Pool
@@ -52,10 +52,10 @@ def shot(job):
     if F and o.get("shapes"): F = [shapes(f, *o["shapes"]) for f in F]
     if not F:
         im = im if im is not None else np.full((1280, 704, 3), 40, np.uint8); F = [cv2.resize(im, (W, round(W * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_CUBIC)]
-    N = len(F); lut = tone(F[0], *o.get("light", (78, .70))); first = F[0]; F = F[::-1] if o.get("back") else F; v = o.get("speed", min(1., (N - 1) / 24 / max(d, .01)) if N > 1 else 0); free = max(0, N - 1 - (n1 - n0 - 1) / FPS * 24 * v); x0 = o.get("from", min(free, 4 + free * .35) if N > 1 else 0); z0, z1 = o.get("zoom", [1.012, 1.012 + min(.075, .026 * d + .012)]); cx, cy = o.get("at", [.5, .42]); S = Smooth(F) if N > 1 else None; h, w = F[0].shape[:2]; base = max(W / w, H / h)
+    N = len(F); lut = tone(F[0], *o.get("light", (78, .70))); first = F[0]; F = F[::-1] if o.get("back") else F; v = o.get("speed", min(1., (N - 1) / 24 / max(d, .01)) if N > 1 else 0); free = max(0, N - 1 - (n1 - n0 - 1) / FPS * 24 * v); x0 = o.get("from", min(free, 4 + free * .35) if N > 1 else 0); z0, z1 = o.get("zoom", [1.012, 1.012 + min(.075, .026 * d + .012)]); cx, cy = o.get("at", [.5, .42]); S = Smooth(F) if N > 1 else None; sw = o.get("swing"); h, w = F[0].shape[:2]; base = max(W / w, H / h)
     walk = Prints(o["prints"], F[0].shape) if o.get("prints") else None; black = lambda q: float(np.percentile(cv2.resize(q, (90, 160), interpolation=cv2.INTER_AREA), 3)); b0 = black(first)      # the film model lets the dark turn grey after a while: it is kept as dark as in the first picture
     for n in range(n0, n1):
-        u = (n - n0) / FPS; f = S.at(x0 + u * 24 * v) if S else F[0]; f = walk.at(f, u) if walk else f; z = base * (z0 + (z1 - z0) * u / max(d, .01)); vw, vh = W / z, H / z; x = min(max(cx * w - vw / 2, 0), w - vw); y = min(max(cy * h - vh / 2, 0), h - vh)
+        u = (n - n0) / FPS; f = S.at(x0 + u * 24 * v if not sw else sw[0] + (sw[1] - sw[0]) * (.5 - .5 * math.cos(2 * math.pi * sw[2] * u / d))) if S else F[0]; f = walk.at(f, u) if walk else f; z = base * (z0 + (z1 - z0) * u / max(d, .01)); vw, vh = W / z, H / z; x = min(max(cx * w - vw / 2, 0), w - vw); y = min(max(cy * h - vh / 2, 0), h - vh)
         im = cv2.warpAffine(f, np.float32([[z, 0, -x * z + (z - 1) / 2], [0, z, -y * z + (z - 1) / 2]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); haze = min(16., max(0., black(f) - b0)); im = cv2.LUT(im, lut if haze < .5 else lut[np.clip((np.arange(256) - haze) * 255 / (255 - haze), 0, 255).astype(np.uint8)]); cv2.imwrite(f"{out}/f_{n:05d}.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 96])
     return sid, n1 - n0, N, round(v, 2)
 def frames(ch, folder, out, *only):
