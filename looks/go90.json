@@ -1,0 +1,20 @@
+[
+{
+"id": "six_g13",
+"pic": "looks/in/pic_six_g13x.jpg",
+"w": 704,
+"h": 1280,
+"p": "The fire flickers behind the log and small sparks rise. The two men at the edges stand still, only one hand moves a little. The place between them on the log stays empty. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 37,
+"seed": 18
+},
+{
+"id": "six_g15",
+"pic": "looks/in/pic_six_g15n.jpg",
+"w": 704,
+"h": 1280,
+"p": "The old man with the white beard raises his eyebrows and speaks to the man beside him, his beard moves with his mouth. The dark-haired man holds quite still, only his eyes slide down to the fire. The fire flickers. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 29,
+"seed": 20
+}
+]
