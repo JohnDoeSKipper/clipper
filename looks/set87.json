@@ -1,0 +1,22 @@
+[
+{
+"id": "six_b28n",
+"prompt": "Exactly the same picture as image 1: the same old man with the white moustache in the same pose, the same light, the same theatre behind him. Only his hat is different: with the same hand he lifts a tall black silk top hat of the year 1824, high and straight like a chimney, with a narrow brim.",
+"w": 704,
+"h": 1280,
+"seed": 1701,
+"refs": [
+"six_b28b"
+]
+},
+{
+"id": "six_g05m",
+"prompt": "Macro: one thick brown dusty clay hand with a rough wool sleeve pulls open a small square bronze door in the round belly of a gigantic ancient bronze statue of a horse, green with age. Next to the door we see the upper part of the horse's bent front leg and, far above, its bronze mane. Behind the open door it is completely black. One beam of cold light from above. Every hand in the picture is a sculpture of smooth matte plasticine in exactly the style of the hand in image 1: short thick fingers with round ends, simple soft folds at the joints, small flat nails, tiny tool scratches, no pores, no hairs, no veins. Film still from a serious clay animation feature film for adults, macro lens, very shallow depth of field, strongly blurred background, soft light from one side, deep shadows, rich restrained colours, cinematic. No face, no head. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 1702,
+"refs": [
+"looks/ref_hand_s.jpg"
+]
+}
+]

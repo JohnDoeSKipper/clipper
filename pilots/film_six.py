@@ -64,9 +64,9 @@ def frames(ch, folder, out, *only):
 class Film:
     def __init__(s, ch, folder):
         import join4 as J; s.J = J; s.ch = ch; s.dir = folder; s.look = "stone" if ch == "daedalus" else "clay"; J.LOOKS[s.look] = LOOK[s.look]; s.tx = J.Text(s.look); s.k = LOOK[s.look]; s.caps, s.total = J.captions(ch); s.end = s.caps[-1][1] + .10; s.last = None; s.small = J.Text(s.look)
-        y = np.arange(H, dtype=np.float32); y = np.clip((y - 1130) / 430, 0, 1); s.dusk = ((1 - .52 * y * y * (3 - 2 * y)) * 256).astype(np.uint16)[:, None, None] if s.look == "stone" else None       # white cloth gets darker towards the bottom, so that the words can be read
+        y = np.arange(H, dtype=np.float32); y = np.clip((y - 1130) / 430, 0, 1); s.dusk = ((1 - (.52 if s.look == "stone" else .36) * y * y * (3 - 2 * y)) * 256).astype(np.uint16)[:, None, None]       # every picture gets darker towards the bottom, so that the words can be read (white cloth, a yellow sweater)
     def at(s, n):
-        p = f"{s.dir}/f_{n:05d}.jpg"; s.last = p if os.path.exists(p) else s.last; im = cv2.imread(s.last) if s.last else np.zeros((H, W, 3), np.uint8); im = im if im.shape[1] == W else cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC); im = im[:, :, ::-1].copy(); im = im if s.dusk is None else (im * s.dusk >> 8).astype(np.uint8); t = n / FPS; k = s.k; c, a, y, q = k["brand"]; name = [f"{s.ch} decode"]; lay = s.J.lay
+        p = f"{s.dir}/f_{n:05d}.jpg"; s.last = p if os.path.exists(p) else s.last; im = cv2.imread(s.last) if s.last else np.zeros((H, W, 3), np.uint8); im = im if im.shape[1] == W else cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC); im = im[:, :, ::-1].copy(); im = (im * s.dusk >> 8).astype(np.uint8); t = n / FPS; k = s.k; c, a, y, q = k["brand"]; name = [f"{s.ch} decode"]; lay = s.J.lay
         if t < s.end:
             lay(im, s.tx.draw(name, 1, a, q, y, c, False))
             for t0, t1, lines in s.caps:

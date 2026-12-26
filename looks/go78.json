@@ -1,0 +1,20 @@
+[
+{
+"id": "six_g22",
+"pic": "looks/in/pic_six_g22r.jpg",
+"w": 704,
+"h": 1280,
+"p": "The camera moves slowly closer to the neck of the king. The flame of the candle bends to the side. The king lifts his head a little. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 37,
+"seed": 28
+},
+{
+"id": "six_b18",
+"pic": "looks/in/pic_six_b18n.jpg",
+"w": 704,
+"h": 1280,
+"p": "The arm with the baton in front keeps beating time, the musicians behind do not move, one of them looks away. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 22
+}
+]
