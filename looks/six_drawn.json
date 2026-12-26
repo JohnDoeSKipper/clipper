@@ -324,10 +324,10 @@
 "set": "set80"
 },
 "b05": {
-"picture": "six_b05",
-"prompt": "Extreme macro of the pages of a handwritten music score: wild black ink notes, blots, whole lines crossed out, a goose feather pen lies across it. Light of one candle. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
-"seed": 104,
-"set": "set80"
+"picture": "six_b05s",
+"prompt": "Extreme macro of a page of handwritten music from the year 1824 lying on a dark wooden table: wild black ink notes on hand-drawn lines, ink blots, whole lines crossed out. A long white goose feather lies across the page, a quill with soft white barbs and a bare cut tip that is black with ink. Behind it, blurred, one short candle burns. No metal, no modern pen. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 5103,
+"set": "set97"
 },
 "b06": {
 "picture": "six_b06",
