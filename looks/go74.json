@@ -1,0 +1,47 @@
+[
+{
+"id": "six_g03b",
+"pic": "looks/in/pic_six_g03b.jpg",
+"w": 704,
+"h": 1280,
+"p": "The sheep lowers its head and looks down into the crack, small stones roll over the edge. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 25,
+"seed": 8
+},
+{
+"id": "six_g17",
+"pic": "looks/in/pic_six_g17.jpg",
+"w": 704,
+"h": 1280,
+"p": "His eyes slide slowly to the side, then he looks straight at us. The firelight flickers on his face. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 49,
+"seed": 23
+},
+{
+"id": "six_g24",
+"pic": "looks/in/pic_six_g24k.jpg",
+"w": 704,
+"h": 1280,
+"p": "The two hands slowly lower the gold crown onto the hair and let go of it. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 37,
+"seed": 30
+},
+{
+"id": "six_g33",
+"pic": "looks/in/pic_six_g33.jpg",
+"w": 704,
+"h": 1280,
+"p": "The hanging lamp swings very slowly, the shadows of the two empty chairs move over the floor. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 45,
+"seed": 39
+},
+{
+"id": "six_p04",
+"pic": "looks/in/pic_six_p04.jpg",
+"w": 704,
+"h": 1280,
+"p": "He slowly lifts his eyes from the table and breathes in. Elegant animated film with white plaster figures, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 49,
+"seed": 8
+}
+]
