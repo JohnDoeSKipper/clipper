@@ -54,7 +54,10 @@ def A3(F, u, d):
     s = only(F, "stitch"); cut_(F); k = soft(seg(u, .1, d * .72)); s.stand(3.6, 250); s.set(*s.threads(3.6, q=.35 + .65 * k)); view(F, u, [(0, 14, -4, (-.10, -.2, 2.66), 1.55), (d, 6, -2, (-.12, -.2, 2.80), 1.05)])
 def B1(F, u, d): s = only(F, "whole"); F.floor.location = (0, 3, 0); s.a.pose(3.2 + u * 1.2); view(F, u, [(0, 34, 9, (-.5, 0, 3.55), 11.6), (d, 31, 9, (-.6, 0, 3.55), 10.9)], rim=1.4, glow=1.3)
 def B2(F, u, d): s = only(F, "whole"); F.floor.location = (0, 3, 0); s.a.pose(4.6 + u * 1.2); view(F, u, [(0, 40, 5, (-3.8, -.1, 2.6), 3.5), (d, 43, 5, (-3.8, -.1, 2.35), 3.1)])
-def B3(F, u, d): s = only(F, "whole"); F.floor.location = (0, 3, -14); s.a.pose(5.9 + u * 1.2); view(F, u, [(0, 36, 4, (-3.4, -.4, 1.5), 5.6), (d * .15, 36, 4, (-3.4, -.4, 1.4), 5.6), (d, 33, -2, (-3.0, -.4, -2.1), 6.2)], glow=1.1)
+def B3(F, u, d):                                    # from below: the closed lid under the needle
+    only(F, "whole").a.pose(5.9 + u * 1.2); F.floor.location = (0, 3, -14); view(F, u, [(0, 40, -30, (-3.6, -.5, .15), 4.6), (d, 26, -50, (-3.8, -.05, 0), 3.4)], glow=1.2)
+    at = Vector((-3.8, -.2, 0)); o = Vector((-3.6, -6.5, -4.6)); F.fill.location = at + o; F.fill.rotation_euler = (-o).to_track_quat("-Z", "Y").to_euler(); F.fill.data.energy = 330; F.fill.data.size = 2.2; F.fill.data.color = rgb("#cfdcf4")
+    o = Vector((-1.9, 4.0, -5.2)); F.card.hide_render = False; F.card.location = at + o; F.card.rotation_euler = (-o).to_track_quat("-Z", "Y").to_euler(); F.card.data.energy = 150; F.card.data.size = 4.2
 def C1(F, u, d): old(F, 17.10 + (1.05 + .55) * soft(seg(u, 0, d))); view(F, u, [(0, 21, 5, (0, -.6, .55), 5.9), (d, 17, 6, (0, -.4, .9), 5.7)])
 def D1(F, u, d): st.pair(F, 19.45 + u * .55); s = F.sets["pair"]; [setattr(r, "hide_render", True) for r in (s.r1, s.r2)]; view(F, u, [(0, 10, 4, (-.05, 0, 3.1), 6.1), (d, 5, 4, (-.05, 0, 3.0), 5.6)], card=1., glow=1.5)
 def D2(F, u, d): st.pair(F, 21.4 + u * .3); s = F.sets["pair"]; s.r1.hide_render = True; s.r2.hide_render = True; view(F, u, [(0, 20, 5, (1.05, 0, 1.0), 1.75), (d, 26, 5, (1.05, 0, .86), 1.45)], card=1., glow=1.5)
@@ -65,7 +68,7 @@ def F1(F, u, d): old(F, 28.85); view(F, u, [(0, 64, 5, (.04, -.55, 1.70), 1.30),
 def F2(F, u, d): old(F, 28.62 + .35 * seg(u, 0, d)); view(F, u, [(0, 34, 9, (0, -.4, 1.6), 2.6), (d, 20, 10, (0, -.4, .95), 6.4)])
 def G1(F, u, d): old(F, 29.1 + 2.75 * smooth(seg(u, 0, d))); view(F, u, [(0, 40, 10, (.05, -.5, 1.65), 2.5), (d, 34, 11, (.35, -.5, 1.45), 3.0)])
 def G2(F, u, d): old(F, 31.9 + 3.7 * smooth(seg(u, 0, d))); view(F, u, [(0, 24, 11, (.15, -.4, .95), 4.7), (d, 20, 11, (0, -.4, .70), 5.0)])
-def G3(F, u, d): old(F, 39.45 + 2.88 * smooth(seg(u, 0, d * .96))); view(F, u, [(0, 62, 8, (0, -.35, .75), 4.4), (d, 56, 9, (0, -.35, .95), 4.6)])
+def G3(F, u, d): old(F, 39.45 + 2.88 * smooth(seg(u, 0, d * .96))); view(F, u, [(0, 62, 8, (0, -.35, .75), 4.4), (d, 56, 9, (0, -.35, .95), 4.6)], side=1, fill=5, glow=1.6)
 def H1(F, u, d): old(F, 42.36 + 1.0 * soft(seg(u, 0, d * .95))); view(F, u, [(0, 20, 6, (-.1, -.25, 2.25), 3.0), (d, 14, 5, (-.15, -.2, 2.62), 2.2)])
 def H2(F, u, d): old(F, 43.36 + .5 * seg(u, 0, d)); view(F, u, [(0, 10, 3, (-.42, -.2, 2.84), 1.55), (d, -6, 3, (-.60, -.2, 2.84), 1.15)])
 H3T = [0.]                                     # when the fast part starts
@@ -98,6 +101,8 @@ class Film2(st.Film):
             q = s.sets["pair"]; spin(q.t1, q.m["red"], lie=1800, off=400); spin(q.t2, q.m["red"], lie=2600, off=600, seed=5); yarn(q.m["red"]); b = q.m["steel"].node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = .20
         if "whole" in s.sets:
             a = s.sets["whole"].a; weave(a.m["cloth"], .085, .026); a.m["red"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*rgb(C["red"]), 1); bpy.data.objects.remove(a.thread.o); a.thread = st.Thread(a.m["red"], .040, 2600, 18, 2.6, a.root); spin(a.thread, a.m["red"], lie=5200, off=1100); yarn(a.m["red"]); b = a.m["metal"].node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = .22
+            x = -3.8; brass = st.plain(C["yellow"], .30); lid = st.rod(.80, (x, 0, -.10), (x, 0, .03), 96, .03); st.cut(lid, [st.block((x - .34, -.05, -.2), (x + .34, .05, -.055))]); st.done(lid, "lid", [a.m["metal"]], a.root); st.done(st.rod(.97, (x, 0, -.055), (x, 0, .03), 96, .02), "lidring", [brass], a.root); brass.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1
+            for q in ((x - 1.05, -1.55), (x + 1.75, -1.55), (x - 1.05, 1.55), (x + 1.75, 1.55)): o = st.rod(.17, (*q, -.05), (*q, .03), 32, .02); st.cut(o, [st.block((q[0] - .3, q[1] - .02, -.2), (q[0] + .3, q[1] + .02, -.025))]); st.done(o, "screw", [a.m["metal"]], a.root)
     def total(s): return math.ceil(END * FPS)
     def pose(s, n):
         t = n / FPS; q = max(i for i in range(len(CUT) - 1) if CUT[i] <= t + 1e-6); SHOTS[q][2](s, t - CUT[q], CUT[q + 1] - CUT[q])
