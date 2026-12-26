@@ -32,7 +32,8 @@ def mixes(x):
 def settle(F, part=12):
     """Clips of more than 37 pictures leave the decoder in parts of 12, and every part starts with too much contrast and calms down within half a second: a jolt twice a second. How the colours jump is measured at the start of every part (in the whole picture, then place by place) and taken back in the rhythm in which it calms down (CALMS)."""
     n = len(F); J = list(range(part, n - 1, part))
-    if n <= 37 or np.mean([F[j][::4, ::4].std() / max(1., F[j - 1][::4, ::4].std()) for j in J]) < 1.02: return F
+    e = [float(np.abs(cv2.resize(F[k], (90, 160), interpolation=cv2.INTER_AREA).astype(np.float32) - cv2.resize(F[k - 1], (90, 160), interpolation=cv2.INTER_AREA)).mean()) for k in range(1, n)]
+    if n <= 37 or np.mean([e[j - 1] for j in J]) < 1.3 * np.median(e): return F        # no jolt at the seams, nothing to repair
     h, w = F[0].shape[:2]; S = (w // 4, h // 4); sm = [cv2.resize(f, S, interpolation=cv2.INTER_AREA) for f in F]; g = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in sm]; dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); grid = np.dstack(np.meshgrid(np.arange(S[0], dtype=np.float32), np.arange(S[1], dtype=np.float32))); G = lambda x, s: cv2.GaussianBlur(x, (0, 0), s)
     follow = lambda im, a, b: cv2.remap(im, grid + dis.calc(g[a], g[b], None), None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); A = np.diag([1.] * 12 + [.1]); R = np.zeros((13, 3)); L = {}; out = list(F)
     for j in J:
