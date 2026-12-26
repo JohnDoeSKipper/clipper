@@ -1,0 +1,37 @@
+{
+ "vox_daedalus_0_0": {
+  "mos": 4.513,
+  "low": 4.506,
+  "wrong": -1,
+  "secs": 14.5,
+  "heard": " The needle goes down. The needle comes back up, and on the far side of the cloth, it has tied a knot.  That should be impossible. It never lets go of the thread,  and there's nobody down there to help. So look under the table."
+ },
+ "vox_daedalus_0_1": {
+  "mos": 4.536,
+  "low": 4.535,
+  "wrong": -1,
+  "secs": 13.0,
+  "heard": " This needle has its eye at the wrong end, right at the point.  So the thread goes through the cloth with it.  Then the needle lifts.  By two millimeters, the thread can't follow.  It bulges out into a loop."
+ },
+ "vox_daedalus_0_2": {
+  "mos": 4.532,
+  "low": 4.526,
+  "wrong": -1,
+  "secs": 20.0,
+  "heard": " That loop is open for about a thousandth of a second. The entire machine is built  around it. A steel hook comes round, catches the loop, pulls it wide, and  throws it over a whole second spool. The needle pulls tight, two threads lock  inside the cloth, and then it does all of that again 90 times a second."
+ },
+ "vox_daedalus_0_3": {
+  "mos": 4.521,
+  "low": 4.52,
+  "wrong": -1,
+  "secs": 14.0,
+  "heard": " Walter Hunt worked this out in New York in the 1830s.  It could have made him one of the richest men in America.  Then they say he showed it to his daughter.  She knew the women who sewed by hand, and she asked him what would happen to them."
+ },
+ "vox_daedalus_0_4": {
+  "mos": 4.532,
+  "low": 4.529,
+  "wrong": -1,
+  "secs": 13.9,
+  "heard": " So he didn't patent it. Another man did, and made a fortune. So tonight, look at the seam on your  sleeve. He held the best idea of his life in one hand, and other people's bread in the other,  and he put the idea down."
+ }
+}
