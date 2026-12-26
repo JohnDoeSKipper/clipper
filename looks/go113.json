@@ -1,0 +1,38 @@
+[
+{
+"id": "six_g18v",
+"pic": "looks/in/pic_six_g18p.jpg",
+"w": 704,
+"h": 1280,
+"p": "The two old shepherds stare at us without a word. Their eyes move slowly from one side to the other, then one of them blinks. The firelight flickers on their faces, the background stays black. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 724
+},
+{
+"id": "six_g26v",
+"pic": "looks/in/pic_six_g26m.jpg",
+"w": 704,
+"h": 1280,
+"p": "The old men bow their heads a little deeper, one of them swallows. Nobody looks up. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 732
+},
+{
+"id": "six_b19v",
+"pic": "looks/in/pic_six_b19k.jpg",
+"w": 704,
+"h": 1280,
+"p": "The small man keeps conducting with both arms, nobody else on the stage moves. The candles flicker. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 723
+},
+{
+"id": "six_p15v",
+"pic": "looks/in/pic_six_p15r.jpg",
+"w": 704,
+"h": 1280,
+"p": "The hand of white plaster slowly lifts the golden loaf of bread a little into the light. The fingers hold it carefully, a little white flour falls from the crust. The background stays black. Elegant animated film with white plaster figures, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 719
+}
+]

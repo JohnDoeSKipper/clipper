@@ -158,5 +158,5 @@ if __name__ == "__main__":
     if what == "draw": J = [picture(ch, s, k) for k, s in Q]
     else:
         C = {}; [C.update({s[0]: max(C.get(s[0], 0), b - a)}) for s, a, b in cuts(ch)]; J = []
-        for k, s in Q: J.append(dict(id="six_" + s[0], pic=here(s), w=704, h=1280, p=s[4] + (KEEP if ch != "daedalus" else KEEP.replace("Handmade clay film", "Elegant animated film with white plaster figures")), frames=min(49 if C[s[0]] > 2.2 else 37, max(21, 4 * math.ceil((C[s[0]] * 24 * .86 * 1.08 + 3) / 4) + 1)), seed=5 + k))
+        for k, s in Q: J.append(dict(id="six_" + s[0], pic=here(s), w=704, h=1280, p=s[4] + (KEEP if ch != "daedalus" else KEEP.replace("Handmade clay film", "Elegant animated film with white plaster figures")), frames=min(49 if C[s[0]] > 2.2 else 33, max(21, 4 * math.ceil((C[s[0]] * 24 * .86 * 1.08 + 3) / 4) + 1)), seed=5 + k))
     json.dump(J, open(out, "w"), indent=0, ensure_ascii=False); print(len(J), "jobs")
