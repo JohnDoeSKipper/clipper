@@ -1,0 +1,223 @@
+[
+{
+"id": "six_g09k",
+"prompt": "Night on a bare dark hill: five poor shepherds of ancient Greece in heavy undyed wool cloaks sit on the ground around a small camp fire, their tired bearded faces are lit orange from below, huge deep blue sky with a few stars above them. The one who sits a little apart is the same shepherd as in image 1, a man of about forty with long dark brown ropes of hair, no beard, a very long soft nose, sunburnt skin and a rough undyed wool tunic. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 500,
+"refs": [
+"looks/ref_shep.jpg"
+]
+},
+{
+"id": "six_g12k",
+"prompt": "Close, at a camp fire at night: two old shepherds of ancient Greece, one with a white beard, one with a grey beard, bare heads with thin hair, rough undyed wool cloaks pinned at the shoulder with a bronze pin, lean their heads together and talk in a low voice; one points with his thumb over his shoulder into the dark. Warm light of the fire from below, deep blue darkness behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 501
+},
+{
+"id": "six_g13k",
+"prompt": "At a camp fire at night: two shepherds of ancient Greece in rough undyed wool cloaks sit on a fallen tree, an old one with a white beard on the left, a young one on the right, and between them is a wide empty place with a folded sheepskin. Both look into the fire. Deep blue darkness behind. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 502
+},
+{
+"id": "six_g15k",
+"prompt": "At a camp fire at night, seen from the front, from the waist up: three men sit close side by side, on the left an old shepherd of ancient Greece with a white beard and a rough wool cloak, in the middle the same shepherd as in image 1, a man of about forty with long dark brown ropes of hair, no beard, a very long soft nose, sunburnt skin and a rough undyed wool tunic, on the right a young shepherd with short dark hair. The old man has turned his head and looks at the man in the middle in surprise. Deep blue darkness behind. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 503,
+"refs": [
+"looks/ref_shep.jpg"
+]
+},
+{
+"id": "six_g16k",
+"prompt": "Exactly the same picture as image 1, the same camp fire, the same old shepherd with the white beard on the left and the same young shepherd on the right, but the man in the middle has disappeared: between the two others there is only an empty dark place. The old man looks at the empty place. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 504,
+"refs": [
+"six_g15k"
+]
+},
+{
+"id": "six_g18k",
+"prompt": "Close: the faces of four shepherds of ancient Greece of different ages, side by side in the dark behind a low camp fire, all stare straight at us without a word, lit orange from below, everything behind them is black. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 505
+},
+{
+"id": "six_g19k",
+"prompt": "Night: the massive palace of an ancient king in Asia Minor, high walls of mud brick and pale stone, square towers with flat roofs, painted wooden columns at the gate, two burning torches, a full moon behind thin clouds. On the dusty road in front of us a line of fresh deep footprints of bare feet leads to the open gate. Nobody is there. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 506
+},
+{
+"id": "six_g20k",
+"prompt": "Low angle: two big palace guards of ancient Asia Minor with bronze helmets, bronze armour and spears stand left and right of a high wooden door at night and look straight ahead. Between them the door stands a little open and there is nobody. Torchlight, long shadows. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 507
+},
+{
+"id": "six_g25k",
+"prompt": "Extreme close-up of the face of the same shepherd as in image 1, a man of about forty with long dark brown ropes of hair, no beard, a very long soft nose, sunburnt skin and a rough undyed wool tunic with a heavy gold crown on his hair and purple cloth on his shoulders, his face fills the whole picture. Pale golden morning light from a high window. He does not smile, his heavy eyelids hang half closed, he looks straight at us, empty and tired. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 508,
+"refs": [
+"looks/ref_shep.jpg"
+]
+},
+{
+"id": "six_g26k",
+"prompt": "Very close, side by side: the bowed heads of three old courtiers in dark robes, grey hair, eyelids lowered, they look at the floor and are afraid to look up. Pale morning light from behind, dark palace hall. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 509
+},
+{
+"id": "six_g42k",
+"prompt": "Extreme macro in the rain at night: a long deep scratch runs across the white door of a parked car, wet with rain drops, sharp and very close to us; far behind it, completely out of focus, one orange street lamp and an empty wet street. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. No people. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 510
+},
+{
+"id": "six_g44k",
+"prompt": "Seen from above, from the place of a security camera in the upper corner of a small lift: five people of today in dark winter coats stand squeezed together and all look up straight at us with polite serious faces. Cold greenish light. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 511
+},
+{
+"id": "six_b07k",
+"prompt": "A big old theatre in Vienna in 1824 on a dark blue evening, tall columns, burning lanterns, black carriages with horses on wet cobblestones, people in long cloaks and top hats only as dark shapes against the light of the doors. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 512
+},
+{
+"id": "six_b08k",
+"prompt": "The same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat stands in a small dark office and bangs his flat hand on a thick pile of music on a desk, stubborn, brows low. Across the desk a thin theatre director in a grey coat has raised both hands and gives in. One lamp. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 513,
+"refs": [
+"looks/ref_beeth.jpg"
+]
+},
+{
+"id": "six_b09k",
+"prompt": "An empty old opera house before the performance, seen from the dark stage: rows and rows of empty dark red seats, three golden balconies. Far away one old servant lights the candles of a big chandelier with a long pole. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 514
+},
+{
+"id": "six_b10k",
+"prompt": "Backstage in half darkness: a slim man of about forty with neat short dark hair, long side whiskers, a black tailcoat and a white cravat stands close together with four musicians who hold violins and a horn. They have put their heads together, he speaks quietly. One lantern from below. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 515
+},
+{
+"id": "six_b13k",
+"prompt": "On a candlelit stage the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat conducts with raised arms in front, close to us. Right behind him, in the shadow, stands a slim man of about forty with neat short dark hair, long side whiskers, a black tailcoat and a white cravat who makes a small precise sign with one hand and looks past him at the musicians. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 516,
+"refs": [
+"looks/ref_beeth.jpg"
+]
+},
+{
+"id": "six_b18k",
+"prompt": "The musicians of an orchestra in black tailcoats sit still with their violins on their laps and look down, embarrassed. In front of them, very close to us and out of focus, the arm of a man in a bottle-green sleeve still conducts with a baton. Candlelight. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 517
+},
+{
+"id": "six_b19k",
+"prompt": "Seen from the dark hall: a stocky man with grey hair in a bottle-green tailcoat stands with his back to us, alone in a pool of candlelight, both arms raised; in front of him a whole orchestra in black sits motionless in the half dark. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 518
+},
+{
+"id": "six_b21k",
+"prompt": "Seen from behind and very close: the dark shapes of a cheering audience on its feet, arms raised, clapping hands and fists in the air, against the warm golden light of a stage in an old theatre with candles. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 519
+},
+{
+"id": "six_b22k",
+"prompt": "Close: three people in the front row of a theatre in 1824, an old officer with a white moustache, a stout man with red cheeks and a woman with grey curls. They are on their feet and shout with open mouths, the woman has tears on her cheeks. Warm candlelight from the front, darkness behind. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 520
+},
+{
+"id": "six_b25k",
+"prompt": "Seen from behind on a candlelit stage: a young woman with dark pinned-up hair and a long cream silk dress walks towards a stocky man with grey hair and a bottle-green tailcoat who stands with his back to us. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 521
+},
+{
+"id": "six_b29k",
+"prompt": "Looking straight up in an old theatre: dozens of black top hats fly through warm candlelight, big and sharp in front of us, turning in the air; behind them, completely out of focus, golden balconies and a big candle chandelier. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. No people. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 522
+},
+{
+"id": "six_b31k",
+"prompt": "The whole inside of a huge golden opera house in 1824, three balconies one above the other, hundreds of white handkerchiefs are waved everywhere in the golden haze like a snowstorm, the people are only dark shapes. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 523
+},
+{
+"id": "six_b33k",
+"prompt": "Seen from the back of a stage, from close behind a stocky man with grey hair and a bottle-green tailcoat: in front of him a huge golden theatre full of dark shapes of people who wave hundreds of white handkerchiefs in the haze of candlelight. He stands completely still. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 524
+},
+{
+"id": "six_b34k",
+"prompt": "Today, at night: a very tired father in a grey T-shirt sits on the floor and leans against a small bed, a little child sleeps on his shoulder. One small night lamp, blue darkness. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 525
+},
+{
+"id": "six_b35k",
+"prompt": "Today: a woman of fifty in a blue cardigan stands behind an armchair and gently combs the thin white hair of her very old mother, who looks out of a window. Close, from the waist up. Grey morning light from the window. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 526
+},
+{
+"id": "six_b36k",
+"prompt": "Today, at night: a man in dark blue work clothes mops the endless empty corridor of a hospital, seen from the side, cold green light, long reflections on the wet floor. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 527
+},
+{
+"id": "six_b40k",
+"prompt": "Evening, seen from a dark hall: in a doorway, close in front of us, stand the dark shapes of a man and a boy of ten with their backs to us; behind them, in the warm light of a kitchen, a woman in a grey cardigan washes the dishes with her back to them. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 528
+}
+]
