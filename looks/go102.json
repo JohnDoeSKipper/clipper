@@ -1,0 +1,20 @@
+[
+{
+"id": "six_g01",
+"pic": "looks/in/pic_six_g01n.jpg",
+"w": 704,
+"h": 1280,
+"p": "The two fingers slowly pull the gold ring away from the grey dead hand and up into the light. Under the ring the grey finger is smooth and bare. The dead hand lies completely still. Fine dust floats in the light. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 37,
+"seed": 5
+},
+{
+"id": "six_g01b",
+"pic": "looks/in/pic_six_g01n.jpg",
+"w": 704,
+"h": 1280,
+"p": "Slowly and carefully the two fingers draw the heavy gold ring off the stiff grey finger and lift it into the light. The dead hand stays flat on the stone and does not move. Nothing falls down, nothing else appears. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 37,
+"seed": 905
+}
+]
