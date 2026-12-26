@@ -53,7 +53,7 @@ def applause(d, n=90):
     x = np.zeros((int(d * SR), 2), np.float32)
     for _ in range(n):
         f = r.uniform(650, 2300); y = band(r.normal(0, 1, int(.035 * SR)) * np.exp(-np.arange(int(.035 * SR)) / SR * r.uniform(110, 220)), f * .6, f * 1.8); v = r.uniform(.15, 1) ** 1.6; pan = r.uniform(-.8, .8); q = r.uniform(.19, .30); t = r.uniform(0, q)
-        while t < d - .05: a = int((t + r.normal(0, .012)) * SR) if t > .05 else int(t * SR); g = v * r.uniform(.7, 1); x[a:a + len(y), 0] += y * g * (1 - max(0, pan)); x[a:a + len(y), 1] += y * g * (1 + min(0, pan)); t += q
+        while t < d - .05: a = int((t + r.normal(0, .012)) * SR) if t > .05 else int(t * SR); g = v * r.uniform(.7, 1); k = len(x[a:a + len(y)]); x[a:a + k, 0] += y[:k] * g * (1 - max(0, pan)); x[a:a + k, 1] += y[:k] * g * (1 + min(0, pan)); t += q
     t = T(d); voices = sum(band(N(d), f, f * 1.35) * np.interp(t, np.arange(0, d + .3, .23), r.uniform(.2, 1, len(np.arange(0, d + .3, .23)))) for f in (380, 560, 830, 1150, 1500)); x += (norm(voices) * .9)[:, None] * np.abs(x).max() * .8; return x / np.abs(x).max() * env(d, .35, .5)[:, None]
 def lay2(a, x, g): i = int(max(0, a) * SR); x = x[:max(0, M - i)]; fx[i:i + len(x)] += (x * g).astype(np.float32)
 def muffled(x, fc): f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(np.fft.rfft(x, axis=0) / np.sqrt(1 + (f / fc) ** 6).reshape((-1,) + (1,) * (x.ndim - 1)), len(x), axis=0)
@@ -85,7 +85,7 @@ def diogenes():
     put(A[8] + .45, metal(620, 1.6, 4.5), .055); put(w(8, "nobody") - .1, cloth(.7, 200, 1800), .05, 0, far); put(A[9], pen(1.3), .055, .2); put(w(9, "It"), hum(2.0, 60, .2), .02); put(w(10, "How"), ringturn(.8), .07); put(w(10, "tell"), groan(.8, 150), .030, .3, far)
     put(A[12] + .10, scrape(1.15), .125, -.15); put(w(12, "empty"), hum(1.6, 72, .6), .045, .2); [put(w(12, "read") + .1 + .34 * k, tap(300, 2200, .05, 90), .055) for k in range(4)]; put(w(12, "phone"), breath(1.2), .025, .35, far)
     [put(w(13, "much") - .2 + u, coin(f_), .055, p) for u, f_, p in ((0, 3500, -.1), (.16, 4100, .1), (.42, 3800, 0))]; [put(w(13, "kept") + .05 + .42 * k, step(True), .10, .1) for k in range(4)]; put(A[14] - .1, rainfall(min(2.8, last - A[14] + .2)), .040); put(w(14, "facing"), metal(2700, .35, 22), .04); put(last, hum(w(15, "So") - last + .3, 98), .035); put(w(15, "So") + .25, tap(400, 3000, .08, 50), .05)
-    return x, -9.5
+    return x, -13.0
 
 # ---------- dionysus ----------
 JOY = [(0, 66, 1), (1, 66, 1), (2, 67, 1), (3, 69, 1), (4, 69, 1), (5, 67, 1), (6, 66, 1), (7, 64, 1), (8, 62, 1), (9, 62, 1), (10, 64, 1), (11, 66, 1), (12, 66, 1.5), (13.5, 64, .5), (15, 64, 2)]                     # Beethoven, 1824
@@ -121,7 +121,7 @@ def dionysus():
     c0, c1 = A[7] - .05, w(7, "He") - .05; ap = applause(c1 - c0 + .5, 110); lay2(c0, ap, .16); ap = applause(A[8] - c1 + 1.0, 80); lay2(c1 - .1, muffled(ap, 190) / (np.abs(muffled(ap, 190)).max() + 1e-9), .13)
     [put(w(8, "walks") + .30 * k, step(True), .075, .35 - .2 * k) for k in range(3)]; put(w(8, "takes") + .15, cloth(.42), .13); put(w(8, "turns") + .1, cloth(.5, 250, 2600), .08); put(w(9, "hats") - .2, swish(.9, 200, 1700), .06); put(w(9, "wave"), norm(sum(np.pad(cloth(.25, 600, 4200), (int(u * SR), int((2.4 - u) * SR)))[:int(2.6 * SR)] for u in r.uniform(0, 2.2, 26))), .06)
     put(w(11, "raise"), breath(1.3), .030, .3); put(w(11, "after") - .1, cloth(.8, 1500, 7000), .022, -.2); put(w(11, "job") - .4, water(1.5) * np.abs(np.sin(2 * np.pi * .7 * T(1.5))), .035, .3); put(A[12], water(E[12] - A[12] + .4), .030, -.2); put(w(13, "Take") + .30, cloth(.42), .14)
-    return x, -9.0
+    return x, -13.5
 
 # ---------- daedalus ----------
 def daedalus():
@@ -143,5 +143,5 @@ def daedalus():
         p = min(1, (u - fast) / d * 1.6); rate = 1.3 * (90 / 1.3) ** p; g = .13 * (1 - .55 * p); put(u, clack() if rate < 12 else tap(700, 4200, .02, 200), g, .15 * (-1) ** k); u += 1 / rate; k += 1
     put(man, thud(48, 1.2, 4), .20); put(man + .3, pen(.5), .02); put(w(8, "richest"), norm(sum(np.pad(coin(f_), (int(u_ * SR), int((1.2 - u_) * SR)))[:int(1.5 * SR)] for u_, f_ in zip(np.sort(r.uniform(0, 1.0, 9)), r.uniform(2700, 4600, 9)))), .030); [put(w(9, "sewed") + .1 + .5 * k, cloth(.35, 1500, 7000), .030, .3 * (-1) ** k) for k in range(3)]
     put(A[10] + .3, cloth(.8, 250, 2800), .075); put(w(10, "Another") + .3, hum(1.8, 90, .6), .030); put(w(11, "seam"), cloth(.35, 900, 6000), .035); put(w(11, "put") + .35, norm(knock(150, .16) + .4 * metal(900, .16, 30)), .12)
-    return x, -10.0
+    return x, -13.0
 MUSIC.update(diogenes=diogenes, dionysus=dionysus, daedalus=daedalus)

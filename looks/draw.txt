@@ -1,1 +1,1 @@
-set81 klein 20
+set82 klein 2

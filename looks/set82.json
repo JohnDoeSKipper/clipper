@@ -1,0 +1,22 @@
+[
+{
+"id": "six_b02m",
+"prompt": "Seen from the middle of an orchestra, over the dark, blurred shoulders of two violinists who sit very close in front of us with their backs to us and their bows raised: the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat, seen from the chest up, big in the picture, conducts with both arms spread wide and raised, hair flying, eyes closed, mouth pressed together. Behind him the dark hall of a theatre with many small candle lights, far out of focus. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 1201,
+"refs": [
+"looks/ref_beeth.jpg"
+]
+},
+{
+"id": "six_b02n",
+"prompt": "Low angle from very close: the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat, seen from the chest up, big in the picture, has thrown both arms up and wide, the hands reach out of the picture, he shouts without a sound, hair flying, eyes closed. Behind him, small, dark and out of focus, sit musicians with violins who all look away from him. A few candle lights in the darkness. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 1202,
+"refs": [
+"looks/ref_beeth.jpg"
+]
+}
+]
