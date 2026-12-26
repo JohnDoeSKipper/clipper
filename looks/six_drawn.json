@@ -1,0 +1,693 @@
+{
+"g01": {
+"picture": "six_g01n",
+"prompt": "Extreme macro: two rough dusty living fingers pull a heavy old gold ring with a dark green stone off the stiff grey finger of a dead hand that lies on pale stone, covered with dust and cobwebs. Cold light from above, darkness around it. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 100,
+"set": "set70"
+},
+"g02": {
+"picture": "six_g02k",
+"prompt": "Extreme close-up in the dark: the same shepherd as in image 1, a man of about forty with long dark brown ropes of hair, no beard, a very long soft nose, sunburnt skin and a rough undyed wool tunic, holds a heavy old gold ring with a dark green stone between thumb and finger close in front of his face and studies it; his heavy eyelids hang half closed, one narrow beam of cold dusty daylight from high above falls on the ring and on one half of his face, everything else is black rock. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 838,
+"refs": [
+"looks/ref_shep.jpg"
+],
+"set": "set80"
+},
+"g03": {
+"picture": "six_g03h",
+"prompt": "High view over a wide dark hillside of crumbled earth, stones and dry grass under a black storm sky: a long deep jagged crack has torn the whole hill open, from right in front of us to the horizon, dust and earth fall into it, a flock of pale sheep with thick ropes of wool runs away from its edge. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"seed": 402,
+"set": "set80"
+},
+"g03b": {
+"picture": "six_g03b",
+"prompt": "Close-up of one pale sheep with thick combed clay wool that stands at the very edge of a deep crack in dry brown earth and looks down into it, ears back, black storm sky behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. No people. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 103,
+"set": "set80"
+},
+"g04": {
+"picture": "six_g04n",
+"prompt": "Seen from the ground at the bottom of a deep narrow crack in the earth: a colossal ancient hollow bronze statue of a horse, green with age, lies on its side, as high as a house, its huge head and open mouth hang over us in front, its round belly with a small black square opening disappears behind into the haze. Fallen rocks, one narrow beam of dusty cold daylight from very high above, everything else is black. No people. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"seed": 1503,
+"set": "set85"
+},
+"g05": {
+"picture": "six_g05x"
+},
+"g06": {
+"picture": "six_g06n",
+"prompt": "Seen through a small square bronze opening: inside, in the dark, lies a very tall dead king on his back, dried grey skin, closed eyes, long grey beard, his hands folded on his chest, and on one finger a heavy old gold ring with a dark green stone. Dust and cobwebs, one beam of cold light. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 105,
+"set": "set70"
+},
+"g07": {
+"picture": "six_g07h",
+"prompt": "Extreme macro: a thick dusty brown clay hand closes to a fist around a heavy old gold ring with a dark green stone. Darkness behind, cold light from above. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine. The hands are the hands of clay puppets: thick, simplified, slightly lumpy fingers with round ends, modelled from smooth matte plasticine in one even skin colour, with small flat nails pressed in with a tool, wide shallow thumb dents and a few faint fingerprints on the surface of the clay. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 407,
+"set": "set80"
+},
+"g08": {
+"picture": "six_g08",
+"prompt": "At dusk the dusty hands and the head of the same shepherd as in image 1, a man of about forty with long dark brown ropes of hair, no beard, a very long soft nose, sunburnt skin and a rough undyed wool tunic come up over the edge of a crack in the ground. He looks to the side, wary, to see if anybody is there. Pale sheep far out of focus behind him, dark blue evening sky. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 107,
+"refs": [
+"looks/ref_shep.jpg"
+],
+"set": "set80"
+},
+"g09": {
+"picture": "six_g09x"
+},
+"g10": {
+"picture": "six_g10n",
+"prompt": "Extreme macro of one rough hand: the thumb pushes a heavy old gold ring with a dark green stone around the ring finger, the green stone is already half way round towards the palm. Night, warm light of a camp fire from the left, deep blue darkness behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 109,
+"set": "set70"
+},
+"g11": {
+"picture": "six_g11x"
+},
+"g12": {
+"picture": "six_g12k",
+"prompt": "Close, at a camp fire at night: two old shepherds of ancient Greece, one with a white beard, one with a grey beard, bare heads with thin hair, rough undyed wool cloaks pinned at the shoulder with a bronze pin, lean their heads together and talk in a low voice; one points with his thumb over his shoulder into the dark. Warm light of the fire from below, deep blue darkness behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 501,
+"set": "set80"
+},
+"g13": {
+"picture": "six_g13x"
+},
+"g14": {
+"picture": "six_g14n",
+"prompt": "Extreme macro of the back of one rough hand: on the ring finger sits a heavy old gold ring with a dark green stone, the stone on top, catching the firelight. The thumb still touches it. Night, warm light of a camp fire from the left, deep blue darkness behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 113,
+"set": "set70"
+},
+"g15": {
+"picture": "six_g15n",
+"prompt": "Two men very close together at a camp fire at night, seen from the chest up, their two heads fill the picture side by side. On the right the same shepherd as in image 1, a man of about forty with long dark brown ropes of hair, no beard, a very long soft nose, sunburnt skin and a rough undyed wool tunic: he looks down into the fire, closed off, the firelight on his face. On the left an old man with a white beard and a rough grey wool cloak has turned his head to him and looks at him from very near with raised brows, surprised to see him. Night, warm light of a camp fire from the left, deep blue darkness behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 1402,
+"refs": [
+"looks/ref_shep.jpg"
+],
+"set": "set84"
+},
+"g16": {
+"picture": "six_g16n",
+"prompt": "Exactly the same picture as image 1: the same camp fire light, the same old man with the white beard on the left in the same pose, who still looks to the right. But the man on the right with the long dark brown hair has disappeared completely. Where he was, there is only the empty dark blue night and a little smoke. The old man looks at nothing.",
+"seed": 1404,
+"refs": [
+"six_g15n"
+],
+"set": "set84"
+},
+"g17": {
+"picture": "six_g17",
+"prompt": "Extreme close-up of the face of the same shepherd as in image 1, a man of about forty with long dark brown ropes of hair, no beard, a very long soft nose, sunburnt skin and a rough undyed wool tunic at a camp fire. His eyes slide to the side, he has just understood something and it frightens him. Orange light on one half of his face, deep blue night on the other half. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 116,
+"refs": [
+"looks/ref_shep.jpg"
+],
+"set": "set80"
+},
+"g18": {
+"picture": "six_g18p",
+"prompt": "Extreme close-up of two old shepherds of ancient Greece, their heads close together: one with a long white beard and long white hair, one bald with a grey beard, rough wool cloaks around their shoulders, no hats. Both stare straight at us without a word, eyes wide open, their faces lit orange from below by a camp fire, everything behind them is black night. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 3404,
+"set": "set95"
+},
+"g19": {
+"picture": "six_g19n",
+"prompt": "Wide shot: a huge ancient palace of pale stone on a dark hill at night, two burning torches at its gate, a full moon. On the dusty road in front of us a line of fresh deep footprints of bare feet leads to the gate. Nobody is there. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. No people. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 118,
+"set": "set70"
+},
+"g20": {
+"picture": "six_g20k",
+"prompt": "Low angle: two big palace guards of ancient Asia Minor with bronze helmets, bronze armour and spears stand left and right of a high wooden door at night and look straight ahead. Between them the door stands a little open and there is nobody. Torchlight, long shadows. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 507,
+"set": "set80"
+},
+"g21": {
+"picture": "six_g21m",
+"prompt": "Close-up from the chest up, night in a dark bedroom of an ancient palace: a queen of forty with very long black hair and a dark red wool robe has stopped combing her hair, the bone comb still in it. She looks over her shoulder to the side at a wooden door that stands open a hand's width, very dark and out of focus behind her. Nobody is there. The only light is the small naked flame of a clay oil lamp in front of her, deep shadows. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 1301,
+"set": "set83"
+},
+"g22": {
+"picture": "six_g22r",
+"prompt": "Extreme close-up from right behind an old king: his broad neck, thick grey curls of clay, one ear, and the lower edge of a heavy old worn gold crown pressed into the hair fill the whole picture; a dark purple collar of heavy cloth. One candle far in front of him, completely out of focus, everything else is black. Threatening, as if we stood right behind him. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. We see the head only from behind, no face. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 941,
+"set": "set81"
+},
+"g23": {
+"picture": "six_g23",
+"prompt": "Close-up of an old king from the front: gold crown, curled grey beard, purple robe. He has stopped eating, his eyes slide to the side, he has felt somebody's breath on his neck. Behind him there is only darkness. One candle in front of him. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 122,
+"set": "set70"
+},
+"g24": {
+"picture": "six_g24k",
+"prompt": "Seen from behind, close: a man with long dark brown ropes of clay hair and a purple cloth on his shoulders lifts a heavy gold crown with both clay hands and sets it on his own head; in front of him, out of focus, a high stone hall in pale golden morning light. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine. The hands are the hands of clay puppets: thick, simplified, slightly lumpy fingers with round ends, modelled from smooth matte plasticine in one even skin colour, with small flat nails pressed in with a tool, wide shallow thumb dents and a few faint fingerprints on the surface of the clay. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. We see the head only from behind, no face. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 839,
+"set": "set80"
+},
+"g25": {
+"picture": "six_g25k",
+"prompt": "Extreme close-up of the face of the same shepherd as in image 1, a man of about forty with long dark brown ropes of hair, no beard, a very long soft nose, sunburnt skin and a rough undyed wool tunic with a heavy gold crown on his hair and purple cloth on his shoulders, his face fills the whole picture. Pale golden morning light from a high window. He does not smile, his heavy eyelids hang half closed, he looks straight at us, empty and tired. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 508,
+"refs": [
+"looks/ref_shep.jpg"
+],
+"set": "set80"
+},
+"g26": {
+"picture": "six_g26m",
+"prompt": "Close-up in an ancient palace of the Bronze Age, early morning: the heads and shoulders of three old men stand one behind the other, seen from the side, and fill the picture. They wear rough brown and grey wool cloaks thrown over one bare shoulder and held by a bronze pin, no buttons, no collars. All three bow their heads and look at the floor; only the eye of the nearest one slides to the side for a moment, he knows something and says nothing. Pale cold light from one side, thick dark stone columns far out of focus. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 1501,
+"set": "set85"
+},
+"g28": {
+"picture": "six_g28n",
+"prompt": "Extreme macro: the tip of a reed pen with black ink writes on rough brown papyrus, fingers full of ink, the warm light of an oil lamp. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 127,
+"set": "set70"
+},
+"g27": {
+"picture": "six_g27",
+"prompt": "Night in ancient Athens: an old philosopher with a very broad forehead, short grey hair, a full grey beard and a white wool cloak sits at a table full of scrolls and writes with a reed pen by the light of one oil lamp. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 126,
+"set": "set70"
+},
+"g29": {
+"picture": "six_g29",
+"prompt": "Close-up of an old philosopher with a very broad forehead, short grey hair, a full grey beard and a white wool cloak. He has stopped writing and looks up, straight at us, over the flame of an oil lamp. Dark room. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 128,
+"set": "set70"
+},
+"g30": {
+"picture": "six_g30",
+"prompt": "Close-up of a brutal man of today: shaved head, broken nose, thick neck, black leather jacket, a scar through one eyebrow. He looks down at a heavy old gold ring with a dark green stone on his own thick finger and likes it. One hard lamp from above, dark room. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 129,
+"set": "set80"
+},
+"g31": {
+"picture": "six_g31",
+"prompt": "Close-up of a very gentle old doctor of today: white hair, round glasses, a kind lined face, a grey wool cardigan. He looks down at a heavy old gold ring with a dark green stone on his own finger, unsure. One hard lamp from above, dark room. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 130,
+"set": "set70"
+},
+"g32": {
+"picture": "six_g32t"
+},
+"g33": {
+"picture": "six_g33",
+"prompt": "Two empty wooden chairs stand side by side under one hanging lamp in a dark room. Over the back of the left chair hangs a black leather jacket, over the back of the right chair a grey wool cardigan. Nobody is there. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. No people. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 132,
+"set": "set80"
+},
+"g34": {
+"picture": "six_g34",
+"prompt": "Extreme close-up of the face of the same man as in image 1, a tired man in his thirties with messy dark brown hair, a short beard and a mustard yellow knitted sweater. He looks up straight at us as if we had caught him. Night, the cold light of a street lamp from one side, dark blue behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 133,
+"refs": [
+"looks/ref_you.jpg"
+],
+"set": "set80"
+},
+"g35": {
+"picture": "six_g35",
+"prompt": "Macro at night on an empty wet street: the front corner of a dark grey car scrapes along the door of a parked white car and leaves a long deep scratch in the paint. Orange light of a street lamp, wet reflections. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. No people. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 134,
+"set": "set70"
+},
+"g36": {
+"picture": "six_g36",
+"prompt": "Seen through the side window of a car at night: the same man as in image 1, a tired man in his thirties with messy dark brown hair, a short beard and a mustard yellow knitted sweater sits at the wheel and looks over his shoulder to see if anybody is watching. Empty street behind him, orange light of a street lamp. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 135,
+"refs": [
+"looks/ref_you.jpg"
+],
+"set": "set80"
+},
+"g37": {
+"picture": "six_g37n",
+"prompt": "Macro in a dark bedroom: a thumb with clear fingerprints touches a glowing phone that lies in the hand, mustard yellow knitted sleeve, white pillow out of focus. Cold light of the phone. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 136,
+"set": "set70"
+},
+"g38": {
+"picture": "six_g38",
+"prompt": "Night in a dark bedroom: the same man as in image 1, a tired man in his thirties with messy dark brown hair, a short beard and a mustard yellow knitted sweater sits on the edge of the bed, his face lit from below by the cold light of a phone, and looks over at a woman with dark hair who sleeps under a grey blanket with her back to him. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 137,
+"refs": [
+"looks/ref_you.jpg"
+],
+"set": "set80"
+},
+"g39": {
+"picture": "six_g39n",
+"prompt": "Macro over the counter of a small shop at night: the hand of a cashier with a dark red sleeve puts banknotes and coins into the open hand of a customer with a mustard yellow knitted sleeve. Warm shop light. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 138,
+"set": "set70"
+},
+"g40": {
+"picture": "six_g40",
+"prompt": "At the counter of a small shop at night the same man as in image 1, a tired man in his thirties with messy dark brown hair, a short beard and a mustard yellow knitted sweater looks down at the money in his open hand. He has noticed something. The cold light of a fridge with bottles far out of focus behind him. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 139,
+"refs": [
+"looks/ref_you.jpg"
+],
+"set": "set80"
+},
+"g41": {
+"picture": "six_g41m",
+"prompt": "Seen from right behind at night, very close: the back of the head and the shoulders of a tall man in his thirties with messy dark brown hair and a mustard yellow knitted sweater fill the lower half of the picture. His head is lowered, his shoulders are pulled up. He walks away from us into a dark wet street, far ahead of him orange street lamps, completely out of focus, on one side the cold light of a shop window. We don't see his face. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 1804,
+"set": "set88"
+},
+"g42": {
+"picture": "six_g42k",
+"prompt": "Extreme macro in the rain at night: a long deep scratch runs across the white door of a parked car, wet with rain drops, sharp and very close to us; far behind it, completely out of focus, one orange street lamp and an empty wet street. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. No people. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 510,
+"set": "set80"
+},
+"g43": {
+"picture": "six_g43n",
+"prompt": "Extreme macro at night: the half closed hand of a man with a mustard yellow knitted sleeve; on the ring finger sits a heavy old gold ring with a dark green stone, the stone on the inside of the hand, towards the palm. Cold light from one side. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 142,
+"set": "set70"
+},
+"g44": {
+"picture": "six_g44x"
+},
+"g45": {
+"picture": "six_g45",
+"prompt": "The same man as in image 1, a tired man in his thirties with messy dark brown hair, a short beard and a mustard yellow knitted sweater stands alone in a small empty lift under cold light, seen from the front, his arms hanging down. He looks at the floor. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 144,
+"refs": [
+"looks/ref_you.jpg"
+],
+"set": "set80"
+},
+"g46": {
+"picture": "six_g46x"
+},
+"b01": {
+"picture": "six_b01n",
+"prompt": "Extreme macro: a thick strong hand with a white cuff and a dark bottle-green sleeve cuts through the air with a thin wooden conductor's baton. Golden candle lights far out of focus behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 100,
+"set": "set70"
+},
+"b02": {
+"picture": "six_b02n",
+"prompt": "Low angle from very close: the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat, seen from the chest up, big in the picture, has thrown both arms up and wide, the hands reach out of the picture, he shouts without a sound, hair flying, eyes closed. Behind him, small, dark and out of focus, sit musicians with violins who all look away from him. A few candle lights in the darkness. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 1202,
+"refs": [
+"looks/ref_beeth.jpg"
+],
+"set": "set82"
+},
+"b03": {
+"picture": "six_b03n",
+"prompt": "Extreme close-up of a violinist of fifty with grey side whiskers and a black tailcoat who plays: his cheek lies on the wood of the violin, the bow crosses the picture. His eyes slide away to the side, past us, uneasy, he avoids to look at us. Behind him, out of focus, two more violinists look to the same side. Candlelight, black behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 1602,
+"set": "set86"
+},
+"b04": {
+"picture": "six_b04",
+"prompt": "Extreme close-up of the face of the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat. He looks straight at us, closed off, proud and exhausted. Warm candle lights far out of focus behind him. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 103,
+"refs": [
+"looks/ref_beeth.jpg"
+],
+"set": "set80"
+},
+"b05": {
+"picture": "six_b05",
+"prompt": "Extreme macro of the pages of a handwritten music score: wild black ink notes, blots, whole lines crossed out, a goose feather pen lies across it. Light of one candle. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 104,
+"set": "set80"
+},
+"b06": {
+"picture": "six_b06",
+"prompt": "Extreme macro of the ear of an old man seen from the side, grey hair pushed back behind it, a dark green collar. Far out of focus behind it violins play in candlelight. It is about silence. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 105,
+"set": "set80"
+},
+"b07": {
+"picture": "six_b07k",
+"prompt": "A big old theatre in Vienna in 1824 on a dark blue evening, tall columns, burning lanterns, black carriages with horses on wet cobblestones, people in long cloaks and top hats only as dark shapes against the light of the doors. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"seed": 512,
+"set": "set80"
+},
+"b08": {
+"picture": "six_b08x"
+},
+"b09": {
+"picture": "six_b09k",
+"prompt": "An empty old opera house before the performance, seen from the dark stage: rows and rows of empty dark red seats, three golden balconies. Far away one old servant lights the candles of a big chandelier with a long pole. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"seed": 514,
+"set": "set80"
+},
+"b10": {
+"picture": "six_b10m",
+"prompt": "Very close, behind the stage at night, lit from below by one lantern: three heads and shoulders fill the picture, close together like men who share a secret. In the middle, a little turned, the same man as in image 1 with combed black hair, a thick black moustache, a black tailcoat and a white bow tie; he leans in and speaks quietly, one hand half raised. On the left, seen from behind and half in the shadow, the grey head and the shoulder of an old musician with the neck of his violin; on the right a thin musician of fifty with hollow cheeks and grey side whiskers listens and looks at him, worried. Deep black behind them. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 3103,
+"refs": [
+"six_b12"
+],
+"set": "set91"
+},
+"b11": {
+"picture": "six_b11",
+"prompt": "Close-up of a slim man of about forty with neat short dark hair, long side whiskers, a black tailcoat and a white cravat. He leans towards us and speaks in a low voice, one finger raised in front of his mouth. Light of a lantern from below, dark backstage behind him. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 110,
+"set": "set80"
+},
+"b12": {
+"picture": "six_b12",
+"prompt": "Extreme close-up of a slim man of about forty with neat short dark hair, long side whiskers, a black tailcoat and a white cravat: with one finger he points at his own eye and looks straight at us. Light of a lantern from below, darkness behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 111,
+"set": "set80"
+},
+"b13": {
+"picture": "six_b13m",
+"prompt": "Close-up on a dark stage: the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat, seen from the front and from the chest up, big in the picture, conducts with both hands raised in front of him, eyes half closed, lost in the music. Right behind his shoulder, half in the shadow, stands a slim man of about forty with neat short dark hair, long side whiskers, a black tailcoat and a white cravat; his narrow face looks past him, straight at us, and he secretly beats time with one raised finger. Candlelight from the side, black behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 1801,
+"refs": [
+"looks/ref_beeth.jpg"
+],
+"set": "set88"
+},
+"b14": {
+"picture": "six_b14",
+"prompt": "Low angle, very close: the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat throws both arms high up into the air, hair flying, eyes closed, mouth pressed together. Candlelight, darkness above him. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 113,
+"refs": [
+"looks/ref_beeth.jpg"
+],
+"set": "set80"
+},
+"b15": {
+"picture": "six_b15",
+"prompt": "The same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat crouches down very low on the wooden floor of a stage, almost on his knees, and presses both flat hands down in front of him as if he pushed the sound into the ground. Legs of chairs and music stands behind him, candlelight. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 114,
+"refs": [
+"looks/ref_beeth.jpg"
+],
+"set": "set80"
+},
+"b16": {
+"picture": "six_b16n",
+"prompt": "Extreme macro: a thick strong hand with a white cuff and a bottle-green sleeve turns a large page of a handwritten music score on a wooden stand. Candlelight. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 115,
+"set": "set70"
+},
+"b17": {
+"picture": "six_b17n",
+"prompt": "Extreme macro: the bow of a violin comes to rest on the strings, two fingers still press the strings down. A little white dust in the candlelight. Absolute stillness. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 116,
+"set": "set70"
+},
+"b18": {
+"picture": "six_b18n",
+"prompt": "The musicians of an orchestra sit still with their violins on their laps and look down, embarrassed. In front of them, very close and out of focus, the arm of a man in a bottle-green sleeve still conducts with a baton. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 117,
+"set": "set70"
+},
+"b19": {
+"picture": "six_b19k",
+"prompt": "Seen from the dark hall: a stocky man with grey hair in a bottle-green tailcoat stands with his back to us, alone in a pool of candlelight, both arms raised; in front of him a whole orchestra in black sits motionless in the half dark. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"seed": 518,
+"set": "set80"
+},
+"b20": {
+"picture": "six_b20",
+"prompt": "Close-up of the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat: his eyes are closed, sweat on his forehead, for the first time he looks happy. Both hands are raised in front of him. Candlelight, darkness behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 119,
+"refs": [
+"looks/ref_beeth.jpg"
+],
+"set": "set80"
+},
+"b21": {
+"picture": "six_b21x"
+},
+"b22": {
+"picture": "six_b22x"
+},
+"b23": {
+"picture": "six_b23n",
+"prompt": "In front, sharp and very close, the calm sad face of the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat, who looks at us and hears nothing. Far behind him, completely out of focus, hundreds of people in golden light stand and cheer with raised arms. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 122,
+"refs": [
+"looks/ref_beeth.jpg"
+],
+"set": "set80"
+},
+"b24": {
+"picture": "six_b24",
+"prompt": "Close-up of a young woman of twenty with dark pinned-up hair and a cream silk dress with short sleeves. She stands on a stage in candlelight and looks at somebody beside her; her eyes are full of tears, she has just understood that he cannot hear it. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 123,
+"set": "set80"
+},
+"b25": {
+"picture": "six_b25x"
+},
+"b26": {
+"picture": "six_b26n",
+"prompt": "Extreme macro: the small hand of a young woman takes hold of the bottle-green sleeve of a tailcoat with a white cuff. The cloth folds between her fingers. Candlelight, darkness behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 125,
+"set": "set70"
+},
+"b27": {
+"picture": "six_b27x"
+},
+"b28": {
+"picture": "six_b28",
+"prompt": "Close-up of the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat. He has just been turned around, golden light falls on his face, he looks up and slowly begins to understand. His mouth is a little open. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 127,
+"refs": [
+"looks/ref_beeth.jpg"
+],
+"set": "set80"
+},
+"b28b": {
+"picture": "six_b28x"
+},
+"b29": {
+"picture": "six_b29k",
+"prompt": "Looking straight up in an old theatre: dozens of black top hats fly through warm candlelight, big and sharp in front of us, turning in the air; behind them, completely out of focus, golden balconies and a big candle chandelier. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. No people. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 522,
+"set": "set80"
+},
+"b30": {
+"picture": "six_b30n",
+"prompt": "Low view from the middle of a crowd at night in a golden theatre in 1824: very close in front of us two raised arms in dark sleeves with white cuffs, each hand holds up a big white cloth handkerchief by one corner, the cloth hangs down in soft folds and flies to the side. Behind them, far out of focus, many more raised dark arms with white handkerchiefs in front of golden balconies and candle lights. Every hand in the picture is a sculpture of smooth matte plasticine: short thick fingers with round ends, simple soft folds at the joints, small flat nails, no pores, no hairs, no veins. Film still from a serious clay animation feature film for adults, very shallow depth of field, strongly blurred background, soft light from one side, deep shadows, rich restrained colours, cinematic. No face, no head. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 3104,
+"set": "set91"
+},
+"b31": {
+"picture": "six_b31n",
+"prompt": "Wide shot: a golden theatre in Vienna in 1824 with three balconies and hundreds of burning candles, every balcony is full of people who wave white handkerchiefs, hundreds of them, like a snowstorm in golden light. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 130,
+"set": "set70"
+},
+"b32": {
+"picture": "six_b32",
+"prompt": "Extreme close-up of the eyes of the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat: they are full of tears, and tiny white lights are reflected in them. Heavy lids, deep lines. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 131,
+"refs": [
+"looks/ref_beeth.jpg"
+],
+"set": "set80"
+},
+"b33": {
+"picture": "six_b33k",
+"prompt": "Seen from the back of a stage, from close behind a stocky man with grey hair and a bottle-green tailcoat: in front of him a huge golden theatre full of dark shapes of people who wave hundreds of white handkerchiefs in the haze of candlelight. He stands completely still. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a wide lens on an enormous set. Everything is sculpted from real matte plasticine with fine tool strokes. It looks as big as a real place: sharp from near to far, cold haze and mist between the near and the far things. Quiet, serious, threatening mood, dramatic low light from one side, deep shadows, rich restrained colours, cinematic. Vertical picture. No text, no watermark.",
+"seed": 524,
+"set": "set80"
+},
+"b34": {
+"picture": "six_b34k",
+"prompt": "Today, at night: a very tired father in a grey T-shirt sits on the floor and leans against a small bed, a little child sleeps on his shoulder. One small night lamp, blue darkness. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 525,
+"set": "set80"
+},
+"b35": {
+"picture": "six_b35k",
+"prompt": "Today: a woman of fifty in a blue cardigan stands behind an armchair and gently combs the thin white hair of her very old mother, who looks out of a window. Close, from the waist up. Grey morning light from the window. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 526,
+"set": "set80"
+},
+"b36": {
+"picture": "six_b36k",
+"prompt": "Today, at night: a man in dark blue work clothes mops the endless empty corridor of a hospital, seen from the side, cold green light, long reflections on the wet floor. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 527,
+"set": "set80"
+},
+"b37": {
+"picture": "six_b37",
+"prompt": "Today, at night: a woman of forty with short dark hair and a grey cardigan sits alone at a kitchen table under one lamp with a cold cup of tea, both hands around the cup. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 136,
+"set": "set80"
+},
+"b38": {
+"picture": "six_b38",
+"prompt": "Extreme close-up of a tired woman of forty with short dark hair and a grey cardigan at night. She looks down. One warm lamp from the side, dark blue window behind her. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 137,
+"set": "set80"
+},
+"b39": {
+"picture": "six_b39k",
+"prompt": "Today, in the evening, seen from behind and close, from the waist up: a woman of forty with short dark hair and a grey cardigan stands alone at a kitchen sink and washes the dishes in front of a dark window. One warm lamp from the side, blue night outside. Film still from a serious clay animation feature film for adults. Everything is sculpted from matte plasticine with faint tool strokes and thumb dents. The people have the proportions of real grown-ups, long bodies and small heads, worn clothes with heavy folds, long noses, tired narrow eyes, serious faces half in shadow. It looks as big as a real place, photographed with a film camera: hazy air, low warm light from one side, deep shadows, rich restrained colours, cinematic, melancholy. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 886,
+"set": "set80"
+},
+"b39b": {
+"picture": "six_b39bn",
+"prompt": "Extreme macro: the wet hands of a woman with grey wool sleeves hold a plate under a thin stream of water in a kitchen sink, evening, one warm lamp. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 140,
+"set": "set72"
+},
+"b40": {
+"picture": "six_b40n",
+"prompt": "Exactly the same picture as image 1: the same dark doorway, the same man and the same boy seen from behind, the same kitchen, the same light. Only the woman at the sink is different: she has short straight black hair that ends at her chin and wears a long dark grey knitted cardigan; she stands with her back to them and washes a plate.",
+"seed": 1802,
+"refs": [
+"six_b40k"
+],
+"set": "set88"
+},
+"b41": {
+"picture": "six_b41",
+"prompt": "Close-up of a serious boy of ten with messy brown hair who stands in a doorway in the evening and looks at somebody. Warm kitchen light on one side of his face, dark hall behind him. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 140,
+"set": "set80"
+},
+"b42": {
+"picture": "six_b42n",
+"prompt": "Extreme macro: the small hand of a boy takes hold of the grey wool sleeve of a woman's cardigan. Warm kitchen light, drops of water on her wet hand. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 141,
+"set": "set70"
+},
+"b43": {
+"picture": "six_b43",
+"prompt": "A woman of forty with short dark hair and a grey cardigan turns around from the kitchen sink with wet hands and looks down at somebody small in front of her, surprised, her eyes begin to shine. Warm kitchen light. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"seed": 142,
+"set": "set80"
+},
+"p01": {
+"picture": "six_p01",
+"prompt": "The same white plaster man as in image 1, with swept-back hair, a heavy moustache, a plain waistcoat and rolled up shirt sleeves bends over a small table at night and works with a thin screwdriver on a small early sewing machine of smooth white plaster as in image 2. A thin red thread hangs from its needle. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 100,
+"refs": [
+"looks/ref_hunt.jpg",
+"looks/ref_mach.jpg"
+],
+"set": "set80"
+},
+"p02": {
+"picture": "six_p02",
+"prompt": "A narrow street of New York in the 1830s at night, built as a model of smooth white plaster: high narrow houses with stairs, white cobblestones, one single window high up is lit warm yellow. Two white plaster figures in long coats walk away from us. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 101,
+"set": "set80"
+},
+"p03": {
+"picture": "six_p03n",
+"prompt": "The same small sewing machine as in image 1 stands alone in front on a dark table. Behind it rises an enormous mountain of plain white plaster coins without any print, up to the top of the picture, hard light from the left, the coins at the back out of focus. Only the machine and the coins: no hands, no people, no animals. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 3106,
+"refs": [
+"looks/ref_mach2.jpg"
+],
+"set": "set91"
+},
+"p04": {
+"picture": "six_p04",
+"prompt": "Extreme close-up of the face of the same white plaster man as in image 1, with swept-back hair, a heavy moustache, a plain waistcoat and rolled up shirt sleeves. Light falls on it from below as if from something precious on the table in front of him. He looks down at it and hardly dares to breathe. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 103,
+"refs": [
+"looks/ref_hunt.jpg"
+],
+"set": "set80"
+},
+"p05": {
+"picture": "six_p05x"
+},
+"p06": {
+"picture": "pl_women",
+"prompt": "Long rows of women in plain 1830s dresses sit close together in a dark room, heads bent, and sew white cloth by hand, one candle for every table. The rows go on and on into the darkness. One long red thread runs through all their hands. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 11,
+"set": "set62"
+},
+"p07": {
+"picture": "pl_sewing",
+"prompt": "Macro close-up of the worn hands of an old seamstress who pushes a needle with a red thread through a piece of white cloth on her knee. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 11,
+"set": "set62"
+},
+"p08": {
+"picture": "pl_ask",
+"prompt": "Close-up of a serious girl of fifteen with pinned-up hair and a plain 1830s dress who looks up at her father, whose shoulder is out of focus in front. She has just asked him something. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 11,
+"set": "set62"
+},
+"p09": {
+"picture": "pl_huntface",
+"prompt": "Close-up of the face of a man of about forty with a high forehead, side whiskers, a plain 1830s waistcoat and rolled up shirt sleeves; he looks down at something small in his hands, tired and completely absorbed, half of his face in shadow. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 11,
+"set": "set62"
+},
+"p10": {
+"picture": "six_p10",
+"prompt": "Two hands of white plaster with rolled up shirt sleeves pull a heavy white cloth over a small early sewing machine of smooth white plaster as in image 1; half of the machine is already covered. One red thread still hangs out from under the cloth. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 109,
+"refs": [
+"looks/ref_mach.jpg"
+],
+"set": "set80"
+},
+"p11": {
+"picture": "pl_other",
+"prompt": "A proud man in a tall top hat and a fine coat stands with his thumbs in his waistcoat in front of endless rows of identical sewing machines with red thread that disappear in the darkness. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 11,
+"set": "set62"
+},
+"p12": {
+"picture": "six_p12",
+"prompt": "Macro: white plaster coins pour in a stream into an open hand of white plaster with a fine cuff and a cuff link, the hand is already full and coins fall down over the fingers. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 111,
+"set": "set80"
+},
+"p13": {
+"picture": "pl_seam",
+"prompt": "Macro close-up of a straight seam of deep red stitches along the sleeve of a white shirt on the wrist of a person, every stitch and every fibre of the cloth is visible. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 11,
+"set": "set62"
+},
+"p14": {
+"picture": "six_p14g"
+},
+"p15": {
+"picture": "six_p15r",
+"prompt": "Macro: an open hand of smooth white plaster, like the hand of a museum statue, holds out a small round loaf of real bread: rough golden-brown crust, a deep cross cut into the top, white flour in the cuts. The loaf fills the middle of the picture, the fingers curl up around its lower edge. Everything behind it is black. Still frame from a dark, elegant animated film for adults. Except for the bread, everything in the picture is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is the warm golden brown of the bread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 3402,
+"set": "set95"
+},
+"p16": {
+"picture": "pl_down",
+"prompt": "Macro close-up: the hand of a man sets a tiny old sewing machine with a red thread down on a dark table and is about to let go of it. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 11,
+"set": "set62"
+},
+"p17": {
+"picture": "six_p17",
+"prompt": "A small early sewing machine of smooth white plaster as in image 1 stands alone and very small on a big empty dark table, one thin red thread runs from its needle over the table and out of the picture. Far behind it, completely out of focus, a man of white plaster walks away into the dark. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"seed": 116,
+"refs": [
+"looks/ref_mach.jpg"
+],
+"set": "set80"
+}
+}
