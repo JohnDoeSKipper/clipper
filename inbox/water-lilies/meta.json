@@ -1,0 +1,53 @@
+{
+ "id": "water-lilies",
+ "painting": {
+  "title": "File:Claude Monet - The Japanese Footbridge, Giverny - Google Art Project.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Claude_Monet_-_The_Japanese_Footbridge%2C_Giverny_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/8/89/Claude_Monet_-_The_Japanese_Footbridge%2C_Giverny_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 2401,
+  "height": 2289,
+  "licence": "Public domain",
+  "artist": "Claude Monet",
+  "credit": "",
+  "desc": ""
+ },
+ "inserts": {
+  "before": [
+   {
+    "title": "File:Claude Monet, French - The Japanese Footbridge and the Water Lily Pool, Giverny - Google Art Project.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Claude_Monet%2C_French_-_The_Japanese_Footbridge_and_the_Water_Lily_Pool%2C_Giverny_-_Google_Art_Project.jpg/3840px-Claude_Monet%2C_French_-_The_Japanese_Footbridge_and_the_Water_Lily_Pool%2C_Giverny_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Claude_Monet%2C_French_-_The_Japanese_Footbridge_and_the_Water_Lily_Pool%2C_Giverny_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4336,
+    "height": 4127,
+    "licence": "Public domain",
+    "artist": "Claude Monet",
+    "credit": "",
+    "desc": ""
+   }
+  ],
+  "bridge": [
+   {
+    "title": "File:Claude Monet - The Japanese Footbridge.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Claude_Monet_-_The_Japanese_Footbridge.jpg/3840px-Claude_Monet_-_The_Japanese_Footbridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Claude_Monet_-_The_Japanese_Footbridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4500,
+    "height": 3408,
+    "licence": "Public domain",
+    "artist": "Claude Monet",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:Giverny banner Bridge 1.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Giverny_banner_Bridge_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Giverny_banner_Bridge_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2100,
+    "height": 300,
+    "licence": "CC BY 2.0",
+    "artist": "Claude_Monet_house_and_garden_in_Giverny_(8742620992).jpg: Michal Osmenda deriva",
+    "credit": "Claude_Monet_house_and_garden_in_Giverny_(8742620992).jpg: Michal Osmenda deriva / CC BY 2.0",
+    "desc": "Pont jardin de Claude Monet"
+   }
+  ]
+ }
+}

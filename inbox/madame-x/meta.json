@@ -12,20 +12,7 @@
   "desc": ""
  },
  "inserts": {
-  "strap": [],
-  "scan": [
-   {
-    "title": "File:Madame X (Madame Pierre Gautreau) MET DT278076.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Madame_X_%28Madame_Pierre_Gautreau%29_MET_DT278076.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/0/06/Madame_X_%28Madame_Pierre_Gautreau%29_MET_DT278076.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2194,
-    "height": 3722,
-    "licence": "Public domain",
-    "artist": "John Singer Sargent",
-    "credit": "",
-    "desc": ""
-   }
-  ],
+  "courtois": [],
   "studio": [
    {
     "title": "File:John Singer Sargent in atelier.jpg",
