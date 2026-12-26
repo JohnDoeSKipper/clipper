@@ -1,0 +1,47 @@
+[
+{
+"id": "six_b19",
+"pic": "looks/in/pic_six_b19k.jpg",
+"w": 704,
+"h": 1280,
+"p": "The small man keeps conducting with both arms, nobody else on the stage moves. The candles flicker. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 49,
+"seed": 23
+},
+{
+"id": "six_b29",
+"pic": "looks/in/pic_six_b29k.jpg",
+"w": 704,
+"h": 1280,
+"p": "The black hats fly up, turn slowly in the air and begin to fall. The candles flicker. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 45,
+"seed": 34
+},
+{
+"id": "six_b31",
+"pic": "looks/in/pic_six_b31n.jpg",
+"w": 704,
+"h": 1280,
+"p": "Hundreds of white handkerchiefs wave from side to side in all the balconies. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 29,
+"seed": 36
+},
+{
+"id": "six_b33",
+"pic": "looks/in/pic_six_b33k.jpg",
+"w": 704,
+"h": 1280,
+"p": "The whole theatre waves white handkerchiefs. The small man in front of us slowly bows his head. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 49,
+"seed": 38
+},
+{
+"id": "six_p12",
+"pic": "looks/in/pic_six_p12.jpg",
+"w": 704,
+"h": 1280,
+"p": "White coins keep falling into the full hand and slide down over the fingers. Elegant animated film with white plaster figures, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 16
+}
+]
