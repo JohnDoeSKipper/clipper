@@ -27,6 +27,18 @@ def soft(x): x = min(1., max(0., x)); return x * x * (3 - 2 * x)
 def tone(im, want, least):
     """night pictures that can still be seen on a phone in daylight: the curve that brings the middle of the picture up to the wanted light, black stays black"""
     g = cv2.cvtColor(cv2.resize(im, (216, 384), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255; k = next((k for k in np.linspace(1, least, 40) if (g ** k).mean() * 255 >= want), least); y = (np.arange(256) / 255) ** k; return np.clip((y - .10 * (1 - k) * np.sin(2 * np.pi * y)) * 255, 0, 255).astype(np.uint8)
+class Prints:
+    """somebody nobody can see walks away from us: one foot print after the other. {"prints": {"file": "g19_prints.png", "feet": [[x, y, rx, ry] ...], "first": .10, "step": .32}}   (the file holds light and dark of the prints, 110 = unchanged)"""
+    def __init__(s, o, shape):
+        h, w = shape[:2]; r = cv2.imread(f"{HERE}/../looks/{o['file']}").astype(np.float32) / 110 - 1; k = w / r.shape[1]; s.t = [o["first"] + i * o["step"] for i in range(len(o["feet"]))]; s.p = []
+        for x, y, rx, ry in o["feet"]:
+            x0, x1, y0, y1 = [int(q) for q in (max(0, x - rx - 8), min(r.shape[1], x + rx + 8), max(0, y - ry - 8), min(r.shape[0], y + ry + 8))]; m = np.zeros(r.shape[:2], np.float32); cv2.ellipse(m, (x, y), (rx + 4, ry + 4), 0, 0, 360, 1, -1)
+            X0, X1, Y0, Y1 = [int(q * k) for q in (x0, x1, y0, y1)]; s.p.append((X0, X1, Y0, Y1, cv2.resize((r * m[:, :, None])[y0:y1, x0:x1], (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_CUBIC)))
+    def at(s, f, u):
+        f = f.copy()
+        for t, (a, b, c, d, q) in zip(s.t, s.p):
+            if u >= t: f[c:d, a:b] = np.clip(f[c:d, a:b] * (1 + q * soft((u - t) / .10 + .34)), 0, 255).astype(np.uint8)
+        return f
 def shot(job):
     """one shot, from its first to its last picture"""
     from smooth import Smooth; from crisp import Crisp
@@ -36,8 +48,9 @@ def shot(job):
     if not F:
         im = im if im is not None else np.full((1280, 704, 3), 40, np.uint8); F = [cv2.resize(im, (W, round(W * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_CUBIC)]
     N = len(F); lut = tone(F[0], *o.get("light", (78, .70))); v = o.get("speed", min(1., (N - 1) / 24 / max(d, .01)) if N > 1 else 0); free = max(0, N - 1 - (n1 - n0 - 1) / FPS * 24 * v); x0 = o.get("from", min(free, 4 + free * .35) if N > 1 else 0); z0, z1 = o.get("zoom", [1.012, 1.012 + min(.075, .026 * d + .012)]); cx, cy = o.get("at", [.5, .42]); S = Smooth(F) if N > 1 else None; h, w = F[0].shape[:2]; base = max(W / w, H / h)
+    walk = Prints(o["prints"], F[0].shape) if o.get("prints") else None
     for n in range(n0, n1):
-        u = (n - n0) / FPS; f = S.at(x0 + u * 24 * v) if S else F[0]; z = base * (z0 + (z1 - z0) * u / max(d, .01)); vw, vh = W / z, H / z; x = min(max(cx * w - vw / 2, 0), w - vw); y = min(max(cy * h - vh / 2, 0), h - vh)
+        u = (n - n0) / FPS; f = S.at(x0 + u * 24 * v) if S else F[0]; f = walk.at(f, u) if walk else f; z = base * (z0 + (z1 - z0) * u / max(d, .01)); vw, vh = W / z, H / z; x = min(max(cx * w - vw / 2, 0), w - vw); y = min(max(cy * h - vh / 2, 0), h - vh)
         im = cv2.warpAffine(f, np.float32([[z, 0, -x * z + (z - 1) / 2], [0, z, -y * z + (z - 1) / 2]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); im = cv2.LUT(im, lut); cv2.imwrite(f"{out}/f_{n:05d}.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 96])
     return sid, n1 - n0, N, round(v, 2)
 def frames(ch, folder, out, *only):
