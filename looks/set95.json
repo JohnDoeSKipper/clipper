@@ -1,0 +1,36 @@
+[
+{
+"id": "six_p14r",
+"prompt": "Exactly the same picture as image 1: the same white plaster man with the moustache and the waistcoat, the same light, the same black background, the same small white sewing machine on his open hand on the right. Only one thing is different: in his open hand on the left lies a small round loaf of real bread with a rough golden-brown crust, a deep cross cut into its top and white flour in the cuts. Still frame from a dark, elegant animated film for adults. Except for the bread, everything in the picture, the man, his clothes, his hair and the machine, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colours in the whole picture are the warm golden brown of the bread and one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3401,
+"refs": [
+"six_p14"
+]
+},
+{
+"id": "six_p15r",
+"prompt": "Macro: an open hand of smooth white plaster, like the hand of a museum statue, holds out a small round loaf of real bread: rough golden-brown crust, a deep cross cut into the top, white flour in the cuts. The loaf fills the middle of the picture, the fingers curl up around its lower edge. Everything behind it is black. Still frame from a dark, elegant animated film for adults. Except for the bread, everything in the picture is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is the warm golden brown of the bread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3402
+},
+{
+"id": "six_p15s",
+"prompt": "The same open hand of white plaster as in image 1, seen much closer, but in it lies a small round loaf of real bread: rough golden-brown crust, a deep cross cut into the top, white flour in the cuts. The bread fills the picture. Everything behind it is black. Still frame from a dark, elegant animated film for adults. Except for the bread, everything in the picture is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is the warm golden brown of the bread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3403,
+"refs": [
+"looks/ref_bread.jpg"
+]
+},
+{
+"id": "six_g18p",
+"prompt": "Extreme close-up of two old shepherds of ancient Greece, their heads close together: one with a long white beard and long white hair, one bald with a grey beard, rough wool cloaks around their shoulders, no hats. Both stare straight at us without a word, eyes wide open, their faces lit orange from below by a camp fire, everything behind them is black night. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3404
+}
+]
