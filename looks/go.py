@@ -1,6 +1,6 @@
 """Pictures that move, free, on GitHub's processors: Wan2.2 5B Turbo (Apache 2.0) through stable-diffusion.cpp.
 python looks/go.py <sd-cli> <jobs.json> <shard/shards> <outdir>
-jobs: [{"id", "pic": a picture on the pilot-assets release (or a file here), "p": what happens, "frames": 33 (4n+1), "seed", "w": 704, "h": 1280, "steps": 4}]  -> clip_<id>.mp4, 24 pictures a second, 1080 wide"""
+jobs: [{"id", "pic": a file here (looks/in/pic_<id>.jpg) or a picture on the pilot-assets release, "p": what happens, "frames": 33 (4n+1), "seed", "w": 704, "h": 1280, "steps": 4}]  -> looks/in/clip_<id>.mp4 on this branch, 24 pictures a second, 1080 wide"""
 import json, os, subprocess, sys, time, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from huggingface_hub import hf_hub_download, list_repo_files
@@ -20,7 +20,7 @@ def larger(a, b):   # every picture drawn again at full phone width, so that edg
         ok, f = c.read()
         if not ok: break
         g = up(f)
-        if p is None: p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{g.shape[1]}x{g.shape[0]}", "-r", "24", "-i", "-", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", b], stdin=subprocess.PIPE)
+        if p is None: p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{g.shape[1]}x{g.shape[0]}", "-r", "24", "-i", "-", "-c:v", "libx265", "-x265-params", "log-level=error", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-tag:v", "hvc1", b], stdin=subprocess.PIPE)
         p.stdin.write(g.tobytes())
     p.stdin.close(); p.wait()
 for j in mine:
@@ -30,4 +30,4 @@ for j in mine:
     r = subprocess.run([sd, "-M", "vid_gen", "--diffusion-model", w, "--t5xxl", t5, "--vae", vae, "--tae", "/tmp/tae.safetensors", "--sampling-method", "euler", "--steps", str(j.get("steps", 4)), "--cfg-scale", "1", "--flow-shift", "5", "-p", j["p"], "-s", str(j.get("seed", 5)), "--fps", "24", "-i", pic, "--diffusion-fa", "-W", str(j.get("w", 704)), "-H", str(j.get("h", 1280)), "--video-frames", str(j.get("frames", 33)), "-t", str(os.cpu_count()), "-o", f"{out}/{j['id']}.avi"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); t1 = time.time()
     if r.returncode: print(j["id"], "FAILED", r.stdout[-1500:], flush=True); continue
     larger(f"{out}/{j['id']}.avi", f"{out}/clip_{j['id']}.mp4"); print(j["id"], "moved in", round(t1 - t), "s, enlarged in", round(time.time() - t1), "s", flush=True)
-    subprocess.run(["gh", "release", "upload", "pilot-assets", f"{out}/clip_{j['id']}.mp4", "--clobber"])
+    subprocess.run(["bash", "looks/keep.sh", f"{out}/clip_{j['id']}.mp4"])

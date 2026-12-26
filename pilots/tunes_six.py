@@ -43,7 +43,8 @@ def step(hard=False): return norm(thud(70, .20, 24) * .8 + np.pad(tap(300 if not
 def rainfall(d): x = band(N(d), 900, 9000) * .5; x += grain(d, 1400, 9000, 90, 30) * .6 * np.abs(band(N(d), 5, 40)).clip(0, 1); return norm(x) * env(d, .3, .4)
 def pen(d=.9): t = T(d); return norm(band(N(d), 1800, 7600) * np.clip(np.interp(t, np.arange(0, d + .1, .07), r.uniform(-.3, 1, len(np.arange(0, d + .1, .07)))), 0, 1) ** 1.5)
 def scrape(d=1.2): t = T(d); return norm(band(N(d), 1100, 6500) * (.6 + .4 * np.sin(2 * np.pi * np.cumsum(58 + 24 * np.sin(2 * np.pi * 1.7 * t)) / SR)) * env(d, .06, .25) + .35 * metal(1450, d, 1.2) * env(d, .2, .3))
-def coin(f=3700): return norm(band(metal(f * .62, .24, 24, (1, 1.51, 2.27)), 500, 5200) + .35 * tap(700, 4200, .24, 90))       # short and dull, on skin and wood: nothing that rings like a toy
+def coin(f=3700):                                    # short and dull, a coin on skin and wood: nothing that rings like a toy
+    t = T(.22); return norm(sum(np.sin(2 * np.pi * f * k * t + r.uniform(0, 6)) * np.exp(-t * d) * a for k, d, a in ((1.07, 110, 1), (1.25, 120, .8), (2.16, 130, .6), (2.95, 150, .5), (3.63, 160, .35), (4.16, 170, .3))) * np.minimum(1, t / .0008) + tap(900, 6000, .22, 120))
 def hum(d, f=100, g=.3): t = T(d); return norm(np.sin(2 * np.pi * f * t) + g * np.sin(2 * np.pi * 2 * f * t) + .15 * np.sin(2 * np.pi * 3 * f * t) + .4 * band(N(d), 80, 500)) * env(d, .15, .25)
 def page(d=.5): t = T(d); return norm(band(N(d), 700, 7000) * (np.exp(-((t - .12) / .05) ** 2) + .8 * np.exp(-((t - .34) / .06) ** 2)))
 def water(d): t = T(d); x = band(N(d), 500, 5200) * (.7 + .3 * np.interp(t, np.arange(0, d + .1, .05), r.uniform(-1, 1, len(np.arange(0, d + .1, .05))))); return norm(x) * env(d, .25, .3)

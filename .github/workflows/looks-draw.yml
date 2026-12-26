@@ -31,5 +31,5 @@ jobs:
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v6
-      - run: bash looks/sd.sh && pip install -q huggingface_hub --break-system-packages
+      - run: bash looks/sd.sh && pip install -q huggingface_hub pillow --break-system-packages
       - run: read f m < looks/draw.txt; python3 looks/draw.py /tmp/sd/sd-cli looks/$f.json ${{ matrix.part }}/${{ needs.plan.outputs.n }} out $m
