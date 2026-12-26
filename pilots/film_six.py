@@ -3,7 +3,7 @@ python pilots/film_six.py <channel> frames <folder with clip_*.mp4, pic_*.png, f
 python pilots/film_six.py <channel> join   <outdir> <silent.mp4>                                                 captions, the channel's name, the last card. Then: SET=six pilots/mix4.py
 python pilots/film_six.py <channel> look   <outdir> <out.jpg> <seconds ...>                                      a few moments side by side
 python pilots/film_six.py <channel> cuts                                                                         where the film cuts, in seconds
-How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true, "light": [78, 0.7], "until": 20, "back": true}}   (until: only the first pictures of the clip, back: it runs backwards)"""
+How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true, "light": [78, 0.7], "until": 20, "back": true}}   (until: only the first pictures of the clip, back: it runs backwards, shapes: [y0, y1, k] a crowd becomes dark shapes)"""
 import importlib.util, json, math, os, subprocess, sys
 from multiprocessing import Pool
 import cv2, numpy as np
@@ -39,12 +39,16 @@ class Prints:
         for t, (a, b, c, d, q) in zip(s.t, s.p):
             if u >= t: f[c:d, a:b] = np.clip(f[c:d, a:b] * (1 + q * soft((u - t) / .10 + .34)), 0, 255).astype(np.uint8)
         return f
+def shapes(f, y0, y1, k):
+    """people at the lower edge who look like dolls become dark shapes: from y0 to y1 (parts of the height) light and colour go away, k of the light stays"""
+    h = f.shape[0]; g = np.clip((np.arange(h, dtype=np.float32) / h - y0) / (y1 - y0), 0, 1); g = (g * g * (3 - 2 * g))[:, None, None]; d = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32)[:, :, None] * np.float32([.80, .95, 1.08]) * k; return (f * (1 - g) + (.88 * d + .12 * k * f) * g).clip(0, 255).astype(np.uint8)
 def shot(job):
     """one shot, from its first to its last picture"""
     from smooth import Smooth; from crisp import Crisp, settle
     k, sid, pic, a, b, folder, out = job; o = CUT.get(sid, {}); n0, n1 = math.ceil(a * FPS - 1e-6), math.ceil(b * FPS - 1e-6); clip = f"{folder}/clip_six_{sid}.mp4"; F = settle(read(clip))[:o.get("until")] if os.path.exists(clip) and not o.get("still") else []; d = (n1 - n0) / FPS
     p = f"{folder}/{pic}"; im = cv2.imread(p) if os.path.exists(p) else None
     if F and im is not None and not o.get("plain"): c = Crisp(im, F, amount=o.get("surface", 1.)); F = [c.at(q)[0] for q in range(len(F))]
+    if F and o.get("shapes"): F = [shapes(f, *o["shapes"]) for f in F]
     if not F:
         im = im if im is not None else np.full((1280, 704, 3), 40, np.uint8); F = [cv2.resize(im, (W, round(W * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_CUBIC)]
     N = len(F); lut = tone(F[0], *o.get("light", (78, .70))); first = F[0]; F = F[::-1] if o.get("back") else F; v = o.get("speed", min(1., (N - 1) / 24 / max(d, .01)) if N > 1 else 0); free = max(0, N - 1 - (n1 - n0 - 1) / FPS * 24 * v); x0 = o.get("from", min(free, 4 + free * .35) if N > 1 else 0); z0, z1 = o.get("zoom", [1.012, 1.012 + min(.075, .026 * d + .012)]); cx, cy = o.get("at", [.5, .42]); S = Smooth(F) if N > 1 else None; h, w = F[0].shape[:2]; base = max(W / w, H / h)
