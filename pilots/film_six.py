@@ -1,0 +1,69 @@
+"""Puts the films for grown-ups together from their shots: clips that looks/go.py brought to life, still pictures while a clip is missing, and for daedalus the machine filmed by clay/stitch2.py.
+python pilots/film_six.py <channel> frames <folder with clip_*.mp4, pic_*.png, f_*.jpg> <outdir> [shot ids]     every picture of the film without words, 30 a second (outdir/f_00000.jpg ...)
+python pilots/film_six.py <channel> join   <outdir> <silent.mp4>                                                 captions, the channel's name, the last card. Then: SET=six pilots/mix4.py
+python pilots/film_six.py <channel> look   <outdir> <out.jpg> <seconds ...>                                      a few moments side by side
+python pilots/film_six.py <channel> cuts                                                                         where the film cuts, in seconds
+How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true}}"""
+import importlib.util, json, math, os, subprocess, sys
+from multiprocessing import Pool
+import cv2, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); os.environ["SET"] = "six"; sys.path[:0] = [HERE, os.path.join(HERE, "../looks")]; FPS = 30; W, H = 1080, 1920; cv2.setNumThreads(1)
+def module(name, path): sp = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+SIX = module("six_shots", f"{HERE}/../looks/six.py"); CUT = json.load(open(f"{HERE}/six_cut.json")) if os.path.exists(f"{HERE}/six_cut.json") else {}
+LOOK = dict(clay=dict(fps=FPS, font="Caprasimo", size=86, fill="#ffd34d", y=1500, line=1.10, shade=("#120804", .85, 16, 6), brand=("#fff3d6", .62, 122, 31)),
+            stone=dict(fps=FPS, font="Barlow-SemiBold", size=80, fill="#f6eddc", y=1500, line=1.12, shade=("#04060a", .90, 16, 5), brand=("#f6eddc", .55, 122, 30)))
+LAST = dict(diogenes="A new thought experiment every day", dionysus="A true story from history every day", daedalus="The hidden genius of ordinary things, every day")
+
+def plan(ch):
+    """[(shot id, file of the picture, from, to)] and the seconds that Blender filmed"""
+    C = [(s[0], SIX.file(s), a, b) for s, a, b in SIX.cuts(ch)]; return C, (C[0][2] if ch == "daedalus" else 0.)
+def read(path):
+    c = cv2.VideoCapture(path); F = []
+    while True:
+        ok, f = c.read()
+        if not ok: return F
+        F.append(f)
+def soft(x): x = min(1., max(0., x)); return x * x * (3 - 2 * x)
+def shot(job):
+    """one shot, from its first to its last picture"""
+    from smooth import Smooth
+    k, sid, pic, a, b, folder, out = job; o = CUT.get(sid, {}); n0, n1 = math.ceil(a * FPS - 1e-6), math.ceil(b * FPS - 1e-6); clip = f"{folder}/clip_six_{sid}.mp4"; F = read(clip) if os.path.exists(clip) and not o.get("still") else []; d = (n1 - n0) / FPS
+    if not F:
+        p = f"{folder}/{pic}"; im = cv2.imread(p) if os.path.exists(p) else np.full((1280, 704, 3), 40, np.uint8); F = [cv2.resize(im, (W, round(W * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_CUBIC)]
+    N = len(F); v = o.get("speed", min(1., (N - 1) / 24 / max(d, .01)) if N > 1 else 0); free = max(0, N - 1 - (n1 - n0 - 1) / FPS * 24 * v); x0 = o.get("from", min(free, 4 + free * .35) if N > 1 else 0); z0, z1 = o.get("zoom", [1.012, 1.012 + min(.075, .026 * d + .012)]); cx, cy = o.get("at", [.5, .42]); S = Smooth(F) if N > 1 else None; h, w = F[0].shape[:2]; base = max(W / w, H / h)
+    for n in range(n0, n1):
+        u = (n - n0) / FPS; f = S.at(x0 + u * 24 * v) if S else F[0]; z = base * (z0 + (z1 - z0) * u / max(d, .01)); vw, vh = W / z, H / z; x = min(max(cx * w - vw / 2, 0), w - vw); y = min(max(cy * h - vh / 2, 0), h - vh)
+        im = cv2.warpAffine(f, np.float32([[z, 0, -x * z + (z - 1) / 2], [0, z, -y * z + (z - 1) / 2]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); cv2.imwrite(f"{out}/f_{n:05d}.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 96])
+    return sid, n1 - n0, N, round(v, 2)
+def frames(ch, folder, out, *only):
+    os.makedirs(out, exist_ok=True); C, first = plan(ch); J = [(k, *c, folder, out) for k, c in enumerate(C) if not only or c[0] in only]
+    if first and not only:
+        for n in range(math.ceil(first * FPS - 1e-6)):
+            p = f"{folder}/f_{n:05d}.jpg"
+            if os.path.exists(p) and not os.path.exists(f"{out}/f_{n:05d}.jpg"): os.link(p, f"{out}/f_{n:05d}.jpg")
+    with Pool(4) as P:
+        for r in P.imap_unordered(shot, sorted(J, key=lambda j: j[3] - j[4])): print(*r, flush=True)
+class Film:
+    def __init__(s, ch, folder):
+        import join4 as J; s.J = J; s.ch = ch; s.dir = folder; s.look = "stone" if ch == "daedalus" else "clay"; J.LOOKS[s.look] = LOOK[s.look]; s.tx = J.Text(s.look); s.k = LOOK[s.look]; s.caps, s.total = J.captions(ch); s.end = s.caps[-1][1] + .10; s.last = None
+        s.small = J.Text(s.look)
+    def at(s, n):
+        p = f"{s.dir}/f_{n:05d}.jpg"; s.last = p if os.path.exists(p) else s.last; im = cv2.imread(s.last) if s.last else np.zeros((H, W, 3), np.uint8); im = im if im.shape[1] == W else cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC); im = im[:, :, ::-1].copy(); t = n / FPS; k = s.k; c, a, y, q = k["brand"]; name = [f"{s.ch} decode"]; lay = s.J.lay
+        if t < s.end:
+            lay(im, s.tx.draw(name, 1, a, q, y, c, False))
+            for t0, t1, lines in s.caps:
+                if t0 <= t < t1: p = min(1, (t - t0 + 1 / FPS) / .10); e = 1 - (1 - p) ** 3; lay(im, s.tx.draw(lines, .94 + .06 * e, min(1, .4 + .6 * p), y=k["y"]))
+        else:      # the last card: it gets dark, the name comes
+            p = soft((t - s.end) / .55); im = (im.astype(np.float32) * (1 - .66 * p)).astype(np.uint8); lay(im, s.tx.draw(name, .97 + .03 * p, p, k["size"] * 1.18, y=900)); q = soft((t - s.end - .25) / .5)
+            if q > 0: lay(im, s.small.draw([LAST[s.ch]], 1, .85 * q, 42, y=1010, fill="#fff6e6"))
+        return im
+def join(ch, folder, out):
+    F = Film(ch, folder); N = round(F.total * FPS); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-framerate", str(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", out], stdin=subprocess.PIPE)
+    for n in range(N): ff.stdin.write(F.at(n).tobytes())
+    ff.stdin.close(); ff.wait(); print(out, N, "pictures")
+def look(ch, folder, out, *ts):
+    F = Film(ch, folder); I = [cv2.resize(F.at(round(float(t) * FPS)), (W // 3, H // 3) if len(ts) > 1 else (W, H), interpolation=cv2.INTER_AREA) for t in ts]; c = min(6, len(I)); I += [np.zeros_like(I[0])] * (-len(I) % c); cv2.imwrite(out, np.vstack([np.hstack(I[i:i + c]) for i in range(0, len(I), c)])[:, :, ::-1], [1, 90])
+if __name__ == "__main__":
+    ch, what, *a = sys.argv[1:]
+    if what == "cuts": print(",".join(f"{c[2]:.3f}" for c in plan(ch)[0]) + f",{SIX.words(ch)['total']}")
+    else: dict(frames=frames, join=join, look=look)[what](ch, *a)

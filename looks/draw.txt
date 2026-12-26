@@ -1,1 +1,1 @@
-set70 klein
+set72 klein
