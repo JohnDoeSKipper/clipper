@@ -1,0 +1,93 @@
+[
+ {
+  "id": "pl_hunt",
+  "prompt": "At night a man of about forty with a high forehead, side whiskers, a plain 1830s waistcoat and rolled up shirt sleeves bends over a wooden workbench and works with a small screwdriver on the first sewing machine, a small open iron frame with one needle, a curved arm and a spool with red thread. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_huntface",
+  "prompt": "Close-up of the face of a man of about forty with a high forehead, side whiskers, a plain 1830s waistcoat and rolled up shirt sleeves; he looks down at something small in his hands, tired and completely absorbed, half of his face in shadow. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_town",
+  "prompt": "A narrow street in New York in the 1830s at night, tall brick houses with stoops, seen from low on the pavement. In one single window high up there is light, and a thin red thread runs across it. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_money",
+  "prompt": "A small old sewing machine with red thread stands on a table in front of an enormous heap of coins that rises behind it like a mountain and disappears in the darkness. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_daughter",
+  "prompt": "A man of about forty with a high forehead, side whiskers, a plain 1830s waistcoat and rolled up shirt sleeves stands at a workbench and shows a small old sewing machine with red thread to his daughter, a serious girl of fifteen with pinned-up hair and a plain 1830s dress. She looks at the machine, he looks at her. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_women",
+  "prompt": "Long rows of women in plain 1830s dresses sit close together in a dark room, heads bent, and sew white cloth by hand, one candle for every table. The rows go on and on into the darkness. One long red thread runs through all their hands. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_sewing",
+  "prompt": "Macro close-up of the worn hands of an old seamstress who pushes a needle with a red thread through a piece of white cloth on her knee. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_ask",
+  "prompt": "Close-up of a serious girl of fifteen with pinned-up hair and a plain 1830s dress who looks up at her father, whose shoulder is out of focus in front. She has just asked him something. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_sheet",
+  "prompt": "A small old sewing machine on a workbench at night is covered by a white cloth; the hand of a man still rests on top of it. A red thread hangs out from under the cloth. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_other",
+  "prompt": "A proud man in a tall top hat and a fine coat stands with his thumbs in his waistcoat in front of endless rows of identical sewing machines with red thread that disappear in the darkness. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_hands",
+  "prompt": "A man of about forty with a high forehead, side whiskers, a plain 1830s waistcoat and rolled up shirt sleeves stands facing us, his head almost in the shadow, and holds out both open hands to us at the height of his chest: on the one hand stands a tiny old sewing machine with a red thread, on the other hand lies a round loaf of bread. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_down",
+  "prompt": "Macro close-up: the hand of a man sets a tiny old sewing machine with a red thread down on a dark table and is about to let go of it. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ },
+ {
+  "id": "pl_seam",
+  "prompt": "Macro close-up of a straight seam of deep red stitches along the sleeve of a white shirt on the wrist of a person, every stitch and every fibre of the cloth is visible. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 11
+ }
+]
