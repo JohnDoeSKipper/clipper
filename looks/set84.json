@@ -1,0 +1,56 @@
+[
+{
+"id": "six_g15m",
+"prompt": "Two men very close together at a camp fire at night, seen from the chest up, their two heads fill the picture side by side. On the right the same shepherd as in image 1, a man of about forty with long dark brown ropes of hair, no beard, a very long soft nose, sunburnt skin and a rough undyed wool tunic: he looks down into the fire, closed off, the firelight on his face. On the left an old man with a white beard and a rough grey wool cloak has turned his head to him and looks at him from very near with raised brows, surprised to see him. Night, warm light of a camp fire from the left, deep blue darkness behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 1401,
+"refs": [
+"looks/ref_shep.jpg"
+]
+},
+{
+"id": "six_g15n",
+"prompt": "Two men very close together at a camp fire at night, seen from the chest up, their two heads fill the picture side by side. On the right the same shepherd as in image 1, a man of about forty with long dark brown ropes of hair, no beard, a very long soft nose, sunburnt skin and a rough undyed wool tunic: he looks down into the fire, closed off, the firelight on his face. On the left an old man with a white beard and a rough grey wool cloak has turned his head to him and looks at him from very near with raised brows, surprised to see him. Night, warm light of a camp fire from the left, deep blue darkness behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 1402,
+"refs": [
+"looks/ref_shep.jpg"
+]
+},
+{
+"id": "six_g16m",
+"prompt": "Exactly the same picture as image 1: the same camp fire light, the same old man with the white beard on the left in the same pose, who still looks to the right. But the man on the right with the long dark brown hair has disappeared completely. Where he was, there is only the empty dark blue night and a little smoke. The old man looks at nothing.",
+"w": 704,
+"h": 1280,
+"seed": 1403,
+"refs": [
+"six_g15m"
+]
+},
+{
+"id": "six_g16n",
+"prompt": "Exactly the same picture as image 1: the same camp fire light, the same old man with the white beard on the left in the same pose, who still looks to the right. But the man on the right with the long dark brown hair has disappeared completely. Where he was, there is only the empty dark blue night and a little smoke. The old man looks at nothing.",
+"w": 704,
+"h": 1280,
+"seed": 1404,
+"refs": [
+"six_g15n"
+]
+},
+{
+"id": "six_g18m",
+"prompt": "A wall of faces in the night: seven weathered faces of men of different ages, some with beards, some with felt caps, crowd so close together, one above the other and side by side, that they fill the whole picture from edge to edge. All of them stare straight at us with open eyes and closed mouths. They are lit from below by a fire that we do not see, everything between them is black. Threatening and silent. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 1405
+},
+{
+"id": "six_g18n",
+"prompt": "A wall of faces in the night: five very big weathered faces of men of different ages, some with beards, some with felt caps, crowd so close together, one above the other and side by side, that they fill the whole picture from edge to edge. All of them stare straight at us with open eyes and closed mouths. They are lit from below by a fire that we do not see, everything between them is black. Threatening and silent. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 1406
+}
+]
