@@ -69,9 +69,9 @@ def sing(S_, K, g, who="violin", players=2):
 def diogenes():
     S_ = Y.Score(total, 5); w = at; bar = 4.4; CH = [((40, 47, 54, 55), 28), ((36, 43, 52, 59), 36), ((45, 52, 59, 60), 33), ((35, 47, 54, 57), 35)]; turn, crown, ask, you, last = w(6, "Or"), A[8], A[9], A[11], A[15]; G = grid(CH, bar)
     for a, b, n, bass in G:
-        q = np.interp(a, [0, turn, A[7], crown, ask, you, last, total], [.55, .75, 1, 1.15, .7, .62, .75, .6]); S_.pad(a, b, n, .034 * q, [(0, 380), (A[7], 900), (crown, 1700), (ask, 520), (last, 700), (total, 350)], 1.3, 2.4); S_.sub(a, b - .2, bass + (12 if bass < 30 else 0), .070 * q); bows(S_, a, b, n, bass, q, [(0, 2600), (A[7], 4200), (crown, 6500), (ask, 3000), (total, 3000)])
+        q = np.interp(a, [0, turn, A[7], crown, ask, you, last, total], [.55, .75, .86, 1.08, .7, .62, .75, .6]); S_.pad(a, b, n, .034 * q, [(0, 380), (A[7], 900), (crown, 1700), (ask, 520), (last, 700), (total, 350)], 1.3, 2.4); S_.sub(a, b - .2, bass + (12 if bass < 30 else 0), .070 * q); bows(S_, a, b, n, bass, q, [(0, 2600), (A[7], 4200), (crown, 6500), (ask, 3000), (total, 3000)])
     root = lambda t: CH[int(t / bar) % 4][1] + (12 if CH[int(t / bar) % 4][1] < 34 else 0)
-    S_.pulse(A[3], ask, root, bar / 16, [(A[3], .015), (A[7], .06), (crown, .13), (ask, .05)], [(A[3], 170), (A[7], 320), (crown, 560), (ask, 220)]); S_.pulse(you, last, root, bar / 8, [(you, .05), (last, .03)], 210)
+    S_.pulse(A[3], ask, root, bar / 16, [(A[3], .015), (A[7], .06), (crown, .11), (ask, .05)], [(A[3], 170), (A[7], 320), (crown, 560), (ask, 220)]); S_.pulse(you, last, root, bar / 8, [(you, .05), (last, .03)], 210)
     # the high cold voice comes when the question comes
     m = [71, 69, 67, 66, 71, 74, 76, 79]; t = w(6, "Or") - .2; K = []; k = 0; d = max(1.2, (crown - t) / 7)
     while t < crown + 1.0: K.append((t, t + d - .15, m[k % 8])); t += d; k += 1
@@ -81,11 +81,11 @@ def diogenes():
     g = w(5, "Gone"); i, j = int((g - .06) * SR), int((g + .75) * SR); q = np.ones(M); q[i:j] = .12; k_ = np.hanning(int(.10 * SR)); q = np.convolve(q, k_ / k_.sum(), "same"); x = x[:M] * q[:len(x), None]       # when he disappears, everything stops for a moment
     put(.05, slide(.95), .10, -.1); put(.95, metal(2600, .5, 16), .035, .1); put(A[1] - .05, rumble(3.2), .42); put(A[1] + .5, stones(1.8, 22), .10, .25); put(w(1, "hollow") - .9, groan(1.5, 74), .10, -.2, far); put(w(1, "dead") - .5, breath(1.4), .030, 0, far); put(w(2, "takes") + .1, metal(2300, .35, 24), .05); put(w(2, "climbs"), cloth(.6, 300, 3600), .07); put(w(2, "climbs") + .3, stones(.8, 7), .05, -.3)
     f0, f1 = A[3] - .05, g - .04; put(f0, fire(f1 - f0), .085, .15); put(g + .55, fire(A[7] - g - .5), .075, .15); put(w(3, "turns"), ringturn(.8), .10); put(w(3, "faces"), metal(2900, .3, 26), .035); put(A[5] + .1, ringturn(.7), .10); put(w(5, "He", 1), ringturn(.6), .11); put(g - .55, np.flip(cloth(.55, 200, 2400) * np.exp(-T(.55) * 5)), .10)
-    [put(A[7] + .03 + .30 * k, step(), .12 * .9 ** k, .12 * (-1) ** k) for k in range(7)]; put(w(7, "past") + .15, groan(1.2, 62), .13, .1, far); put(w(7, "into") + .3, cloth(.8, 700, 5200), .05, .3); put(w(7, "one"), hum(1.4, 55, .5), .05); put(w(7, "behind") + .25, breath(.6), .07, .1)
+    [put(A[7] + .03 + .30 * k, step(), .10 * .9 ** k, .12 * (-1) ** k) for k in range(7)]; put(w(7, "past") + .15, groan(1.2, 62), .13, .1, far); put(w(7, "into") + .3, cloth(.8, 700, 5200), .05, .3); put(w(7, "one"), hum(1.4, 55, .5), .05); put(w(7, "behind") + .25, breath(.6), .07, .1)
     put(A[8] + .45, metal(620, 1.6, 4.5), .055); put(w(8, "nobody") - .1, cloth(.7, 200, 1800), .05, 0, far); put(A[9], pen(1.3), .055, .2); put(w(9, "It"), hum(2.0, 60, .2), .02); put(w(10, "How"), ringturn(.8), .07); put(w(10, "tell"), groan(.8, 150), .030, .3, far)
     put(A[12] + .10, scrape(1.15), .125, -.15); put(w(12, "empty"), hum(1.6, 72, .6), .045, .2); [put(w(12, "read") + .1 + .34 * k, tap(300, 2200, .05, 90), .055) for k in range(4)]; put(w(12, "phone"), breath(1.2), .025, .35, far)
     [put(w(13, "much") - .2 + u, coin(f_), .055, p) for u, f_, p in ((0, 3500, -.1), (.16, 4100, .1), (.42, 3800, 0))]; [put(w(13, "kept") + .05 + .42 * k, step(True), .10, .1) for k in range(4)]; put(A[14] - .1, rainfall(min(2.8, last - A[14] + .2)), .040); put(w(14, "facing"), metal(2700, .35, 22), .04); put(last, hum(w(15, "So") - last + .3, 98), .035); put(w(15, "So") + .25, tap(400, 3000, .08, 50), .05)
-    return x, -13.0
+    return x, -13.4
 
 # ---------- dionysus ----------
 JOY = [(0, 66, 1), (1, 66, 1), (2, 67, 1), (3, 69, 1), (4, 69, 1), (5, 67, 1), (6, 66, 1), (7, 64, 1), (8, 62, 1), (9, 62, 1), (10, 64, 1), (11, 66, 1), (12, 66, 1.5), (13.5, 64, .5), (15, 64, 2)]                     # Beethoven, 1824
@@ -121,7 +121,7 @@ def dionysus():
     c0, c1 = A[7] - .05, w(7, "He") - .05; ap = applause(c1 - c0 + .5, 110); lay2(c0, ap, .16); ap = applause(A[8] - c1 + 1.0, 80); lay2(c1 - .1, muffled(ap, 190) / (np.abs(muffled(ap, 190)).max() + 1e-9), .13)
     [put(w(8, "walks") + .30 * k, step(True), .075, .35 - .2 * k) for k in range(3)]; put(w(8, "takes") + .15, cloth(.42), .13); put(w(8, "turns") + .1, cloth(.5, 250, 2600), .08); put(w(9, "hats") - .2, swish(.9, 200, 1700), .06); put(w(9, "wave"), norm(sum(np.pad(cloth(.25, 600, 4200), (int(u * SR), int((2.4 - u) * SR)))[:int(2.6 * SR)] for u in r.uniform(0, 2.2, 26))), .06)
     put(w(11, "raise"), breath(1.3), .030, .3); put(w(11, "after") - .1, cloth(.8, 1500, 7000), .022, -.2); put(w(11, "job") - .4, water(1.5) * np.abs(np.sin(2 * np.pi * .7 * T(1.5))), .035, .3); put(A[12], water(E[12] - A[12] + .4), .030, -.2); put(w(13, "Take") + .30, cloth(.42), .14)
-    return x, -13.5
+    return x, -14.5
 
 # ---------- daedalus ----------
 def daedalus():

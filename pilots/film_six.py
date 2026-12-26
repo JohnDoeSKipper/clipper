@@ -3,7 +3,7 @@ python pilots/film_six.py <channel> frames <folder with clip_*.mp4, pic_*.png, f
 python pilots/film_six.py <channel> join   <outdir> <silent.mp4>                                                 captions, the channel's name, the last card. Then: SET=six pilots/mix4.py
 python pilots/film_six.py <channel> look   <outdir> <out.jpg> <seconds ...>                                      a few moments side by side
 python pilots/film_six.py <channel> cuts                                                                         where the film cuts, in seconds
-How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true, "light": [78, 0.7], "until": 20, "back": true}}   (until: only the first pictures of the clip, back: it runs backwards, swing: [first, last, times] it goes from the first to the last picture and back again, like a conductor's beat, shapes: [y0, y1, k] a crowd becomes dark shapes)
+How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true, "light": [78, 0.7], "until": 20, "back": true}}   (until: only the first pictures of the clip, back: it runs backwards, swing: [first, last, times] it goes from the first to the last picture and back again, like a conductor's beat, shapes: [y0, y1, k] a crowd becomes dark shapes, prints: see Prints, plain: a clip moved by code, its surface is left alone; when it holds 30 different pictures for every second it is played with speed 1.25 from picture 0)
 "card": {"daedalus": [1440, 1550, .3]}: the name and the line of the last card stand somewhere else in this film, and how much of the light goes away behind them (normally where the captions stand, so that the last picture stays visible)"""
 import importlib.util, json, math, os, subprocess, sys
 from multiprocessing import Pool
@@ -43,6 +43,17 @@ class Prints:
 def shapes(f, y0, y1, k):
     """people at the lower edge who look like dolls become dark shapes: from y0 to y1 (parts of the height) light and colour go away, k of the light stays"""
     h = f.shape[0]; g = np.clip((np.arange(h, dtype=np.float32) / h - y0) / (y1 - y0), 0, 1); g = (g * g * (3 - 2 * g))[:, None, None]; d = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32)[:, :, None] * np.float32([.80, .95, 1.08]) * k; return (f * (1 - g) + (.88 * d + .12 * k * f) * g).clip(0, 255).astype(np.uint8)
+def black(f):
+    """how light the darkest places of a picture are"""
+    return float(np.percentile(cv2.resize(f, (270, 480), interpolation=cv2.INTER_AREA).astype(np.float32).reshape(120, 4, 90, 3, 3).mean((1, 3)), 3))
+def still_dark(F):
+    """night stays night. The film model lets the dark turn grey after a while: it is kept as dark as in the first picture. And where a picture is dark and nothing happens it keeps exactly the same light all the time: the film model, and every small film file, lets such places jump by a step of light now and then, and on a phone in a dark room that looks like a flickering lamp"""
+    h, w = F[0].shape[:2]; a, b = w // 8, h // 8; g = np.exp(-.5 * (np.arange(-8, 9) / 2.6) ** 2); b0 = black(F[0]); hz = np.convolve(np.pad(np.clip([black(f) - b0 for f in F], 0, 16), 8, mode="edge"), g / g.sum(), "valid"); clear = lambda f, z: (f.astype(np.float32) - z) * (255 / (255 - z))
+    S = np.array([cv2.GaussianBlur(clear(cv2.resize(f, (a, b), interpolation=cv2.INTER_AREA), z), (0, 0), 1.6) for f, z in zip(F, hz)]); m = S.max(3); top, move = m.max(0), m.max(0) - m.min(0)
+    k = np.clip((34 - top) / 12, 0, 1) * np.clip((13 - move) / 5, 0, 1); k = cv2.GaussianBlur(cv2.erode(k, np.ones((3, 3), np.uint8)), (0, 0), 2)[:, :, None]; big = lambda q: cv2.resize(q, (w, h), interpolation=cv2.INTER_LINEAR)
+    if k.mean() < .02 and hz.max() < .5: return F
+    mean = S.mean(0); mean = np.maximum(mean - ((mean - S[0]) * k).sum((0, 1)) / max(k.sum(), 1e-3), 0); grain = np.random.default_rng(1).uniform(-.5, .5, (h, w)).astype(np.float32) * big(k)
+    return [np.rint(clear(f, z) + big((mean - q) * k) + grain[:, :, None]).clip(0, 255).astype(np.uint8) for f, q, z in zip(F, S, hz)]
 def shot(job):
     """one shot, from its first to its last picture"""
     from smooth import Smooth; from crisp import Crisp, settle
@@ -50,13 +61,14 @@ def shot(job):
     p = f"{folder}/{pic}"; im = cv2.imread(p) if os.path.exists(p) else None
     if F and im is not None and not o.get("plain"): c = Crisp(im, F, amount=o.get("surface", 1.)); F = [c.at(q)[0] for q in range(len(F))]
     if F and o.get("shapes"): F = [shapes(f, *o["shapes"]) for f in F]
+    if len(F) > 1: F = still_dark(F)
     if not F:
         im = im if im is not None else np.full((1280, 704, 3), 40, np.uint8); F = [cv2.resize(im, (W, round(W * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_CUBIC)]
     N = len(F); lut = tone(F[0], *o.get("light", (78, .70))); first = F[0]; F = F[::-1] if o.get("back") else F; v = o.get("speed", min(1., (N - 1) / 24 / max(d, .01)) if N > 1 else 0); free = max(0, N - 1 - (n1 - n0 - 1) / FPS * 24 * v); x0 = o.get("from", min(free, 4 + free * .35) if N > 1 else 0); z0, z1 = o.get("zoom", [1.012, 1.012 + min(.075, .026 * d + .012)]); cx, cy = o.get("at", [.5, .42]); S = Smooth(F) if N > 1 else None; sw = o.get("swing"); h, w = F[0].shape[:2]; base = max(W / w, H / h)
-    walk = Prints(o["prints"], F[0].shape) if o.get("prints") else None; black = lambda q: float(np.percentile(cv2.resize(q, (270, 480), interpolation=cv2.INTER_AREA).astype(np.float32).reshape(120, 4, 90, 3, 3).mean((1, 3)), 3)); b0 = black(first); g = np.exp(-.5 * (np.arange(-8, 9) / 2.6) ** 2); hz = np.convolve(np.pad(np.clip([black(q) - b0 for q in F], 0, 16), 8, mode="edge"), g / g.sum(), "valid")      # the film model lets the dark turn grey after a while: it is kept as dark as in the first picture, without a step from one picture to the next
+    walk = Prints(o["prints"], F[0].shape) if o.get("prints") else None
     for n in range(n0, n1):
         u = (n - n0) / FPS; pos = 0 if not S else x0 + u * 24 * v if not sw else sw[0] + (sw[1] - sw[0]) * (.5 - .5 * math.cos(2 * math.pi * sw[2] * u / d)); f = S.at(pos) if S else F[0]; f = walk.at(f, u) if walk else f; z = base * (z0 + (z1 - z0) * u / max(d, .01)); vw, vh = W / z, H / z; x = min(max(cx * w - vw / 2, 0), w - vw); y = min(max(cy * h - vh / 2, 0), h - vh)
-        im = cv2.warpAffine(f, np.float32([[z, 0, -x * z + (z - 1) / 2], [0, z, -y * z + (z - 1) / 2]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); haze = float(np.interp(pos, np.arange(N), hz)); im = cv2.LUT(im, np.round(np.interp((np.arange(256) - haze) * 255 / (255 - haze), np.arange(256), lut.astype(np.float32))).astype(np.uint8)); cv2.imwrite(f"{out}/f_{n:05d}.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 96])
+        im = cv2.warpAffine(f, np.float32([[z, 0, -x * z + (z - 1) / 2], [0, z, -y * z + (z - 1) / 2]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); im = cv2.LUT(im, lut); cv2.imwrite(f"{out}/f_{n:05d}.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 96])
     return sid, n1 - n0, N, round(v, 2)
 def frames(ch, folder, out, *only):
     os.makedirs(out, exist_ok=True); C, first = plan(ch); J = [(k, *c, folder, out) for k, c in enumerate(C) if not only or c[0] in only]
