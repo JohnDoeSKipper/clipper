@@ -1,0 +1,36 @@
+[
+ {
+  "id": "six_b05q",
+  "prompt": "Exactly the same picture as image 1: the same page of handwritten music, the same black notes and ink blots, the same candle, the same light, the same blurred dark background. Only one thing is different: the black fountain pen is gone. In its place lies a long white goose feather, a quill from the year 1824: a big soft white feather with a curved shaft, its bare cut tip black with ink, pointing at the ink blots. No metal, no modern pen. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 5101,
+  "refs": [
+   "looks/ref_score.jpg"
+  ]
+ },
+ {
+  "id": "six_b05r",
+  "prompt": "Exactly the same picture as image 1: the same page of handwritten music, the same black notes and ink blots, the same candle, the same light, the same blurred dark background. Only one thing is different: the black fountain pen is gone. In its place lies a long white goose feather, a quill from the year 1824: a big soft white feather with a curved shaft, its bare cut tip black with ink, pointing at the ink blots. No metal, no modern pen. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 5102,
+  "refs": [
+   "looks/ref_score.jpg"
+  ]
+ },
+ {
+  "id": "six_b05s",
+  "prompt": "Extreme macro of a page of handwritten music from the year 1824 lying on a dark wooden table: wild black ink notes on hand-drawn lines, ink blots, whole lines crossed out. A long white goose feather lies across the page, a quill with soft white barbs and a bare cut tip that is black with ink. Behind it, blurred, one short candle burns. No metal, no modern pen. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 5103
+ },
+ {
+  "id": "six_b05t",
+  "prompt": "Extreme macro of a page of handwritten music from the year 1824 lying on a dark wooden table: wild black ink notes on hand-drawn lines, ink blots, whole lines crossed out. A long white goose feather lies across the page, a quill with soft white barbs and a bare cut tip that is black with ink. Behind it, blurred, one short candle burns. No metal, no modern pen. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 5104
+ }
+]
