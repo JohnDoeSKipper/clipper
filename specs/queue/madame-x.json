@@ -1,0 +1,467 @@
+{
+ "id": "madame-x",
+ "channel": "paintings",
+ "angle": "What was covered up in the portrait of Madame X?",
+ "logline": "A painter and a famous beauty want all Paris to talk, but it laughs at one fallen strap, so he paints the strap back up and hides her name, but seven years later she poses again with the strap down.",
+ "story": {
+  "who": "Virginie Gautreau, the woman in the black dress",
+  "wants": "to be admired",
+  "moment": "the 1884 Salon, when Paris first sees her",
+  "obstacle": "one fallen strap",
+  "change": "the strap goes up, the name goes, and she isn't sorry",
+  "shape": "secret"
+ },
+ "hooks": [
+  "This woman's dress used to be falling off.",
+  "One brushstroke here was painted out of fear."
+ ],
+ "painting": {
+  "title": "Madame X",
+  "artist": "John Singer Sargent",
+  "year": "1883–84",
+  "museum": "The Metropolitan Museum of Art, New York"
+ },
+ "script": [
+  {
+   "text": "Part of this painting is a cover-up.",
+   "beat": "hook",
+   "gap": 0.6
+  },
+  {
+   "text": "Take a good look.",
+   "beat": "question",
+   "link": "so",
+   "gap": 0.3
+  },
+  {
+   "text": "Can you find it?",
+   "beat": "question",
+   "link": "so",
+   "gap": 1.6
+  },
+  {
+   "text": "There's a woman who won't look at you.",
+   "beat": "reveal1",
+   "link": "answer",
+   "gap": 0.5
+  },
+  {
+   "text": "Skin as pale as paper.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.5
+  },
+  {
+   "text": "A hand, pressing down on a table.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.5
+  },
+  {
+   "text": "And two thin straps, holding up a black dress.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.8
+  },
+  {
+   "text": "That's Virginie Gautreau, and all Paris talks about her.",
+   "beat": "reveal1",
+   "link": "so",
+   "gap": 0.5,
+   "say": "That's Veer-zhee-nee Go-tro, and all Paris talks about her."
+  },
+  {
+   "text": "John Singer Sargent asked to paint her. He wanted to be talked about, too.",
+   "beat": "reveal1",
+   "link": "because",
+   "gap": 0.5
+  },
+  {
+   "text": "When it's done, she calls it a masterpiece.",
+   "beat": "reveal1",
+   "link": "so",
+   "gap": 0.8
+  },
+  {
+   "text": "Then, in 1884, Paris sees it.",
+   "beat": "reveal2",
+   "link": "but",
+   "gap": 0.5,
+   "say": "Then, in eighteen eighty-four, Paris sees it."
+  },
+  {
+   "text": "\"All the women jeer,\" writes a friend.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.6
+  },
+  {
+   "text": "Because this strap wasn't up here.",
+   "beat": "reveal2",
+   "link": "because",
+   "gap": 0.5
+  },
+  {
+   "text": "It had slipped, right off her shoulder.",
+   "beat": "reveal2",
+   "link": "detail",
+   "gap": 0.6
+  },
+  {
+   "text": "One more struggle, a critic writes, and \"the lady will be free.\"",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.7
+  },
+  {
+   "text": "She and her mother come to Sargent, \"bathed in tears,\" and beg him to take it down.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "He won't. He painted her \"exactly as she was dressed.\"",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.7
+  },
+  {
+   "text": "But when the show is over, he paints the strap back up.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.7
+  },
+  {
+   "text": "Here he is, soon after. All tidied up.",
+   "beat": "reveal3",
+   "link": "detail",
+   "gap": 0.6
+  },
+  {
+   "text": "Thirty years later, he sells her to a museum, without her name.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "So she became Madame X.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.9
+  },
+  {
+   "text": "Seven years after the scandal, she posed again.",
+   "beat": "turn",
+   "link": "but",
+   "gap": 0.5
+  },
+  {
+   "text": "Look at the strap.",
+   "beat": "turn",
+   "link": "detail",
+   "gap": 1.2
+  },
+  {
+   "text": "Now look at her once more.",
+   "beat": "payoff",
+   "link": "so",
+   "gap": 0.6
+  },
+  {
+   "text": "Does she look sorry to you?",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "music": {
+  "piece": "mussorgsky-old-castle"
+ },
+ "timeline": [
+  {
+   "type": "look",
+   "at": "3:woman",
+   "to": "4-0.4",
+   "region": [
+    0.54,
+    0.185,
+    0.2,
+    0.09
+   ],
+   "pan": [
+    0.55,
+    0.19
+   ]
+  },
+  {
+   "type": "look",
+   "at": "4:pale",
+   "to": "5-0.4",
+   "region": [
+    0.47,
+    0.28,
+    0.22,
+    0.08
+   ],
+   "pan": [
+    0.45,
+    0.3
+   ]
+  },
+  {
+   "type": "look",
+   "at": "5:hand",
+   "to": "6-0.4",
+   "region": [
+    0.26,
+    0.545,
+    0.2,
+    0.07
+   ],
+   "pan": [
+    0.25,
+    0.555
+   ]
+  },
+  {
+   "type": "look",
+   "at": "6:straps",
+   "to": "7-0.5",
+   "region": [
+    0.47,
+    0.31,
+    0.25,
+    0.09
+   ],
+   "pan": [
+    0.47,
+    0.32
+   ]
+  },
+  {
+   "type": "look",
+   "at": "7:Virginie",
+   "to": "8:John+0.3",
+   "region": [
+    0.52,
+    0.17,
+    0.24,
+    0.12
+   ],
+   "pan": [
+    0.54,
+    0.18
+   ]
+  },
+  {
+   "type": "title",
+   "at": "7+0.4",
+   "to": "8:He"
+  },
+  {
+   "type": "look",
+   "at": "8:wanted",
+   "to": "9:done",
+   "region": [
+    0.72,
+    0.88,
+    0.2,
+    0.08
+   ],
+   "pan": [
+    0.74,
+    0.9
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "9:masterpiece",
+   "to": "10:sees+0.3"
+  },
+  {
+   "type": "look",
+   "at": "11:women",
+   "to": "12-0.4",
+   "region": [
+    0.55,
+    0.2,
+    0.2,
+    0.08
+   ],
+   "pan": [
+    0.56,
+    0.21
+   ]
+  },
+  {
+   "type": "look",
+   "at": "12:strap",
+   "to": "13:slipped-0.2",
+   "region": [
+    0.36,
+    0.31,
+    0.15,
+    0.07
+   ],
+   "pan": [
+    0.355,
+    0.32
+   ]
+  },
+  {
+   "type": "look",
+   "at": "13:off",
+   "to": "14-0.4",
+   "region": [
+    0.31,
+    0.35,
+    0.17,
+    0.08
+   ],
+   "pan": [
+    0.29,
+    0.38
+   ]
+  },
+  {
+   "type": "look",
+   "at": "14:struggle",
+   "to": "15-0.4",
+   "region": [
+    0.47,
+    0.37,
+    0.25,
+    0.1
+   ],
+   "pan": [
+    0.48,
+    0.38
+   ]
+  },
+  {
+   "type": "look",
+   "at": "15:Sargent",
+   "to": "15:beg+0.4",
+   "region": [
+    0.69,
+    0.58,
+    0.2,
+    0.08
+   ],
+   "pan": [
+    0.68,
+    0.57
+   ]
+  },
+  {
+   "type": "look",
+   "at": "16:painted",
+   "to": "17-0.5",
+   "region": [
+    0.5,
+    0.45,
+    0.36,
+    0.2
+   ],
+   "pan": [
+    0.5,
+    0.52
+   ]
+  },
+  {
+   "type": "look",
+   "at": "17:paints",
+   "to": "18-0.5",
+   "region": [
+    0.36,
+    0.31,
+    0.15,
+    0.07
+   ],
+   "pan": [
+    0.36,
+    0.3
+   ]
+  },
+  {
+   "type": "picture",
+   "at": "18:he",
+   "to": "19-0.1",
+   "pick": [
+    "studio",
+    0
+   ],
+   "title": "Sargent in his studio",
+   "by": "Adolphe Giraudon · about 1885"
+  },
+  {
+   "type": "look",
+   "at": "19:sells",
+   "to": "20-0.5",
+   "region": [
+    0.55,
+    0.17,
+    0.24,
+    0.11
+   ],
+   "pan": [
+    0.54,
+    0.18
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "20:became",
+   "to": "21:posed-0.6"
+  },
+  {
+   "type": "picture",
+   "at": "21:posed-0.2",
+   "to": "23-0.3",
+   "pick": [
+    "courtois",
+    0
+   ],
+   "title": "Madame Gautreau",
+   "by": "Gustave Courtois · 1891"
+  },
+  {
+   "type": "whole",
+   "at": "23:look",
+   "to": "23:more+0.4"
+  },
+  {
+   "type": "look",
+   "at": "24:look",
+   "to": "end",
+   "region": [
+    0.55,
+    0.19,
+    0.2,
+    0.09
+   ],
+   "pan": [
+    0.56,
+    0.19
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.metmuseum.org/essays/revealing-madame-x",
+  "https://www.metmuseum.org/articles/how-madame-x-came-to-the-met",
+  "https://www.metmuseum.org/exhibitions/sargent-and-paris/inside-the-exhibition",
+  "https://www.metmuseum.org/art/collection/search/12127",
+  "https://news.artnet.com/art-world/john-singer-sargent-madame-x-three-things-2633448",
+  "https://en.wikipedia.org/wiki/Portrait_of_Madame_X"
+ ],
+ "post": {
+  "caption": "One small thing in this painting made all of Paris stare, so the painter covered it up.\nDoes she look sorry to you?",
+  "tags": [
+   "#arthistory",
+   "#sargent",
+   "#madamex",
+   "#painting",
+   "#arttok"
+  ],
+  "youtube_title": "The Cover-Up Inside This Famous Painting"
+ }
+}

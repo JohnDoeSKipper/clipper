@@ -1,0 +1,1757 @@
+{
+ "id": "murderer-at-the-door",
+ "channel": "philosophy",
+ "style": "clay",
+ "title": "THE KILLER AT THE DOOR",
+ "angle": "If a killer asks where your friend is hiding, may you lie?",
+ "logline": "A killer asks where your friend is, so you lie, but she has slipped out and your lie sends him to her, so Kant blames you and tells you to tell the truth, but his own students once wrote down that a lie can be a weapon of defence, therefore the choice is yours again.",
+ "story": {
+  "who": "you, hiding a friend",
+  "wants": "to keep her alive",
+  "moment": "one evening, your front door, a killer on the step",
+  "obstacle": "Kant, who says you may not lie even now",
+  "change": "the lie and the truth each cost something, and Kant himself once said the opposite",
+  "shape": "secret"
+ },
+ "hook_text": "HE HAS ONE QUESTION",
+ "hooks": [
+  "A killer is on your doorstep, and he's being polite.",
+  "One small lie could save your friend tonight."
+ ],
+ "world": {
+  "scenery": "default"
+ },
+ "script": [
+  {
+   "text": "You're standing between a killer and your best friend.",
+   "beat": "hook"
+  },
+  {
+   "text": "He's at your door. She's hiding upstairs.",
+   "beat": "hook",
+   "link": "detail"
+  },
+  {
+   "text": "He asks you, quite politely: \"Is she home?\"",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "Would you lie?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "Of course you would.",
+   "beat": "reveal1",
+   "link": "answer"
+  },
+  {
+   "text": "But the great Immanuel Kant says you mustn't.",
+   "beat": "reveal1",
+   "link": "but",
+   "say": "But the great Immanuel Kahnt says you mustn't."
+  },
+  {
+   "text": "It's 1797, and a young Frenchman picks a fight with him.",
+   "beat": "reveal1",
+   "link": "because",
+   "say": "It's seventeen ninety-seven, and a young Frenchman picks a fight with him."
+  },
+  {
+   "text": "\"No one,\" writes Benjamin Constant, \"has a right to a truth that harms others.\"",
+   "beat": "reveal1",
+   "link": "detail",
+   "say": "\"No one,\" writes Benjamin Constont, \"has a right to a truth that harms others.\""
+  },
+  {
+   "text": "So you lie. She's gone, you say.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "He believes you. He walks away.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "But your friend heard the knock.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "She has climbed out of the back window.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "They meet in the lane.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "Kant asks who sent him there.",
+   "beat": "reveal2",
+   "link": "so",
+   "say": "Kahnt asks who sent him there."
+  },
+  {
+   "text": "You did. \"You are legally responsible,\" he writes, \"for all the consequences.\"",
+   "beat": "reveal3",
+   "link": "answer"
+  },
+  {
+   "text": "So run it again, and tell the truth.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "He searches room by room.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "The neighbours hear him, and grab him.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "And if nobody comes? Still not your fault, says Kant.",
+   "beat": "reveal3",
+   "link": "but",
+   "say": "And if nobody comes? Still not your fault, says Kahnt."
+  },
+  {
+   "text": "But years earlier, his students wrote down another answer.",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "If silence can't save you, \"my lie is a weapon of defence.\"",
+   "beat": "turn",
+   "link": "detail"
+  },
+  {
+   "text": "You see, you already lie for less. I love it. I'm five minutes away.",
+   "beat": "mirror",
+   "link": "so"
+  },
+  {
+   "text": "The man at the door is still waiting.",
+   "beat": "payoff",
+   "link": "but"
+  },
+  {
+   "text": "Lie, and you own whatever happens next.",
+   "beat": "payoff",
+   "link": "so"
+  },
+  {
+   "text": "Tell the truth, and you only have to watch.",
+   "beat": "payoff",
+   "link": "but"
+  },
+  {
+   "text": "Which one could you live with?",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "objects": [
+  {
+   "id": "w1",
+   "kind": "wall",
+   "at": [
+    3.2,
+    0,
+    -2.0
+   ],
+   "tint": "#FFD9C2"
+  },
+  {
+   "id": "w2",
+   "kind": "wall",
+   "at": [
+    3.2,
+    3.1,
+    -2.0
+   ],
+   "tint": "#CFE3FF"
+  },
+  {
+   "id": "floor",
+   "kind": "wall",
+   "at": [
+    3.2,
+    2.95,
+    -1.85
+   ],
+   "tint": "#E8B79A",
+   "tip": 90
+  },
+  {
+   "id": "door",
+   "kind": "door",
+   "at": [
+    0.95,
+    0,
+    0
+   ],
+   "face": -90
+  },
+  {
+   "id": "bed",
+   "kind": "bed",
+   "at": [
+    4.3,
+    3.1,
+    -0.45
+   ],
+   "scale": 0.7
+  },
+  {
+   "id": "you",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    2.3,
+    0,
+    0.1
+   ],
+   "face": -90
+  },
+  {
+   "id": "killer",
+   "kind": "person",
+   "look": "stranger",
+   "at": [
+    -0.7,
+    0,
+    0.1
+   ],
+   "face": 90
+  },
+  {
+   "id": "friend",
+   "kind": "person",
+   "look": "c",
+   "at": [
+    2.6,
+    3.1,
+    0.0
+   ],
+   "face": 0
+  },
+  {
+   "id": "n1",
+   "kind": "person",
+   "look": "d",
+   "at": [
+    -5.2,
+    0,
+    1.5
+   ],
+   "face": 90,
+   "show": false
+  },
+  {
+   "id": "n2",
+   "kind": "person",
+   "look": "a",
+   "at": [
+    -6.2,
+    0,
+    0.6
+   ],
+   "face": 90,
+   "show": false
+  },
+  {
+   "id": "n3",
+   "kind": "person",
+   "look": "e",
+   "at": [
+    -5.8,
+    0,
+    2.4
+   ],
+   "face": 90,
+   "show": false
+  },
+  {
+   "id": "k2",
+   "kind": "person",
+   "look": "stranger",
+   "at": [
+    37.2,
+    0,
+    0
+   ],
+   "face": 90
+  },
+  {
+   "id": "f2",
+   "kind": "person",
+   "look": "c",
+   "at": [
+    43.0,
+    0,
+    0
+   ],
+   "face": -90
+  },
+  {
+   "id": "t1",
+   "kind": "tree",
+   "at": [
+    38.4,
+    0,
+    -3
+   ]
+  },
+  {
+   "id": "t2",
+   "kind": "tree",
+   "at": [
+    42.4,
+    0,
+    -3.4
+   ],
+   "scale": 1.2
+  },
+  {
+   "id": "h1",
+   "kind": "house",
+   "at": [
+    40.4,
+    0,
+    -6.5
+   ],
+   "scale": 1.3
+  }
+ ],
+ "groups": {
+  "neighbours": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "lane": [
+   "k2",
+   "f2"
+  ]
+ },
+ "shots": [
+  {
+   "at": 0,
+   "cam": {
+    "pos": [
+     1.2,
+     3.6,
+     14.2
+    ],
+    "look": [
+     1.9,
+     2.75,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "1",
+   "cam": {
+    "pos": [
+     1.9,
+     1.8,
+     2.6
+    ],
+    "look": [
+     -0.7,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "1:She's",
+   "cam": {
+    "pos": [
+     1.6,
+     4.9,
+     4.2
+    ],
+    "look": [
+     2.8,
+     4.2,
+     0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "2",
+   "cam": {
+    "pos": [
+     0.8,
+     2.1,
+     9.6
+    ],
+    "look": [
+     0.8,
+     1.6,
+     0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "3",
+   "cam": {
+    "pos": [
+     0.2,
+     1.8,
+     2.4
+    ],
+    "look": [
+     2.3,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "4",
+   "cam": {
+    "pos": [
+     -0.6,
+     1.9,
+     2.9
+    ],
+    "look": [
+     2.1,
+     1.5,
+     0.1
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "5",
+   "cam": {
+    "pos": [
+     1.9,
+     1.8,
+     2.6
+    ],
+    "look": [
+     -0.7,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "5:says",
+   "cam": {
+    "pos": [
+     1.2,
+     3.6,
+     14.2
+    ],
+    "look": [
+     1.9,
+     2.75,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "6",
+   "cam": {
+    "pos": [
+     0.8,
+     2.1,
+     9.6
+    ],
+    "look": [
+     0.8,
+     1.6,
+     0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "7",
+   "cam": {
+    "pos": [
+     0.2,
+     1.8,
+     2.4
+    ],
+    "look": [
+     2.3,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "7:right",
+   "cam": {
+    "pos": [
+     1.6,
+     4.9,
+     4.2
+    ],
+    "look": [
+     2.8,
+     4.2,
+     0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "8",
+   "cam": {
+    "pos": [
+     0.8,
+     2.1,
+     9.6
+    ],
+    "look": [
+     0.8,
+     1.6,
+     0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "8:gone",
+   "cam": {
+    "pos": [
+     0.2,
+     1.8,
+     2.4
+    ],
+    "look": [
+     2.3,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "9",
+   "cam": {
+    "pos": [
+     1.9,
+     1.8,
+     2.6
+    ],
+    "look": [
+     -0.7,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "9:walks",
+   "cam": {
+    "pos": [
+     -2.6,
+     2.4,
+     8.5
+    ],
+    "look": [
+     -2.6,
+     1.4,
+     0.1
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "10",
+   "cam": {
+    "pos": [
+     1.6,
+     4.9,
+     4.2
+    ],
+    "look": [
+     2.8,
+     4.2,
+     0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "11",
+   "cam": {
+    "pos": [
+     5.6,
+     3.2,
+     10.5
+    ],
+    "look": [
+     5.0,
+     2.5,
+     -0.3
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "12",
+   "cam": {
+    "pos": [
+     40.1,
+     2.4,
+     9.5
+    ],
+    "look": [
+     40.1,
+     1.6,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "12:lane-0.1",
+   "cam": {
+    "pos": [
+     38.6,
+     1.9,
+     4.6
+    ],
+    "look": [
+     40.4,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "13",
+   "cam": {
+    "pos": [
+     43.2,
+     2.2,
+     4.6
+    ],
+    "look": [
+     39.6,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "14",
+   "cam": {
+    "pos": [
+     0.2,
+     1.8,
+     2.4
+    ],
+    "look": [
+     2.3,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "14:consequences",
+   "cam": {
+    "pos": [
+     0.8,
+     2.1,
+     9.6
+    ],
+    "look": [
+     0.8,
+     1.6,
+     0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "15",
+   "cam": {
+    "pos": [
+     1.2,
+     3.6,
+     14.2
+    ],
+    "look": [
+     1.9,
+     2.75,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "15:truth",
+   "cam": {
+    "pos": [
+     0.2,
+     1.8,
+     2.4
+    ],
+    "look": [
+     2.3,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "16",
+   "cam": {
+    "pos": [
+     1.4,
+     5.0,
+     6.6
+    ],
+    "look": [
+     2.9,
+     4.1,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "17",
+   "cam": {
+    "pos": [
+     1.0,
+     3.4,
+     13.6
+    ],
+    "look": [
+     0.6,
+     2.4,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "17:grab",
+   "cam": {
+    "pos": [
+     1.2,
+     5.1,
+     6.4
+    ],
+    "look": [
+     2.8,
+     4.1,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "18",
+   "cam": {
+    "pos": [
+     1.2,
+     3.6,
+     14.2
+    ],
+    "look": [
+     1.9,
+     2.75,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "18:Still",
+   "cam": {
+    "pos": [
+     0.2,
+     1.8,
+     2.4
+    ],
+    "look": [
+     2.3,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "19",
+   "cam": {
+    "pos": [
+     0.8,
+     2.1,
+     9.6
+    ],
+    "look": [
+     0.8,
+     1.6,
+     0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "20",
+   "cam": {
+    "pos": [
+     1.9,
+     1.8,
+     2.6
+    ],
+    "look": [
+     -0.7,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "20:weapon",
+   "cam": {
+    "pos": [
+     0.2,
+     1.8,
+     2.4
+    ],
+    "look": [
+     2.3,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "21",
+   "cam": {
+    "pos": [
+     0.2,
+     1.8,
+     2.4
+    ],
+    "look": [
+     2.3,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "21:love",
+   "cam": {
+    "pos": [
+     0.9,
+     1.9,
+     1.9
+    ],
+    "look": [
+     2.3,
+     1.6,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "22",
+   "cam": {
+    "pos": [
+     1.9,
+     1.8,
+     2.6
+    ],
+    "look": [
+     -0.7,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "23",
+   "cam": {
+    "pos": [
+     0.8,
+     2.1,
+     9.6
+    ],
+    "look": [
+     0.8,
+     1.6,
+     0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "24",
+   "cam": {
+    "pos": [
+     1.2,
+     3.6,
+     14.2
+    ],
+    "look": [
+     1.9,
+     2.75,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "24:watch",
+   "cam": {
+    "pos": [
+     1.6,
+     4.9,
+     4.2
+    ],
+    "look": [
+     2.8,
+     4.2,
+     0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "25",
+   "cam": {
+    "pos": [
+     0.2,
+     1.8,
+     2.4
+    ],
+    "look": [
+     2.3,
+     1.55,
+     0.1
+    ],
+    "fov": 50
+   }
+  }
+ ],
+ "actions": [
+  {
+   "id": "door",
+   "at": 0.0,
+   "dur": 0.01,
+   "part": "leaf",
+   "rot": [
+    0,
+    -105,
+    0
+   ]
+  },
+  {
+   "id": "killer",
+   "at": "1",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "friend",
+   "at": "1:hiding",
+   "dur": 0.4,
+   "pose": "shock"
+  },
+  {
+   "id": "killer",
+   "at": "2-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "killer",
+   "at": "2:Is",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "you",
+   "at": "3",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "you",
+   "at": "4",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "killer",
+   "at": "5-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "5:says-0.05",
+   "dur": 0.01,
+   "pose": "shock"
+  },
+  {
+   "id": "you",
+   "at": "6-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "7-0.05",
+   "dur": 0.01,
+   "pose": "think"
+  },
+  {
+   "id": "friend",
+   "at": "7:truth",
+   "dur": 0.4,
+   "pose": "sad"
+  },
+  {
+   "id": "you",
+   "at": "8-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "8:gone",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "killer",
+   "at": "9",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "killer",
+   "at": "9:walks-0.02",
+   "dur": 0.01,
+   "pose": "stand",
+   "face": -90
+  },
+  {
+   "id": "killer",
+   "at": "9:walks",
+   "until": "10",
+   "pos": [
+    -4.6,
+    0,
+    0.1
+   ],
+   "walk": true,
+   "ease": "linear"
+  },
+  {
+   "id": "killer",
+   "at": "10+0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "friend",
+   "at": "10-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "friend",
+   "at": "10:heard",
+   "dur": 0.4,
+   "pose": "shock"
+  },
+  {
+   "id": "friend",
+   "at": "11-0.05",
+   "dur": 0.01,
+   "pose": "stand",
+   "face": 90,
+   "pos": [
+    3.2,
+    3.1,
+    0.6
+   ]
+  },
+  {
+   "id": "friend",
+   "at": "11",
+   "dur": 1.0,
+   "pos": [
+    5.6,
+    3.1,
+    0.6
+   ],
+   "walk": true,
+   "ease": "linear"
+  },
+  {
+   "id": "friend",
+   "at": "11+1.0",
+   "dur": 0.5,
+   "pos": [
+    5.8,
+    0,
+    0.6
+   ],
+   "ease": "inout"
+  },
+  {
+   "id": "friend",
+   "at": "11+1.5",
+   "until": "12",
+   "pos": [
+    7.6,
+    0,
+    0.6
+   ],
+   "walk": true,
+   "ease": "linear"
+  },
+  {
+   "id": "k2",
+   "at": "12",
+   "dur": 1.1,
+   "pos": [
+    39.4,
+    0,
+    0
+   ],
+   "walk": true,
+   "ease": "linear"
+  },
+  {
+   "id": "f2",
+   "at": "12",
+   "dur": 1.1,
+   "pos": [
+    41.0,
+    0,
+    0
+   ],
+   "walk": true,
+   "ease": "linear"
+  },
+  {
+   "id": "f2",
+   "at": "12:lane",
+   "dur": 0.3,
+   "pose": "shock"
+  },
+  {
+   "id": "k2",
+   "at": "12:lane+0.1",
+   "dur": 0.3,
+   "pose": "reach"
+  },
+  {
+   "id": "k2",
+   "at": "13:sent",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "14-0.05",
+   "dur": 0.01,
+   "pose": "shock"
+  },
+  {
+   "id": "friend",
+   "at": "15-0.05",
+   "dur": 0.01,
+   "pose": "stand",
+   "pos": [
+    2.6,
+    3.1,
+    0
+   ],
+   "face": 0
+  },
+  {
+   "id": "killer",
+   "at": "15-0.05",
+   "dur": 0.01,
+   "show": true,
+   "pos": [
+    -0.7,
+    0,
+    0.1
+   ],
+   "face": 90,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "15-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "15:truth",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "16-0.05",
+   "dur": 0.01,
+   "pose": "shock",
+   "pos": [
+    2.3,
+    0,
+    1.3
+   ]
+  },
+  {
+   "id": "killer",
+   "at": "16-0.04",
+   "dur": 0.01,
+   "pos": [
+    1.7,
+    3.1,
+    0.5
+   ],
+   "face": 90
+  },
+  {
+   "id": "killer",
+   "at": "16+0.2",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "friend",
+   "at": "16-0.04",
+   "dur": 0.01,
+   "pos": [
+    4.3,
+    3.1,
+    0.75
+   ],
+   "face": -90,
+   "pose": "sad"
+  },
+  {
+   "id": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "at": "17-0.05",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": "n1",
+   "at": "17",
+   "dur": 1.2,
+   "pos": [
+    -0.4,
+    0,
+    1.5
+   ],
+   "walk": true,
+   "ease": "linear"
+  },
+  {
+   "id": "n2",
+   "at": "17",
+   "dur": 1.2,
+   "pos": [
+    -1.4,
+    0,
+    0.6
+   ],
+   "walk": true,
+   "ease": "linear"
+  },
+  {
+   "id": "n3",
+   "at": "17",
+   "dur": 1.2,
+   "pos": [
+    -1.0,
+    0,
+    2.4
+   ],
+   "walk": true,
+   "ease": "linear"
+  },
+  {
+   "id": "n1",
+   "at": "17:grab-0.05",
+   "dur": 0.01,
+   "pos": [
+    2.6,
+    3.1,
+    0.7
+   ],
+   "face": -90,
+   "pose": "reach"
+  },
+  {
+   "id": "n2",
+   "at": "17:grab-0.05",
+   "dur": 0.01,
+   "pos": [
+    1.35,
+    3.1,
+    -0.6
+   ],
+   "face": 30,
+   "pose": "reach"
+  },
+  {
+   "id": "n3",
+   "at": "17:grab-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "killer",
+   "at": "17:grab",
+   "dur": 0.3,
+   "pose": "shock"
+  },
+  {
+   "id": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "at": "18-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "killer",
+   "at": "18-0.05",
+   "dur": 0.01,
+   "pos": [
+    2.9,
+    3.1,
+    0.5
+   ],
+   "pose": "reach",
+   "face": 90
+  },
+  {
+   "id": "you",
+   "at": "18-0.05",
+   "dur": 0.01,
+   "pos": [
+    2.3,
+    0,
+    0.1
+   ],
+   "face": -90,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "18:Still",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "killer",
+   "at": "19-0.05",
+   "dur": 0.01,
+   "pos": [
+    -0.7,
+    0,
+    0.1
+   ],
+   "pose": "stand"
+  },
+  {
+   "id": "friend",
+   "at": "19-0.05",
+   "dur": 0.01,
+   "pos": [
+    2.6,
+    3.1,
+    0
+   ],
+   "face": 0,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "19-0.05",
+   "dur": 0.01,
+   "pose": "think"
+  },
+  {
+   "id": "you",
+   "at": "20:weapon",
+   "dur": 0.4,
+   "pose": "push"
+  },
+  {
+   "id": "you",
+   "at": "21-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "21:love",
+   "dur": 0.3,
+   "pose": "cheer"
+  },
+  {
+   "id": "you",
+   "at": "21:five",
+   "dur": 0.3,
+   "pose": "shrug"
+  },
+  {
+   "id": "you",
+   "at": "22-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "killer",
+   "at": "22:waiting",
+   "dur": 0.4,
+   "pose": "reach"
+  },
+  {
+   "id": "you",
+   "at": "23:Lie",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "killer",
+   "at": "23-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "24-0.05",
+   "dur": 0.01,
+   "pose": "sad"
+  },
+  {
+   "id": "friend",
+   "at": "24:watch",
+   "dur": 0.4,
+   "pose": "shock"
+  },
+  {
+   "id": "you",
+   "at": "25-0.05",
+   "dur": 0.01,
+   "pose": "think"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "label",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "you",
+   "from": 0.3,
+   "to": "1-0.1"
+  },
+  {
+   "type": "label",
+   "text": "YOUR FRIEND",
+   "on": "friend",
+   "from": "1:She's",
+   "to": "2-0.1"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "3",
+   "to": "4-0.1"
+  },
+  {
+   "type": "check",
+   "on": "you",
+   "from": "4:would",
+   "to": "5-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "kant",
+    0
+   ],
+   "caption": "Immanuel Kant",
+   "from": "5:Immanuel",
+   "to": "5:says-0.1"
+  },
+  {
+   "type": "stop",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "5:mustn't-0.2",
+   "to": "6-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "konigsberg",
+    1
+   ],
+   "caption": "Königsberg, Kant's home town",
+   "from": "6-0.05",
+   "to": "6:Frenchman-0.05"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "constant",
+    0
+   ],
+   "caption": "Benjamin Constant",
+   "from": "7:writes-0.15",
+   "to": "7:right-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "lock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "7:right",
+   "to": "8-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "bolt",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "10:knock-0.2",
+   "to": "11-0.1"
+  },
+  {
+   "type": "question",
+   "on": "k2",
+   "from": "13:who",
+   "to": "14-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "kant",
+    1
+   ],
+   "caption": "Immanuel Kant",
+   "from": "14:legally-0.3",
+   "to": "14:consequences-0.15"
+  },
+  {
+   "type": "cross",
+   "on": "you",
+   "from": "14:consequences",
+   "to": "15-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "clock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "15",
+   "to": "15:truth-0.1"
+  },
+  {
+   "type": "xmark",
+   "on": "killer",
+   "from": "17:grab+0.2",
+   "to": "18-0.1"
+  },
+  {
+   "type": "check",
+   "on": "you",
+   "from": "18:fault-0.2",
+   "to": "19-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "house",
+    0
+   ],
+   "caption": "Kant's house in Königsberg",
+   "from": "19:students-0.3",
+   "to": "20-0.15"
+  },
+  {
+   "type": "icon",
+   "icon": "lock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "20:silence",
+   "to": "20:my-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "bolt",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "20:weapon",
+   "to": "21-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "heart",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "21:love",
+   "to": "21:five-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "clock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "21:five",
+   "to": "22-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "24:watch-0.1",
+   "to": "25-0.1"
+  },
+  {
+   "type": "pill",
+   "text": "Lie, or tell the truth?",
+   "from": "25+0.3"
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0.15,
+   "s": "thud",
+   "gain": 0.35
+  },
+  {
+   "at": 0.5,
+   "s": "thud",
+   "gain": 0.35
+  },
+  {
+   "at": "10:knock-0.1",
+   "s": "thud",
+   "gain": 0.35
+  },
+  {
+   "at": "11+1.45",
+   "s": "drop",
+   "gain": 0.3
+  },
+  {
+   "at": "12:lane",
+   "s": "pluck",
+   "gain": 0.3
+  },
+  {
+   "at": "15",
+   "s": "scratch",
+   "gain": 0.3
+  },
+  {
+   "at": "16:room",
+   "s": "clatter",
+   "gain": 0.25
+  },
+  {
+   "at": "17:grab",
+   "s": "thud",
+   "gain": 0.35
+  },
+  {
+   "at": "22",
+   "s": "thud",
+   "gain": 0.3
+  }
+ ],
+ "music": {
+  "mood": "tense"
+ },
+ "sources": [
+  "https://blogs.ubc.ca/phil230/files/2014/08/Online-Library-of-Liberty-Kant%E2%80%99s-Critique-of-Practical-Reason-and-Other-Works-on-the-Theory-of-Ethics-Portable-Library-of-Liberty-Kant_0212_EBk_v6.0-OnSupposedRightToLie.pdf",
+  "https://dash.harvard.edu/server/api/core/bitstreams/7312037c-70d5-6bd4-e053-0100007fdf3b/content",
+  "https://philarchive.org/archive/VARKAL",
+  "https://en.wikipedia.org/wiki/On_a_Supposed_Right_to_Tell_Lies_from_Benevolent_Motives"
+ ],
+ "post": {
+  "caption": "Kant said you may not lie, not even to a killer at your door. His own students wrote down something else.\nWould you lie to him, or tell the truth?",
+  "tags": [
+   "#philosophy",
+   "#kant",
+   "#thoughtexperiment",
+   "#ethics",
+   "#moraldilemma"
+  ],
+  "youtube_title": "Would You Lie to a Killer? Kant Says No"
+ }
+}

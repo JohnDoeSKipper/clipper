@@ -1,6 +1,70 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## murderer-at-the-door (philosophy, 2026-12-27, shape: secret)
+
+Angle: If a killer asks where your friend is hiding, may you lie?
+Logline: A killer asks where your friend is, so you lie, but she has slipped out and your lie sends him to her, so Kant blames you and tells you to tell the truth, but his own students once wrote down that a lie can be a weapon of defence, therefore the choice is yours again.
+On-screen hook: HE HAS ONE QUESTION
+
+[hook] You're standing between a killer and your best friend.
+[hook / detail] He's at your door. She's hiding upstairs.
+[question / so] He asks you, quite politely: "Is she home?"
+[question / so] Would you lie?
+[reveal1 / answer] Of course you would.
+[reveal1 / but] But the great Immanuel Kant says you mustn't.
+[reveal1 / because] It's 1797, and a young Frenchman picks a fight with him.
+[reveal1 / detail] "No one," writes Benjamin Constant, "has a right to a truth that harms others."
+[reveal1 / so] So you lie. She's gone, you say.
+[reveal1 / so] He believes you. He walks away.
+[reveal2 / but] But your friend heard the knock.
+[reveal2 / so] She has climbed out of the back window.
+[reveal2 / so] They meet in the lane.
+[reveal2 / so] Kant asks who sent him there.
+[reveal3 / answer] You did. "You are legally responsible," he writes, "for all the consequences."
+[reveal3 / so] So run it again, and tell the truth.
+[reveal3 / so] He searches room by room.
+[reveal3 / so] The neighbours hear him, and grab him.
+[reveal3 / but] And if nobody comes? Still not your fault, says Kant.
+[turn / but] But years earlier, his students wrote down another answer.
+[turn / detail] If silence can't save you, "my lie is a weapon of defence."
+[mirror / so] You see, you already lie for less. I love it. I'm five minutes away.
+[payoff / but] The man at the door is still waiting.
+[payoff / so] Lie, and you own whatever happens next.
+[payoff / but] Tell the truth, and you only have to watch.
+[payoff / so] Which one could you live with?
+
+## madame-x (paintings, 2026-12-27, shape: secret)
+
+Angle: What was covered up in the portrait of Madame X?
+Logline: A painter and a famous beauty want all Paris to talk, but it laughs at one fallen strap, so he paints the strap back up and hides her name, but seven years later she poses again with the strap down.
+
+[hook] Part of this painting is a cover-up.
+[question / so] Take a good look.
+[question / so] Can you find it?
+[reveal1 / answer] There's a woman who won't look at you.
+[reveal1 / detail] Skin as pale as paper.
+[reveal1 / detail] A hand, pressing down on a table.
+[reveal1 / detail] And two thin straps, holding up a black dress.
+[reveal1 / so] That's Virginie Gautreau, and all Paris talks about her.
+[reveal1 / because] John Singer Sargent asked to paint her. He wanted to be talked about, too.
+[reveal1 / so] When it's done, she calls it a masterpiece.
+[reveal2 / but] Then, in 1884, Paris sees it.
+[reveal2 / so] "All the women jeer," writes a friend.
+[reveal2 / because] Because this strap wasn't up here.
+[reveal2 / detail] It had slipped, right off her shoulder.
+[reveal2 / so] One more struggle, a critic writes, and "the lady will be free."
+[reveal3 / so] She and her mother come to Sargent, "bathed in tears," and beg him to take it down.
+[reveal3 / but] He won't. He painted her "exactly as she was dressed."
+[reveal3 / but] But when the show is over, he paints the strap back up.
+[reveal3 / detail] Here he is, soon after. All tidied up.
+[reveal3 / so] Thirty years later, he sells her to a museum, without her name.
+[reveal3 / so] So she became Madame X.
+[turn / but] Seven years after the scandal, she posed again.
+[turn / detail] Look at the strap.
+[payoff / so] Now look at her once more.
+[payoff / so] Does she look sorry to you?
+
 ## simulation-argument (philosophy, 2026-12-26, shape: reversal)
 
 Angle: How could switching on a simulated world prove that you are in one yourself?
@@ -285,54 +349,4 @@ On-screen hook: WHY DOESN'T SHE FLINCH?
 [turn / but] But in the 1800s, her first Judith was credited to Caravaggio.
 [payoff / so] So she fights harder because Artemisia had to: to be believed, paid, named.
 [payoff / detail] They once bound her fingers; this hand never lets go.
-
-## paradox-of-choice (philosophy, 2026-12-21)
-
-Angle: Does more choice really make you less likely to choose, as the famous jam study says?
-Logline: You face 24 jams, so Stanford psychologists tested whether more choice sells more, but the big table drew the crowd and sold a tenth as much, because people 'can't do the math', but others could not repeat it, so pooled 50 experiments found 'virtually zero', so the trap is not the shelf but not knowing what you want.
-On-screen hook: 24 JAMS OR 6?
-
-[hook] You're standing in front of twenty-four jams.
-[hook / detail] Kiwi, black cherry, lemon curd. Free tastes of every one.
-[question / so] So, will all that choice send you home with a jar?
-[reveal1 / answer] Two Stanford psychologists tested exactly this in a California grocery store.
-[reveal1 / detail] The store, Draeger's, stocked 348 kinds of jam.
-[reveal1 / detail] On two Saturdays, its tasting table switched every hour: six jams, then twenty-four.
-[reveal1 / so] The big table won the crowd: sixty percent stopped, against forty.
-[reveal2 / but] But at the till, everything flipped.
-[reveal2 / detail] From the six, about thirty percent of tasters bought a jar.
-[reveal2 / detail] From the twenty-four? Three percent.
-[reveal2 / because] As the lead researcher put it: "We can't actually do the math."
-[reveal3 / but] But then other scientists tried to repeat the jam test.
-[reveal3 / detail] In an upscale German supermarket, the big display did no harm at all.
-[reveal3 / so] So they pooled fifty experiments, with over five thousand people.
-[turn / but] But the average effect of too much choice was "virtually zero."
-[turn / detail] It bites when choosing is hard, and you don't know what you want.
-[mirror / so] So think of forty minutes scrolling for a film, then watching nothing.
-[mirror / detail] A menu with eight pages. A dating app that never ends.
-[payoff / so] So more choice isn't the trap; not knowing what you want is.
-[payoff / so] Next time you freeze at a shelf: is it the twenty-four jams, or is it you?
-
-## wheatfield-crows (paintings, 2026-12-21)
-
-Angle: Is Wheatfield with Crows really the last thing Van Gogh painted before he shot himself?
-Logline: These crows are called Van Gogh's goodbye, but the legend comes from a novel and a film, because his letters date the canvas weeks before the gunshot; it was born of a crisis, so he wrote of 'sadness, extreme loneliness', but in the same letter called the fields 'healthy and fortifying', so he kept painting, and his real last canvas, Tree Roots, was remembered as 'full of sun and life'.
-On-screen hook: HIS FINAL PAINTING?
-
-[hook] This flock of crows is called Van Gogh's last goodbye.
-[hook / detail] Below them, the middle path stops dead in the wheat.
-[question / so] The story goes: he paints it, then shoots himself.
-[question / but] But is this really his last picture?
-[reveal1 / answer] In the 1956 film, these crows are the last thing he paints.
-[reveal1 / so] Then a gunshot cracks across the wheat.
-[reveal1 / but] But his own letter dates it to about July 10, 1890, weeks earlier.
-[reveal2 / but] Still, the darkness in it is real.
-[reveal2 / because] A tense visit to his brother in Paris has shaken him.
-[reveal2 / so] So he writes home: "My life, too, is attacked at the very root."
-[reveal2 / detail] These skies, he says, were meant to express "sadness, extreme loneliness."
-[reveal3 / but] But in the same letter, these fields show what is "healthy and fortifying."
-[reveal3 / so] So he keeps painting; his last canvas is probably Tree Roots, left unfinished.
-[reveal3 / detail] In 2020, a 1905 postcard pinned down its spot, 150 metres from his inn.
-[turn / but] But Theo's brother-in-law remembered it as "full of sun and life."
-[payoff / so] So the crows were never his goodbye; we painted that ending for him.
 
