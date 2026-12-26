@@ -1,0 +1,38 @@
+[
+{
+"id": "six_g26",
+"pic": "looks/in/pic_six_g26m.jpg",
+"w": 704,
+"h": 1280,
+"p": "The old men bow their heads a little deeper, one of them swallows. Nobody looks up. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 37,
+"seed": 32
+},
+{
+"id": "six_b02",
+"pic": "looks/in/pic_six_b02n.jpg",
+"w": 704,
+"h": 1280,
+"p": "He throws his arms up and beats time with large strong movements, the violinists behind him move their bows up and down. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 37,
+"seed": 6
+},
+{
+"id": "six_b03",
+"pic": "looks/in/pic_six_b03n.jpg",
+"w": 704,
+"h": 1280,
+"p": "He plays, the bow moves slowly down over the strings, his eyes stay on somebody at the side. The men behind him look the same way, one of them blinks. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 37,
+"seed": 7
+},
+{
+"id": "six_b05",
+"pic": "looks/in/pic_six_b05.jpg",
+"w": 704,
+"h": 1280,
+"p": "The light of the candle flickers over the wild handwritten notes, the edge of the page lifts a little. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 37,
+"seed": 9
+}
+]
