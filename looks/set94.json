@@ -1,0 +1,19 @@
+[
+{
+"id": "six_p15n",
+"prompt": "The same open hand of white plaster as in image 1, much closer, but in it lies a real country loaf made of the same white plaster: round and rather flat like a cushion, with a thick rough crust full of cracks, a deep cross cut into the top that has burst open while baking, and loose flour in the cracks. Extreme macro: the loaf fills the picture, the fingers curl up around its edge. Everything behind it is black. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3311,
+"refs": [
+"looks/ref_bread.jpg"
+]
+},
+{
+"id": "six_p15m",
+"prompt": "Macro: two hands of white plaster, seen from the front, palms up, hold out a real country loaf made of the same white plaster: round and rather flat like a cushion, with a thick rough crust full of cracks, a deep cross cut into the top that has burst open while baking, and loose flour in the cracks. The loaf fills the middle of the picture, the fingers are below it. Everything behind it is black. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3312
+}
+]
