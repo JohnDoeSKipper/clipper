@@ -3,7 +3,7 @@ python pilots/film_six.py <channel> frames <folder with clip_*.mp4, pic_*.png, f
 python pilots/film_six.py <channel> join   <outdir> <silent.mp4>                                                 captions, the channel's name, the last card. Then: SET=six pilots/mix4.py
 python pilots/film_six.py <channel> look   <outdir> <out.jpg> <seconds ...>                                      a few moments side by side
 python pilots/film_six.py <channel> cuts                                                                         where the film cuts, in seconds
-How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true, "light": [78, 0.7]}}"""
+How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true, "light": [78, 0.7], "until": 20}}   (until: only the first pictures of the clip)"""
 import importlib.util, json, math, os, subprocess, sys
 from multiprocessing import Pool
 import cv2, numpy as np
@@ -41,8 +41,8 @@ class Prints:
         return f
 def shot(job):
     """one shot, from its first to its last picture"""
-    from smooth import Smooth; from crisp import Crisp
-    k, sid, pic, a, b, folder, out = job; o = CUT.get(sid, {}); n0, n1 = math.ceil(a * FPS - 1e-6), math.ceil(b * FPS - 1e-6); clip = f"{folder}/clip_six_{sid}.mp4"; F = read(clip) if os.path.exists(clip) and not o.get("still") else []; d = (n1 - n0) / FPS
+    from smooth import Smooth; from crisp import Crisp, settle
+    k, sid, pic, a, b, folder, out = job; o = CUT.get(sid, {}); n0, n1 = math.ceil(a * FPS - 1e-6), math.ceil(b * FPS - 1e-6); clip = f"{folder}/clip_six_{sid}.mp4"; F = settle(read(clip))[:o.get("until")] if os.path.exists(clip) and not o.get("still") else []; d = (n1 - n0) / FPS
     p = f"{folder}/{pic}"; im = cv2.imread(p) if os.path.exists(p) else None
     if F and im is not None and not o.get("plain"): c = Crisp(im, F, amount=o.get("surface", 1.)); F = [c.at(q)[0] for q in range(len(F))]
     if not F:
