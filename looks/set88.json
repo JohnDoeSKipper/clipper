@@ -1,0 +1,36 @@
+[
+{
+"id": "six_b13m",
+"prompt": "Close-up on a dark stage: the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat, seen from the front and from the chest up, big in the picture, conducts with both hands raised in front of him, eyes half closed, lost in the music. Right behind his shoulder, half in the shadow, stands a slim man of about forty with neat short dark hair, long side whiskers, a black tailcoat and a white cravat; his narrow face looks past him, straight at us, and he secretly beats time with one raised finger. Candlelight from the side, black behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 1801,
+"refs": [
+"looks/ref_beeth.jpg"
+]
+},
+{
+"id": "six_b40n",
+"prompt": "Exactly the same picture as image 1: the same dark doorway, the same man and the same boy seen from behind, the same kitchen, the same light. Only the woman at the sink is different: she has short straight black hair that ends at her chin and wears a long dark grey knitted cardigan; she stands with her back to them and washes a plate.",
+"w": 704,
+"h": 1280,
+"seed": 1802,
+"refs": [
+"six_b40k"
+]
+},
+{
+"id": "six_g13m",
+"prompt": "Very low and close at a camp fire at night: the empty place on an old log between two men. On the log lies a rough wool blanket, and it is deeply pressed down, as if somebody we cannot see were sitting on it. At the left and at the right edge of the picture, very close to us and out of focus, only the shoulders and the folded hands of two men in rough wool cloaks. Between them there is nobody. Night, warm light of a camp fire from the left, deep blue darkness behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. There is no face and no head anywhere in the picture. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 1803
+},
+{
+"id": "six_g41m",
+"prompt": "Seen from right behind at night, very close: the back of the head and the shoulders of a tall man in his thirties with messy dark brown hair and a mustard yellow knitted sweater fill the lower half of the picture. His head is lowered, his shoulders are pulled up. He walks away from us into a dark wet street, far ahead of him orange street lamps, completely out of focus, on one side the cold light of a shop window. We don't see his face. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 1804
+}
+]

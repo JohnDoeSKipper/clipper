@@ -1,0 +1,29 @@
+[
+{
+"id": "six_g02",
+"pic": "looks/in/pic_six_g02k.jpg",
+"w": 704,
+"h": 1280,
+"p": "He slowly turns the ring in the beam of light and his eyes follow it. Dust floats in the light. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 6
+},
+{
+"id": "six_g42",
+"pic": "looks/in/pic_six_g42k.jpg",
+"w": 704,
+"h": 1280,
+"p": "Rain falls slowly in the light of the street lamp. Nothing else moves. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 29,
+"seed": 48
+},
+{
+"id": "six_b15",
+"pic": "looks/in/pic_six_b15.jpg",
+"w": 704,
+"h": 1280,
+"p": "He sinks lower and presses both hands slowly down towards the floor. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 37,
+"seed": 19
+}
+]
