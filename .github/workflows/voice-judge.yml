@@ -1,0 +1,24 @@
+name: Judge voices
+# pilots/judge.txt: names of files on pilot-assets (patterns), one a line. Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['pilots/judge.txt']
+permissions:
+  contents: write
+jobs:
+  judge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q soundfile numpy faster-whisper
+          mkdir -p v; while read p; do [ -n "$p" ] && gh release download pilot-assets --pattern "$p" --dir v --clobber; done < pilots/judge.txt; cd v; for f in *.tgz; do [ -f "$f" ] && tar xzf $f; done; ls | head -80
+      - run: python pilots/voice_judge.py v && cp judged.json judged_$(head -1 pilots/judge.txt | tr -dc a-z0-9).json && gh release upload pilot-assets judged_*.json --clobber

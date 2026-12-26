@@ -1,0 +1,40 @@
+name: Read a script (VoxCPM2)
+# pilots/readers.json: [{"script":"six","ch":"dionysus","ref":"try_vh_4","text":"h","takes":4}], text = the key of the words of the reference in pilots/try.json. Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['pilots/readers.json']
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: p
+        run: echo "jobs=$(jq -c '[.[] as $j | range($j.takes) | $j + {take:.}]' pilots/readers.json)" >> "$GITHUB_OUTPUT"
+  read:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        j: ${{ fromJSON(needs.list.outputs.jobs) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1
+          pip install -q torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q voxcpm soundfile
+      - run: |
+          R=${{ matrix.j.ref }}; D=${R%_*}; gh release download pilot-assets --pattern "$D.tgz" --dir ref && tar xzf ref/$D.tgz -C ref
+          python pilots/voice_vox.py pilots/${{ matrix.j.script }}.json ${{ matrix.j.ch }} ref/$R.wav "$(jq -r '.text["${{ matrix.j.text }}"]' pilots/try.json)" ${{ matrix.j.take }} out
+          F=vox_${{ matrix.j.script }}_${{ matrix.j.ch }}_$R.take${{ matrix.j.take }}.tgz; tar czf $F -C out . && gh release upload pilot-assets $F --clobber
