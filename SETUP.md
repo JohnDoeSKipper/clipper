@@ -64,7 +64,7 @@ Everything is free and runs on GitHub's machines. (The films before 2026-12-26 w
 8. **Sound:** `SET=six python pilots/mix4.py <channel> <silent.mp4> <film.mp4>`; music and sounds are in `pilots/tunes_six.py`.
 
 ## Before a film goes out
-- [ ] Watch it from start to end, then every shot as three stills at full size: no sixth finger, no second ring, no face that melts, no real skin, no toy. A hand has the same skin as the face it belongs to.
+- [ ] Watch it from start to end, then every shot as a row of ten stills (`SET=six python pilots/rows.py <channel> <pictures> <out>`), because faults hide in the middle and at the end of a shot: no sixth finger, no second ring, no face that melts, no nose or ear that changes, no sleeve that is cut off, no real skin, no toy. A hand has the same skin as the face it belongs to.
 - [ ] The first second alone: would a grown-up stop for it?
 - [ ] Nobody trembles, nothing jumps (`clay/check.py film <pictures> <cuts>`).
 - [ ] Every caption can be read on its background and stands at the right moment.
