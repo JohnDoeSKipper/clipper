@@ -1,0 +1,31 @@
+[
+{
+"id": "six_b13n",
+"prompt": "Close-up on a dark stage: the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat, seen from the front and from the chest up, big in the picture, conducts with both hands raised in front of him, eyes half closed, lost in the music. Right behind his shoulder, half in the shadow, stands the same man as in image 2, with combed black hair, a thick black moustache and a black tailcoat; he looks past him, straight at us, and secretly beats time with one raised finger. Candlelight from the side, black behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 2001,
+"refs": [
+"looks/ref_beeth.jpg",
+"six_b12"
+]
+},
+{
+"id": "six_b25m",
+"prompt": "Seen from right behind a young woman, very close: her dark pinned-up hair, her bare neck and the cream silk shoulders of her dress fill one side of the picture, sharp and near. She walks towards a stocky man with wild grey hair and a dark bottle-green tailcoat, who stands a few steps in front of her with his back to us, out of focus, alone in the golden candlelight. We don't see any face. Black behind. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine with faint fingerprints, shallow thumb dents and fine tool strokes. Quiet, serious, melancholy mood. Soft light from one side, deep shadows, very shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 2002
+},
+{
+"id": "six_b27m",
+"prompt": "Very close, from the side, two heads and shoulders fill the picture. On the right, in profile, the same man as in image 1, Ludwig van Beethoven at fifty-three, stocky, with wild grey hair swept back, heavy dark brows, a dark bottle-green tailcoat and a white cravat: he has just begun to turn his head over his shoulder, his heavy lids open, he understands nothing yet. On the left, close behind him, the same young woman as in image 2, with dark pinned-up hair, the same tired grown-up face with a long nose and wet eyes, and a cream silk dress; she holds his green sleeve and looks up at him, serious. Behind them golden candle lights, far out of focus. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 2003,
+"refs": [
+"looks/ref_beeth.jpg",
+"six_b24"
+]
+}
+]
