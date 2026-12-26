@@ -59,17 +59,24 @@ def lay2(a, x, g): i = int(max(0, a) * SR); x = x[:max(0, M - i)]; fx[i:i + len(
 def muffled(x, fc): f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(np.fft.rfft(x, axis=0) / np.sqrt(1 + (f / fc) ** 6).reshape((-1,) + (1,) * (x.ndim - 1)), len(x), axis=0)
 
 # ---------- diogenes ----------
+def bows(S_, a, b, n, bass, q, bright):
+    """one bar of a real string section, low and dark: double basses, cellos, violas, violins"""
+    c = float(np.interp(a, [t for t, _ in bright], [v for _, v in bright])); k = dict(bright=c, wet=.38, players=2)
+    S_.bow("bass", a, b, bass if bass > 27 else bass + 12, .36 * q, pan=.25, **k); S_.bow("cello", a, b, n[0] + (12 if n[0] < 41 else 0), .38 * q, pan=.35, **k); S_.bow("viola", a, b, n[2] if n[2] > 47 else n[2] + 12, .28 * q, pan=-.05, **k); S_.bow("section", a, b, n[3] if n[3] > 54 else n[3] + 12, .40 * q, pan=-.4, **k)
+def sing(S_, K, g, who="violin", players=2):
+    """one slow tune, bowed: K = [(start, end, note), ...]"""
+    [S_.bow(who, a, b, p, g * (.85 + .15 * (i % 2)), .45, .55, 7000, -.15 if who == "violin" else .15, players, .5, [(0, .8), (.45, 1), (1, .7)]) for i, (a, b, p) in enumerate(K)]
 def diogenes():
     S_ = Y.Score(total, 5); w = at; bar = 4.4; CH = [((40, 47, 54, 55), 28), ((36, 43, 52, 59), 36), ((45, 52, 59, 60), 33), ((35, 47, 54, 57), 35)]; turn, crown, ask, you, last = w(6, "Or"), A[8], A[9], A[11], A[15]; G = grid(CH, bar)
     for a, b, n, bass in G:
-        q = np.interp(a, [0, turn, A[7], crown, ask, you, last, total], [.55, .75, 1, 1.15, .7, .62, .75, .6]); S_.pad(a, b, n, .085 * q, [(0, 380), (A[7], 900), (crown, 1700), (ask, 520), (last, 700), (total, 350)], 1.3, 2.4); S_.sub(a, b - .2, bass + (12 if bass < 30 else 0), .085 * q)
+        q = np.interp(a, [0, turn, A[7], crown, ask, you, last, total], [.55, .75, 1, 1.15, .7, .62, .75, .6]); S_.pad(a, b, n, .034 * q, [(0, 380), (A[7], 900), (crown, 1700), (ask, 520), (last, 700), (total, 350)], 1.3, 2.4); S_.sub(a, b - .2, bass + (12 if bass < 30 else 0), .070 * q); bows(S_, a, b, n, bass, q, [(0, 2600), (A[7], 4200), (crown, 6500), (ask, 3000), (total, 3000)])
     root = lambda t: CH[int(t / bar) % 4][1] + (12 if CH[int(t / bar) % 4][1] < 34 else 0)
     S_.pulse(A[3], ask, root, bar / 16, [(A[3], .015), (A[7], .06), (crown, .13), (ask, .05)], [(A[3], 170), (A[7], 320), (crown, 560), (ask, 220)]); S_.pulse(you, last, root, bar / 8, [(you, .05), (last, .03)], 210)
     # the high cold voice comes when the question comes
     m = [71, 69, 67, 66, 71, 74, 76, 79]; t = w(6, "Or") - .2; K = []; k = 0; d = max(1.2, (crown - t) / 7)
     while t < crown + 1.0: K.append((t, t + d - .15, m[k % 8])); t += d; k += 1
-    S_.line(K, .036); K = [(you + .4 + i * 2.6, you + 2.9 + i * 2.6, p) for i, p in enumerate((67, 66, 64, 71, 69, 66)) if you + .4 + i * 2.6 < total - 3]; S_.line(K, .026)
-    for a, p, v in ((.0, 64, 36), (A[1], 59, 32), (A[2], 67, 32), (A[3], 64, 34), (A[4], 66, 30), (A[6], 71, 36), (w(6, "Or"), 59, 34), (ask, 64, 38), (w(9, "It"), 66, 34), (A[10], 71, 36), (w(10, "Give", 1), 67, 34), (w(10, "How"), 66, 36), (you, 52, 44), (A[12], 64, 32), (A[13], 67, 32), (A[14], 59, 36), (last, 64, 36), (w(15, "So"), 66, 34), (w(15, "look"), 71, 36), (E[15] + .15, 52, 46)): S_.felt(a, p, v, .30)
+    sing(S_, K, .22); K = [(you + .4 + i * 2.6, you + 2.9 + i * 2.6, p - 12) for i, p in enumerate((67, 66, 64, 71, 69, 66)) if you + .4 + i * 2.6 < total - 3]; sing(S_, K, .20, "cello")
+    for a, p, v in ((.0, 64, 36), (A[1], 59, 32), (A[2], 67, 32), (A[3], 64, 34), (A[4], 66, 30), (A[6], 71, 36), (w(6, "Or"), 59, 34), (ask, 64, 38), (w(9, "It"), 66, 34), (A[10], 71, 36), (w(10, "Give", 1), 67, 34), (w(10, "How"), 66, 36), (you, 52, 44), (A[12], 64, 32), (A[13], 67, 32), (A[14], 59, 36), (last, 64, 36), (w(15, "So"), 66, 34), (w(15, "look"), 71, 36), (E[15] + .15, 52, 46)): S_.felt(a, p, v, .38)
     S_.boom(w(7, "behind"), .30); S_.boom(crown, .34); S_.rise(crown - 2.6, crown, .035); S_.boom(you, .30, 38); S_.air(0, total, .010); x = S_.mix()
     g = w(5, "Gone"); i, j = int((g - .06) * SR), int((g + .75) * SR); q = np.ones(M); q[i:j] = .12; k_ = np.hanning(int(.10 * SR)); q = np.convolve(q, k_ / k_.sum(), "same"); x = x[:M] * q[:len(x), None]       # when he disappears, everything stops for a moment
     put(.05, slide(.95), .10, -.1); put(.95, metal(2600, .5, 16), .035, .1); put(A[1] - .05, rumble(3.2), .42); put(A[1] + .5, stones(1.8, 22), .10, .25); put(w(1, "hollow") - .9, groan(1.5, 74), .10, -.2, far); put(w(1, "dead") - .5, breath(1.4), .030, 0, far); put(w(2, "takes") + .1, metal(2300, .35, 24), .05); put(w(2, "climbs"), cloth(.6, 300, 3600), .07); put(w(2, "climbs") + .3, stones(.8, 7), .05, -.3)
@@ -94,15 +101,15 @@ def orchestra(t0, t1, q=.40):
 def dionysus():
     S_ = Y.Score(total, 7); w = at; bar = 4.0; CH = [((47, 54, 59, 62), 35), ((43, 50, 59, 62), 31), ((50, 57, 62, 66), 38), ((45, 52, 61, 64), 33)]; stop, seen, turned, wave, you, last = A[5], A[7], w(8, "turns"), w(9, "they"), A[10], A[13]; still = E[5] - .2
     for a, b, n, bass in grid(CH, bar):
-        q = np.interp(a, [0, A[1], A[4], stop - .1, stop, A[7], turned, wave, w(9, "So"), you, last, total], [.30, .5, .75, .8, .16, .22, .7, 1.25, 1.2, .75, .85, .7]); S_.pad(a, b, n, .085 * q, [(0, 420), (A[4], 700), (stop, 300), (turned, 700), (wave, 1900), (you, 800), (last, 1000), (total, 500)], 1.2, 2.6); S_.sub(a, b - .2, bass + (12 if bass < 34 else 0), .070 * q)
+        q = np.interp(a, [0, A[1], A[4], stop - .1, stop, A[7], turned, wave, w(9, "So"), you, last, total], [.30, .5, .75, .8, .16, .22, .7, 1.25, 1.2, .75, .85, .7]); S_.pad(a, b, n, .026 * q, [(0, 420), (A[4], 700), (stop, 300), (turned, 700), (wave, 1900), (you, 800), (last, 1000), (total, 500)], 1.2, 2.6); S_.sub(a, b - .2, bass + (12 if bass < 34 else 0), .055 * q); bows(S_, a, b, n, bass, q, [(0, 2600), (turned, 3500), (wave, 9000), (you, 4000), (total, 3500)]); wave - 1 < a < you - 1 and [S_.bow("horn", a, b, p, .20, .9, 1.4, 4000, .1, 2, .5) for p in n[1:3]]
     # strings that rise when they can be seen
     t = turned; m = [66, 69, 71, 74, 73, 74, 78, 81]; K = []; d = max(.95, (you - t) / 8)
     for p in m: K.append((t, t + d - .08, p)); t += d
-    S_.line(K, .050, .15, 2100); S_.line([(a, b, p - 12) for a, b, p in K], .040, .12, 1500)
+    sing(S_, K, .34, "violin", 3); sing(S_, [(a, b, p - 12) for a, b, p in K], .30, "viola"); sing(S_, [(a, b, p - 24) for a, b, p in K], .30, "cello")
     # and the hymn, very slowly, on the muffled piano, for the part that is about you
     q = (total - 2.2 - you) / 16.6
     for a, p, d in JOY: S_.felt(you + .25 + a * q, p, 38 if a % 4 else 44, .34, 3.2); a % 4 == 0 and S_.felt(you + .25 + a * q, (50, 45, 47, 43)[int(a) // 4 % 4], 34, .22, 4)
-    for a, p, v in ((A[2], 59, 34), (w(2, "insists"), 62, 30), (A[3], 54, 36), (A[6], 59, 34), (w(6, "conducting"), 66, 30), (A[8], 62, 36), (w(8, "takes"), 66, 36), (E[13] + .1, 50, 46), (E[13] + .1, 62, 36)): S_.felt(a, p, v, .30)
+    for a, p, v in ((A[2], 59, 34), (w(2, "insists"), 62, 30), (A[3], 54, 36), (A[6], 59, 34), (w(6, "conducting"), 66, 30), (A[8], 62, 36), (w(8, "takes"), 66, 36), (E[13] + .1, 50, 46), (E[13] + .1, 62, 36)): S_.felt(a, p, v, .38)
     S_.boom(turned + .2, .26, 37); S_.rise(wave - 2.2, wave, .030); S_.air(0, total, .009); x = S_.mix()[:M]
     # the orchestra: we hear it as the hall does, until the voice says that he hears nothing; then through his ears
     o = orchestra(.0, stop + .05); o = o / (np.sqrt((o[:int(4 * SR)] ** 2).mean()) + 1e-9) * np.sqrt((x ** 2).mean()); deaf = w(1, "can't") - .05; t = np.arange(M) / SR; near, dull = muffled(o, 2600), muffled(o, 210); k = np.interp(t, [0, deaf, deaf + .5, A[4] - .3, A[4] + .2, w(4, "throws"), w(4, "crouches"), stop], [1, 1, 0, 0, .55, .55, .12, .30]); lv = np.interp(t, [0, deaf, deaf + .7, A[2], A[2] + .8, A[3], A[4] - .3, A[4] + .3, stop + .1, stop + 1.4, total], [1.15, 1.15, 1.6, .9, .35, .15, .30, 1.0, 1.15, 0, 0]); x = x + ((near * k[:, None] + dull * 1.7 * (1 - k)[:, None]) * lv[:, None])[:len(x)]
@@ -120,11 +127,11 @@ def dionysus():
 def daedalus():
     S_ = Y.Score(total, 9); w = at; bar = 3.6; CH = [((42, 49, 56, 57), 30), ((38, 50, 57, 61), 38), ((45, 52, 59, 61), 33), ((40, 52, 56, 59), 40)]; look_, loop, hook, fast, man, idea, last = A[2], A[5], A[6], w(7, "And"), A[8], A[10], A[11]; q8 = bar / 12
     for a, b, n, bass in grid(CH, bar):
-        g = np.interp(a, [0, look_, loop - .1, loop, hook, fast, man - .1, man, A[9], last, total], [.45, .6, .7, .30, .8, 1.15, 1.2, .5, .7, .8, .6]); S_.pad(a, b, n, .080 * g, [(0, 420), (hook, 900), (fast, 1700), (man, 480), (last, 800), (total, 400)], 1.1, 2.4); S_.sub(a, b - .2, bass + (12 if bass < 34 else 0), .075 * g)
+        g = np.interp(a, [0, look_, loop - .1, loop, hook, fast, man - .1, man, A[9], last, total], [.45, .6, .7, .30, .8, 1.15, 1.2, .5, .7, .8, .6]); S_.pad(a, b, n, .034 * g, [(0, 420), (hook, 900), (fast, 1700), (man, 480), (last, 800), (total, 400)], 1.1, 2.4); S_.sub(a, b - .2, bass + (12 if bass < 34 else 0), .060 * g); bows(S_, a, b, n, bass, g, [(0, 2600), (hook, 3800), (fast, 6500), (man, 3000), (total, 3500)])
     root = lambda t: CH[int(t / bar) % 4][1] + (12 if CH[int(t / bar) % 4][1] < 34 else 0); tone = lambda t: CH[int(t / bar) % 4][0][[1, 2, 3, 2, 1, 3][int(round(t / q8)) % 6]] + 12
     for a, b, g0, g1 in ((0, loop, .05, .10), (hook, man, .10, .16)): S_.pulse(a, b, root, q8 * 2, [(a, g0), (b, g1)], 300); S_.pulse(a, b, tone, q8, [(a, g0 * .5), (b, g1 * .55)], [(a, 700), (b, 1500)], .11, 3)
-    for a, p, v in ((0, 66, 34), (look_, 61, 36), (loop, 73, 34), (man, 57, 40), (man + 1.8, 61, 32), (w(8, "It"), 64, 34), (A[9], 66, 38), (w(9, "She"), 61, 34), (w(9, "And"), 69, 36), (idea, 54, 40), (w(10, "Another"), 57, 34), (last, 66, 38), (w(11, "He"), 69, 36), (w(11, "bread"), 73, 36), (w(11, "And"), 61, 40), (E[11] + .15, 54, 46), (E[11] + .15, 66, 36)): S_.felt(a, p, v, .32)
-    S_.line([(A[9] + .3, A[9] + 2.6, 69), (A[9] + 2.8, idea - .2, 68), (idea, idea + 2.2, 66), (last, last + 2.8, 73), (last + 3.0, last + 5.6, 71), (last + 5.8, total - 1.6, 69)], .028); S_.boom(look_ + .1, .26, 40); S_.boom(man, .32, 37); S_.rise(fast, man, .030); S_.air(0, total, .008); x = S_.mix()[:M]
+    for a, p, v in ((0, 66, 34), (look_, 61, 36), (loop, 73, 34), (man, 57, 40), (man + 1.8, 61, 32), (w(8, "It"), 64, 34), (A[9], 66, 38), (w(9, "She"), 61, 34), (w(9, "And"), 69, 36), (idea, 54, 40), (w(10, "Another"), 57, 34), (last, 66, 38), (w(11, "He"), 69, 36), (w(11, "bread"), 73, 36), (w(11, "And"), 61, 40), (E[11] + .15, 54, 46), (E[11] + .15, 66, 36)): S_.felt(a, p, v, .40)
+    sing(S_, [(A[9] + .3, A[9] + 2.6, 57), (A[9] + 2.8, idea - .2, 56), (idea, idea + 2.2, 54), (last, last + 2.8, 61), (last + 3.0, last + 5.6, 59), (last + 5.8, total - 1.6, 57)], .24, "cello"); S_.boom(look_ + .1, .26, 40); S_.boom(man, .32, 37); S_.rise(fast, man, .030); S_.air(0, total, .008); x = S_.mix()[:M]
     g = np.ones(M); i, j = int((loop + .05) * SR), int((w(5, "The") - .1) * SR); g[i:j] = .30; k_ = np.hanning(int(.14 * SR)); x = x * np.convolve(g, k_ / k_.sum(), "same")[:len(x), None]                                    # time stands still while the loop is open
     pierce = lambda: norm(np.pad(tap(250, 2600, .07, 60), (0, int(.05 * SR))) + .6 * np.pad(thud(120, .10, 40), (0, int(.02 * SR)))[:int(.07 * SR) + int(.05 * SR)]); tick = lambda: norm(tap(1500, 7500, .035, 170) + .4 * metal(3400, .035, 60)); clack = lambda: norm(tap(500, 4500, .06, 90) + .5 * metal(1300, .06, 50))
     put(w(0, "down") - .05, pierce(), .20); put(w(0, "back") + .1, cloth(.22, 1200, 6500), .06); put(w(0, "tied") + .2, cloth(.30, 700, 5000), .06); put(w(0, "knot") - .05, tick(), .07); put(A[1], hum(1.6, 58, .4), .05); [put(A[1] + .1 + .6 * k, clack(), .07) for k in range(2)]; put(w(1, "never") + .2, cloth(.3, 1500, 7000), .035)

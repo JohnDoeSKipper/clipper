@@ -136,6 +136,7 @@ S["daedalus"] = [       # only the people; the machine itself is filmed by clay/
 
 PICK = json.load(open(f"{HERE}/six_pick.json")) if os.path.exists(f"{HERE}/six_pick.json") else {}      # {"g01": "g01h"}: a later drawing of the same shot is the one to use
 def file(s): return s[2][1:] if s[2][:1] == "=" else f"pic_six_{PICK.get(s[0], s[0])}.png"
+def here(s): p = "looks/in/" + os.path.basename(file(s)).replace(".png", ".jpg"); return p if os.path.exists(f"{HERE}/../{p}") else file(s)      # where the picture lies: new ones on this branch, old ones on the release
 def words(ch): return json.load(open(f"{HERE}/../pilots/work/{ch}_six.json"))
 def start(L, a):
     """the second at which a shot starts"""
@@ -157,5 +158,5 @@ if __name__ == "__main__":
     if what == "draw": J = [picture(ch, s, k) for k, s in Q]
     else:
         C = {}; [C.update({s[0]: max(C.get(s[0], 0), b - a)}) for s, a, b in cuts(ch)]; J = []
-        for k, s in Q: J.append(dict(id="six_" + s[0], pic=file(s), p=s[4] + (KEEP if ch != "daedalus" else KEEP.replace("Handmade clay film", "Elegant animated film with white plaster figures")), frames=min(49, max(21, 4 * math.ceil((C[s[0]] * 24 * .86 * 1.08 + 3) / 4) + 1)), seed=5 + k))
+        for k, s in Q: J.append(dict(id="six_" + s[0], pic=here(s), w=704, h=1280, p=s[4] + (KEEP if ch != "daedalus" else KEEP.replace("Handmade clay film", "Elegant animated film with white plaster figures")), frames=min(49, max(21, 4 * math.ceil((C[s[0]] * 24 * .86 * 1.08 + 3) / 4) + 1)), seed=5 + k))
     json.dump(J, open(out, "w"), indent=0, ensure_ascii=False); print(len(J), "jobs")

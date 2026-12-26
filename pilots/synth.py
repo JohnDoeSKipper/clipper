@@ -1,5 +1,5 @@
-"""A small synthesiser for film music: warm analogue pads, a low pulse, a felt piano (Salamander samples, muffled), a slow high line, booms, risers, air, and a long dark hall.
-Everything is written as numbers here; nothing is sampled from anybody's record. All times in seconds, notes as MIDI numbers, sound 48 kHz stereo."""
+"""A small studio for film music: bowed strings and horns (recorded, FluidR3, MIT licence), warm analogue pads, a low pulse, a felt piano (Salamander samples, muffled), a slow high line, booms, risers, air, and a long dark hall.
+Everything is written as numbers here; nothing is taken from anybody's record. All times in seconds, notes as MIDI numbers, sound 48 kHz stereo."""
 import os, sys
 import numpy as np
 SR = 48000; HR = 24000                        # pads and lines are made at half speed: nothing in them sounds above 9 kHz
@@ -46,6 +46,24 @@ class Score:
         sys.path.insert(0, os.path.join(HERE, "../engine")); import fetch, piano
         if not hasattr(s, "_p"): fetch.ensure_piano(); s._p = piano
         x = np.asarray(s._p._voice(p, v, hold)[0] if isinstance(s._p._voice(p, v, hold), tuple) else s._p._voice(p, v, hold), float); x = x if x.ndim == 2 else np.stack([x, x], 1); x = lowpass(x, soft, SR, 1); x = x[:int((hold + 2.5) * SR)]; x *= np.minimum(1, np.arange(len(x))[::-1] / (1.2 * SR))[:, None]; m = np.abs(x).max() + 1e-9; x = x / m * g * (.35 + v / 100); s._hi(s.hi, t, x, 1 - wet * .4, pan); s._hi(s.hiw, t, x, wet, -pan)
+    TONES = {}
+    BOWS = dict(bass=43, cello=42, viola=41, violin=40, section=49, horn=60)
+    def tones(s, keys, long=9.5):
+        """records every note that is needed once: one long bowed note after the other, dry"""
+        import mido, subprocess, tempfile, soundfile as sf
+        K = sorted({k for k in keys if k not in s.TONES})
+        if not K: return
+        f = mido.MidiFile(ticks_per_beat=1000); tr = mido.MidiTrack(); f.tracks.append(tr); tr.append(mido.MetaMessage("set_tempo", tempo=1000000)); step = long + 1.5; wait = 0
+        for who, p in K: tr.append(mido.Message("program_change", channel=0, program=s.BOWS[who], time=wait)); tr.append(mido.Message("note_on", channel=0, note=p, velocity=64, time=100)); tr.append(mido.Message("note_off", channel=0, note=p, time=int(long * 1000))); wait = int(step * 1000) - 100 - int(long * 1000)
+        a, b = tempfile.mktemp(".mid"), tempfile.mktemp(".wav"); f.save(a); subprocess.check_call(["fluidsynth", "-ni", "-q", "-g", ".8", "-R", "0", "-C", "0", "-r", str(SR), "-F", b, os.environ.get("SF2", "/usr/share/sounds/sf2/FluidR3_GM.sf2"), a], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); x, _ = sf.read(b, dtype="float32"); os.remove(a); os.remove(b)
+        for i, k in enumerate(K): y = x[int((i * step + .1) * SR):int((i * step + .1 + long) * SR)].mean(1); y = np.pad(y, (0, max(0, int(long * SR) - len(y)))); s.TONES[k] = y / (np.sqrt((y[SR // 2:] ** 2).mean()) + 1e-9) * .1
+    def bow(s, who, t0, t1, p, g=.3, attack=1.3, release=1.6, bright=1800, pan=0., players=3, wet=.7, shape=None):
+        """a few players bow one long note together, none of them quite like the others; it swells and fades. shape = keys of a level over the note, 0 to 1"""
+        s.tones([(who, p)]); T_ = s.TONES[(who, p)]; n = int((t1 - t0 + release) * SR); u = np.arange(n) / SR; e = ease(u / attack) * ease((t1 - t0 + release - u) / release)
+        if shape: e = e * np.interp(u / (t1 - t0), [a for a, _ in shape], [v for _, v in shape])
+        for k in range(players):
+            c = 2 ** ((s.r.normal(0, 5) + 3.5 * np.sin(2 * np.pi * s.r.uniform(.05, .13) * u + s.r.uniform(0, 6))) / 1200); q = np.cumsum(c) + s.r.uniform(.12, 1.1) * SR; m = len(T_) - SR // 2; q = np.where(q < m, q, SR // 2 + np.abs((q - m) % (2 * (m - SR // 2)) - (m - SR // 2)))      # long notes turn round inside the recording, so that no edge is heard
+            x = np.interp(q, np.arange(len(T_)), T_) * e; x = lowpass(x, float(np.mean(bright)) if not np.isscalar(bright) else bright, SR, 1); w = pan + (k - (players - 1) / 2) * .28; s._hi(s.hi, t0, x, g / players ** .5 * (1 - wet * .6), w); s._hi(s.hiw, t0, x, g / players ** .5 * wet, -w * .6)
     def boom(s, t, g=.5, f=41, d=3.2, wet=.5): n = int(d * SR); u = np.arange(n) / SR; x = np.sin(2 * np.pi * np.cumsum(f * (1 + 1.1 * np.exp(-u * 16))) / SR) * np.exp(-u * 1.7) * np.minimum(1, u / .004); y = lowpass(s.r.normal(0, 1, n) * np.exp(-u * 9), 260); y /= np.abs(y).max(); s._hi(s.hi, t, x * .8 + y * .30, g); s._hi(s.hiw, t, x * .3 + y * .5, g * wet)
     def rise(s, t0, t1, g=.10, lo=300, hi=2600): n = int((t1 - t0) * SR); u = np.arange(n) / n; x = s.r.normal(0, 1, (n, 2)); a = lowpass(highpass(x, lo), hi); a /= np.abs(a).max(); s._hi(s.hi, t0, a * (u ** 2.6)[:, None], g); s._hi(s.hiw, t0, a * (u ** 2.6)[:, None], g * .6)
     def air(s, t0, t1, g=.012, lo=250, hi=2400): n = int((t1 - t0) * SR); u = np.arange(n) / SR; x = lowpass(highpass(s.r.normal(0, 1, (n, 2)), lo), hi, order=1); x /= np.abs(x).max(); s._hi(s.hi, t0, x * ((.7 + .3 * np.sin(2 * np.pi * .09 * u)) * ease(u / 2) * ease((t1 - t0 - u) / 2))[:, None], g)
