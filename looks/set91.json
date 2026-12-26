@@ -1,0 +1,75 @@
+[
+{
+"id": "six_p08n",
+"prompt": "Close-up over the dark, blurred shoulder of a man who stands in front of her with his back to us: a serious young woman of nineteen with the real proportions of a grown-up person, like a marble bust by a great sculptor of the nineteenth century: long oval face, strong straight nose, narrow tired blank eyes under heavy lids, hair parted in the middle and pinned up low at the back of her head, a plain working dress of the 1830s with a high collar. She looks up at him, worried, her lips a little open, she is about to ask him a question. One thin deep red thread is wound around her fingers. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3101
+},
+{
+"id": "six_b10n",
+"prompt": "Very close, behind the stage at night, lit from below by one lantern: three heads and shoulders fill the picture, close together like men who share a secret. In the middle, a little turned, the same man as in image 1 with combed black hair, a thick black moustache, a black tailcoat and a white bow tie; he leans in and speaks quietly, one hand half raised. On the left, seen from behind and half in the shadow, the grey head and the shoulder of an old musician with the neck of his violin; on the right a thin musician of fifty with hollow cheeks and grey side whiskers listens and looks at him, worried. Deep black behind them. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3102,
+"refs": [
+"six_b12"
+]
+},
+{
+"id": "six_b10m",
+"prompt": "Very close, behind the stage at night, lit from below by one lantern: three heads and shoulders fill the picture, close together like men who share a secret. In the middle, a little turned, the same man as in image 1 with combed black hair, a thick black moustache, a black tailcoat and a white bow tie; he leans in and speaks quietly, one hand half raised. On the left, seen from behind and half in the shadow, the grey head and the shoulder of an old musician with the neck of his violin; on the right a thin musician of fifty with hollow cheeks and grey side whiskers listens and looks at him, worried. Deep black behind them. Still frame from a handmade clay stop-motion film for grown-ups, photographed with a macro lens on a real miniature set. Everything is sculpted from real matte plasticine: skin with faint fingerprints, shallow thumb dents and fine tool strokes, hair modelled from thick combed ropes of clay, clothes from thin folded sheets of clay. Every face is tall and egg shaped with a long soft nose, wide-set round ivory clay eyeballs with small flat black pupils, thick separate clay eyelids hanging half closed over the eyes, heavy clay bags under the eyes, and a very small thin mouth. Quiet, serious, melancholy mood, restrained acting. Soft light from one side, deep shadows, shallow depth of field, strongly blurred background, rich restrained colours, cinematic. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3103,
+"refs": [
+"six_b12"
+]
+},
+{
+"id": "six_b30n",
+"prompt": "Low view from the middle of a crowd at night in a golden theatre in 1824: very close in front of us two raised arms in dark sleeves with white cuffs, each hand holds up a big white cloth handkerchief by one corner, the cloth hangs down in soft folds and flies to the side. Behind them, far out of focus, many more raised dark arms with white handkerchiefs in front of golden balconies and candle lights. Every hand in the picture is a sculpture of smooth matte plasticine: short thick fingers with round ends, simple soft folds at the joints, small flat nails, no pores, no hairs, no veins. Film still from a serious clay animation feature film for adults, very shallow depth of field, strongly blurred background, soft light from one side, deep shadows, rich restrained colours, cinematic. No face, no head. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3104
+},
+{
+"id": "six_b30m",
+"prompt": "Low view from the middle of a crowd at night in a golden theatre in 1824: very close in front of us two raised arms in dark sleeves with white cuffs, each hand holds up a big white cloth handkerchief by one corner, the cloth hangs down in soft folds and flies to the side. Behind them, far out of focus, many more raised dark arms with white handkerchiefs in front of golden balconies and candle lights. Every hand in the picture is a sculpture of smooth matte plasticine: short thick fingers with round ends, simple soft folds at the joints, small flat nails, no pores, no hairs, no veins. Film still from a serious clay animation feature film for adults, very shallow depth of field, strongly blurred background, soft light from one side, deep shadows, rich restrained colours, cinematic. No face, no head. Vertical picture, the most important thing in the upper two thirds. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3105,
+"refs": [
+"six_b31n"
+]
+},
+{
+"id": "six_p03n",
+"prompt": "The same small sewing machine as in image 1 stands alone in front on a dark table. Behind it rises an enormous mountain of plain white plaster coins without any print, up to the top of the picture, hard light from the left, the coins at the back out of focus. Only the machine and the coins: no hands, no people, no animals. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3106,
+"refs": [
+"looks/ref_mach2.jpg"
+]
+},
+{
+"id": "six_p08m",
+"prompt": "Extreme close-up of a serious young woman of nineteen with the real proportions of a grown-up person, like a marble bust by a great sculptor of the nineteenth century: long oval face, strong straight nose, narrow tired blank eyes under heavy lids, hair parted in the middle and pinned up low at the back of her head, a plain working dress of the 1830s with a high collar. She looks up past us at somebody taller, her brows drawn together, her lips a little open: she is about to ask a hard question. In front of her, dark and blurred, the shoulder of a man. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3107
+},
+{
+"id": "six_p05n",
+"prompt": "Two people close together at a small table fill the picture, seen from the chest up: on the left the same white plaster man as in image 1, with swept-back hair, a heavy moustache, a plain waistcoat and rolled up shirt sleeves; on the right, bent over the table, the same young woman as in image 2, a serious young woman of nineteen with the real proportions of a grown-up person, like a marble bust by a great sculptor of the nineteenth century: long oval face, strong straight nose, narrow tired blank eyes under heavy lids, hair parted in the middle and pinned up low at the back of her head, a plain working dress of the 1830s with a high collar. Between them on the table stands the same small sewing machine as in image 3, a thin deep red thread runs from its needle over the table. She looks closely at the needle, he looks at her face, proud and a little afraid. Both have the real proportions of grown-up people. Still frame from a dark, elegant animated film for adults. Everything in the picture, people, clothes, hair and things, is one finely modelled sculpture of smooth matte white plaster, like a museum figure, without any paint; eyes are blank plaster. The only colour in the whole picture is one thin deep red thread. The background is almost black. Hard warm light from the left, a thin cold rim of light from behind, long deep shadows, shallow depth of field, macro lens, quiet and serious. Vertical picture. No text, no watermark.",
+"w": 704,
+"h": 1280,
+"seed": 3108,
+"refs": [
+"looks/ref_hunt.jpg",
+"six_p08n",
+"looks/ref_mach2.jpg"
+]
+}
+]
