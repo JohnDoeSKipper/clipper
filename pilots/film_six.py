@@ -3,7 +3,8 @@ python pilots/film_six.py <channel> frames <folder with clip_*.mp4, pic_*.png, f
 python pilots/film_six.py <channel> join   <outdir> <silent.mp4>                                                 captions, the channel's name, the last card. Then: SET=six pilots/mix4.py
 python pilots/film_six.py <channel> look   <outdir> <out.jpg> <seconds ...>                                      a few moments side by side
 python pilots/film_six.py <channel> cuts                                                                         where the film cuts, in seconds
-How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true, "light": [78, 0.7], "until": 20, "back": true}}   (until: only the first pictures of the clip, back: it runs backwards, shapes: [y0, y1, k] a crowd becomes dark shapes)"""
+How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true, "light": [78, 0.7], "until": 20, "back": true}}   (until: only the first pictures of the clip, back: it runs backwards, shapes: [y0, y1, k] a crowd becomes dark shapes)
+"card": {"daedalus": [1440, 1550, .3]}: the name and the line of the last card stand somewhere else in this film, and how much of the light goes away behind them (normally where the captions stand, so that the last picture stays visible)"""
 import importlib.util, json, math, os, subprocess, sys
 from multiprocessing import Pool
 import cv2, numpy as np
@@ -76,8 +77,8 @@ class Film:
             for t0, t1, lines in s.caps:
                 if t0 <= t < t1: p = min(1, (t - t0 + 1 / FPS) / .10); e = 1 - (1 - p) ** 3; lay(im, s.tx.draw(lines, .94 + .06 * e, min(1, .4 + .6 * p), y=k["y"]))
         else:      # the last card: it gets dark, the name comes
-            p = soft((t - s.end) / .55); im = (im.astype(np.float32) * (1 - .66 * p)).astype(np.uint8); lay(im, s.tx.draw(name, .97 + .03 * p, p, k["size"] * 1.18, y=900)); q = soft((t - s.end - .25) / .5)
-            if q > 0: lay(im, s.small.draw([LAST[s.ch]], 1, .85 * q, 42, y=1010, fill="#fff6e6"))
+            y0, y1, dim = CUT.get("card", {}).get(s.ch, [1440, 1550, .3 if s.look == "stone" else .5]); p = soft((t - s.end) / .55); im = (im.astype(np.float32) * (1 - dim * p)).astype(np.uint8); lay(im, s.tx.draw(name, .97 + .03 * p, p, k["size"] * 1.18, y=y0)); q = soft((t - s.end - .25) / .5)
+            if q > 0: lay(im, s.small.draw([LAST[s.ch]], 1, .85 * q, 42, y=y1, fill="#fff6e6"))
         return im
 def join(ch, folder, out):
     F = Film(ch, folder); N = round(F.total * FPS); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-framerate", str(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", out], stdin=subprocess.PIPE)
