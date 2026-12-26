@@ -1,0 +1,38 @@
+[
+{
+"id": "six_g01",
+"pic": "looks/in/pic_six_g01n.jpg",
+"w": 704,
+"h": 1280,
+"p": "The two fingers slowly pull the gold ring along the grey dead finger until it comes off. A little dust falls. The dead hand does not move. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 37,
+"seed": 5
+},
+{
+"id": "six_g06",
+"pic": "looks/in/pic_six_g06n.jpg",
+"w": 704,
+"h": 1280,
+"p": "The beam of light moves slowly over the dead man, dust floats in it. The dead man does not move at all. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 49,
+"seed": 11
+},
+{
+"id": "six_b09",
+"pic": "looks/in/pic_six_b09k.jpg",
+"w": 704,
+"h": 1280,
+"p": "The old servant lights one candle after the other with the long pole, it gets a little brighter. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 45,
+"seed": 13
+},
+{
+"id": "six_b16",
+"pic": "looks/in/pic_six_b16n.jpg",
+"w": 704,
+"h": 1280,
+"p": "The hand turns the large page over, the paper bends and falls. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 33,
+"seed": 20
+}
+]
