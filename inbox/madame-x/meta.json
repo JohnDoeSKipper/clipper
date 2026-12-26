@@ -12,7 +12,19 @@
   "desc": ""
  },
  "inserts": {
-  "courtois": [],
+  "courtois": [
+   {
+    "title": "File:Gustave courtois, madame gautreau, 1891, 01.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Gustave_courtois%2C_madame_gautreau%2C_1891%2C_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Gustave_courtois%2C_madame_gautreau%2C_1891%2C_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1864,
+    "height": 2748,
+    "licence": "CC BY 3.0",
+    "artist": "Sailko",
+    "credit": "Sailko / CC BY 3.0",
+    "desc": ""
+   }
+  ],
   "studio": [
    {
     "title": "File:John Singer Sargent in atelier.jpg",

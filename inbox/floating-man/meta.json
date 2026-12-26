@@ -1,0 +1,56 @@
+{
+ "id": "floating-man",
+ "painting": null,
+ "inserts": {
+  "avicenna": [],
+  "manuscript": [
+   {
+    "title": "File:Handwritten Arabic Manuscript of Canon Medicinae - BuAli Sina (Avicenna) Mausoleum - Hamadan - Western Iran (7423558016).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Handwritten_Arabic_Manuscript_of_Canon_Medicinae_-_BuAli_Sina_%28Avicenna%29_Mausoleum_-_Hamadan_-_Western_Iran_%287423558016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Handwritten_Arabic_Manuscript_of_Canon_Medicinae_-_BuAli_Sina_%28Avicenna%29_Mausoleum_-_Hamadan_-_Western_Iran_%287423558016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3648,
+    "height": 2736,
+    "licence": "CC BY-SA 2.0",
+    "artist": "Adam Jones from Kelowna, BC, Canada",
+    "credit": "Adam Jones from Kelowna, BC, Canada / CC BY-SA 2.0",
+    "desc": "Handwritten Arabic Manuscript of Canon Medicinae - BuAli Sina (Avicenna) Mausoleum - Hamadan - Western Iran"
+   },
+   {
+    "title": "File:Manuscript of Avicenna. Wellcome L0016693.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Manuscript_of_Avicenna._Wellcome_L0016693.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Manuscript_of_Avicenna._Wellcome_L0016693.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2585,
+    "height": 4062,
+    "licence": "CC BY 4.0",
+    "artist": "",
+    "credit": " / CC BY 4.0",
+    "desc": "Manuscript page. Asian Collection"
+   }
+  ],
+  "tomb": [
+   {
+    "title": "File:Avicenna's tomb (Ibn-e Sina Tomb) 01.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Avicenna%27s_tomb_%28Ibn-e_Sina_Tomb%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Avicenna%27s_tomb_%28Ibn-e_Sina_Tomb%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3264,
+    "height": 2448,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Mohammad Pourghorbanali",
+    "credit": "Mohammad Pourghorbanali / CC BY-SA 4.0",
+    "desc": "This is a photo of a monument in Iran identified by the ID"
+   },
+   {
+    "title": "File:Avicenna mausoleum.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Avicenna_mausoleum.jpg/3840px-Avicenna_mausoleum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Avicenna_mausoleum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4000,
+    "height": 6000,
+    "licence": "CC BY-SA 4.0",
+    "artist": "YounessRazi",
+    "credit": "YounessRazi / CC BY-SA 4.0",
+    "desc": "This is a photo of a monument in Iran identified by the ID"
+   }
+  ],
+  "descartes": []
+ }
+}
