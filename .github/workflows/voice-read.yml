@@ -1,5 +1,5 @@
-name: Read a script (VoxCPM2)
-# pilots/readers.json: [{"script":"six","ch":"dionysus","ref":"try_vh_4","text":"h","takes":4}], text = the key of the words of the reference in pilots/try.json. Never runs on main.
+name: Read a script in a chosen voice
+# pilots/readers.json: [{"script":"six","ch":"dionysus","ref":"try_h2_2","text":"h","takes":4}], text = the key of the words of the reference in pilots/try.json. Never runs on main.
 on:
   push:
     branches: ['claude/**']
@@ -32,9 +32,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1
-          pip install -q torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q voxcpm soundfile
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsndfile1
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q qwen-tts==0.1.1 faster-whisper
       - run: |
           R=${{ matrix.j.ref }}; D=${R%_*}; gh release download pilot-assets --pattern "$D.tgz" --dir ref && tar xzf ref/$D.tgz -C ref
-          python pilots/voice_vox.py pilots/${{ matrix.j.script }}.json ${{ matrix.j.ch }} ref/$R.wav "$(jq -r '.text["${{ matrix.j.text }}"]' pilots/try.json)" ${{ matrix.j.take }} out
+          python pilots/voice_six.py pilots/${{ matrix.j.script }}.json ${{ matrix.j.ch }} ref/$R.wav "$(jq -r '.text["${{ matrix.j.text }}"]' pilots/try.json)" ${{ matrix.j.take }} out
+          python pilots/voice_judge.py out || true; [ -f judged.json ] && cp judged.json out/judged.json      # how natural every part sounds, and what is heard
           F=vox_${{ matrix.j.script }}_${{ matrix.j.ch }}_$R.take${{ matrix.j.take }}.tgz; tar czf $F -C out . && gh release upload pilot-assets $F --clobber
