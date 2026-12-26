@@ -1,0 +1,21 @@
+{
+ "text": {
+  "g": "A shepherd pulls a gold ring off a dead man's finger. The ground has just split open under his sheep, and at the bottom of the crack, there is a grave. He takes the ring, climbs out, and tells nobody. All his life, he's been an honest man. Or maybe he's only been watched. So he goes to the palace. He walks past the guards. He walks into the queen's bedroom. And one night, he walks up behind the king.",
+  "h": "A man is waving his arms in front of an orchestra, and not one of them is looking at him. This is Ludwig van Beethoven. He wrote every note they're playing, and he can't hear any of it. Then the music ends. And he keeps going. He's a few bars behind, with his back to the hall, conducting silence. Behind him, the whole theatre is on its feet, shouting his name. He has no idea.",
+  "e": "The needle goes down. The needle comes back up. And on the far side of the cloth, it has tied a knot. That should be impossible. It never lets go of the thread, and there's nobody down there to help. So look under the table. This needle has its eye at the wrong end, right at the point. So the thread goes through the cloth with it. Then the needle lifts, by two millimetres. The thread can't follow. It bulges out into a loop."
+ },
+ "designs": {
+  "g1": ["q", "g", "Male, early fifties, very deep dry low baritone, neutral American accent. He speaks quietly, very close to the microphone, like a man telling one adult friend something true and uncomfortable late at night. Serious, controlled, no smile in the voice. Fluent, brisk and even pace, no long pauses, sentences fall at the end."],
+  "g2": ["q", "g", "Male, late forties, dark smooth low voice, neutral American accent, the narrator of a true crime documentary for adults. Cool, restrained, precise, quietly tense. Steady quick pace, one sentence flows into the next, low pitch throughout."],
+  "g3": ["q", "g", "Male, sixty, gravelly weathered low voice, calm authority, sober and intimate, plain spoken and unsentimental. Natural flowing pace of a conversation between grown men, fairly quick, no storytelling singsong."],
+  "g4": ["q", "g", "Male, around forty, low husky warm voice, neutral accent, confidential and grave, quietly intense, natural rhythm, fairly quick, breath audible, understated emotion."],
+  "h1": ["q", "h", "British male in his fifties, deep resonant voice, narrator of a serious historical documentary for adults. Intelligent, humane, restrained emotion under the surface, flowing steady pace, low pitch, no theatrics, no long pauses."],
+  "h2": ["q", "h", "Male, early fifties, deep warm American baritone, speaks quietly and intimately, moved but controlled, like the narrator of a feature film. Flowing steady pace, fairly quick, low pitch, sincere."],
+  "h3": ["q", "h", "British male in his sixties, deep velvety voice, grave and tender, tells a true story to adults late in the evening, close to the microphone, fluent natural pace, dry, unsentimental."],
+  "e1": ["q", "e", "Male, forties, low calm precise voice, neutral American accent, narrator of a serious documentary about engineering for adults. Cool, exact, quietly fascinated, brisk even pace, low pitch, no smile, no exaggeration."],
+  "e2": ["q", "e", "British male in his fifties, deep dry voice, science documentary for adults, understated, crisp consonants, quick steady pace, intelligent, low pitch, no exaggeration."],
+  "vg": ["v", "g", "A man in his fifties with a very deep, dry, low voice and a neutral American accent, speaking quietly and close to the microphone, serious, controlled, quietly intense, at a brisk even pace"],
+  "vh": ["v", "h", "A British man in his fifties with a deep resonant low voice, narrator of a serious historical documentary, restrained emotion, humane, at a brisk flowing pace"],
+  "ve": ["v", "e", "A man in his forties with a low calm precise voice, narrator of a serious engineering documentary, cool, exact, quietly fascinated, at a brisk even pace"]
+ }
+}

@@ -1,0 +1,40 @@
+name: Voice auditions
+# pilots/try.txt: the design ids to read (pilots/try.json), separated by spaces. Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['pilots/try.txt']
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.p.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: p
+        run: echo "ids=$(tr -s ' \n' '\n' < pilots/try.txt | grep . | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  read:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.list.outputs.ids) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox ffmpeg libsndfile1
+          if [[ "${{ matrix.id }}" == v* ]]; then pip install -q torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q voxcpm soundfile
+          else pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q qwen-tts==0.1.1; fi
+      - run: python pilots/voice_try.py ${{ matrix.id }} out
+      - if: always()
+        run: tar czf try_${{ matrix.id }}.tgz -C out . && gh release upload pilot-assets try_${{ matrix.id }}.tgz --clobber
