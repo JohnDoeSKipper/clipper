@@ -3,7 +3,7 @@ python pilots/film_six.py <channel> frames <folder with clip_*.mp4, pic_*.png, f
 python pilots/film_six.py <channel> join   <outdir> <silent.mp4>                                                 captions, the channel's name, the last card. Then: SET=six pilots/mix4.py
 python pilots/film_six.py <channel> look   <outdir> <out.jpg> <seconds ...>                                      a few moments side by side
 python pilots/film_six.py <channel> cuts                                                                         where the film cuts, in seconds
-How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true}}"""
+How a shot is used can be changed in pilots/six_cut.json: {"g01": {"from": 3, "speed": .9, "zoom": [1.0, 1.06], "at": [.5, .42], "still": true, "light": [78, 0.7]}}"""
 import importlib.util, json, math, os, subprocess, sys
 from multiprocessing import Pool
 import cv2, numpy as np
@@ -24,6 +24,9 @@ def read(path):
         if not ok: return F
         F.append(f)
 def soft(x): x = min(1., max(0., x)); return x * x * (3 - 2 * x)
+def tone(im, want, least):
+    """night pictures that can still be seen on a phone in daylight: the curve that brings the middle of the picture up to the wanted light, black stays black"""
+    g = cv2.cvtColor(cv2.resize(im, (216, 384), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255; k = next((k for k in np.linspace(1, least, 40) if (g ** k).mean() * 255 >= want), least); y = (np.arange(256) / 255) ** k; return np.clip((y - .10 * (1 - k) * np.sin(2 * np.pi * y)) * 255, 0, 255).astype(np.uint8)
 def shot(job):
     """one shot, from its first to its last picture"""
     from smooth import Smooth; from crisp import Crisp
@@ -32,10 +35,10 @@ def shot(job):
     if F and im is not None and not o.get("plain"): c = Crisp(im, F, amount=o.get("surface", 1.)); F = [c.at(q)[0] for q in range(len(F))]
     if not F:
         im = im if im is not None else np.full((1280, 704, 3), 40, np.uint8); F = [cv2.resize(im, (W, round(W * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_CUBIC)]
-    N = len(F); v = o.get("speed", min(1., (N - 1) / 24 / max(d, .01)) if N > 1 else 0); free = max(0, N - 1 - (n1 - n0 - 1) / FPS * 24 * v); x0 = o.get("from", min(free, 4 + free * .35) if N > 1 else 0); z0, z1 = o.get("zoom", [1.012, 1.012 + min(.075, .026 * d + .012)]); cx, cy = o.get("at", [.5, .42]); S = Smooth(F) if N > 1 else None; h, w = F[0].shape[:2]; base = max(W / w, H / h)
+    N = len(F); lut = tone(F[0], *o.get("light", (78, .70))); v = o.get("speed", min(1., (N - 1) / 24 / max(d, .01)) if N > 1 else 0); free = max(0, N - 1 - (n1 - n0 - 1) / FPS * 24 * v); x0 = o.get("from", min(free, 4 + free * .35) if N > 1 else 0); z0, z1 = o.get("zoom", [1.012, 1.012 + min(.075, .026 * d + .012)]); cx, cy = o.get("at", [.5, .42]); S = Smooth(F) if N > 1 else None; h, w = F[0].shape[:2]; base = max(W / w, H / h)
     for n in range(n0, n1):
         u = (n - n0) / FPS; f = S.at(x0 + u * 24 * v) if S else F[0]; z = base * (z0 + (z1 - z0) * u / max(d, .01)); vw, vh = W / z, H / z; x = min(max(cx * w - vw / 2, 0), w - vw); y = min(max(cy * h - vh / 2, 0), h - vh)
-        im = cv2.warpAffine(f, np.float32([[z, 0, -x * z + (z - 1) / 2], [0, z, -y * z + (z - 1) / 2]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); cv2.imwrite(f"{out}/f_{n:05d}.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 96])
+        im = cv2.warpAffine(f, np.float32([[z, 0, -x * z + (z - 1) / 2], [0, z, -y * z + (z - 1) / 2]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); im = cv2.LUT(im, lut); cv2.imwrite(f"{out}/f_{n:05d}.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 96])
     return sid, n1 - n0, N, round(v, 2)
 def frames(ch, folder, out, *only):
     os.makedirs(out, exist_ok=True); C, first = plan(ch); J = [(k, *c, folder, out) for k, c in enumerate(C) if not only or c[0] in only]

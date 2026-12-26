@@ -54,7 +54,7 @@ def A3(F, u, d):
     s = only(F, "stitch"); cut_(F); k = soft(seg(u, .1, d * .72)); s.stand(3.6, 250); s.set(*s.threads(3.6, q=.35 + .65 * k)); view(F, u, [(0, 14, -4, (-.10, -.2, 2.66), 1.55), (d, 6, -2, (-.12, -.2, 2.80), 1.05)])
 def B1(F, u, d): s = only(F, "whole"); F.floor.location = (0, 3, 0); s.a.pose(3.2 + u * 1.2); view(F, u, [(0, 34, 9, (-.5, 0, 3.55), 11.6), (d, 31, 9, (-.6, 0, 3.55), 10.9)], rim=1.4, glow=1.3)
 def B2(F, u, d): s = only(F, "whole"); F.floor.location = (0, 3, 0); s.a.pose(4.6 + u * 1.2); view(F, u, [(0, 40, 5, (-3.8, -.1, 2.6), 3.5), (d, 43, 5, (-3.8, -.1, 2.35), 3.1)])
-def B3(F, u, d): s = only(F, "whole"); F.floor.location = (0, 3, -14); s.a.pose(5.9 + u * 1.2); view(F, u, [(0, 36, 4, (-3.4, -.4, 1.5), 5.6), (d * .15, 36, 4, (-3.4, -.4, 1.4), 5.6), (d, 34, 1, (-3.2, -.4, -2.9), 6.0)], glow=.35)
+def B3(F, u, d): s = only(F, "whole"); F.floor.location = (0, 3, -14); s.a.pose(5.9 + u * 1.2); view(F, u, [(0, 36, 4, (-3.4, -.4, 1.5), 5.6), (d * .15, 36, 4, (-3.4, -.4, 1.4), 5.6), (d, 33, -2, (-3.0, -.4, -2.1), 6.2)], glow=1.1)
 def C1(F, u, d): old(F, 17.10 + (1.05 + .55) * soft(seg(u, 0, d))); view(F, u, [(0, 21, 5, (0, -.6, .55), 5.9), (d, 17, 6, (0, -.4, .9), 5.7)])
 def D1(F, u, d): st.pair(F, 19.45 + u * .55); s = F.sets["pair"]; [setattr(r, "hide_render", True) for r in (s.r1, s.r2)]; view(F, u, [(0, 10, 4, (-.05, 0, 3.1), 6.1), (d, 5, 4, (-.05, 0, 3.0), 5.6)], card=1., glow=1.5)
 def D2(F, u, d): st.pair(F, 21.4 + u * .3); s = F.sets["pair"]; s.r1.hide_render = True; s.r2.hide_render = True; view(F, u, [(0, 20, 5, (1.05, 0, 1.0), 1.75), (d, 26, 5, (1.05, 0, .86), 1.45)], card=1., glow=1.5)
