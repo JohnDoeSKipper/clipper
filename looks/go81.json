@@ -1,0 +1,29 @@
+[
+{
+"id": "six_g10",
+"pic": "looks/in/pic_six_g10n.jpg",
+"w": 704,
+"h": 1280,
+"p": "The thumb slowly pushes the ring around the finger, the green stone turns away towards the palm. The firelight flickers. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 29,
+"seed": 15
+},
+{
+"id": "six_g14",
+"pic": "looks/in/pic_six_g14n.jpg",
+"w": 704,
+"h": 1280,
+"p": "The thumb slowly pushes the ring until the green stone sits on top of the finger and shines in the firelight. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 41,
+"seed": 19
+},
+{
+"id": "six_g39",
+"pic": "looks/in/pic_six_g39n.jpg",
+"w": 704,
+"h": 1280,
+"p": "The cashier's hand puts the coins into the open hand and goes back. A coin rolls a little. Handmade clay film, smooth slow motion. Nothing changes its shape, faces and hands stay exactly the same, nothing new appears. The camera moves in very slowly.",
+"frames": 49,
+"seed": 45
+}
+]
