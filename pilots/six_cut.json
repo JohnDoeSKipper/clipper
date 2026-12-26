@@ -7,4 +7,6 @@
  "b09": {"until": 25},
  "g39": {"back": true},
  "g14": {"until": 29},
- "b17": {"until": 18}}
+ "b17": {"until": 18},
+ "p10": {"back": true},
+ "b37": {"until": 23}}
