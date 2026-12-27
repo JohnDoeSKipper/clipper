@@ -1,0 +1,485 @@
+{
+ "id": "water-lilies",
+ "channel": "paintings",
+ "angle": "What was Monet looking at when he painted his bridge like this?",
+ "logline": "Monet's eyes cloud over until he can't tell red from mud, but he keeps painting his bridge by the labels on the tubes, so when an operation gives the colours back he sees what he has made, therefore he starts destroying it, but his family saves some of it for us.",
+ "story": {
+  "who": "Claude Monet, over eighty",
+  "wants": "to keep painting his bridge",
+  "moment": "by the pond in Giverny, as his eyes fail",
+  "obstacle": "he can't see the colours any more",
+  "change": "he gets the colours back and can't bear what he painted",
+  "shape": "obsession"
+ },
+ "hooks": [
+  "Monet painted this with the help of the labels.",
+  "These colours are a mistake he couldn't see."
+ ],
+ "painting": {
+  "title": "The Japanese Footbridge, Giverny",
+  "artist": "Claude Monet",
+  "year": "about 1922",
+  "museum": "The Museum of Fine Arts, Houston"
+ },
+ "script": [
+  {
+   "text": "The man who painted this could barely see it.",
+   "beat": "hook",
+   "gap": 0.6
+  },
+  {
+   "text": "Take a good look.",
+   "beat": "question",
+   "link": "so",
+   "gap": 0.3
+  },
+  {
+   "text": "Can you tell what it is?",
+   "beat": "question",
+   "link": "so",
+   "gap": 1.6
+  },
+  {
+   "text": "There's an arch, from one side to the other.",
+   "beat": "reveal1",
+   "link": "answer"
+  },
+  {
+   "text": "Something glowing, underneath.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "And down here, broken light, on water.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.8
+  },
+  {
+   "text": "It's a bridge.",
+   "beat": "reveal1",
+   "link": "so",
+   "gap": 0.6
+  },
+  {
+   "text": "Claude Monet built it, in his own garden.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.5
+  },
+  {
+   "text": "This is how he painted it when his eyes were good.",
+   "beat": "reveal1",
+   "link": "but",
+   "gap": 0.9
+  },
+  {
+   "text": "Now he's over eighty, and both eyes are clouding over.",
+   "beat": "reveal2",
+   "link": "but",
+   "gap": 0.5
+  },
+  {
+   "text": "\"Reds,\" he says, \"had begun to look muddy.\"",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.6
+  },
+  {
+   "text": "So he reads the labels on his tubes of paint.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "And he trusts them.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.8
+  },
+  {
+   "text": "Here's the same bridge, in blue.",
+   "beat": "reveal2",
+   "link": "but",
+   "gap": 0.6
+  },
+  {
+   "text": "An eye doctor worked out that, to Monet, the two would have looked almost the same.",
+   "beat": "reveal2",
+   "link": "because",
+   "gap": 0.9
+  },
+  {
+   "text": "There is an operation, but he's terrified of it.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.4
+  },
+  {
+   "text": "A friend had it, and never painted again.",
+   "beat": "reveal3",
+   "link": "because",
+   "gap": 0.7
+  },
+  {
+   "text": "In 1923, he lets them open one eye.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.5,
+   "say": "In nineteen twenty-three, he lets them open one eye."
+  },
+  {
+   "text": "For days he lies still, his head between sandbags.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.7
+  },
+  {
+   "text": "Slowly, the colours come back.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.6
+  },
+  {
+   "text": "And he sees what he has made.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 1.0
+  },
+  {
+   "text": "He starts destroying his paintings.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.6
+  },
+  {
+   "text": "His family and friends save what they can.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.8
+  },
+  {
+   "text": "So this isn't what Monet saw.",
+   "beat": "turn",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "It's what he couldn't.",
+   "beat": "turn",
+   "link": "but",
+   "gap": 1.3
+  },
+  {
+   "text": "Look at that red once more.",
+   "beat": "payoff",
+   "link": "so",
+   "gap": 0.6
+  },
+  {
+   "text": "You just see it.",
+   "beat": "payoff",
+   "link": "because",
+   "gap": 0.6
+  },
+  {
+   "text": "He had to read the label.",
+   "beat": "payoff",
+   "link": "but"
+  }
+ ],
+ "music": {
+  "piece": "mussorgsky-old-castle"
+ },
+ "timeline": [
+  {
+   "type": "look",
+   "at": "3:arch",
+   "to": "4-0.4",
+   "region": [
+    0.5,
+    0.29,
+    0.42,
+    0.12
+   ],
+   "pan": [
+    0.58,
+    0.28
+   ]
+  },
+  {
+   "type": "look",
+   "at": "4:glowing",
+   "to": "5-0.4",
+   "region": [
+    0.7,
+    0.45,
+    0.2,
+    0.13
+   ],
+   "pan": [
+    0.72,
+    0.46
+   ]
+  },
+  {
+   "type": "look",
+   "at": "5:broken",
+   "to": "6-0.4",
+   "region": [
+    0.68,
+    0.78,
+    0.26,
+    0.14
+   ],
+   "pan": [
+    0.62,
+    0.8
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "6:bridge",
+   "to": "8-0.2"
+  },
+  {
+   "type": "title",
+   "at": "7+0.2",
+   "to": "8-0.2"
+  },
+  {
+   "type": "light",
+   "at": "6:bridge-0.1",
+   "to": "7:garden",
+   "region": [
+    0.52,
+    0.4,
+    0.42,
+    0.2
+   ]
+  },
+  {
+   "type": "picture",
+   "at": "8:This",
+   "to": "9-0.5",
+   "pick": [
+    "before",
+    0
+   ],
+   "title": "The Japanese Footbridge and the Water Lily Pool",
+   "by": "Claude Monet · 1899"
+  },
+  {
+   "type": "look",
+   "at": "9:eighty",
+   "to": "10-0.3",
+   "region": [
+    0.48,
+    0.55,
+    0.28,
+    0.14
+   ],
+   "pan": [
+    0.58,
+    0.53
+   ]
+  },
+  {
+   "type": "look",
+   "at": "10:Reds",
+   "to": "11-0.3",
+   "region": [
+    0.14,
+    0.64,
+    0.15,
+    0.14
+   ],
+   "pan": [
+    0.16,
+    0.6
+   ]
+  },
+  {
+   "type": "look",
+   "at": "11:labels",
+   "to": "13-0.4",
+   "region": [
+    0.3,
+    0.72,
+    0.2,
+    0.13
+   ],
+   "pan": [
+    0.36,
+    0.74
+   ]
+  },
+  {
+   "type": "picture",
+   "at": "13:Here's",
+   "to": "14:worked",
+   "pick": [
+    "blue2",
+    0
+   ],
+   "title": "The Japanese Bridge",
+   "by": "Claude Monet · about 1918-1924"
+  },
+  {
+   "type": "whole",
+   "at": "14:two-0.1",
+   "to": "15-0.3"
+  },
+  {
+   "type": "look",
+   "at": "15:terrified",
+   "to": "16-0.2",
+   "region": [
+    0.22,
+    0.42,
+    0.2,
+    0.13
+   ],
+   "pan": [
+    0.26,
+    0.44
+   ]
+  },
+  {
+   "type": "look",
+   "at": "16:never",
+   "to": "17-0.3",
+   "region": [
+    0.8,
+    0.12,
+    0.2,
+    0.1
+   ],
+   "pan": [
+    0.74,
+    0.12
+   ]
+  },
+  {
+   "type": "look",
+   "at": "17:open",
+   "to": "18-0.3",
+   "region": [
+    0.93,
+    0.32,
+    0.12,
+    0.16
+   ],
+   "pan": [
+    0.93,
+    0.4
+   ]
+  },
+  {
+   "type": "look",
+   "at": "18:still",
+   "to": "19-0.3",
+   "region": [
+    0.5,
+    0.88,
+    0.24,
+    0.11
+   ],
+   "pan": [
+    0.46,
+    0.88
+   ]
+  },
+  {
+   "type": "look",
+   "at": "19:colours",
+   "to": "20-0.3",
+   "region": [
+    0.66,
+    0.44,
+    0.24,
+    0.14
+   ],
+   "pan": [
+    0.76,
+    0.46
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "20:sees",
+   "to": "21:destroying"
+  },
+  {
+   "type": "look",
+   "at": "21:destroying+0.4",
+   "to": "22-0.2",
+   "region": [
+    0.3,
+    0.35,
+    0.2,
+    0.13
+   ],
+   "pan": [
+    0.34,
+    0.38
+   ]
+  },
+  {
+   "type": "look",
+   "at": "22:friends",
+   "to": "23-0.3",
+   "region": [
+    0.06,
+    0.29,
+    0.13,
+    0.1
+   ],
+   "pan": [
+    0.08,
+    0.3
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "23:Monet",
+   "to": "25-0.3"
+  },
+  {
+   "type": "look",
+   "at": "25:red",
+   "to": "end",
+   "region": [
+    0.14,
+    0.64,
+    0.16,
+    0.15
+   ],
+   "pan": [
+    0.14,
+    0.62
+   ]
+  }
+ ],
+ "sources": [
+  "https://emuseum.mfah.org/objects/3511/the-japanese-footbridge-giverny",
+  "https://lta.mfah.org/lesson-plan/64a60d2c1c7e9462a313f186?print=true",
+  "https://jamanetwork.com/journals/jamaophthalmology/articlepdf/418859/esa60001_1764_1769.pdf",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408507/",
+  "https://sm.stanford.edu/archive/stanmed/2007summer/marmor.html",
+  "https://sciencehistory.org/stories/magazine/could-claude-monet-see-like-a-bee/",
+  "https://www.moma.org/audio/playlist/1/33"
+ ],
+ "post": {
+  "caption": "When Monet painted this, he was choosing his colours by the labels on the tubes. Then he got his sight back.\nWould you have kept it, or destroyed it?",
+  "tags": [
+   "#arthistory",
+   "#monet",
+   "#giverny",
+   "#impressionism",
+   "#painting",
+   "#arttok"
+  ],
+  "youtube_title": "The Painting Monet Could Barely See"
+ }
+}

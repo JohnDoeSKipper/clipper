@@ -1,6 +1,40 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## water-lilies (paintings, 2026-12-28, shape: obsession)
+
+Angle: What was Monet looking at when he painted his bridge like this?
+Logline: Monet's eyes cloud over until he can't tell red from mud, but he keeps painting his bridge by the labels on the tubes, so when an operation gives the colours back he sees what he has made, therefore he starts destroying it, but his family saves some of it for us.
+
+[hook] The man who painted this could barely see it.
+[question / so] Take a good look.
+[question / so] Can you tell what it is?
+[reveal1 / answer] There's an arch, from one side to the other.
+[reveal1 / detail] Something glowing, underneath.
+[reveal1 / detail] And down here, broken light, on water.
+[reveal1 / so] It's a bridge.
+[reveal1 / detail] Claude Monet built it, in his own garden.
+[reveal1 / but] This is how he painted it when his eyes were good.
+[reveal2 / but] Now he's over eighty, and both eyes are clouding over.
+[reveal2 / so] "Reds," he says, "had begun to look muddy."
+[reveal2 / so] So he reads the labels on his tubes of paint.
+[reveal2 / so] And he trusts them.
+[reveal2 / but] Here's the same bridge, in blue.
+[reveal2 / because] An eye doctor worked out that, to Monet, the two would have looked almost the same.
+[reveal3 / but] There is an operation, but he's terrified of it.
+[reveal3 / because] A friend had it, and never painted again.
+[reveal3 / but] In 1923, he lets them open one eye.
+[reveal3 / so] For days he lies still, his head between sandbags.
+[reveal3 / so] Slowly, the colours come back.
+[reveal3 / so] And he sees what he has made.
+[reveal3 / so] He starts destroying his paintings.
+[reveal3 / but] His family and friends save what they can.
+[turn / so] So this isn't what Monet saw.
+[turn / but] It's what he couldn't.
+[payoff / so] Look at that red once more.
+[payoff / because] You just see it.
+[payoff / but] He had to read the label.
+
 ## murderer-at-the-door (philosophy, 2026-12-27, shape: secret)
 
 Angle: If a killer asks where your friend is hiding, may you lie?
@@ -301,52 +335,4 @@ On-screen hook: HE ORDERED THIS VIEW
 [payoff / but] The world knows the picture he refused.
 [payoff / detail] And there, in mid-air, is his idea.
 [payoff / but] Nobody has caught it yet.
-
-## hedonic-treadmill (philosophy, 2026-12-22)
-
-Angle: If you won a million dollars tomorrow, how long would the happiness last?
-Logline: You win a million, so you expect joy for life, but 1978 Illinois winners were barely happier than locals, because breakfast and a joke had gone grey next to the win, so psychologists called it a treadmill; but the paralysed victims' famous bounce-back was only their guess, as 40,000 Germans later showed, but the money itself didn't wear off in Sweden, so the thrill fades and a better-rated life stays.
-On-screen hook: YOU JUST WON $1,000,000
-
-[hook] You're holding a lottery ticket worth a million dollars.
-[hook / detail] Your hands won't stop shaking.
-[question / so] So how long will this feeling last?
-[reveal1 / answer] In 1978, psychologists found twenty-two Illinois lottery winners, with prizes up to a million.
-[reveal1 / detail] The winners rated their happiness four out of five.
-[reveal1 / but] But locals who won nothing? Three point eight.
-[reveal2 / but] But the strangest result was at the breakfast table.
-[reveal2 / detail] Winners enjoyed everyday things less: breakfast, a joke, a chat with a friend.
-[reveal2 / because] Next to the big win, small joys went grey.
-[reveal2 / so] Even the thrill, the authors predicted, "will itself wear off": a hedonic treadmill, where you run but stay in place.
-[reveal3 / but] But the study held a darker group: twenty-nine people paralysed in accidents.
-[reveal3 / detail] They enjoyed those breakfasts slightly more than the winners.
-[reveal3 / but] But their famous bounce-back was only a guess about their future.
-[reveal3 / so] Later, a study of forty thousand Germans found disability's blow mostly stays.
-[turn / but] But the money doesn't wear off.
-[turn / detail] Swedish winners still rated their lives higher, up to twenty-two years later.
-[mirror / so] You see, the treadmill takes the thrill, not the cushion.
-[mirror / detail] The new phone. The raise. The bigger flat.
-[payoff / so] So the rush fades; what lasts is a life you rate higher.
-[payoff / so] Would you take the million if breakfast never tasted as good again?
-
-## judith (paintings, 2026-12-22)
-
-Angle: Why does Artemisia Gentileschi's Judith fight so much harder than anyone else's?
-Logline: Her Judith saws through a neck while Caravaggio's leans away, because Artemisia had to fight to be believed in a 1612 rape trial where cords crushed her fingers; so she painted it again for the Medici with blood that flies in parabolas her friend Galileo had found, but she needed Galileo just to get paid, and her first Judith was even credited to Caravaggio, so her Judith fights for being believed, paid and named.
-On-screen hook: WHY DOESN'T SHE FLINCH?
-
-[hook] This hand is sawing through a general's neck.
-[question / but] But Caravaggio's Judith leans away, almost disgusted.
-[question / so] So why does Artemisia's Judith fight so much harder?
-[reveal1 / answer] In 1612, Artemisia, eighteen, takes her rapist to court.
-[reveal1 / detail] To test her word, they bind her fingers with cords and pull.
-[reveal1 / detail] She tells him: "This is the ring that you give me, and these are your promises."
-[reveal2 / but] But her first Judith, painted then, is quieter: the blood soaks the sheets.
-[reveal2 / so] So years later, for the Medici, she paints it again, and the blood flies in arcs.
-[reveal3 / because] Because in Florence, she had befriended Galileo, who had found that thrown things fly in parabolas.
-[reveal3 / detail] In 1996, two scholars traced these jets: close to true parabolas.
-[reveal3 / but] But when the Medici duke dies, she needs Galileo just to get paid.
-[turn / but] But in the 1800s, her first Judith was credited to Caravaggio.
-[payoff / so] So she fights harder because Artemisia had to: to be believed, paid, named.
-[payoff / detail] They once bound her fingers; this hand never lets go.
 
