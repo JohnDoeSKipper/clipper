@@ -179,6 +179,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-27",
    "at": "2026-12-27T06:14+08:00"
+  },
+  "van-meegeren": {
+   "channel": "paintings",
+   "handed_out": "2026-12-28",
+   "at": "2026-12-28T05:24+08:00"
   }
  },
  "philosophy": {
@@ -361,6 +366,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-27",
    "at": "2026-12-27T06:14+08:00"
+  },
+  "simulation-argument": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-28",
+   "at": "2026-12-28T05:24+08:00"
   }
  }
 }
