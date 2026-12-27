@@ -50,7 +50,7 @@ Story-first ideas (added 2026-12-22, each with its lead character and shape; lea
 - parked | libet-button | Libet's button | ps2 | reversal | you, wires on your head, told to move whenever you like; the needle moves first (and the later doubts)
 - made | heinz-dilemma | The Heinz dilemma | ps2 | made 2026-12-28 (you with a crowbar; Kohlberg's steps; Kohlberg on the refugee ship Paducah, 1947, "We're going to carry bananas"; what if she were a stranger?). Spares: Gilligan's eleven-year-old Amy ("his wife might get sicker again" if he is in jail; talk it out instead); Italy's top court cleared a hungry homeless man who took cheese and sausages (2016)
 - parked | rosenhan | Being sane in insane places | ps2 | secret | healthy volunteers say they hear a voice and are admitted; then the later investigation into whether it happened as told
-- todo | butterfly-dream | Zhuangzi's butterfly | clay | reversal | you wake up from being a butterfly, or it falls asleep into being you
+- requested | butterfly-dream | Zhuangzi's butterfly | clay | reversal | you wake up from being a butterfly, or it falls asleep into being you
 - parked | bentham-cabinet | Jeremy Bentham's cabinet | clay | obsession | the philosopher of usefulness plans to be useful after his death, and still sits in a box in London
 
 Thought experiments (added 2026-12-25; underrated ones first; leads from memory, check everything, and check that the idea is not above already):
