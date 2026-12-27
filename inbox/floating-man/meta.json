@@ -2,19 +2,20 @@
  "id": "floating-man",
  "painting": null,
  "inserts": {
-  "avicenna": [],
-  "manuscript": [
+  "avicenna": [
    {
-    "title": "File:Handwritten Arabic Manuscript of Canon Medicinae - BuAli Sina (Avicenna) Mausoleum - Hamadan - Western Iran (7423558016).jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Handwritten_Arabic_Manuscript_of_Canon_Medicinae_-_BuAli_Sina_%28Avicenna%29_Mausoleum_-_Hamadan_-_Western_Iran_%287423558016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Handwritten_Arabic_Manuscript_of_Canon_Medicinae_-_BuAli_Sina_%28Avicenna%29_Mausoleum_-_Hamadan_-_Western_Iran_%287423558016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3648,
-    "height": 2736,
-    "licence": "CC BY-SA 2.0",
-    "artist": "Adam Jones from Kelowna, BC, Canada",
-    "credit": "Adam Jones from Kelowna, BC, Canada / CC BY-SA 2.0",
-    "desc": "Handwritten Arabic Manuscript of Canon Medicinae - BuAli Sina (Avicenna) Mausoleum - Hamadan - Western Iran"
-   },
+    "title": "File:Avicenna Drawing.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Avicenna_Drawing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Avicenna_Drawing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1488,
+    "height": 2638,
+    "licence": "Public domain",
+    "artist": "Unknown authorUnknown author",
+    "credit": "",
+    "desc": "Avicenna, Iranian scientist in medical science"
+   }
+  ],
+  "manuscript": [
    {
     "title": "File:Manuscript of Avicenna. Wellcome L0016693.jpg",
     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Manuscript_of_Avicenna._Wellcome_L0016693.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -51,6 +52,29 @@
     "desc": "This is a photo of a monument in Iran identified by the ID"
    }
   ],
-  "descartes": []
+  "descartes": [
+   {
+    "title": "File:Frans Hals, Portrait of Ren\u00e9 Descartes.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Frans_Hals%2C_Portrait_of_Ren%C3%A9_Descartes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/1/12/Frans_Hals%2C_Portrait_of_Ren%C3%A9_Descartes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2178,
+    "height": 2958,
+    "licence": "Public domain",
+    "artist": "Frans Hals",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:Frans Hals. Portret van Ren\u00e9 Descartes, GD015534.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Frans_Hals._Portret_van_Ren%C3%A9_Descartes%2C_GD015534.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Frans_Hals._Portret_van_Ren%C3%A9_Descartes%2C_GD015534.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3798,
+    "height": 3220,
+    "licence": "Public domain",
+    "artist": "Hals, Frans (Dutch painter, draughtsman, 1585-1666) (artist)",
+    "credit": "",
+    "desc": "TitleFrans Hals. Portret van Ren\u00e9 DescartesContributorHals, Frans (Dutch painter, draughtsman, 1585-1666) (artist)SeriesEuroPhot. Art history. 17th century. Pai"
+   }
+  ]
  }
 }
