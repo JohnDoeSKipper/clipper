@@ -1,0 +1,12 @@
+{
+ "items": [
+  {
+   "id": "rokeby-venus",
+   "painting": "File:Diego Velázquez - Rokeby Venus.jpg",
+   "look_for": {
+    "slashed": "File:Vandalized Rokeby Venus 1914.jpg|File:Richardson-Venus.jpg",
+    "richardson": "File:Mary Raleigh Richardson.jpg|File:Арешт суфражистки Річардсон (1914).jpg"
+   }
+  }
+ ]
+}

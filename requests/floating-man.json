@@ -1,0 +1,13 @@
+{
+ "items": [
+  {
+   "id": "floating-man",
+   "look_for": {
+    "avicenna": "File:Avicenna-miniatur.jpg|File:Avicenne - Avicenna - Ibn Sina (980-1037) CIPB2067.jpg|File:Avicenna Drawing.jpg",
+    "manuscript": "File:Manuscript of Avicenna. Wellcome L0016693.jpg|File:Qanun Avicenna NLM.jpg",
+    "tomb": "File:Avicenna mausoleum.jpg|File:Avicenna's tomb (Ibn-e Sina Tomb) 01.jpg",
+    "descartes": "File:Frans Hals, Portrait of René Descartes.jpg|File:Frans Hals. Portret van René Descartes, GD015534.jpg"
+   }
+  }
+ ]
+}
