@@ -1,6 +1,37 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## heinz-dilemma (philosophy, 2026-12-28, shape: choice)
+
+Angle: Would you steal the medicine that saves a life, and what does your reason say about you?
+Logline: Your wife is dying and you can't pay for the cure, so you bring a crowbar, but the man who invented you only wants to know why, and years before he had broken the law himself for people he'd never met, therefore the question is no longer about your wife.
+On-screen hook: THE CURE COSTS $2,000
+
+[hook] You're standing outside a chemist's shop with a crowbar.
+[hook / because] Your wife is dying, and the cure is behind that door.
+[question / so] Do you break it open?
+[reveal1 / answer] First, you try to pay.
+[reveal1 / but] The cure costs him two hundred dollars to make. He wants two thousand.
+[reveal1 / so] You borrow from everyone you know. You get half.
+[reveal1 / so] You beg him to let you pay the rest later.
+[reveal1 / but] "No," he says. "I discovered the drug, and I'm going to make money on it."
+[reveal2 / but] But somebody put you here: the psychologist Lawrence Kohlberg.
+[reveal2 / detail] It's the 1950s, and he tells your story to boys in Chicago.
+[reveal2 / but] He doesn't mark their yes or no. He only asks why.
+[reveal2 / so] "I'd go to prison" is his lowest step.
+[reveal2 / detail] "It's against the law" gets you halfway.
+[reveal2 / but] "A life is worth more than money" takes you near the top.
+[reveal3 / so] So what would Kohlberg do?
+[reveal3 / answer] In 1947, he's twenty, on an old ship fitted with wooden bunks.
+[reveal3 / detail] What are they for? "We're going to carry bananas," says the crew.
+[reveal3 / but] They carry fifteen hundred refugees, straight at a British blockade.
+[reveal3 / so] Tear gas. Soldiers. The ship is dragged into port.
+[turn / so] He broke the law for people he'd never met.
+[payoff / but] You're still at the door.
+[payoff / detail] The crowbar is heavy.
+[payoff / so] For your wife, you'd probably do it.
+[payoff / but] So here's another of his questions: what if she were a stranger?
+
 ## water-lilies (paintings, 2026-12-28, shape: obsession)
 
 Angle: What was Monet looking at when he painted his bridge like this?
@@ -307,32 +338,4 @@ On-screen hook: DISGUISE: LEMON JUICE
 [mirror / but] And before anyone laughs, Dunning says: "The effect is about us, not them."
 [payoff / so] So take the thing you're surest of today.
 [payoff / but] Who was holding the camera?
-
-## the-swing (paintings, 2026-12-23, shape: choice)
-
-Angle: Who said yes to painting this scandalous swing, and who said no?
-Logline: A courtier asks the serious painter Doyen for a picture of his mistress on a swing pushed by a bishop, but Doyen is appalled, so he sends him to Fragonard, but not before adding one idea of his own, the flying shoe, so the most famous thing in the picture belongs to the man who refused it.
-On-screen hook: HE ORDERED THIS VIEW
-
-[hook] This man is lying exactly where he asked to be.
-[hook / detail] Look where he's looking.
-[question / so] What respectable painter says yes to that?
-[reveal1 / answer] Paris, 1767. Gabriel-François Doyen has just shown the altarpiece that makes his name.
-[reveal1 / so] A gentleman of the court sends for him.
-[reveal1 / but] Doyen finds him with his mistress.
-[reveal2 / so] He wants her painted on a swing, "that a bishop would set going."
-[reveal2 / detail] A bishop.
-[reveal2 / detail] And him? Somewhere low, where he can "see the legs of the lovely girl."
-[reveal2 / so] Doyen is speechless.
-[reveal3 / but] Then he makes it worse.
-[reveal3 / detail] "Ah, Monsieur," he says, make Madame's shoes fly, and let cupids catch them.
-[reveal3 / but] Paint it himself? Never. He sends the man to Jean-Honoré Fragonard.
-[reveal3 / so] Fragonard says yes.
-[reveal3 / but] He loses the bishop. An ordinary man pulls the ropes.
-[reveal3 / detail] The cupid is stone, with a finger to his lips.
-[turn / but] But he keeps the shoe.
-[payoff / so] Doyen's altarpiece still hangs in its Paris church.
-[payoff / but] The world knows the picture he refused.
-[payoff / detail] And there, in mid-air, is his idea.
-[payoff / but] Nobody has caught it yet.
 
