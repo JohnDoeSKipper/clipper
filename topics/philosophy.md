@@ -54,7 +54,7 @@ Story-first ideas (added 2026-12-22, each with its lead character and shape; lea
 - parked | bentham-cabinet | Jeremy Bentham's cabinet | clay | obsession | the philosopher of usefulness plans to be useful after his death, and still sits in a box in London
 
 Thought experiments (added 2026-12-25; underrated ones first; leads from memory, check everything, and check that the idea is not above already):
-- inbox | floating-man | Avicenna's floating man | ps2 | secret | about a thousand years ago: you are created hanging in empty air, blindfolded, touching nothing, not even yourself; is there still something you know? (no portrait of Avicenna or Descartes arrived: only manuscript and tomb; request portraits again before writing)
+- inbox | floating-man | Avicenna's floating man | ps2 | secret | about a thousand years ago: you are created hanging in empty air, blindfolded, touching nothing, not even yourself; is there still something you know? (all pictures are in: avicenna #0, manuscript #0, tomb, descartes #0)
 - todo | toxin-puzzle | Kavka's toxin puzzle | clay | choice | a million is yours if at midnight you *intend* to drink a poison tomorrow; you never have to drink it; can you intend it?
 - todo | locked-room | Locke's locked room | clay | reversal | you wake up in a room with a friend you love talking to; you stay all night; the door was locked the whole time; did you choose to stay?
 - todo | cow-in-the-field | The cow in the field (after Gettier) | clay | secret | a farmer sees a white shape and is sure his cow is safe; it is a sheet of paper; the cow is behind the tree; did he know?
