@@ -1,6 +1,68 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## floating-man (philosophy, 2026-12-29, shape: reversal)
+
+Angle: If everything you could see, touch and feel were gone, what would you still know?
+Logline: You are made in empty air with nothing to see or touch, but you still know that you are, so the doctor who dreamed you up in hiding decides you are not your body, but then he is caught and locked up himself, therefore the question of what is left comes back to you.
+On-screen hook: NO EYES. NO TOUCH. NO PAST.
+
+[hook] You're hanging in empty air, and you're one second old.
+[hook / detail] Fully grown. A cloth over your eyes.
+[question / so] Is there anything you can be sure of?
+[reveal1 / answer] Not the wind. You can't feel it.
+[reveal1 / detail] Not your hands. They're too far apart to touch.
+[reveal1 / so] You don't even know you have a body.
+[reveal1 / because] The man who hung you here is Avicenna, a doctor in hiding.
+[reveal2 / because] Persia, a thousand years ago. His prince is dead, and he won't serve the next one.
+[reveal2 / so] So he hides in a friend's house, with paper and ink.
+[reveal2 / detail] Fifty pages a day, says his pupil, and not one book to look things up in.
+[reveal2 / so] That's where he makes you.
+[reveal3 / so] He takes everything away.
+[reveal3 / detail] Would you still know that you exist?
+[reveal3 / answer] You would, he says. No hand, no heart. But somebody's here.
+[reveal3 / detail] It's "I think, therefore I am", six hundred years early.
+[reveal3 / so] So you, he decides, are not your body.
+[reveal3 / but] But a brain can't feel itself, either. Maybe that's you, and you can't tell.
+[turn / but] Then an enemy gives him away.
+[turn / so] Locked in a fortress, he writes: "That I have entered here is certain."
+[mirror / so] You see, you go there every night.
+[mirror / detail] Lights off. You can't feel the sheets. And somebody's still awake.
+[payoff / but] Four months later, he gets out. You're still hanging there.
+[payoff / so] No hands. No name.
+[payoff / but] So who's still here?
+
+## rokeby-venus (paintings, 2026-12-29, shape: choice)
+
+Angle: Why would a young woman take a meat cleaver to this painting?
+Logline: Mary Richardson wants her jailed leader noticed, but everybody is looking at a painted woman instead, so she takes a cleaver to the painting, and years later she admits it was also about the men who stared, but the woman in the mirror has been staring back all along.
+
+[hook] This woman was attacked with a meat cleaver.
+[question / so] Take a good look.
+[question / so] Can you see where?
+[reveal1 / answer] There's a boy, with wings.
+[reveal1 / detail] A mirror, with a blurred face in it.
+[reveal1 / detail] And a bare back, turned to the whole room.
+[reveal1 / so] She's Venus, the goddess of love.
+[reveal1 / detail] London, 1914. A detective sits here to guard her.
+[reveal1 / because] Women are fighting for the vote, and some are breaking things.
+[reveal2 / so] Mary Richardson has been here for two hours, with a sketchbook.
+[reveal2 / detail] The cleaver is up her sleeve.
+[reveal2 / but] Then the detective crosses his legs, and opens a newspaper.
+[reveal2 / so] She runs.
+[reveal2 / but] Her first blow only breaks the glass.
+[reveal2 / so] The detective hears it, and looks up... at the skylight.
+[reveal2 / so] It gives her time for "five lovely shots."
+[reveal3 / so] This is what she left.
+[reveal3 / because] The day before, police had arrested her leader, Emmeline Pankhurst.
+[reveal3 / so] "You can get another picture," she says, "but you cannot get a life."
+[reveal3 / but] The cuts were mended. One faint mark is left, along the spine.
+[reveal3 / but] But years later, she gave another reason.
+[turn / because] "I didn't like the way men visitors gaped at it all day."
+[payoff / so] So look in the mirror once more.
+[payoff / because] If you can see her face... she can see yours.
+[payoff / so] She's been watching you look.
+
 ## heinz-dilemma (philosophy, 2026-12-28, shape: choice)
 
 Angle: Would you steal the medicine that saves a life, and what does your reason say about you?
@@ -308,34 +370,4 @@ On-screen hook: HE MADE THE PAINTER PROMISE
 [payoff / but] Later, on live radio, he says: "Nobody could really be mad at Grant Wood."
 [payoff / detail] Look at that mouth.
 [payoff / because] It lied for five years.
-
-## dunning-kruger (philosophy, 2026-12-23, shape: reversal)
-
-Angle: Why was a bank robber so sure that lemon juice made him invisible?
-Logline: You rob two banks wearing lemon juice because a photo test told you it hides your face, but the news shows your face to the whole city, so a psychologist asks why you were so sure, and finds that the skill you lacked was the one you needed to check, therefore the test itself was the mistake.
-On-screen hook: DISGUISE: LEMON JUICE
-
-[hook] You're robbing a bank with lemon juice on your face.
-[hook / detail] No mask. Just juice.
-[question / so] Why are you so sure nobody can see you?
-[reveal1 / answer] Pittsburgh, January 1995. Your name is McArthur Wheeler.
-[reveal1 / because] Your partner has told you a secret: lemon juice is invisible ink, so cameras can't see it.
-[reveal1 / but] You don't just believe him. You test it.
-[reveal1 / detail] You rub it on. It burns your eyes.
-[reveal1 / so] You squint, and take a Polaroid of yourself.
-[reveal1 / detail] You're not in the picture.
-[reveal2 / so] Two banks, one day. You walk out with thousands.
-[reveal2 / but] But in April, your face is on the eleven o'clock news.
-[reveal2 / so] Within an hour, the police have you.
-[reveal2 / detail] They show you the photos, and you stare.
-[reveal2 / but] "But I wore the lemon juice," you say.
-[reveal3 / so] A psychologist, David Dunning, reads your story and can't let it go.
-[reveal3 / so] With a student, Justin Kruger, he tests people on logic.
-[reveal3 / detail] The worst scorers beat twelve people in a hundred. They think they beat sixty-two.
-[reveal3 / but] Critics say some of that gap is a trick of the numbers.
-[turn / but] But remember your Polaroid? You probably missed your own face.
-[mirror / so] You did check. You checked with the same head that had the idea.
-[mirror / but] And before anyone laughs, Dunning says: "The effect is about us, not them."
-[payoff / so] So take the thing you're surest of today.
-[payoff / but] Who was holding the camera?
 

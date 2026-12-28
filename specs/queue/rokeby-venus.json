@@ -1,0 +1,418 @@
+{
+ "id": "rokeby-venus",
+ "channel": "paintings",
+ "angle": "Why would a young woman take a meat cleaver to this painting?",
+ "logline": "Mary Richardson wants her jailed leader noticed, but everybody is looking at a painted woman instead, so she takes a cleaver to the painting, and years later she admits it was also about the men who stared, but the woman in the mirror has been staring back all along.",
+ "story": {
+  "who": "Mary Richardson, a suffragette",
+  "wants": "to make London care about her leader, who is dying in jail",
+  "moment": "the National Gallery, 10 March 1914",
+  "obstacle": "a detective sits in front of the painting, and the glass is thick",
+  "change": "the painting is healed, and we notice who is looking at whom",
+  "shape": "choice"
+ },
+ "hooks": [
+  "Somebody once hated this painting enough to bring a cleaver.",
+  "There are scars on this painting."
+ ],
+ "painting": {
+  "title": "The Toilet of Venus (The Rokeby Venus)",
+  "artist": "Diego Velázquez",
+  "year": "1647–51",
+  "museum": "The National Gallery, London"
+ },
+ "script": [
+  {
+   "text": "This woman was attacked with a meat cleaver.",
+   "beat": "hook",
+   "gap": 0.6
+  },
+  {
+   "text": "Take a good look.",
+   "beat": "question",
+   "link": "so",
+   "gap": 0.3
+  },
+  {
+   "text": "Can you see where?",
+   "beat": "question",
+   "link": "so",
+   "gap": 1.5
+  },
+  {
+   "text": "There's a boy, with wings.",
+   "beat": "reveal1",
+   "link": "answer"
+  },
+  {
+   "text": "A mirror, with a blurred face in it.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.6
+  },
+  {
+   "text": "And a bare back, turned to the whole room.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.7
+  },
+  {
+   "text": "She's Venus, the goddess of love.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "London, 1914. A detective sits here to guard her.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.4,
+   "say": "London, nineteen fourteen. A detective sits here to guard her."
+  },
+  {
+   "text": "Women are fighting for the vote, and some are breaking things.",
+   "beat": "reveal1",
+   "link": "because",
+   "gap": 0.6
+  },
+  {
+   "text": "Mary Richardson has been here for two hours, with a sketchbook.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "The cleaver is up her sleeve.",
+   "beat": "reveal2",
+   "link": "detail",
+   "gap": 0.7
+  },
+  {
+   "text": "Then the detective crosses his legs, and opens a newspaper.",
+   "beat": "reveal2",
+   "link": "but",
+   "gap": 0.7
+  },
+  {
+   "text": "She runs.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "Her first blow only breaks the glass.",
+   "beat": "reveal2",
+   "link": "but",
+   "gap": 0.5
+  },
+  {
+   "text": "The detective hears it, and looks up... at the skylight.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.7
+  },
+  {
+   "text": "It gives her time for \"five lovely shots.\"",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.7
+  },
+  {
+   "text": "This is what she left.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.6
+  },
+  {
+   "text": "The day before, police had arrested her leader, Emmeline Pankhurst.",
+   "beat": "reveal3",
+   "link": "because"
+  },
+  {
+   "text": "\"You can get another picture,\" she says, \"but you cannot get a life.\"",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.8
+  },
+  {
+   "text": "The cuts were mended. One faint mark is left, along the spine.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.7
+  },
+  {
+   "text": "But years later, she gave another reason.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.6
+  },
+  {
+   "text": "\"I didn't like the way men visitors gaped at it all day.\"",
+   "beat": "turn",
+   "link": "because",
+   "gap": 1.0
+  },
+  {
+   "text": "So look in the mirror once more.",
+   "beat": "payoff",
+   "link": "so",
+   "gap": 0.7
+  },
+  {
+   "text": "If you can see her face... she can see yours.",
+   "beat": "payoff",
+   "link": "because",
+   "gap": 1.2
+  },
+  {
+   "text": "She's been watching you look.",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "music": {
+  "piece": "mussorgsky-old-castle"
+ },
+ "timeline": [
+  {
+   "type": "look",
+   "at": "3:boy",
+   "to": "3:wings+0.5",
+   "region": [
+    0.17,
+    0.29,
+    0.17,
+    0.29
+   ],
+   "pan": [
+    0.15,
+    0.25
+   ]
+  },
+  {
+   "type": "look",
+   "at": "4:mirror",
+   "to": "5-0.4",
+   "region": [
+    0.42,
+    0.38,
+    0.1,
+    0.15
+   ],
+   "pan": [
+    0.42,
+    0.37
+   ]
+  },
+  {
+   "type": "look",
+   "at": "5:bare",
+   "to": "6-0.4",
+   "region": [
+    0.71,
+    0.58,
+    0.18,
+    0.24
+   ],
+   "pan": [
+    0.74,
+    0.52
+   ]
+  },
+  {
+   "type": "look",
+   "at": "6:Venus",
+   "to": "7:London",
+   "region": [
+    0.84,
+    0.35,
+    0.12,
+    0.14
+   ],
+   "pan": [
+    0.83,
+    0.34
+   ]
+  },
+  {
+   "type": "title",
+   "at": "6+0.3",
+   "to": "7:London"
+  },
+  {
+   "type": "whole",
+   "at": "7:detective",
+   "to": "9-0.4"
+  },
+  {
+   "type": "look",
+   "at": "9:Mary",
+   "to": "10-0.2",
+   "region": [
+    0.66,
+    0.3,
+    0.2,
+    0.24
+   ],
+   "pan": [
+    0.62,
+    0.28
+   ]
+  },
+  {
+   "type": "look",
+   "at": "10:sleeve",
+   "to": "11-0.3",
+   "region": [
+    0.8,
+    0.7,
+    0.18,
+    0.16
+   ],
+   "pan": [
+    0.76,
+    0.74
+   ]
+  },
+  {
+   "type": "look",
+   "at": "11:legs",
+   "to": "12-0.2",
+   "region": [
+    0.22,
+    0.67,
+    0.21,
+    0.14
+   ],
+   "pan": [
+    0.16,
+    0.69
+   ]
+  },
+  {
+   "type": "look",
+   "at": "13:first",
+   "to": "14-0.2",
+   "region": [
+    0.72,
+    0.6,
+    0.16,
+    0.2
+   ],
+   "pan": [
+    0.72,
+    0.57
+   ]
+  },
+  {
+   "type": "look",
+   "at": "14:up",
+   "to": "15-0.2",
+   "region": [
+    0.56,
+    0.13,
+    0.2,
+    0.13
+   ],
+   "pan": [
+    0.6,
+    0.1
+   ]
+  },
+  {
+   "type": "look",
+   "at": "15:five",
+   "to": "16-0.2",
+   "region": [
+    0.7,
+    0.62,
+    0.18,
+    0.2
+   ],
+   "pan": [
+    0.72,
+    0.58
+   ]
+  },
+  {
+   "type": "picture",
+   "at": "16:This",
+   "to": "17:leader-0.1",
+   "pick": [
+    "slashed",
+    0
+   ],
+   "title": "The Rokeby Venus after the attack",
+   "by": "Press photograph · 1914"
+  },
+  {
+   "type": "picture",
+   "at": "18",
+   "to": "19-0.2",
+   "pick": [
+    "richardson",
+    0
+   ],
+   "title": "Mary Richardson under arrest",
+   "by": "Press photograph · 1914"
+  },
+  {
+   "type": "whole",
+   "at": "17:leader",
+   "to": "19-0.3"
+  },
+  {
+   "type": "look",
+   "at": "19:faint",
+   "to": "20:reason",
+   "region": [
+    0.725,
+    0.58,
+    0.1,
+    0.16
+   ],
+   "pan": [
+    0.74,
+    0.53
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "21:men",
+   "to": "22-0.2"
+  },
+  {
+   "type": "look",
+   "at": "22:mirror",
+   "to": "end",
+   "region": [
+    0.42,
+    0.375,
+    0.08,
+    0.12
+   ],
+   "pan": [
+    0.42,
+    0.37
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.historytoday.com/miscellanies/deeds-not-words-slashing-rokeby-venus",
+  "https://flashbak.com/?p=29704",
+  "https://neglectedbooks.com/?p=8925",
+  "https://batch.artuk.org/discover/stories/fighting-for-representation-suffragettes-and-art-vandalism",
+  "https://artinsociety.com/from-the-rokeby-venus-to-fascism-pt-1-why-did-suffragettes-attack-artworks.html",
+  "https://www.theartnewspaper.com/2023/11/08/how-velazquezs-rokeby-venus-became-a-symbol-of-public-pride-and-then-political-protest",
+  "https://www.liverpool.ac.uk/~marcob/Publications/BLS2003.pdf"
+ ],
+ "post": {
+  "caption": "She waited two hours in front of this painting, with a cleaver up her sleeve. The man guarding it opened his newspaper.\nDid you notice who was looking at you?",
+  "tags": [
+   "#arthistory",
+   "#velazquez",
+   "#rokebyvenus",
+   "#suffragette",
+   "#painting",
+   "#arttok"
+  ],
+  "youtube_title": "Why She Took a Cleaver to This Painting"
+ }
+}

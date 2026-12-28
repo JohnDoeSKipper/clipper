@@ -1,0 +1,1484 @@
+{
+ "id": "floating-man",
+ "channel": "philosophy",
+ "style": "ps2",
+ "title": "THE FLOATING MAN",
+ "angle": "If everything you could see, touch and feel were gone, what would you still know?",
+ "logline": "You are made in empty air with nothing to see or touch, but you still know that you are, so the doctor who dreamed you up in hiding decides you are not your body, but then he is caught and locked up himself, therefore the question of what is left comes back to you.",
+ "story": {
+  "who": "you, one second old, hanging in the air",
+  "wants": "one thing you can be sure of",
+  "moment": "the first second of your life, in empty air",
+  "obstacle": "everything you could check has been taken away",
+  "change": "what is left turns out to be you, and nobody can say what that is",
+  "shape": "reversal"
+ },
+ "hook_text": "NO EYES. NO TOUCH. NO PAST.",
+ "hooks": [
+  "You've just been made, and there's nothing here but you.",
+  "You open your eyes, and there is nothing there. Not even you."
+ ],
+ "world": {
+  "scenery": "open",
+  "ground": "#4A4470"
+ },
+ "script": [
+  {
+   "text": "You're hanging in empty air, and you're one second old.",
+   "beat": "hook"
+  },
+  {
+   "text": "Fully grown. A cloth over your eyes.",
+   "beat": "hook",
+   "link": "detail"
+  },
+  {
+   "text": "Is there anything you can be sure of?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "Not the wind. You can't feel it.",
+   "beat": "reveal1",
+   "link": "answer"
+  },
+  {
+   "text": "Not your hands. They're too far apart to touch.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "You don't even know you have a body.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "The man who hung you here is Avicenna, a doctor in hiding.",
+   "beat": "reveal1",
+   "link": "because",
+   "say": "The man who hung you here is Avvi-senna, a doctor in hiding."
+  },
+  {
+   "text": "Persia, a thousand years ago. His prince is dead, and he won't serve the next one.",
+   "beat": "reveal2",
+   "link": "because"
+  },
+  {
+   "text": "So he hides in a friend's house, with paper and ink.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "Fifty pages a day, says his pupil, and not one book to look things up in.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "That's where he makes you.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "He takes everything away.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "Would you still know that you exist?",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "You would, he says. No hand, no heart. But somebody's here.",
+   "beat": "reveal3",
+   "link": "answer"
+  },
+  {
+   "text": "It's \"I think, therefore I am\", six hundred years early.",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "So you, he decides, are not your body.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "But a brain can't feel itself, either. Maybe that's you, and you can't tell.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "Then an enemy gives him away.",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "Locked in a fortress, he writes: \"That I have entered here is certain.\"",
+   "beat": "turn",
+   "link": "so"
+  },
+  {
+   "text": "You see, you go there every night.",
+   "beat": "mirror",
+   "link": "so"
+  },
+  {
+   "text": "Lights off. You can't feel the sheets. And somebody's still awake.",
+   "beat": "mirror",
+   "link": "detail"
+  },
+  {
+   "text": "Four months later, he gets out. You're still hanging there.",
+   "beat": "payoff",
+   "link": "but"
+  },
+  {
+   "text": "No hands. No name.",
+   "beat": "payoff",
+   "link": "so"
+  },
+  {
+   "text": "So who's still here?",
+   "beat": "payoff",
+   "link": "but"
+  }
+ ],
+ "objects": [
+  {
+   "id": "you",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    0,
+    7,
+    0
+   ],
+   "face": 0,
+   "pose": {
+    "lz": 82,
+    "rz": -82,
+    "le": 0,
+    "re": 0,
+    "ll": 8,
+    "rl": -8
+   }
+  },
+  {
+   "id": "band",
+   "kind": "blindfold",
+   "at": [
+    0,
+    8.87,
+    0
+   ]
+  },
+  {
+   "id": "desk",
+   "kind": "table",
+   "at": [
+    30,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "doc",
+   "kind": "person",
+   "look": "elder",
+   "at": [
+    30,
+    0,
+    -1.55
+   ],
+   "face": 0,
+   "pose": "reach"
+  },
+  {
+   "id": "p1",
+   "kind": "book",
+   "at": [
+    29.9,
+    1.08,
+    0.05
+   ],
+   "scale": 0.6,
+   "tint": "#C0392B"
+  },
+  {
+   "id": "p2",
+   "kind": "book",
+   "at": [
+    30.8,
+    1.08,
+    0
+   ],
+   "scale": 0.45,
+   "show": false,
+   "tint": "#8EC5FF"
+  },
+  {
+   "id": "lamp",
+   "kind": "fire",
+   "at": [
+    29.05,
+    1.08,
+    0
+   ],
+   "scale": 0.3
+  },
+  {
+   "id": "w1",
+   "kind": "wall",
+   "at": [
+    28,
+    0,
+    -3
+   ],
+   "tint": "#D9A86C"
+  },
+  {
+   "id": "w2",
+   "kind": "wall",
+   "at": [
+    32,
+    0,
+    -3
+   ],
+   "tint": "#D9A86C"
+  },
+  {
+   "id": "dr",
+   "kind": "door",
+   "at": [
+    34.6,
+    0,
+    -2.4
+   ],
+   "face": -60
+  },
+  {
+   "id": "mini",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    31.3,
+    2.1,
+    -0.4
+   ],
+   "scale": 0.45,
+   "pose": {
+    "lz": 82,
+    "rz": -82,
+    "le": 0,
+    "re": 0,
+    "ll": 8,
+    "rl": -8
+   },
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "foe",
+   "kind": "person",
+   "look": "stranger",
+   "at": [
+    34.6,
+    0,
+    1.6
+   ],
+   "face": -105,
+   "pose": "stand",
+   "show": false
+  },
+  {
+   "id": "brain",
+   "kind": "brainjar",
+   "at": [
+    50,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "ped",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    52,
+    0,
+    0
+   ],
+   "ghost": true,
+   "face": -90,
+   "pose": "think"
+  },
+  {
+   "id": "cw1",
+   "kind": "wall",
+   "at": [
+    70,
+    0,
+    -2.2
+   ],
+   "tint": "#6E7FB8"
+  },
+  {
+   "id": "cw2",
+   "kind": "wall",
+   "at": [
+    67.9,
+    0,
+    -0.2
+   ],
+   "face": 90,
+   "tint": "#6E7FB8"
+  },
+  {
+   "id": "cw3",
+   "kind": "wall",
+   "at": [
+    72.1,
+    0,
+    -0.2
+   ],
+   "face": 90,
+   "tint": "#6E7FB8"
+  },
+  {
+   "id": "cell",
+   "kind": "bars",
+   "at": [
+    70,
+    0,
+    1.7
+   ]
+  },
+  {
+   "id": "doc2",
+   "kind": "person",
+   "look": "elder",
+   "at": [
+    70,
+    0,
+    0
+   ],
+   "face": 0,
+   "pose": "sad"
+  },
+  {
+   "id": "bed",
+   "kind": "bed",
+   "at": [
+    90,
+    0,
+    0
+   ],
+   "tint": "#8EC5FF"
+  },
+  {
+   "id": "sleeper",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    90,
+    0.95,
+    1.1
+   ],
+   "tip": -90
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "cam": {
+    "pos": [
+     3.2,
+     6.0,
+     7.2
+    ],
+    "look": [
+     0,
+     8.2,
+     0
+    ],
+    "fov": 50,
+    "to": {
+     "pos": [
+      2.2,
+      6.6,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "at": "1",
+   "cam": {
+    "pos": [
+     -1.5,
+     8.6,
+     3.0
+    ],
+    "look": [
+     0,
+     8.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "2",
+   "cam": {
+    "pos": [
+     0.8,
+     4.4,
+     8.4
+    ],
+    "look": [
+     0,
+     8.0,
+     0
+    ],
+    "fov": 54
+   }
+  },
+  {
+   "at": "3",
+   "cam": {
+    "pos": [
+     -4.6,
+     8.6,
+     5.6
+    ],
+    "look": [
+     0,
+     8.0,
+     0
+    ],
+    "fov": 50,
+    "to": {
+     "pos": [
+      -3.2,
+      8.8,
+      6.4
+     ]
+    }
+   }
+  },
+  {
+   "at": "4",
+   "cam": {
+    "pos": [
+     3.4,
+     8.9,
+     2.4
+    ],
+    "look": [
+     0.5,
+     8.4,
+     0
+    ],
+    "fov": 54
+   }
+  },
+  {
+   "at": "4:far-0.1",
+   "cam": {
+    "pos": [
+     0,
+     8.6,
+     6.0
+    ],
+    "look": [
+     0,
+     8.3,
+     0
+    ],
+    "fov": 54
+   }
+  },
+  {
+   "at": "5",
+   "cam": {
+    "pos": [
+     2.6,
+     10.6,
+     5.4
+    ],
+    "look": [
+     0,
+     8.0,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "6",
+   "cam": {
+    "pos": [
+     32.0,
+     2.6,
+     4.8
+    ],
+    "look": [
+     30,
+     1.4,
+     -0.6
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "6:hiding-0.2",
+   "cam": {
+    "pos": [
+     29.0,
+     2.0,
+     2.6
+    ],
+    "look": [
+     30,
+     1.7,
+     -1.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "7",
+   "cam": {
+    "pos": [
+     33.4,
+     3.4,
+     7.0
+    ],
+    "look": [
+     31,
+     1.5,
+     -1
+    ],
+    "fov": 52
+   }
+  },
+  {
+   "at": "8",
+   "cam": {
+    "pos": [
+     29.2,
+     2.8,
+     7.4
+    ],
+    "look": [
+     31.6,
+     1.5,
+     -1
+    ],
+    "fov": 52
+   }
+  },
+  {
+   "at": "8:paper-0.2",
+   "cam": {
+    "pos": [
+     31.4,
+     2.3,
+     2.8
+    ],
+    "look": [
+     30.1,
+     1.4,
+     -0.5
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "9",
+   "cam": {
+    "pos": [
+     31.9,
+     2.0,
+     2.8
+    ],
+    "look": [
+     30.4,
+     1.5,
+     -0.6
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "10",
+   "cam": {
+    "pos": [
+     29.7,
+     2.1,
+     3.2
+    ],
+    "look": [
+     30.7,
+     2.0,
+     -0.6
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "11",
+   "cam": {
+    "pos": [
+     2.6,
+     8.4,
+     4.4
+    ],
+    "look": [
+     0,
+     8.2,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "11:away+0.2",
+   "cam": {
+    "pos": [
+     29.0,
+     2.0,
+     2.6
+    ],
+    "look": [
+     30,
+     1.7,
+     -1.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "12",
+   "cam": {
+    "pos": [
+     -1.2,
+     8.3,
+     3.2
+    ],
+    "look": [
+     0,
+     8.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "13",
+   "cam": {
+    "pos": [
+     3.2,
+     6.0,
+     7.2
+    ],
+    "look": [
+     0,
+     8.2,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "13:But-0.1",
+   "cam": {
+    "pos": [
+     0.7,
+     8.6,
+     2.8
+    ],
+    "look": [
+     0,
+     8.6,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "14",
+   "cam": {
+    "pos": [
+     -3.6,
+     7.6,
+     6.0
+    ],
+    "look": [
+     0,
+     8.2,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "15",
+   "cam": {
+    "pos": [
+     3.0,
+     9.6,
+     5.6
+    ],
+    "look": [
+     0,
+     8.6,
+     0
+    ],
+    "fov": 54
+   }
+  },
+  {
+   "at": "16",
+   "cam": {
+    "pos": [
+     50.8,
+     1.9,
+     3.6
+    ],
+    "look": [
+     50.4,
+     1.2,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "16:Maybe-0.1",
+   "cam": {
+    "pos": [
+     51.4,
+     2.3,
+     5.6
+    ],
+    "look": [
+     51,
+     1.3,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "17",
+   "cam": {
+    "pos": [
+     30.2,
+     2.5,
+     7.2
+    ],
+    "look": [
+     33.0,
+     1.4,
+     0.2
+    ],
+    "fov": 56
+   }
+  },
+  {
+   "at": "18",
+   "cam": {
+    "pos": [
+     71.8,
+     2.4,
+     6.6
+    ],
+    "look": [
+     70,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "18:That-0.2",
+   "cam": {
+    "pos": [
+     70.8,
+     1.9,
+     4.2
+    ],
+    "look": [
+     70,
+     1.6,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "19",
+   "cam": {
+    "pos": [
+     92.6,
+     3.4,
+     4.2
+    ],
+    "look": [
+     90,
+     1,
+     0.2
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "20",
+   "cam": {
+    "pos": [
+     91.6,
+     2.6,
+     1.6
+    ],
+    "look": [
+     90,
+     1.05,
+     -0.4
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "20:And",
+   "cam": {
+    "pos": [
+     90.9,
+     2.2,
+     0.6
+    ],
+    "look": [
+     90,
+     1.1,
+     -0.7
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "21",
+   "cam": {
+    "pos": [
+     71.8,
+     2.4,
+     6.6
+    ],
+    "look": [
+     70,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "21:You're-0.1",
+   "cam": {
+    "pos": [
+     2.0,
+     4.6,
+     8.6
+    ],
+    "look": [
+     0,
+     8.0,
+     0
+    ],
+    "fov": 52
+   }
+  },
+  {
+   "at": "22",
+   "cam": {
+    "pos": [
+     -2.4,
+     8.4,
+     4.8
+    ],
+    "look": [
+     0,
+     8.2,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "23-0.1",
+   "cam": {
+    "pos": [
+     0.5,
+     8.5,
+     2.7
+    ],
+    "look": [
+     0,
+     8.6,
+     0
+    ],
+    "fov": 50
+   }
+  }
+ ],
+ "actions": [
+  {
+   "id": [
+    "you"
+   ],
+   "at": 0,
+   "dur": 5,
+   "y": 7.12
+  },
+  {
+   "id": [
+    "band"
+   ],
+   "at": 0,
+   "dur": 5,
+   "y": 8.99
+  },
+  {
+   "id": [
+    "you"
+   ],
+   "at": 5.5,
+   "dur": 5,
+   "y": 7
+  },
+  {
+   "id": [
+    "band"
+   ],
+   "at": 5.5,
+   "dur": 5,
+   "y": 8.87
+  },
+  {
+   "id": "doc",
+   "at": "6:hiding",
+   "dur": 0.3,
+   "pose": "shock"
+  },
+  {
+   "id": "doc",
+   "at": "7",
+   "dur": 0.4,
+   "pose": "sad"
+  },
+  {
+   "id": "doc",
+   "at": "7:won't",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "dr",
+   "at": "8:hides-0.3",
+   "dur": 0.01,
+   "part": "leaf",
+   "rot": [
+    0,
+    -80,
+    0
+   ]
+  },
+  {
+   "id": "dr",
+   "at": "8:hides",
+   "dur": 0.4,
+   "part": "leaf",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "doc",
+   "at": "8:paper",
+   "dur": 0.4,
+   "pose": "reach"
+  },
+  {
+   "id": "p2",
+   "at": "9:Fifty",
+   "dur": 0.2,
+   "show": true
+  },
+  {
+   "id": "mini",
+   "at": "10:makes-0.3",
+   "dur": 0.2,
+   "show": true
+  },
+  {
+   "id": "mini",
+   "at": "10:makes",
+   "dur": 1.2,
+   "y": 2.4
+  },
+  {
+   "id": "doc",
+   "at": "10:makes-0.3",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "doc",
+   "at": "11:away+0.1",
+   "dur": 0.1,
+   "pose": "think"
+  },
+  {
+   "id": "mini",
+   "at": "11",
+   "dur": 0.1,
+   "show": false
+  },
+  {
+   "id": "ped",
+   "at": "16:tell",
+   "dur": 0.4,
+   "pose": "shrug"
+  },
+  {
+   "id": "foe",
+   "at": "17",
+   "dur": 0.1,
+   "show": true
+  },
+  {
+   "id": "foe",
+   "at": "17:enemy",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "doc",
+   "at": "17:gives",
+   "dur": 0.3,
+   "pose": "shock"
+  },
+  {
+   "id": "doc2",
+   "at": "18:writes",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "cell",
+   "at": "21:gets",
+   "dur": 0.8,
+   "pos": [
+    73.6,
+    0,
+    1.7
+   ]
+  },
+  {
+   "id": "doc2",
+   "at": "21:gets",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": "p2",
+   "at": "9:day",
+   "dur": 0.3,
+   "scale": 0.6
+  },
+  {
+   "id": "p2",
+   "at": "9:pupil",
+   "dur": 0.3,
+   "scale": 0.72
+  }
+ ],
+ "overlays": [
+  {
+   "type": "label",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "you",
+   "up": 2.6,
+   "from": 0.4,
+   "to": "1-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "clock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "0:second-0.2",
+   "to": "1-0.1"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "2:sure-0.2",
+   "to": "3-0.1"
+  },
+  {
+   "type": "cross",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "3:Not",
+   "to": "4-0.1"
+  },
+  {
+   "type": "cross",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "4:Not",
+   "to": "5-0.1"
+  },
+  {
+   "type": "xmark",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "5:body-0.1",
+   "to": "6-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "avicenna",
+    0
+   ],
+   "caption": "Avicenna, in a later drawing",
+   "from": "6:Avicenna-0.2",
+   "to": "6:hiding-0.2"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "6:hiding",
+   "to": "7-0.1"
+  },
+  {
+   "type": "label",
+   "text": "PERSIA, ABOUT 1021",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "7:Persia-0.1",
+   "to": "7:His-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "crown",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "7:prince-0.1",
+   "to": "8-0.1"
+  },
+  {
+   "type": "xmark",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "7:won't",
+   "to": "8-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "lock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "8:hides",
+   "to": "8:paper-0.2"
+  },
+  {
+   "type": "label",
+   "text": "50 PAGES A DAY",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "9:Fifty-0.1",
+   "to": "9:not-0.2"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "manuscript",
+    0
+   ],
+   "caption": "One of Avicenna's works, copied by hand",
+   "from": "9:not-0.1",
+   "to": "10-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "star",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "10:makes",
+   "to": "11-0.1"
+  },
+  {
+   "type": "cross",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "11:everything",
+   "to": "11:away+0.1"
+  },
+  {
+   "type": "question",
+   "on": "doc",
+   "from": "11:away+0.2",
+   "to": "12-0.1"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "12:exist-0.2",
+   "to": "13-0.1"
+  },
+  {
+   "type": "check",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "13:would-0.1",
+   "to": "13:No-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "heart",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "13:No",
+   "to": "13:But-0.1"
+  },
+  {
+   "type": "xmark",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "13:heart",
+   "to": "13:But-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "descartes",
+    0
+   ],
+   "caption": "René Descartes, after Frans Hals",
+   "from": "14",
+   "to": "15-0.1"
+  },
+  {
+   "type": "xmark",
+   "on": "you",
+   "up": 1.2,
+   "from": "15:not",
+   "to": "16-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "brain",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "16:brain-0.1",
+   "to": "16:Maybe-0.1"
+  },
+  {
+   "type": "question",
+   "on": "brain",
+   "from": "16:Maybe",
+   "to": "17-0.1"
+  },
+  {
+   "type": "stop",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "17:gives",
+   "to": "18-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "lock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "18:Locked",
+   "to": "18:writes"
+  },
+  {
+   "type": "icon",
+   "icon": "zzz",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "19:night-0.2",
+   "to": "20-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "20:somebody's",
+   "to": "21-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "tomb",
+    1
+   ],
+   "caption": "His tomb today, in Hamadan, Iran",
+   "from": "21:gets+0.5",
+   "to": "21:You're-0.1"
+  },
+  {
+   "type": "xmark",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "22",
+   "to": "22:name-0.1"
+  },
+  {
+   "type": "label",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "you",
+   "up": 2.6,
+   "from": "22:name-0.1",
+   "to": "23-0.1"
+  },
+  {
+   "type": "pill",
+   "text": "What's left, when it's all gone?",
+   "from": "23:here-0.1"
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "s": "whoosh",
+   "gain": 0.25
+  },
+  {
+   "at": "6:hiding",
+   "s": "thud",
+   "gain": 0.25
+  },
+  {
+   "at": "8:hides+0.3",
+   "s": "thud",
+   "gain": 0.35
+  },
+  {
+   "at": "9:Fifty",
+   "s": "drop",
+   "gain": 0.25
+  },
+  {
+   "at": "9:pages+0.4",
+   "s": "drop",
+   "gain": 0.25
+  },
+  {
+   "at": "9:day+0.1",
+   "s": "drop",
+   "gain": 0.25
+  },
+  {
+   "at": "10:makes",
+   "s": "pluck",
+   "gain": 0.3
+  },
+  {
+   "at": "17:enemy",
+   "s": "clatter",
+   "gain": 0.3
+  },
+  {
+   "at": "18:Locked",
+   "s": "clank",
+   "gain": 0.35
+  },
+  {
+   "at": "20:off",
+   "s": "switch",
+   "gain": 0.35
+  },
+  {
+   "at": "21:gets",
+   "s": "clank",
+   "gain": 0.3
+  }
+ ],
+ "music": {
+  "mood": "wonder"
+ },
+ "sources": [
+  "https://davidsanson.com/texts/avicenna-floating-man.html",
+  "https://epub.ub.uni-muenchen.de/66014/1/66014.pdf",
+  "https://www.tertullian.org/fathers/ibn_abi_usaibia_03.htm",
+  "https://iranicaonline.org/articles/avicenna-ii",
+  "https://en.wikipedia.org/wiki/Floating_man"
+ ],
+ "post": {
+  "caption": "A man in hiding, a thousand years ago, took away everything you have to see what would be left.\nWhat's left of you, when your body is gone?",
+  "tags": [
+   "#philosophy",
+   "#avicenna",
+   "#floatingman",
+   "#thoughtexperiment",
+   "#consciousness"
+  ],
+  "youtube_title": "What's Left When Everything Is Taken From You?"
+ }
+}
