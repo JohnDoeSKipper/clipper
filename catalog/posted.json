@@ -184,6 +184,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-28",
    "at": "2026-12-28T05:24+08:00"
+  },
+  "madame-x": {
+   "channel": "paintings",
+   "handed_out": "2026-12-29",
+   "at": "2026-12-29T05:45+08:00"
   }
  },
  "philosophy": {
@@ -371,6 +376,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-28",
    "at": "2026-12-28T05:24+08:00"
+  },
+  "murderer-at-the-door": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-29",
+   "at": "2026-12-29T05:45+08:00"
   }
  }
 }
