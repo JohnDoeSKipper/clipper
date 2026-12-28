@@ -1,0 +1,78 @@
+{
+ "id": "toxin-puzzle",
+ "painting": null,
+ "inserts": {
+  "poison": [
+   {
+    "title": "File:Bottle of extract of nux vomica, London, England, 1794-1930 Wellcome L0058630.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Bottle_of_extract_of_nux_vomica%2C_London%2C_England%2C_1794-1930_Wellcome_L0058630.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/5/58/Bottle_of_extract_of_nux_vomica%2C_London%2C_England%2C_1794-1930_Wellcome_L0058630.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2728,
+    "height": 4188,
+    "licence": "CC BY 4.0",
+    "artist": "",
+    "credit": " / CC BY 4.0",
+    "desc": "Nux vomica is a bitter-tasting drug extracted from the poisonous strychnine-containing seeds of a tree that is native to parts of Asia and Australia. Nux vomica"
+   },
+   {
+    "title": "File:Green glass 'poison' shop round for Morphine, Europe, 1701-1 Wellcome L0065139.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Green_glass_%27poison%27_shop_round_for_Morphine%2C_Europe%2C_1701-1_Wellcome_L0065139.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/5/58/Green_glass_%27poison%27_shop_round_for_Morphine%2C_Europe%2C_1701-1_Wellcome_L0065139.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2736,
+    "height": 4184,
+    "licence": "CC BY 4.0",
+    "artist": "",
+    "credit": " / CC BY 4.0",
+    "desc": "\"LIQ: MORPH. HDY\" is printed on this green ridged glass bottle. It is abbreviated Latin for \"Solution of morphine\". Morphine was first isolated in 1803 by Germa"
+   }
+  ],
+  "vault": [
+   {
+    "title": "File:Manufacturers Trust Company Building bank vault door.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Manufacturers_Trust_Company_Building_bank_vault_door.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Manufacturers_Trust_Company_Building_bank_vault_door.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3264,
+    "height": 2317,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Beyond My Ken",
+    "credit": "Beyond My Ken / CC BY-SA 4.0",
+    "desc": "The former Manufacturers Trust Company Building at 510 Fifth Avenue on the corner of West 42rd Street in the Midtown Manhattan neighborhood of Manhattan, New Yo"
+   },
+   {
+    "title": "File:Safe deposit vault 1908.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Safe_deposit_vault_1908.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Safe_deposit_vault_1908.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2938,
+    "height": 1452,
+    "licence": "Public domain",
+    "artist": "The Cleveland Trust Company: An Epitome of the Past, A Chronicle of the Present,",
+    "credit": "",
+    "desc": "1908 photograph of the vault door to the safety deposit box vault on the below-ground level of the Cleveland Trust Company building in Cleveland, Ohio, in the U"
+   }
+  ],
+  "sirens": [
+   {
+    "title": "File:John William Waterhouse - Ulysses and the Sirens (1891).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/John_William_Waterhouse_-_Ulysses_and_the_Sirens_%281891%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/8d/John_William_Waterhouse_-_Ulysses_and_the_Sirens_%281891%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1296,
+    "height": 641,
+    "licence": "Public domain",
+    "artist": "John William Waterhouse",
+    "credit": "",
+    "desc": "Odysseus and the sirens"
+   },
+   {
+    "title": "File:John William Waterhouse - Ulysses and the Sirens - Google Art Project.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/John_William_Waterhouse_-_Ulysses_and_the_Sirens_-_Google_Art_Project.jpg/3840px-John_William_Waterhouse_-_Ulysses_and_the_Sirens_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f2/John_William_Waterhouse_-_Ulysses_and_the_Sirens_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 11009,
+    "height": 5400,
+    "licence": "Public domain",
+    "artist": "John William Waterhouse",
+    "credit": "",
+    "desc": "Odysseus and the sirens"
+   }
+  ]
+ }
+}

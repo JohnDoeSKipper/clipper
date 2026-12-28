@@ -1,0 +1,29 @@
+{
+ "id": "art-of-painting",
+ "painting": {
+  "title": "File:Jan Vermeer - The Art of Painting - Google Art Project.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg/3840px-Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 6209,
+  "height": 7377,
+  "licence": "Public domain",
+  "artist": "Johannes Vermeer",
+  "credit": "",
+  "desc": ""
+ },
+ "inserts": {
+  "mine": [
+   {
+    "title": "File:Altaussee Salt Art Mine 05.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Altaussee_Salt_Art_Mine_05.jpg/3840px-Altaussee_Salt_Art_Mine_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Altaussee_Salt_Art_Mine_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4084,
+    "height": 2752,
+    "licence": "Public domain",
+    "artist": "Lieutenants Kern &amp; Sieber",
+    "credit": "",
+    "desc": "Altaussee Salt/Art Mine discovery after WW II"
+   }
+  ]
+ }
+}
