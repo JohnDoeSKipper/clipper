@@ -1,0 +1,22 @@
+[
+ {
+  "id": "b22_2_crowd",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: all the little people far behind have lifted their arms higher. Handmade clay stop-motion, sharp, no text.",
+  "w": 800,
+  "h": 512,
+  "seed": 9802,
+  "refs": [
+   "looks/crops/b22_2_0_384_704_848.png"
+  ]
+ },
+ {
+  "id": "b22_2_finger",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: his pointing finger has moved further to the right along the line of notes. Handmade clay stop-motion, sharp, no text.",
+  "w": 768,
+  "h": 512,
+  "seed": 9803,
+  "refs": [
+   "looks/crops/b22_2_96_896_480_1152.png"
+  ]
+ }
+]

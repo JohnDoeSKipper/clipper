@@ -79,7 +79,7 @@ BEETHOVEN = {
     "b19": ({"shut": E(lid=1), "lean": E(lid=1, tilt=3, dx=.05), "back": E(lid=1, tilt=-3, dx=-.05), "wave": "the hand with the white baton is a little higher and further to the left"}, "shut:4 wave+lean:5 shut:3 wave+back:5 wave+lean:30"),
     "b20": ({"jump": "all the people have jumped up a little and their arms are stretched higher", "clap": "all the people hold their hands together above their heads"}, "-:2 jump:3 clap:2 jump:3 -:2 jump:3 clap:2 jump:3 -:2 jump:3 clap:2 jump:3 -:3"),
     "b21": ({"shut": "all three mouths are closed", "fist": "the officer on the left has lifted one fist high above his cap"}, "-:3 shut:2 fist:4 shut:2 fist:30"),
-    "b22": ({"lick": "he has put one finger to his mouth to lick it", "crowd": "the people far behind have all lifted their arms higher"}, "-:3 crowd:3 -:3 crowd:3 lick:30"),
+    "b22": ({"read": E(-.5, .8, .3), "on": E(.35, .85, .3), "crowd": "all the little people far behind have lifted their arms higher", "finger": "his pointing finger has moved further to the right along the line of notes"}, "read:3 crowd+read:3 read:3 crowd+on:3 on:3 crowd+finger+on:3 finger+on:3 crowd+finger+on:30"),
     "b23": ({"left": E(-.85, 0), "right": E(.85, 0), "shut": E(lid=1), "brave": E(0, 0, .3)}, "-:6 left:6 right:6 shut:1 brave:30"),
     "b24": ({"step": "the small lilac shoes have come one step closer to the big black shoes"}, "-:4 -/step:1 step:30"),
     "b25": ({"up": E(-.6, -.8, 0, None, tilt=-2), "sleeve": E(-.7, .7, .2), "tug": "she has pulled the green sleeve further towards herself, it is folded"}, "sleeve:4 tug+sleeve:4 sleeve:2 tug+up:30"),
