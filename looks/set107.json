@@ -1,0 +1,50 @@
+[
+ {
+  "id": "mend_r27_2",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: there is only one ring on the hand, the one on the pointing finger; the lower ring is gone, the finger there is bare smooth clay. Handmade clay stop-motion, sharp, no text.",
+  "w": 576,
+  "h": 576,
+  "seed": 9900,
+  "refs": [
+   "looks/crops/r27_1_96_800_384_1088.png"
+  ]
+ },
+ {
+  "id": "r17_2",
+  "prompt": "Wide picture: a palace of mustard yellow clay with four coral red columns, a flat roof and one dark open gate stands on a hill under a turquoise sky. A wide path of yellow sand leads from us up to its gate, and in the sand there is a line of fresh footprints of two sandals: long smooth oval sole prints, left, right, left, right. There is no person in the picture. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. Bright soft daylight, turquoise sky, plain strong colours. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9336
+ },
+ {
+  "id": "b07_2",
+  "prompt": "Wide picture: a big handmade theatre of cream and gold clay with six white columns and a wide staircase under a turquoise sky, on a square of grey cobblestones. Many little people in top hats and long dresses of 1824 walk up the stairs to its open door, seen from behind. On the left waits one simple coral red carriage with a brown horse. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. The people are small clay puppets with big heads, big round cream white eyes with one black pupil each and heavy eyelids. Only the people have faces: houses, doors, carriages, animals' carts and things are just things, without eyes and without noses. Bright soft daylight, turquoise sky, plain strong colours. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9326
+ },
+ {
+  "id": "b09_2",
+  "prompt": "An empty golden theatre seen from the stage: rows of empty coral red seats, three curved empty balconies. A big candle chandelier hangs in the middle. Below it stands one single old servant with a white wig and a bottle-green coat and holds up a long pole with a small flame to light its candles. Nobody else is in the picture. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. The people are small clay puppets with big heads, big round cream white eyes with one black pupil each and heavy eyelids. Only the people have faces: houses, doors, carriages, animals' carts and things are just things, without eyes and without noses. Warm golden stage light, coral red velvet curtain, plain strong colours: bottle green, coral red, gold, deep turquoise. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9328
+ },
+ {
+  "id": "b17_2",
+  "prompt": "Ludwig van Beethoven, a stocky man of fifty with a huge swirling mane of grey hair that stands up in all directions, thick dark eyebrows, a grumpy frown, a bottle-green tailcoat and a cream scarf tied at the neck (exactly the same clay puppet as in image 1: the same face, hair and clothes) stands in front, big and sharp, and conducts with both arms raised, his eyes shut, proud. Right behind him sit three musicians in turquoise coats and white wigs; their violins lie on their laps, they do nothing and stare at us, embarrassed. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. Every person is a clay puppet with a very big smooth oval head on a small body and two very big round bulging eyeballs of cream white clay, each with one small round matte black pupil. The eyelids are heavy and sleepy: a thick pad of skin-coloured clay hangs down over the upper third of each eyeball, a second thick pad sits below it. Thick rolled eyebrows, a long soft sausage nose, a tiny thin straight mouth, simple round ears that stick out, hair made as one mass of combed clay strands. Deadpan, nobody smiles, no red cheeks. Warm golden stage light, coral red velvet curtain, plain strong colours: bottle green, coral red, gold, deep turquoise. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9335,
+  "refs": [
+   "looks/puppet_beeth.jpg"
+  ]
+ },
+ {
+  "id": "b24_2",
+  "prompt": "Low view along the wooden floor of a stage: on the left two small round lilac clay shoes under the hem of a long lilac dress walk to the right, one foot in the air; on the right, waiting, two big black clay shoes with bottle-green trousers above them. Between them a gap of empty floor. No face and no head in the picture. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. Warm golden stage light, coral red velvet curtain, plain strong colours: bottle green, coral red, gold, deep turquoise. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9342
+ }
+]
