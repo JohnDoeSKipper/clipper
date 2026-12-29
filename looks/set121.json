@@ -1,0 +1,22 @@
+[
+ {
+  "id": "b27_1_tear",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: one single small round drop of clear clay water, a tear, hangs on the skin directly below the eyeball on the left. Handmade clay stop-motion, sharp, no text.",
+  "w": 480,
+  "h": 768,
+  "seed": 9854,
+  "refs": [
+   "looks/crops/b27_1_160_464_400_848.png"
+  ]
+ },
+ {
+  "id": "b27_1_low",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: one single small round drop of clear clay water, a tear, has rolled down over the cheek on the left and hangs beside the corner of the mouth. Handmade clay stop-motion, sharp, no text.",
+  "w": 480,
+  "h": 768,
+  "seed": 9855,
+  "refs": [
+   "looks/crops/b27_1_160_464_400_848.png"
+  ]
+ }
+]

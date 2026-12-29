@@ -84,7 +84,7 @@ BEETHOVEN = {
     "b24": ({"step": "the small lilac shoes have come one step closer to the big black shoes"}, "-:4 -/step:1 step:30"),
     "b25": ({"up": E(-.6, -.8, 0, None, tilt=-2), "sleeve": E(-.7, .7, .2), "tug": "she has pulled the green sleeve further towards herself, it is folded"}, "sleeve:4 tug+sleeve:4 sleeve:2 tug+up:30"),
     "b26": ({"us": E(0, 0), "side": E(.85, 0), "shut": E(lid=1)}, "-:6 side:5 shut:1 us:30"),
-    "b27": ({"side": E(-.85, 0), "right": E(.85, 0), "us": E(0, 0), "shut": E(lid=1), "tear": "a small shining round clay tear hangs below one eye"}, "-:6 side:7 right:7 shut:1 us:9 tear+us:30"),
+    "b27": ({"side": E(-.85, 0), "right": E(.85, 0), "us": E(0, 0), "shut": E(lid=1), "tear": "one single small round drop of clear clay water, a tear, hangs on the skin directly below the eyeball on the left", "low": "one single small round drop of clear clay water, a tear, has rolled down over the cheek on the left and hangs beside the corner of the mouth"}, "-:6 side:7 right:7 shut:1 us:9 tear+us:30"),
     "b28": ({"high": "all the hats have flown higher and are turned over", "low": "all the hats are lower, some of them upside down"}, "low:3 -:4 high:7 -:4 low:30"),
     "b29": ({"flap": "all the handkerchiefs are blown to the other side"}, "-:3 flap:3 -:3 flap:3 -:3 flap:3 -:3 flap:3 -:3"),
     "b30": ({"flap": "all the white handkerchiefs are held higher and on the other side"}, "-:3 flap:3 -:3 flap:3 -:3 flap:3 -:3 flap:3"),
@@ -105,7 +105,7 @@ AGAIN = {
     "2:and": "down:7 half:1 right:6 -:30", "4:as": "nod:8 -:4 down:30", "5:": "under:5 side:4 -:30", "5:He#2": "-:4 side:3 under:30", "5:Gone": "down:8 us:30", "9:It#2": "down:9 shut:1 -:30",
     "1:a": "door:5 bend:30", "8:wearing": "us:6 slip:30", "9:2,400": "down:4 down+write:3 down:3 down+write:3 down:30", "13:in": "-:4 -/fist:1 fist:30",
     "2:new": "up:4 -:4 up:3 -:30", "2:musicians": "-:5 they:7 -:30", "6:with": "left:4 low:3 left:4 -:4 low:3 left:4 -:30", "7:whole": "clap:3 jump:3 -:3 clap:3 jump:3 -:3 clap:3 jump:3 -:30", "9:that": "-:3 jump:3 clap:3 jump:3 -:30", "9:he": "side:6 right:6 shut:1 us:30", "12:standing": "-:4 plate:4 -:4 plate:4 -:30", "12:everyone": "up+down:12 shut:1 -:30",
-    "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "tear+us:6 tear+side:7 tear+us:30", "11:so": "side:6 shut:1 down:12 down+lean:30",
+    "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "side:5 right:5 us:4 tear+us:6 low+us:30", "11:so": "side:6 shut:1 down:12 down+lean:30",
 }
 def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}).get("pic", f"{shot}_1")
 def box(shot, pose):
