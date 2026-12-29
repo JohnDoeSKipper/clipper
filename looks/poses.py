@@ -1,6 +1,6 @@
 """Stop-motion from single photographs, the way an animator works: a puppet in a few poses, each held for some twelfths of a second.
 The poses are drawn by the picture model from the first picture. Here each one is laid exactly over the first picture, and only what really moved is taken from it, so that nothing else trembles.
-python looks/poses.py <out.mp4> <first picture> <pose>:<twelfths> ...       pose = a picture, or - for the first picture; a/b = halfway between a and b"""
+python looks/poses.py <out.mp4> <first picture> <pose>:<twelfths> ...       pose = a picture, or - for the first picture; a+b = halfway between a and b"""
 import subprocess, sys
 import cv2, numpy as np
 
@@ -29,7 +29,7 @@ def between(a, b, t=.5):
 def film(out, first, plan, fps=12, size=(1080, 1920)):
     base = load(first); s = base.shape[1::-1]; P = {"-": base}
     def get(n):
-        if n not in P: a, _, b = n.partition("/"); P[n] = between(get(a), get(b)) if b else settle(base, load(n, s))[0]
+        if n not in P: a, _, b = n.partition("+"); P[n] = between(get(a), get(b)) if b else settle(base, load(n, s))[0]
         return P[n]
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{s[0]}x{s[1]}", "-r", str(fps), "-i", "-", "-vf", f"scale={size[0]}:{size[1]}:flags=lanczos,fps=24", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     for x in plan: n, _, k = x.rpartition(":"); [p.stdin.write(get(n).tobytes()) for _ in range(int(k))]

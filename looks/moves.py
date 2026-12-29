@@ -55,3 +55,58 @@ RING = {
     "r41": ({"left": "his face and his pupils are turned to the left side of the picture", "down": "he looks down at his hands under the table, the thick eyelids half closed"}, "-:4 left:6 down:30"),
     "r42": ({"back": "the hand is turned round, so that we see the back of the hand and the fingernails"}, "-:18 back:12 -:30"),
 }
+
+BEETHOVEN = {
+    "b01": ({"down": "the hand is lower and the white stick points down to the left", "side": "the white stick points far to the right"}, "-:3 down:3 -:3 side:3 -:2 down:30"),
+    "b02": ({"left": "both his arms are swung to the left side of the picture", "low": "both his arms are down in front of his belly, the hands close together"}, "left:3 low:2 -:3 low:2 left:3 low:2 -:30"),
+    "b03": ({"bow": "the four bows of the violins are pulled further down", "us": "the musician in the middle looks straight at us, the others still look to the left"}, "-:3 bow:3 -:3 bow:3 -:3 us:5 bow:30"),
+    "b04": ({"shut": SHUT, "frown": "his thick dark eyebrows are pulled down low over his eyes"}, "-:7 shut:1 -:5 frown:30"),
+    "b05": ({"next": "the hand with the feather has moved further to the right, and there is one more black note on the sheet"}, "-:4 next:5 -/next:1 next:30"),
+    "b06": ({"bow": "the violin bow has moved further down", "look": "his pupil has moved to the trumpet and one eyebrow is raised"}, "-:3 bow:3 -:3 bow:3 -:3 look:30"),
+    "b07": ({"walk": "the little people have each gone one step further towards the door, and the red carriage has rolled forward a little"}, "-:5 walk:5 -:0 walk:30"),
+    "b08": ({"up": "he has lifted his flat hand high above the pile of music", "shrink": "the thin man with the lilac coat has lowered his head between his shoulders and closed his eyes"}, "-:4 up:4 -:5 up:3 shrink:30"),
+    "b09": ({"glow": "more candles of the chandelier are burning, and it is a little brighter"}, "-:8 glow:30"),
+    "b10": ({"us": "all of them have turned their pupils to us, as if somebody had caught them"}, "-:20 us:30"),
+    "b11": ({"eye": "his finger now points at his own eye, and the eye is wide open"}, "-:8 eye:30"),
+    "b12": ({"swing": "both arms of the man in front are swung to the left", "sign": "the man behind him has lifted his finger higher"}, "-:3 swing:3 sign:3 swing:3 -:3 swing:3 sign:3 swing:3 -:30"),
+    "b14": ({"up": "his head is lifted a little and his pupils look up at us", "low": "he is bent down lower, his forehead nearly touches the floor"}, "-:4 low:8 up:30"),
+    "b15": ({"half": "the big page stands straight up in the air, half turned", "flat": "the big page has been turned and lies flat on the other side"}, "-:5 half:2 flat:30"),
+    "b16": ({"off": "the bow is lifted off the strings and hangs in the air above the violin"}, "-:3 -/off:1 off:30"),
+    "b17": ({"arm": "the green arm with the white stick is on the other side of the picture", "shoes": "two of the musicians look down at their shoes"}, "-:3 arm:3 -:3 arm:3 shoes:30"),
+    "b18": ({"left": "the small man on the box has swung both arms to the left", "low": "the small man on the box has let both arms down"}, "-:4 left:4 low:3 left:4 -:4 low:3 left:4 -:30"),
+    "b19": ({"wave": "his head is tilted to the other side and the hand with the white stick has moved to the left"}, "-:9 -/wave:1 wave:30"),
+    "b20": ({"jump": "all the people have jumped up a little and their arms are stretched higher", "clap": "all the people hold their hands together above their heads"}, "-:2 jump:3 clap:2 jump:3 -:2 jump:3 clap:2 jump:3 -:2 jump:3 clap:2 jump:3 -:3"),
+    "b21": ({"shut": "all three mouths are closed", "fist": "the officer has lifted his fist high and all mouths are open even wider"}, "-:3 shut:2 fist:3 shut:2 -:3 fist:30"),
+    "b22": ({"lick": "he has put one finger to his mouth to lick it", "crowd": "the people far behind have all lifted their arms higher"}, "-:3 crowd:3 -:3 crowd:3 lick:30"),
+    "b23": ({"side": "her pupils have moved to the other side", "brave": "her mouth is closed, her eyebrows are pulled together, she has made up her mind"}, "-:9 side:7 brave:30"),
+    "b24": ({"step": "the small lilac shoes have come one step closer to the big black shoes"}, "-:4 -/step:1 step:30"),
+    "b25": ({"tug": "the green sleeve is pulled further to the right and folded, the two fingers hold it tightly"}, "-:4 tug:3 -:3 tug:30"),
+    "b26": ({"us": "his face and his pupils have turned to us, he looks confused"}, "-:9 -/us:1 us:30"),
+    "b27": ({"wide": "his eyebrows are raised even higher, his mouth is open, and a small shining clay tear hangs below one eye", "side": "his pupils have moved to the left"}, "-:9 side:7 -:4 wide:30"),
+    "b28": ({"high": "all the hats have flown higher and are turned over", "low": "all the hats are lower, some of them upside down"}, "low:3 -:4 high:7 -:4 low:30"),
+    "b29": ({"flap": "all the handkerchiefs are blown to the other side"}, "-:3 flap:3 -:3 flap:3 -:3 flap:3 -:3 flap:3 -:3"),
+    "b30": ({"flap": "all the white handkerchiefs are held higher and on the other side"}, "-:3 flap:3 -:3 flap:3 -:3 flap:3 -:3 flap:3"),
+    "b31": ({"flap": "all the white handkerchiefs in the theatre are held higher and on the other side", "bow": "the small man in front has bent his back to bow"}, "-:3 flap:3 -:3 flap:3 -:3 bow:30"),
+    "b32": ({"sink": "her head has sunk down to the side", "blink": "the child's eyes are closed"}, "-:6 sink:6 -:2 sink:30"),
+    "b33": ({"comb": "the hand with the comb is lower, at the end of the hair"}, "-:4 comb:3 -:4 comb:30"),
+    "b34": ({"mop": "the mop is pushed to the other side"}, "-:5 mop:5 -:5 mop:5 -:30"),
+    "b35": ({"up": "she has lifted her head and listens, her pupils look to the side"}, "-:8 up:14 -:30"),
+    "b36": ({"plate": "her elbows are lifted, and there is one more plate on top of the pile"}, "-:4 -/plate:2 -:4 -/plate:2 -:5 plate:30"),
+    "b37": ({"look": "the boy looks up at the man, and the man looks down at the boy"}, "-:9 look:10 -:30"),
+    "b38": ({"nod": "his chin is a little lower and his eyes look down at the handkerchief"}, "-:6 nod:4 -:30"),
+    "b39": ({"tug": "the lilac sleeve is pulled further to the side and folded, the two fingers hold it tightly"}, "-:3 tug:2 -:2 tug:30"),
+    "b40": ({"smile": "her eyebrows are raised and both corners of her small mouth go up in a tiny warm smile"}, "-:16 smile:30"),
+}
+
+def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}).get("pic", f"{shot}_1")
+def jobs(film, only=()):
+    o = []
+    for i, (k, (P, plan)) in enumerate(film.items()):
+        base = pic(k)
+        if (only and k not in only) or not os.path.exists(f"{IN}/pic_{base}.jpg"): continue
+        used = {x for t in plan.split() for x in t.split(":")[0].split("/")} - {"-"}; assert used <= set(P), (k, used)
+        for n, (name, text) in enumerate(P.items()):
+            if name in used: o.append({"id": f"{base}_{name}", "prompt": SAME + text + "." + CLAY, "w": 704, "h": 1280, "seed": 9600 + 10 * i + n, "refs": [f"looks/in/pic_{base}.jpg"]})
+    return o
+if __name__ == "__main__":
+    out, film, *only = sys.argv[1:]; J = jobs(dict(ring=RING, beethoven=BEETHOVEN)[film], only); json.dump(J, open(out, "w"), indent=1); print(len(J), "poses")
