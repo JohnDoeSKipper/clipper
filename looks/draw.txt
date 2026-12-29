@@ -1,1 +1,1 @@
-set100 klein 10
+set101 klein 6
