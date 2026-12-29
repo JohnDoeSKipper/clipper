@@ -13,7 +13,7 @@ import bright, plaster
 CUT = json.load(open(f"{HERE}/seven_cut.json")) if os.path.exists(f"{HERE}/seven_cut.json") else {}
 FILMS = dict(diogenes=(bright.RING_FILM, bright.AGAIN), dionysus=(bright.BEETHOVEN_FILM, bright.AGAIN_B), daedalus=(plaster.SHOTS, []))
 fps = lambda ch: 30 if ch == "daedalus" else 24
-LOOK = dict(clay=dict(fps=24, font="Caprasimo", size=88, fill="#ffd34d", y=1490, line=1.08, ring=9, shade=("#1c0d06", .80, 12, 6), brand=("#fff8ea", .80, 122, 31)),
+LOOK = dict(clay=dict(fps=24, font="Caprasimo", size=88, fill="#ffd34d", y=1490, line=1.08, ring=13, tight=.90, shade=("#1c0d06", .90, 13, 6), brand=("#fff8ea", .80, 122, 31)),
             stone=dict(fps=30, font="Barlow-SemiBold", size=80, fill="#f6eddc", y=1500, line=1.12, shade=("#04060a", .90, 16, 5), brand=("#f6eddc", .55, 122, 30)))
 LAST = dict(diogenes="A new thought experiment every day", dionysus="A true story from history every day", daedalus="The hidden genius of ordinary things, every day")
 
