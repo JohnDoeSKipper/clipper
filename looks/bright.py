@@ -123,7 +123,7 @@ BEETHOVEN_FILM = [
     ("b39", "13:Take", "{boy} stands close behind {she} in an evening kitchen and holds the sleeve of her lilac cardigan with one small hand. She has turned her back to us: only her back and her sleeve can be seen, at the right edge of the picture. He is in the middle and looks up at her.", ["boy", "she"], "", "face", "night"),
     ("b40", "13:sleeve", "Close-up of {she} who has just turned around from the kitchen sink; she looks down at somebody small in front of her with wide open eyes and a tiny surprised smile, soap foam on her hands.", ["she"], "She turns her head around in two jerks and looks down. Her eyelids open wide, and the corners of her small mouth go up.", "face", "night"),
 ]
-AGAIN_B = [("3:Look#2", "=b11@2.0+1.3"), ("2:new", "=b08@1.5+1.35^.42,.42"), ("2:musicians", "=b10@1.2+1.4^.56,.46"), ("6:with", "=b18@1.5+1.5^.5,.45"), ("7:whole", "=b20@1.1+1.4^.5,.42"), ("9:that", "=b20@0+1.0"), ("9:he", "=b27@1.0+1.25^.5,.42"), ("12:standing", "=b36@1.4+1.35^.62,.66"), ("12:everyone", "=b37@1.0+1.3^.4,.45"), ("4:throws", "=b02@2.6"), ("9:So", "=b27@2.2+1.2"), ("11:so", "=b35@2.6+1.25")]
+AGAIN_B = [("3:Look#2", "=b11@2.0+1.3"), ("2:new", "=b08@1.5+1.35^.63,.47"), ("2:musicians", "=b10@1.2+1.4^.56,.46"), ("6:with", "=b18@1.5+1.5^.5,.45"), ("7:whole", "=b20@1.1+1.4^.5,.42"), ("9:that", "=b20@0+1.0"), ("9:he", "=b27@1.0+1.25^.5,.42"), ("12:standing", "=b36@1.4+1.35^.62,.66"), ("12:everyone", "=b37@1.0+1.3^.4,.45"), ("4:throws", "=b02@2.6"), ("9:So", "=b27@2.2+1.2"), ("11:so", "=b35@2.6+1.25")]
 
 
 import json, sys

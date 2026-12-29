@@ -66,7 +66,7 @@ BEETHOVEN = {
     "b05": ({"next": "the hand with the feather has moved further to the right, and there is one more black note on the sheet"}, "-:4 next:5 -/next:1 next:30"),
     "b06": ({"bow": "the violin bow has moved further down", "look": E(.85, 0)}, "-:3 bow:3 -:3 bow:3 -:3 bow:3 look:30"),
     "b07": ({"walk": "the people have each gone one step further up the stairs, and the carriage has rolled forward a little"}, "-:5 walk:5 -:0 walk:30"),
-    "b08": ({"up": "he has lifted his flat hand high above the pile of music", "side": E(.85, 0), "shrink": E(lid=1)}, "-:4 up:4 -:5 up:3 -:30"),
+    "b08": ({"up": "he has lifted the flat hand on the left off the music: this hand hangs in the air now, as high as his cream scarf, with the palm down, and the top sheet of music below it lies free", "blink": E(lid=1, who=[2, 3]), "help": E(.05, .1, who=[2, 3])}, "-:3 up:3 blink:2 -:3 up:3 blink:1 -:30"),
     "b09": ({"glow": "more candles of the chandelier are burning, and it is a little brighter"}, "-:8 glow:30"),
     "b10": ({"side": E(.9, -.1, .1, [0, 1]), "they": E(.7, .4, 0, [2, 3, 4]), "shut": E(lid=1, who=[0, 1])}, "-:9 shut:1 side:8 -:30"),
     "b11": ({"eye": "his finger now points at his own eye, and the eye is wide open"}, "-:8 eye:30"),
@@ -91,7 +91,7 @@ BEETHOVEN = {
     "b31": ({"flap": "all the white handkerchiefs in the theatre are held higher and on the other side"}, "-:3 flap:3 -:3 flap:3 -:3 flap:3 -:3 flap:3 -:3 flap:3"),
     "b32": ({"shut": "her heavy eyelids have come down all the way: both her eyes are completely closed now, no white and no black pupil can be seen any more", "lean": E(None, None, 0, [0, 1], tilt=4, dy=.06), "kid": E(-.6, -.8, 0, [2, 3])}, "-:4 shut:3 shut+lean:4 shut+lean+kid:30"),
     "b33": ({"comb": "the hand with the comb is lower, at the end of the hair", "up": E(-.4, -.8, 0, [2, 3], tilt=-2)}, "-:4 comb:3 -:2 up:4 comb+up:30"),
-    "b34": ({"mop": "she has pulled the broom back: its wooden handle points straight down now and its brush stands on the floor right beside her shoe", "boots": "two big muddy brown rubber boots with blue trouser legs stand in the front of the picture on the right, seen from close up and cut off by the upper edge, and behind them lies a row of brown muddy footprints on the clean turquoise floor", "lean": E(None, None, 0, None, tilt=3)}, "-:4 mop+lean:4 -:4 mop+lean:4 boots:30"),
+    "b34": ({"mop": "she has pulled the broom back: its wooden handle points straight down now and its brush stands on the floor right beside her shoe", "boots": "two big muddy brown rubber boots with blue trouser legs stand in the front of the picture on the right, seen from close up and cut off by the upper edge, and behind them lies a row of brown muddy footprints on the clean turquoise floor", "look": "both of her small black pupils have slid into the right corners of her eyes: she looks at something on the right side of the picture"}, "-:4 mop:4 -:4 mop:4 boots:3 boots+look:30"),
     "b35": ({"side": "both small round black pupils have slid all the way to the right edge of the eyes, she listens to something beside her", "down": "both small round black pupils look straight down, and her heavy eyelids hang lower", "shut": "her heavy eyelids have come down all the way: both eyes are completely closed, no white and no black pupil can be seen any more", "lean": E(None, None, 0, None, tilt=3)}, "-:3 side:30"),
     "b36": ({"plate": "her right hand has lifted the red plate a little higher out of the sink"}, "-:5 plate:4 -:5 plate:4 -:5 plate:4 -:30"),
     "b37": ({"up": E(.5, -.8, 0, [0, 1]), "down": E(-.5, .8, .2, [2, 3]), "shut": E(lid=1)}, "-:6 up:6 up+down:12 shut:1 -:30"),
@@ -104,7 +104,7 @@ BEETHOVEN = {
 AGAIN = {
     "2:and": "down:7 half:1 right:6 -:30", "4:as": "nod:8 -:4 down:30", "5:": "under:5 side:4 -:30", "5:He#2": "-:4 side:3 under:30", "5:Gone": "down:8 us:30", "9:It#2": "down:9 shut:1 -:30",
     "1:a": "door:5 bend:30", "8:wearing": "us:6 slip:30", "9:2,400": "down:4 down+write:3 down:3 down+write:3 down:30", "13:in": "-:4 -/fist:1 fist:30",
-    "2:new": "up:4 -:4 up:3 -:30", "2:musicians": "-:5 they:7 -:30", "6:with": "left:4 low:3 left:4 -:4 low:3 left:4 -:30", "7:whole": "clap:3 jump:3 -:3 clap:3 jump:3 -:3 clap:3 jump:3 -:30", "9:that": "-:3 jump:3 clap:3 jump:3 -:30", "9:he": "side:6 right:6 shut:1 us:30", "12:standing": "-:4 plate:4 -:4 plate:4 -:30", "12:everyone": "up+down:12 shut:1 -:30",
+    "2:new": "up:3 blink:2 -:4 help:30", "2:musicians": "-:5 they:7 -:30", "6:with": "left:4 low:3 left:4 -:4 low:3 left:4 -:30", "7:whole": "clap:3 jump:3 -:3 clap:3 jump:3 -:3 clap:3 jump:3 -:30", "9:that": "-:3 jump:3 clap:3 jump:3 -:30", "9:he": "side:6 right:6 shut:1 us:30", "12:standing": "-:4 plate:4 -:4 plate:4 -:30", "12:everyone": "up+down:12 shut:1 -:30",
     "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "side:5 right:5 us:4 tear+us:6 low+us:30", "11:so": "side:6 shut:1 down:12 down+lean:30",
 }
 def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}).get("pic", f"{shot}_1")

@@ -1,0 +1,22 @@
+[
+ {
+  "id": "b08_1_up",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: he has lifted the flat hand on the left off the music: this hand hangs in the air now, as high as his cream scarf, with the palm down, and the top sheet of music below it lies free. Handmade clay stop-motion, sharp, no text.",
+  "w": 672,
+  "h": 640,
+  "seed": 9670,
+  "refs": [
+   "looks/crops/b08_1_64_528_480_928.png"
+  ]
+ },
+ {
+  "id": "b34_1_look",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: both of her small black pupils have slid into the right corners of her eyes: she looks at something on the right side of the picture. Handmade clay stop-motion, sharp, no text.",
+  "w": 480,
+  "h": 384,
+  "seed": 9922,
+  "refs": [
+   "looks/crops/b34_1_240_416_480_608.png"
+  ]
+ }
+]
