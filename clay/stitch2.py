@@ -106,7 +106,7 @@ class Film2(st.Film):
     def total(s): return math.ceil(END * FPS)
     def pose(s, n):
         t = n / FPS; q = max(i for i in range(len(CUT) - 1) if CUT[i] <= t + 1e-6); SHOTS[q][2](s, t - CUT[q], CUT[q + 1] - CUT[q])
-        if hasattr(s, "hookm"): c = s.hookm.inputs["Base Color"].default_value; g = rgb(C["white"]); s.hookm.inputs["Metallic"].default_value = clamp((g[2] - c[2]) / (g[2] - rgb(C["yellow"])[2]))      # brass is a metal, porcelain is not
+        if hasattr(s, "hookm"): [paint(s.sets["stitch"].m[k], C["yellow"]) for k in ("hook", "coil", "blue")]; s.hookm.inputs["Metallic"].default_value = 1      # the hook is brass and the second thread is gold from the first picture to the last
         return SHOTS[q][1]
     def shoot(s, n, path):
         """one picture; when the machine runs very fast it is a mean of several moments, as in a real camera"""

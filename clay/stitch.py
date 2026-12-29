@@ -115,7 +115,8 @@ class Stitch:
             a = .62 * bulge; mid = lambda u: UNDER + (ez - UNDER) * u; R += down + [(-.02 + sway * .5, yf - .02 - a * .55, mid(.22)), (sway, yf - .03 - a, mid(.50) - .06 * bulge), (sway * .6, yf - .03 - a * .72, mid(.80) - .10 * bulge)] + eye + up; return R, B
         c = math.radians(psi); r = 1.80 * held + (RB + .09) * (1 - held); P = np.array([math.sin(c) * r, math.cos(c) * r]); H = np.array([0, UNDER]); u = P - H; u /= np.linalg.norm(u) + 1e-9; d = .17 * held + .03 * (1 - held); front, rear = -.80 * held - 1.20 * (1 - held), -.24 * held - .22 * (1 - held); at = lambda k, y: (P[0] + u[0] * k, y, P[1] + u[1] * k); lerp = lambda f, y: (P[0] * f, y, UNDER + (P[1] - UNDER) * f); below = ez < UNDER - .20
         T = np.array([0, ez if below else UNDER]); bk = lambda f, y: (P[0] * f, y, T[1] + (P[1] - T[1]) * f); far = min(1., np.linalg.norm(P - T) / 1.2)
-        R += down + [lerp(.18, -.45 - .25 * far), lerp(.42, -.75 - .47 * far), lerp(.74, -.85 - .36 * far), at(.02, front - .05), at(d, (front + rear) / 2 - .05), at(.02, rear + .05)] + ([bk(.70, -.20 + .08 * far), bk(.35, -.26 + .10 * far)] if far > .3 else [])
+        slim = soft(seg(psi, 238, 325)) * (1 - held); slim_ = lambda y: y + (-.60 - y) * .72 * slim; d += .16 * slim      # past the spool the loop is pulled up: it gets narrow and round
+        R += down + [lerp(.18, slim_(-.45 - .25 * far)), lerp(.42, slim_(-.75 - .47 * far)), lerp(.74, slim_(-.85 - .36 * far)), at(.02, slim_(front - .05)), at(d, slim_((front + rear) / 2 - .05)), at(.02, slim_(rear + .05))] + ([bk(.70, slim_(-.20 + .08 * far)), bk(.35, slim_(-.26 + .10 * far))] if far > .3 else [])
         R += eye + up if below else [(0, -.12, UNDER - .10), (.045, yh + .06, UNDER + .05), (.045, yh + .05, TOP - .04), (.07, yh, TOP + .10)] + ([(.02, yf, min(ez - .1, TOP + .4))] + eye if over else []) + up
         return R, B
     # ---- one state for every moment
