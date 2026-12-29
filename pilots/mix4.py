@@ -190,7 +190,7 @@ def dionysus():
 MUSIC = dict(davinci=davinci, daedalus=daedalus, diogenes=diogenes, dionysus=dionysus)
 if SET != "four": exec(compile(open(f"{HERE}/tunes_{SET}.py").read(), f"tunes_{SET}.py", "exec"))      # other stories, other music: SET=five
 
-DUCK, DUCKFX = [float(x) for x in os.environ.get("DUCK", {"four": ".60,.25", "six": ".76,.55"}.get(SET, ".68,.50")).split(",")]      # how far music and sounds step back while somebody speaks
+DUCK, DUCKFX = [float(x) for x in os.environ.get("DUCK", {"four": ".60,.25", "six": ".76,.55", "seven": ".60,.45"}.get(SET, ".68,.50")).split(",")]      # how far music and sounds step back while somebody speaks
 def track():
     v, sr = sf.read(f"{HERE}/work/{ch}_{SET}.flac", dtype="float32"); v = v if v.ndim == 1 else v.mean(1)
     if sr != SR: a, b = tempfile.mktemp(".wav"), tempfile.mktemp(".wav"); sf.write(a, v, sr); subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-ar", str(SR), "-c:a", "pcm_f32le", b]); v, _ = sf.read(b, dtype="float32")
@@ -209,4 +209,4 @@ if __name__ == "__main__":
     w = tempfile.mktemp(".wav") if film else arg[0]; raw = tempfile.mktemp(".wav"); sf.write(raw, track(), SR, subtype="FLOAT"); i, _ = loudness(raw); subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", f"volume={-15 - i:.2f}dB,alimiter=limit=0.80:level=false:attack=3:release=80", "-ar", str(SR), w]); print("loudness %.1f LUFS, peak %.1f dB" % loudness(w), flush=True)
     if film:
         src, out = arg[0], arg[1]; crf = arg[3] if len(arg) > 3 else "18"; tag = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=color_space", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip(); vf = "format=yuv420p" if tag == "bt709" else "scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv,format=yuv420p"
-        subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-i", w, "-map", "0:v", "-map", "1:a", "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", crf, *(["-x264-params", "aq-mode=3"] if SET == "six" else []), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(total), out]); print(out, os.path.getsize(out) // 1000000, "MB")
+        subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-i", w, "-map", "0:v", "-map", "1:a", "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", crf, *(["-x264-params", "aq-mode=3"] if SET == "six" or (SET, ch) == ("seven", "daedalus") else []), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(total), out]); print(out, os.path.getsize(out) // 1000000, "MB")
