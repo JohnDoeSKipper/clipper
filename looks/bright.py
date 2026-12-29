@@ -5,7 +5,7 @@ A shot: (id, where it starts, picture, people, movement, kind, light). Where it 
 """
 
 CLAY = "Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints."
-EYES = "Every person is a clay puppet with a very big smooth egg-shaped head on a small body, two very big round bulging eyeballs of cream white clay set wide apart, each with one small round matte black pupil, thick half-closed upper eyelids like pads of clay, thick lower eyelids, thick rolled eyebrows, a long soft sausage nose, a tiny thin mouth, simple round ears that stick out, and hair made as one mass of combed clay strands. Deadpan faces."
+EYES = "Every person is a clay puppet with a very big smooth egg-shaped head on a small body and two very big round bulging eyeballs of cream white clay, each with one small round matte black pupil. The eyelids are heavy and sleepy: a thick pad of skin-coloured clay hangs down over the upper third of each eyeball, a second thick pad sits below it. Thick rolled eyebrows, a long soft sausage nose, a tiny thin straight mouth, simple round ears that stick out, hair made as one mass of combed clay strands. Deadpan, nobody smiles, no red cheeks."
 HANDS = "The hands are chunky clay hands with thick round fingers and small flat pressed-in nails, one even skin colour. No face and no head in the picture."
 LIGHT = {
     "day": "Bright soft daylight, turquoise sky, plain strong colours.",
@@ -17,7 +17,7 @@ END = "Clean, simple picture with one clear subject in the middle, sharp focus o
 MOVE = "Handmade clay stop-motion on twos, twelve poses a second: every move is quick, snaps into a clear new pose and then holds completely still. Faces, hands, clothes and things keep exactly their shape and colour, nothing new appears. The camera does not move. No talking."
 
 PEOPLE = {
-    "shep": "a skinny young shepherd of ancient Greece with a big mop of chestnut brown curls, sunburnt orange-brown skin, a long drooping nose and a cream wool tunic that leaves one shoulder bare, tied with a rope",
+    "shep": "a skinny young shepherd of ancient Greece with a mop of chestnut brown wavy hair, light sunburnt skin, a long drooping nose and a cream wool tunic with a rope as a belt",
     "old": "an old shepherd with a bald head, a huge white beard and a moss green cloak",
     "fat": "a round young shepherd with a red felt cap, chubby cheeks and a mustard yellow cloak",
     "king": "a fat king with a tall gold crown, a curled black beard and a purple robe with a gold edge",
@@ -25,7 +25,7 @@ PEOPLE = {
     "you": "a tired man of today with messy ginger hair, a short ginger beard and a chunky knitted mustard yellow sweater",
     "beeth": "Ludwig van Beethoven, a stocky man of fifty with a huge swirling mane of grey hair that stands up in all directions, thick dark eyebrows, a grumpy frown, a bottle-green tailcoat and a cream scarf tied at the neck",
     "second": "a slim conductor with sleek black hair parted in the middle, long side whiskers, a thin pointed nose and a deep turquoise tailcoat",
-    "singer": "a young singer of twenty with dark hair in a high knot, red cheeks and a lilac dress",
+    "singer": "a young opera singer of twenty with black hair in a high knot and a lilac ball gown of 1824 with short puffed sleeves and a white lace collar",
     "she": "a tired woman of forty with auburn hair in a loose bun, freckles and a lilac cardigan",
     "boy": "a boy of ten with messy auburn hair, freckles and a striped turquoise and white shirt",
 }

@@ -80,12 +80,12 @@ def diogenes():
     gone, only, pal, king, crown, plato, ask, you, seen, last = w(5, "Gone"), A[6], A[7], w(7, "And"), A[8], A[9], A[10], A[11], A[14], A[15]
     # a ring, a crack, a dead man
     q, n = b.fit(.10, A[3] - .10); m, c = sly(0, n); b.sing("gtr", .10, m, q, 88, 0, swing=SW, end=A[3] - .1); b.comp(.10, A[3] - .1, c, q, 44, "gtr"); b.low(A[1] - .02 if False else .10 + 8 * q, A[3] - .1, " ".join(c.split()[1:] + ["Dm"]), q, 74)
-    b.n("str", w(1, "At") - .1, (38, 45, 53), w(1, "It's") - w(1, "At"), 44); b.n("vc", w(1, "And"), 38, 2.2, 60); b.n("bsn", w(1, "dead") - .05, 45, .5, 62); b.n("bsn", w(1, "man") - .05, 38, .9, 66); b.n("harp", w(1, "hollow") - .1, (57, 62, 69), 1.4, 50)
+    b.n("str", w(1, "At") - .1, (38, 50, 53), w(1, "It's") - w(1, "At"), 44); b.n("vc", w(1, "And"), 38, 2.2, 60); b.n("bsn", w(1, "dead") - .05, 45, .5, 62); b.n("bsn", w(1, "man") - .05, 38, .9, 66); b.n("harp", w(1, "hollow") - .1, (57, 62, 69), 1.4, 50)
     # by the fire: the whole little band
     q, n = b.fit(A[3] - .1, gone - .06); m, c = sly(0, n); a, z = A[3] - .1, gone - .06; b.low(a, z, c, q, 84, "walk"); b.comp(a, z, c, q, 54); b.brush(a, z, q, 40, SW); b.sing("cl", a, m, q, 70, 0, swing=SW, end=z)
     t = gone + .60; b.n("bsn", t, 38, .22, 78); b.n("bsn", t + .24, 45, .30, 70)
     # an honest man. Or only a watched one
-    z = pal - .15; b.n("str", only - .05, (50, 57, 62, 65), w(6, "Or") - only, 50); b.n("gtr", only, (50, 57, 65), 1.8, 60); t = w(6, "Or") - .05; b.n("str", t, (46, 58, 62, 65), (z - t) / 2, 52); b.n("str", t + (z - t) / 2, (45, 55, 61, 64), (z - t) / 2, 56); [b.n("gtr", t + k * (z - t) / 8, tone(p), .9, 66) for k, p in enumerate("F5 E5 D5 C5 Bb4 A4 G4 E4".split())]
+    z = pal - .15; b.n("str", only - .05, (50, 57, 62, 65), w(6, "Or") - only, 50); b.n("gtr", only, (50, 57, 65), 1.8, 60); t = w(6, "Or") - .05; b.n("str", t, (46, 58, 62, 65), (z - t) / 2, 52); b.n("str", t + (z - t) / 2, (45, 55, 61, 64), (z - t) / 2, 56); [b.n("gtr", t + k * (z - t) / 8, tone(p), .9, 66) for k, p in enumerate("F5 D5 C5 Bb4 A4 G4 E4 C#4".split())]
     # he walks past the guards: on tiptoe, one step after the other
     q, n = b.fit(pal - .1, king - .05, .27); a, z = pal - .1, king - .05; c = " ".join(("Dm Dm Gm A7 Dm Bb Gm A7").split()[:n]); b.low(a, z, c, q, 84, "tip"); b.brush(a, z, q, 34, 0, False)
     for k in range(n * 8): x = CHORDS[c.split()[k // 8]][1]; b.n("piz", a + k * q, x[(0, 2, 1, 2, 0, 2, 1, 2)[k % 8]] + (12 if k % 16 > 7 else 0), .12, 50 + min(24, 2 * k)); k % 8 == 6 and b.n("bsn", a + k * q, x[0] - 12, .4, 66)
@@ -93,7 +93,7 @@ def diogenes():
     for k in range(n * 8): b.n("piz", a + k * q, (50, 53, 57, 58, 61, 62, 65, 69)[min(7, k * 8 // (n * 8))], .11, 60 + k); k % 2 == 0 and b.n("bass", a + k * q, 38 + (k // 4) % 2, .2, 84)
     b.n("str", a, (38, 50, 57, 58), (z - a) * .6, 56); b.n("str", a + (z - a) * .6, (39, 51, 58, 61), (z - a) * .4, 62); b.swell("str", a, z, 60, 122); b.swell("str", z, z + .1, 122, 96); b.n("cl", w(7, "behind") - .05, 82, .16, 72); b.n("cl", w(7, "behind") + .18, 81, .9, 64)
     # the crown sits, and nobody saw a thing
-    t = crown - .05; [b.n("hn", t + d, p, l, 84) for d, p, l in ((0, (50, 57), .28), (.30, (50, 57), .14), (.46, (53, 62), .62), (1.15, (57, 65), .9))]; b.n("tim", t, 38, .4, 90); b.n("tim", t + .46, 38, .4, 96); b.n("tim", t + 1.15, 45, .6, 90); b.n("bass", t, 38, .5, 92); b.n("bass", t + 1.15, 45, .8, 88); b.n("str", t, (50, 57, 62, 65), 1.1, 72); b.n("str", t + 1.15, (49, 57, 61, 64), 1.2, 74)
+    t = crown - .05; [b.n("hn", t + d, p, l, 84) for d, p, l in ((0, (50, 57), .28), (.30, (50, 57), .14), (.46, (53, 62), .62), (1.15, (57, 65), .9))]; b.n("tim", t, 38, .4, 90); b.n("tim", t + .46, 38, .4, 96); b.n("tim", t + 1.15, 41, .6, 90); b.n("bass", t, 38, .5, 92); b.n("bass", t + 1.15, 41, .8, 88); b.n("str", t, (50, 57, 62, 65), 1.1, 72); b.n("str", t + 1.15, (53, 57, 60, 65), 1.2, 74)
     t = w(8, "And") - .05; [b.n("gtr", t + k * .23, tone(p), .3, 68 - 4 * k) for k, p in enumerate("Bb4 A4 G4 F4 E4 C#4".split())]; b.n("bsn", w(8, "thing") - .02, 38, .5, 70)
     # Plato
     q, n = b.fit(plato - .1, ask - .1, .33); a, z = plato - .1, ask - .1; m, c = sly(4, n); b.sing("gtr", a, m, q, 76, 0, end=z); b.low(a, z, c, q, 62, "one"); b.held("vc", a, z, c, q, 34); b.sing("vc", a, "D4:8 " + "F4:4 D4:4 " + "Bb3:4 C#4:4 " + "D4:8", q, 62, end=z)
@@ -103,7 +103,7 @@ def diogenes():
     b.n("vib", you - .02, (62, 69, 77), 2.2, 66); b.n("bass", you - .02, 38, 1.4, 86); q, n = b.fit(A[12] - .12, seen - .12, .27); a, z = A[12] - .12, seen - .12; c = " ".join("Dm Dm Bb Bb Gm Gm A7 A7".split()[:n]) if n >= 8 else " ".join("Dm Bb Gm A7 Dm Bb Gm A7".split()[:n]); b.low(a, z, c, q, 84, "tip"); b.brush(a, z, q, 40, .0); b.comp(a, z, c, q, 46, "gtr", "arp")
     for k in range(n): x = CHORDS[c.split()[k]][1]; b.n("vib", a + (8 * k + 3) * q, x[2] + 12, 1.1, 54); b.n("vib", a + (8 * k + 6) * q, x[1] + 12, .9, 48); k % 2 and b.n("mute", a + (8 * k + 7) * q, x[0], .14, 60)
     # the stone was facing in
-    b.n("str", seen - .1, (46, 53, 58, 62), last - seen, 54); b.n("vc", seen - .1, 46, last - seen, 56); [b.n("gtr", seen + k * .30, tone(p), .9, 66) for k, p in enumerate("D5 C5 Bb4 A4 F4 D4".split())]
+    b.n("str", seen - .1, (46, 53, 58, 62), last - seen, 54); b.n("vc", seen - .1, 46, last - seen, 56); [b.n("gtr", seen + k * .30, tone(p), .32 if k < 5 else 1.4, 66) for k, p in enumerate("D5 C5 Bb4 A4 F4 D4".split())]
     q, n = b.fit(last - .05, E[15] + .15, .32); a, z = last - .05, E[15] + .15; m, c = sly(8 - n if n < 8 else 0, n); b.sing("gtr", a, m, q, 80, 0, end=w(15, "hand") - .05); b.low(a, z, c, q, 70); b.held("str", a, z, c, q, 46); b.n("cl", w(15, "alone") - .05, 69, .5, 56); e = w(15, "hand") + .05; b.n("gtr", e, (50, 57, 62, 64), 2.6, 78); b.n("bass", e, 38, 2.4, 84); b.n("vc", e, 38, 2.2, 60); b.n("harp", e + .35, (74, 81), 1.8, 44)
     x = long_(room(b.play(), wet=.22)); x = stop(x, gone - .05, gone + .52)
     if os.environ.get("BAND"): return x, -14
