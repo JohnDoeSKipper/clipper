@@ -44,7 +44,10 @@ class Puppet:
     def __init__(s, base, shot="", z=1.):      # z = how much closer: the picture is enlarged from the drawing for this size, so a closer view is as sharp as a wide one
         from upscale import up; s.up = up; s.n = base; s.shot = shot; s.small = cv2.imread(f"{IN}/pic_{base}.jpg"); assert s.small is not None, base; s.w, s.h = round(W * z / 2) * 2, round(H * z / 2) * 2; s.size = "" if s.w == W else f"@{s.w}"; s.k = s.w / s.small.shape[1]; s.P = {"-": kept(base + s.size, [f"{IN}/pic_{base}.jpg"], lambda: s.fit(up(s.small, s.w)))}
     def fit(s, x): o = (x.shape[0] - s.h) // 2; return x[o:o + s.h] if o >= 0 else cv2.copyMakeBorder(x, -o, s.h - x.shape[0] + o, 0, 0, cv2.BORDER_REPLICATE)
-    def view(s, n, at): x, y = [round(min(max(a * d - v / 2, 0), d - v)) for a, d, v in ((at[0], s.w, W), (at[1], s.h, H))]; return s.pose(n)[y:y + H, x:x + W]      # what the camera sees
+    def view(s, n, at):
+        a, _, b = n.rpartition("+"); e = poses(s.shot).get(b[len(s.n) + 1:]) if b.startswith(s.n + "_") else None; import tricks
+        if isinstance(e, dict) and e.get("do") in tricks.FRONT: return tricks.FRONT[e["do"]](s.view(a or "-", at), **{k: v for k, v in e.items() if k != "do"})
+        x, y = [round(min(max(a * d - v / 2, 0), d - v)) for a, d, v in ((at[0], s.w, W), (at[1], s.h, H))]; return s.pose(n)[y:y + H, x:x + W]      # what the camera sees
     def pose(s, n):
         if n in s.P: return s.P[n]
         a, _, b = n.partition("/")
