@@ -50,12 +50,12 @@ class Puppet:
         a, _, b = n.partition("/")
         if b: from poses import between; s.P[n] = between(s.pose(a), s.pose(b)); return s.P[n]
         a, _, b = n.rpartition("+"); e = poses(s.shot).get(b[len(s.n) + 1:]) if b.startswith(s.n + "_") else None
-        if isinstance(e, dict): from eyes import make; s.P[n] = make(s.pose(a) if a else s.P["-"], s.n, s.k, (round(s.small.shape[0] * s.k) - s.h) // 2, **e); return s.P[n]      # only the eyes and the head move, whatever the rest does
+        if isinstance(e, dict) and "do" not in e: from eyes import make; s.P[n] = make(s.pose(a) if a else s.P["-"], s.n, s.k, (round(s.small.shape[0] * s.k) - s.h) // 2, **e); return s.P[n]      # only the eyes and the head move, whatever the rest does
         if a: q, r = s.pose(a), s.pose(b); d = (r != s.P["-"]).any(2); s.P[n] = np.where(d[..., None], r, q); return s.P[n]      # two drawn poses at the same time, in different parts of the picture
-        s.P[n] = kept(f"{s.n}--{n}{s.size}", [f"{IN}/pic_{s.n}.jpg", f"{IN}/pic_{n}.jpg", f"{ROOT}/looks/boxes.json", f"{ROOT}/looks/poses.py"], lambda: s.lay(n)); return s.P[n]
+        s.P[n] = kept(f"{s.n}--{n}{s.size}", [f"{IN}/pic_{s.n}.jpg"] + ([f"{ROOT}/looks/tricks.py", f"{ROOT}/looks/moves.py"] if isinstance(e, dict) else [f"{IN}/pic_{n}.jpg", f"{ROOT}/looks/boxes.json", f"{ROOT}/looks/poses.py"]), lambda: s.lay(n)); return s.P[n]
     def lay(s, n):
-        from mend import paste; from moves import box; new = cv2.imread(f"{IN}/pic_{n}.jpg"); assert new is not None, n; h, w = s.small.shape[:2]; b = CUT.get(s.shot, {}).get("box", {}).get(n) or (box(s.shot, n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None)
-        c, m = paste(s.small, new, b)
+        from mend import paste; from moves import box; import tricks; h, w = s.small.shape[:2]; e = poses(s.shot).get(n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None; new = None if isinstance(e, dict) else cv2.imread(f"{IN}/pic_{n}.jpg"); assert new is not None or isinstance(e, dict), n; b = CUT.get(s.shot, {}).get("box", {}).get(n) or (box(s.shot, n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None)
+        c, m = tricks.make(s.small, **e) if isinstance(e, dict) else paste(s.small, new, b)      # by code or drawn by the model
         y, x = np.where(m > .004); out = s.P["-"].copy()
         if len(y):      # only the part that moved is enlarged and laid over the first picture
             x0, x1, y0, y1 = max(0, x.min() - 8), min(w, x.max() + 9), max(0, y.min() - 8), min(h, y.max() + 9); X0, X1, Y0, Y1 = [round(v * s.k) for v in (x0, x1, y0, y1)]; o = (round(h * s.k) - s.h) // 2; big = cv2.resize(s.up(c[y0:y1, x0:x1], X1 - X0), (X1 - X0, Y1 - Y0)); a = cv2.resize(m[y0:y1, x0:x1], (X1 - X0, Y1 - Y0))[..., None]; t0, t1 = max(0, Y0 - o), min(s.h, Y1 - o); r = slice(t0 + o - Y0, t1 + o - Y0); out[t0:t1, X0:X1] = np.rint(out[t0:t1, X0:X1] * (1 - a[r]) + big[r] * a[r]).astype(np.uint8)
@@ -81,7 +81,7 @@ def shot(job):
         F = read(clip); q = (o.get("from", 0.) + u) * 24; have = len(F)
         for n in range(n0, n1): k = min(have - 1, int(q + (n - n0) // 2 * 2)); f = F[k]; f = f if f.shape[1] == W else cv2.resize(f, (W, round(f.shape[0] * W / f.shape[1])), interpolation=cv2.INTER_LANCZOS4); y = (f.shape[0] - H) // 2; save(n, closer(f[y:y + H] if y > 0 else f, z, at))
         return i, n1 - n0, f"clip {have}"
-    import moves; plan = (o.get("again", {}).get(key) or moves.AGAIN[key]) if key else o.get("plan") or {**moves.RING, **moves.BEETHOVEN}[i][1]; name = lambda n: "/".join("+".join(x if x == "-" or "_" in x else f"{p}_{x}" for x in y.split("+")) for y in n.split("/")); spec = poses(i); eye = p in __import__("eyes").known(); home = lambda n: all(x == "-" or (eye if isinstance(spec.get(x[len(p) + 1:]), dict) and x.startswith(p + "_") else os.path.exists(f"{IN}/pic_{x}.jpg")) for y in n.split("/") for x in y.split("+"))
+    import moves; plan = (o.get("again", {}).get(key) or moves.AGAIN[key]) if key else o.get("plan") or {**moves.RING, **moves.BEETHOVEN}[i][1]; name = lambda n: "/".join("+".join(x if x == "-" or "_" in x else f"{p}_{x}" for x in y.split("+")) for y in n.split("/")); spec = poses(i); eye = p in __import__("eyes").known(); home = lambda n: all(x == "-" or ((eye if "do" not in e else "empty" not in e or os.path.exists(f"{IN}/pic_{e['empty']}.jpg")) if isinstance(e, dict) else os.path.exists(f"{IN}/pic_{x}.jpg")) for y in n.split("/") for x in y.split("+") for e in [spec.get(x[len(p) + 1:]) if x.startswith(p + "_") else None])
     P = Puppet(p, i, z); L = [n for n, k in ((name(n), int(k)) for n, k in (x.rsplit(":", 1) for x in plan.split())) for _ in range(k) if home(n)] or ["-"]; q = 0
     last = None
     for n in range(n0, n1):      # a pose that is held is the same file again

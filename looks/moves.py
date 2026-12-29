@@ -5,7 +5,7 @@ A pose is a sentence = the picture model draws the finished picture again with o
 looks/boxes.json: {"r02": {"*": [x0, y0, x1, y1], "hide": null}} = only this part of the first picture is drawn again (a third of the time, and the rest cannot change); "*" = for all poses of the shot, null = the whole picture
 A shot: ({pose: what is different from the first picture}, "how long each pose stays, in twelfths of a second"). "-" is the first picture, a/b is halfway between a and b, a+b both at once, the last one stays until the cut.
 """
-import json, os, sys
+import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); IN = f"{HERE}/in"
 SAME = "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: "
 SAME_T = "Exactly the same picture again: the same clay things, the same shapes and colours, the same camera, the same light, the same background, nothing else has moved. There is no face, no doll and no person in the picture. Only one thing is different: "      # for pictures without a face: with the words above, the model puts puppets into them
@@ -13,6 +13,11 @@ CLAY = " Handmade clay stop-motion, sharp, no text."
 def E(x=None, y=None, lid=0, who=None, tilt=0, dx=0, dy=0):
     """the eyes: x -1 = far left, 1 = far right, y -1 = up, 1 = down, None = as they are; lid 0 = open, 1 = shut; who = which eyes (numbers from looks/eyes.json); tilt, dx, dy = the head leans and moves a little with them"""
     return {"look": [x, y] if (x, y) != (None, None) else None, "lid": lid, "who": who, "tilt": tilt, "dx": dx, "dy": dy}
+
+PRINTS = [[(175, 1000), (200, 972), (245, 953), (284, 955), (304, 978), (324, 996), (322, 1030), (300, 1042), (312, 1075), (316, 1110), (300, 1152), (262, 1184), (225, 1186), (203, 1150), (183, 1080), (174, 1030)], [(370, 960), (393, 933), (440, 928), (482, 943), (508, 985), (512, 1040), (508, 1090), (487, 1134), (450, 1154), (420, 1142), (386, 1095), (382, 1060), (398, 1040), (376, 1000)], [(302, 838), (318, 808), (355, 793), (397, 798), (416, 830), (408, 862), (386, 888), (345, 896), (320, 877), (314, 855)], [(314, 740), (333, 723), (365, 718), (398, 733), (401, 755), (387, 778), (355, 785), (333, 772)], [(316, 690), (333, 674), (365, 671), (387, 688), (379, 704), (345, 714), (323, 706)]]      # outlines of the footprints in r17
+def T(do, **k):
+    """a small thing that moves by code (looks/tricks.py)"""
+    return {"do": do, **k}
 
 RING = {
     "r01": ({"off": "the ring has come off the grey finger, the two orange fingers hold it a little higher, in the air above the tip"}, "-:5 -/off:1 -:3 off:1 off:20"),
@@ -31,19 +36,19 @@ RING = {
     "r14": ({"jump": "the old man leans back in surprise, his eyebrows raised high", "slide": E(-.85, 0), "shut": E(lid=1)}, "-:2 jump:9 -:30"),
     "r15": ({"shut": E(lid=1), "half": E(lid=.55), "side": E(.85, 0, .2, tilt=2), "us": E(0, 0, .3), "grin": "one corner of his small mouth is raised a little to a tiny crooked smile"}, "-:7 half:1 shut:1 half:1 side:7 us:5 grin+us:30"),
     "r16": ({"side": E(.85, 0), "down": E(0, .8), "shut": E(lid=1)}, "-:8 side:9 shut:1 -:30"),
-    "r17": ({"clean": "there are no footprints, the yellow sand of the path is smooth"}, "clean:3 -:30"),
+    "r17": ({f"p{n}": T("appear", places=PRINTS, n=n, grain=(352, 1050)) for n in range(5)}, "p0:3 p1:3 p2:3 p3:3 p4:3 -:30"),
     "r18": ({"ajar": "the red door stands half open, behind it is darkness", "wide": "the red door stands wide open, both wings are turned to the inside, behind the door frame is only darkness", "left": E(.8, 0, 0, [0, 1]), "right": E(-.8, 0, 0, [2, 3]), "both": E(None, None)}, "-:3 ajar:2 wide:5 wide+left:4 wide+right:30"),
     "r19": ({"side": E(.9, 0, tilt=2, dx=.05), "shut": E(lid=1), "bulge": "the yellow curtain has a big bulge, as if somebody stood behind it"}, "-:6 shut:1 -:3 side:7 bulge+side:30"),
-    "r20": ({"bend": "all candle flames are bent to the right, as if somebody had just walked past them"}, "-:4 bend:2 -/bend:2 bend:30"),
+    "r20": ({n: T("lean", flames=[(65, 545, 613, 13), (183, 551, 606, 14), (683, 559, 622, 13)], by=by) for n, by in dict(a=(22, 0, 0), b=(10, 24, 0), c=(-6, 8, 0), d=(0, -5, 20), e=(0, 0, 16)).items()}, "-:1 a:2 b:2 c:2 d:2 e:1 -:30"),
     "r21": ({"side": E(-.9, 0)}, "-:3 side:30"),
     "r22": ({"shut": E(lid=1), "side": E(.85, .1), "us": E(0, .3), "slip": "the big gold crown has slipped down and sits crooked over one of his eyebrows"}, "-:6 side:6 shut:1 us:7 slip:30"),
     "r23": ({"up": E(0, -.9), "side": E(.6, 0), "down": E(0, .8)}, "-:6 up:7 side:30"),
     "r24": ({"write": "his hand with the pen has moved a little to the left on the scroll", "down": "his head is bent and he looks down at the scroll", "turn": "his head is turned to the left", "shut": E(lid=1)}, "down:3 down+write:3 down:3 down+write:3 down:4 -:8 shut:1 -:5 turn:30"),
-    "r25": ({"lie": "the ring has fallen over and lies flat on the scroll"}, "-:6 lie:30"),
+    "r25": ({n: T("roll", thing=[(361 + 107 * math.cos(t / 36 * math.pi), 668 + 114 * math.sin(t / 36 * math.pi)) for t in range(72)], foot=(361, 781), by=by, r=113) for n, by in dict(a=-16, b=13, c=-7, d=3).items()}, "-:2 a:2 b:2 c:2 d:1 -:30"),
     "r26": ({"look": E(-.4, .85, .2, tilt=-1.5, dy=.04), "us": E(0, 0, .3), "shut": E(lid=1), "grin": "one corner of his mouth is raised in a small crooked smile"}, "look:8 us:5 shut:1 us:3 grin+us:30"),
     "r27": ({"look": E(-.4, .85, .2, tilt=-1.5, dy=.04), "us": E(0, 0, .25), "grin": "one corner of his mouth is raised in a small crooked smile"}, "look:6 us:4 grin+us:30"),
     "r28": ({"look": E(.85, 0, 0, [0, 1]), "back": E(-.85, 0, 0, [2, 3])}, "-:3 look:3 look+back:30"),
-    "r29": ({"sink": "the two heaps of clothes have sunk down flat on the floor"}, "-:4 sink:30"),
+    "r29": ({n: T("sink", heaps=[(34, 346, 768, 996), (358, 682, 772, 994)], k=k, up=up, ground=[(-9, 846), (70, 786), (180, 762), (694, 758), (694, 1008), (-9, 1008)], corner=[(0, 799), (350, 796), (703, 789)]) for n, k, up in (("a", (1.35, 1.4), (520, 430)), ("b", (1.3, 1.35), (190, 120)), ("c", (.8, .78), (0, 0)), ("d", (1.1, 1.08), (0, 0)))}, "a:1 b:1 c:2 d:2 -:30"),
     "r30": ({"down": E(0, .8, .45), "shut": E(lid=1), "side": E(.8, .1)}, "down:7 shut:1 -:5 side:30"),
     "r31": ({"back": "the red car has rolled away to the left, there is a gap between the two cars now, and only half of the red car can be seen"}, "-:7 -/back:1 back:30"),
     "r32": ({"us": E(-.3, 0), "shut": E(lid=1), "low": "he has slid far down in his seat: only his hair, his eyebrows and his eyes can still be seen above the lower edge of the car window, his hands still hold the wheel"}, "-:2 us:5 shut:1 -:1 low:30"),
@@ -68,7 +73,7 @@ BEETHOVEN = {
     "b06": ({"bow": "the violin bow has moved further down", "look": E(.85, 0)}, "-:3 bow:3 -:3 bow:3 -:3 bow:3 look:30"),
     "b07": ({"walk": "the people have each gone one step further up the stairs, and the carriage has rolled forward a little"}, "-:5 walk:5 -:0 walk:30"),
     "b08": ({"up": "he has lifted the flat hand on the left off the music: this hand hangs in the air now, as high as his cream scarf, with the palm down, and the top sheet of music below it lies free", "blink": E(lid=1, who=[2, 3]), "help": E(.05, .1, who=[2, 3])}, "-:3 up:3 blink:2 -:3 up:3 blink:1 -:30"),
-    "b09": ({"glow": "more candles of the chandelier are burning, and it is a little brighter"}, "-:8 glow:30"),
+    "b09": ({f"c{n}": T("candles", flames=[(393, 247, 283, 11), (302, 248, 282, 10), (264, 271, 299, 10), (442, 270, 299, 10), (337, 281, 312, 8)], n=n, torch=(330, 760, 520), dark=.6) for n in range(5)}, "c0:3 c1:2 c2:2 c3:2 c4:2 -:30"),
     "b10": ({"side": E(.9, -.1, .1, [0, 1]), "they": E(.7, .4, 0, [2, 3, 4]), "shut": E(lid=1, who=[0, 1])}, "-:9 shut:1 side:8 -:30"),
     "b11": ({"eye": "his finger now points at his own eye, and the eye is wide open"}, "-:8 eye:30"),
     "b12": ({"swing": "both arms of the man in front are swung over to the left side", "sign": "the man behind has bent his raised finger, his hand is a little lower", "him": E(-.75, .5, 0, [0, 1]), "us": E(0, 0, .25, [0, 1])}, "-:3 swing:3 sign:3 swing:3 him:5 swing+him:3 sign+him:3 swing+us:3 us:3 sign+us:3 swing+us:30"),
@@ -82,7 +87,7 @@ BEETHOVEN = {
     "b21": ({"shut": "all three mouths are closed", "fist": "the officer on the left has lifted one fist high above his cap"}, "-:3 shut:2 fist:4 shut:2 fist:30"),
     "b22": ({"read": E(-.5, .8, .3), "on": E(.35, .85, .3), "crowd": "all the little people far behind have lifted their arms higher", "finger": "his pointing finger has moved further to the right along the line of notes"}, "read:3 crowd+read:3 read:3 crowd+on:3 on:3 crowd+finger+on:3 finger+on:3 crowd+finger+on:30"),
     "b23": ({"left": E(-.85, 0), "right": E(.85, .1, tilt=2.5), "shut": E(lid=1), "us": E(0, 0)}, "-:6 left:6 right:6 shut:1 us:30"),
-    "b24": ({"bare": "the lilac dress and the lilac shoes are gone: on the left there is only the empty wooden floor and the red curtain behind it", **{f"w{i}": dict(walk=i) for i in range(7)}}, "bare:0 w0:3 w1:2 w2:3 w3:2 w4:3 w5:2 w6:30"),
+    "b24": ({"bare": "the lilac dress and the lilac shoes are gone: on the left there is only the empty wooden floor and the red curtain behind it", **{f"w{i}": T("come", empty="b24_2_bare", dx=dx, dy=dy) for i, (dx, dy) in enumerate(((-300, 0), (-225, -8), (-150, 0), (-90, -8), (-40, 0), (-12, -6)))}}, "bare:0 w0:2 w1:2 w2:2 w3:2 w4:1 w5:1 -:30"),
     "b25": ({"up": E(-.6, -.8, 0, None, tilt=-2), "sleeve": E(-.7, .7, .2), "tug": "she has pulled the green sleeve further towards herself, it is folded"}, "sleeve:4 tug+sleeve:4 sleeve:2 tug+up:30"),
     "b26": ({"us": E(0, 0), "side": E(.85, 0), "shut": E(lid=1)}, "-:6 side:5 shut:1 us:30"),
     "b27": ({"side": E(-.85, 0), "right": E(.85, 0), "us": E(0, 0), "shut": E(lid=1), "tear": "one single small round drop of clear clay water, a tear, hangs on the skin directly below the eyeball on the left", "low": "one single small round drop of clear clay water, a tear, has rolled down over the cheek on the left and hangs beside the corner of the mouth"}, "-:6 side:7 right:7 shut:1 us:9 tear+us:30"),
