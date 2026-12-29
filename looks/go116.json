@@ -1,0 +1,29 @@
+[
+{
+"id": "sun_plato",
+"pic": "looks/in/pic_sun_plato.jpg",
+"p": "The old man blinks once, his pupils jump down to the scroll and back up to us, and his white eyebrows go up one step. Handmade clay stop-motion on twos: every move is one quick snap into a new pose, then everything holds completely still. The camera does not move. The background, the clothes and the shape of the face stay exactly the same.",
+"seed": 31,
+"w": 704,
+"h": 1280,
+"frames": 33
+},
+{
+"id": "sun_beeth2",
+"pic": "looks/in/pic_sun_beeth2.jpg",
+"p": "The man on the box beats time with both arms: both arms snap down, then up again, then he holds them up. His hair wobbles. Handmade clay stop-motion on twos: every move is one quick snap into a new pose, then everything holds completely still. The camera does not move. The background, the clothes and the shape of the face stay exactly the same.",
+"seed": 32,
+"w": 704,
+"h": 1280,
+"frames": 33
+},
+{
+"id": "sun_shep1",
+"pic": "looks/in/pic_sun_shep1.jpg",
+"p": "The young man blinks once, his pupils jump to the left, then to the right, then back to the ring. Handmade clay stop-motion on twos: every move is one quick snap into a new pose, then everything holds completely still. The camera does not move. The background, the clothes and the shape of the face stay exactly the same.",
+"seed": 33,
+"w": 704,
+"h": 1280,
+"frames": 33
+}
+]
