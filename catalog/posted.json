@@ -189,6 +189,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-29",
    "at": "2026-12-29T05:45+08:00"
+  },
+  "water-lilies": {
+   "channel": "paintings",
+   "handed_out": "2026-12-30",
+   "at": "2026-12-30T00:28+08:00"
   }
  },
  "philosophy": {
@@ -381,6 +386,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-29",
    "at": "2026-12-29T05:45+08:00"
+  },
+  "heinz-dilemma": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-30",
+   "at": "2026-12-30T00:28+08:00"
   }
  }
 }
