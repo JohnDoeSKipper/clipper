@@ -39,6 +39,17 @@ def hop(*up):
 OLD_14 = [(20, 520), (34, 440), (60, 400), (110, 384), (160, 392), (205, 440), (225, 470), (232, 510), (226, 560), (240, 620), (230, 680), (190, 712), (150, 705), (110, 680), (70, 610), (55, 570), (24, 550)]      # the old man's head in r14
 FIRE_14 = [(345, 893, 1095, 72)]
 FIRE_10 = [(356, 868, 1008, 56)]
+FINGERS_42 = [[(66, 440), (70, 415), (88, 398), (105, 397), (128, 405), (145, 425), (165, 470), (205, 540), (245, 600), (235, 612), (205, 625), (185, 636), (176, 650), (165, 640), (130, 570), (90, 490), (72, 455)], [(236, 345), (240, 320), (255, 302), (285, 293), (310, 300), (330, 325), (333, 360), (332, 410), (340, 470), (345, 530), (348, 580), (330, 584), (300, 590), (275, 598), (254, 602), (248, 560), (242, 470), (240, 400)], [(405, 330), (420, 308), (450, 300), (480, 308), (496, 335), (496, 365), (485, 410), (475, 450), (470, 490), (462, 540), (440, 600), (420, 592), (390, 588), (354, 584), (362, 540), (380, 460), (395, 380)], [(520, 440), (535, 415), (555, 402), (580, 400), (605, 415), (613, 445), (608, 480), (590, 530), (570, 575), (545, 625), (527, 660), (500, 640), (470, 620), (443, 605), (470, 550), (500, 490)]]
+PALM_42 = [(176, 650), (205, 627), (235, 613), (254, 603), (300, 591), (340, 583), (390, 589), (440, 601), (500, 641), (527, 660), (532, 700), (536, 800), (510, 900), (400, 930), (250, 900), (150, 800), (100, 700), (45, 640), (40, 610), (60, 583), (100, 582), (150, 620)]
+def bent(*k): return T("limb", parts=FINGERS_42, by=[(212, 626, 6 * (1 - a), 0, 0, 1, 0, a) if i == 0 else ((0, 300, 397, 487)[i], (0, 595, 594, 634)[i], 0, 0, 0, 1, 0, a) for i, a in enumerate(k)], front=[PALM_42], top=[PALM_42], joint=0, apart=True)      # the fingers of the open hand in r42 bend towards us
+ARM_33 = [(-6, 768), (60, 700), (95, 695), (128, 702), (150, 650), (170, 610), (195, 592), (200, 565), (208, 553), (226, 556), (228, 660), (270, 640), (300, 620), (320, 620), (345, 640), (350, 668), (380, 640), (410, 610), (430, 606), (450, 625), (448, 645), (400, 720), (370, 762), (320, 795), (296, 826), (290, 850), (262, 898), (290, 945), (294, 975), (280, 996), (200, 1030), (100, 1080), (20, 1118), (-6, 1136)]
+HAND_36 = [(446, 965), (440, 925), (448, 900), (470, 885), (490, 877), (515, 876), (532, 885), (540, 905), (546, 925), (535, 945), (500, 958), (478, 966), (456, 985)]
+PLATE_36 = [(362, 750), (375, 730), (400, 717), (430, 713), (470, 718), (510, 735), (535, 760), (550, 790), (555, 820), (545, 845), (520, 865), (485, 873), (450, 868), (415, 850), (380, 825), (360, 795)]
+def wash(a, b, t): return T("nudge", parts=[HAND_36, PLATE_36], by=[(400, 990, 0, a, b), (455, 868, t, 0, 0)], fall=26)
+HEAD_32 = [(100, 590), (103, 545), (115, 522), (116, 480), (128, 430), (150, 385), (180, 370), (235, 374), (262, 374), (295, 385), (318, 405), (327, 425), (332, 455), (328, 480), (332, 505), (329, 515), (338, 530), (340, 556), (348, 570), (358, 592), (355, 612), (335, 618), (325, 625), (320, 645), (312, 655), (312, 680), (302, 698), (285, 710), (265, 713), (250, 712), (249, 726), (240, 732), (190, 712), (145, 690), (142, 660), (118, 630)]
+COAT_32 = [(108, 740), (112, 706), (122, 692), (145, 692), (190, 713), (246, 733), (256, 742), (258, 770), (262, 800), (262, 860), (110, 860)]
+def duck(d, a=0): return T("limb", parts=[HEAD_32], by=[(200, 720, a, d * .12, d)], front=[COAT_32], top=[COAT_32], joint=0, lines=[[(236, 340), (218, 400), (207, 460), (202, 520), (200, 740)]])      # the man in the car pulls his head in
+def scroll(d): return T("limb", parts=[ARM_33], by=[(0, 0, 0, round(d * .06), -d)], joint=0)
 WAVE_29 = [[(20, 540), (60, 520), (80, 480), (150, 445), (190, 460), (214, 500), (232, 520), (244, 590), (238, 640), (226, 700), (234, 725), (76, 725), (84, 700), (70, 640), (70, 585)], [(262, 470), (276, 450), (300, 452), (320, 424), (350, 422), (378, 432), (426, 452), (444, 488), (470, 502), (474, 550), (464, 610), (452, 650), (432, 690), (434, 725), (276, 725), (282, 700), (262, 640), (256, 580)], [(480, 600), (482, 556), (492, 520), (520, 500), (548, 440), (600, 424), (632, 450), (690, 545), (668, 580), (650, 640), (640, 690), (640, 725), (486, 725), (494, 700), (474, 640)]]      # three hands with handkerchiefs in b29
 CLOTHS_29 = [(180, 372, 135, 85), (505, 350, 110, 95)]
 def wave(a): return T("chain", steps=[T("nudge", parts=WAVE_29, by=[(155, 760, a, 0, 0), (355, 760, a * .8, 0, 0), (563, 760, a * 1.1, 0, 0)], fall=50), T("pull", places=[(x, y, u, v, -a * 2.6, abs(a) * .5) for x, y, u, v in CLOTHS_29])])
@@ -93,8 +104,8 @@ RING = {
     "r29": ({n: T("sink", heaps=[(34, 346, 768, 996), (358, 682, 772, 994)], k=k, up=up, ground=[(-9, 846), (70, 786), (180, 762), (694, 758), (694, 1008), (-9, 1008)], corner=[(0, 799), (350, 796), (703, 789)]) for n, k, up in (("a", (1.35, 1.4), (520, 430)), ("b", (1.3, 1.35), (190, 120)), ("c", (.8, .78), (0, 0)), ("d", (1.1, 1.08), (0, 0)))}, "a:1 b:1 c:2 d:2 -:30"),
     "r30": ({"down": E(0, .8, .45), "shut": E(lid=1), "side": E(.8, .1)}, "down:7 shut:1 -:5 side:30"),
     "r31": ({"bare": "the red car is gone: only the turquoise car with the long white scratch in its door is left, the whole length of it, on the sunny ground", **{f"c{i}": T("drive", empty="r31_2_bare", car=CAR_31, dx=-d) for i, d in enumerate((14, 40, 80, 135, 205, 290))}}, "bare:0 -:5 c0:1 c1:1 c2:1 c3:2 c4:2 c5:30"),
-    "r32": ({"us": E(-.3, 0), "shut": E(lid=1), "low": "he has slid far down in his seat: only his hair, his eyebrows and his eyes can still be seen above the lower edge of the car window, his hands still hold the wheel"}, "-:2 us:5 shut:1 -:1 low:30"),
-    "r33": ({"up": "the thumb has moved up to the upper edge of the screen"}, "-:3 up:2 -:3 up:2 -:3 up:30"),
+    "r32": ({"us": E(-.3, 0), "shut": E(lid=1), "d1": duck(24, 2), "d2": duck(50, 4), "d3": duck(76, 6), "peek": T("chain", steps=[T("gaze", base="r32_1", e=E(-.3, 0)), duck(70, 6)])}, "-:3 us:4 shut:1 d1:1 d2:1 d3:2 peek:30"),
+    "r33": ({"s1": scroll(20), "s2": scroll(46)}, "-:3 s1:1 s2:3 -:2 s1:1 s2:3 -:2 s1:1 s2:30"),
     "r34": ({"down": E(.25, .9, .25, dy=.05), "side": E(.9, .3, tilt=2), "shut": E(lid=1)}, "down:7 side:6 shut:1 down:30"),
     "r35": ({"coins": E(.6, .85, .1, [0, 1]), "sees": E(-.35, .7, 0, [2, 3], dy=.03), "away": E(.75, -.55, .15, [2, 3], tilt=3)}, "coins:3 coins+sees:4 coins+away:30"),
     "r36": ({"fist": "the fingers are closed tightly around the coins, only two coins stick out between them"}, "-:14 -/fist:1 fist:30"),
@@ -103,7 +114,7 @@ RING = {
     "r39": ({"half": "the fingers are bent half way over the palm"}, "-:14 half:30"),
     "r40": ({"left": E(-.9, .1, 0, [2, 3], tilt=-1.5), "right": E(.9, .1, 0, [2, 3], tilt=1.5), "shut": E(lid=1, who=[2, 3])}, "-:8 left:6 -:5 shut:1 -:30"),
     "r41": ({"left": E(-.85, 0, .2, tilt=-2), "down": E(0, .8, .4, dy=.05), "shut": E(lid=1)}, "-:4 left:6 shut:1 down:30"),
-    "r42": ({"back": "the hand is turned round, so that we see the back of the hand and the fingernails"}, "-:18 back:12 -:30"),
+    "r42": ({"b1": bent(.6, .56, .55, .58), "b2": bent(.74, .76, .8, .85), "b3": bent(.86, .95, 1, 1), "t1": bent(1, 1, 1, .9), "t2": bent(1, 1, .92, .82)}, "b1:3 b2:2 b3:1 -:12 t1:1 t2:3 t1:1 -:30"),
 }
 
 BEETHOVEN = {
@@ -141,7 +152,7 @@ BEETHOVEN = {
     "b33": ({"fix": T("nudge", parts=[[[(276, 690), (300, 676), (345, 690), (345, 750), (300, 752), (278, 730)], [(336, 700), (352, 672), (385, 668), (410, 690), (440, 676), (480, 676), (505, 700), (505, 740), (478, 762), (440, 755), (420, 720), (400, 745), (370, 754), (342, 738)]]], by=[(420, 712, 3.2, 0, -4)], fall=30), "stroke": T("nudge", parts=[[(390, 600), (398, 566), (425, 552), (460, 562), (470, 590), (440, 598)]], by=[(430, 580, 0, 15, 3)], fall=26), "up": E(-.4, -.8, 0, [2, 3], tilt=-2)}, "-:2 fix:3 -:2 stroke:3 up:3 stroke+up:30"),
     "b34": ({"mop": T("limb", parts=BROOM_34, by=[(248, 842, -15, 0, 0)], smoothed=2.4, top=[[(216, 780), (208, 822), (222, 851), (233, 851), (246, 830), (261, 850), (274, 842), (276, 800), (262, 780)]], front=[[(274, 740), (276, 860), (290, 900), (272, 960), (290, 990), (340, 984), (440, 984), (440, 740)]], joint=13), "boots": "two big muddy brown rubber boots with blue trouser legs stand in the front of the picture on the right, seen from close up and cut off by the upper edge, and behind them lies a row of brown muddy footprints on the clean turquoise floor", "broom": E(-.5, .7), "look": E(.75, .6)}, "broom:4 mop+broom:4 broom:4 mop+broom:4 boots+broom:3 boots+look:30"),
     "b35": ({"side": E(.8, .2), "down": E(0, .75, .35), "shut": E(lid=1), "lean": E(None, None, 0, None, tilt=3)}, "-:3 side:30"),
-    "b36": ({"plate": "her right hand has lifted the red plate a little higher out of the sink"}, "-:5 plate:4 -:5 plate:4 -:5 plate:4 -:30"),
+    "b36": ({"w1": wash(-13, -6, -2.5), "w2": wash(6, 5, 1.5), "w3": wash(13, -4, 2.5)}, "w1:2 -:1 w2:1 w3:2 -:1 w2:1 w1:2 -:1 w2:1 w3:2 -:3 w1:2 -:1 w2:1 w3:2 -:30"),
     "b37": ({"up": E(.5, -.8, 0, [0, 1]), "down": E(-.5, .8, .2, [2, 3]), "shut": E(lid=1)}, "-:6 up:6 up+down:12 shut:1 -:30"),
     "b38": ({"down": E(0, .92, .62), "shut": E(lid=1)}, "-:5 down:6 shut:1 -:30"),
     "b39": ({"up": E(.6, -.8), "sleeve": E(.7, .6, .2), "tug": "he has pulled the lilac sleeve further towards himself, it is folded"}, "sleeve:3 tug+up:30"),
@@ -152,7 +163,7 @@ BEETHOVEN = {
 AGAIN = {
     "2:and": "down:7 half:1 right:6 -:30", "4:as": "nod:3 nod2:3 nod:3 nod2:3 nod+down:3 down:30", "5:": "under:5 side:4 -:30", "5:He#2": "-:4 side:3 under:30", "5:Gone": "down:8 us:30", "9:It#2": "down:9 shut:1 -:30",
     "1:a": "door:5 bend2:1 bend:30", "8:wearing": "us:6 slip:30", "9:2,400": "down:3 down+write:2 down+write2:2 down:2 down+write:3 down+write2:2 down:2 down+write:2 down+write2:3 down:30", "13:in": "-:4 -/fist:1 fist:30",
-    "2:new": "up+beg:2 up+beg2:2 beg+blink:1 beg2:2 beg:2 help:30", "2:musicians": "-:5 they:7 -:30", "6:with": "low:3 left:3 low:3 right:3 low:3 left:3 -:30", "7:whole": "c:2 d:2 a:2 b:2 " * 3 + "c:9", "9:that": "b:2 c:2 d:2 a:2 " * 2 + "b:9", "9:he": "side:6 right:6 shut:1 us:30", "12:standing": "-:4 plate:4 -:4 plate:4 -:30", "12:everyone": "up+down:12 shut:1 -:30",
+    "2:new": "up+beg:2 up+beg2:2 beg+blink:1 beg2:2 beg:2 help:30", "2:musicians": "-:5 they:7 -:30", "6:with": "low:3 left:3 low:3 right:3 low:3 left:3 -:30", "7:whole": "c:2 d:2 a:2 b:2 " * 3 + "c:9", "9:that": "b:2 c:2 d:2 a:2 " * 2 + "b:9", "9:he": "side:6 right:6 shut:1 us:30", "12:standing": "w1:2 -:1 w2:1 w3:2 -:1 w2:1 w1:2 -:1 w2:1 w3:2 -:30", "12:everyone": "up+down:12 shut:1 -:30",
     "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "side:5 right:5 us:4 tear+us:6 low+us:30", "11:so": "side:6 shut:1 down:12 down+lean:30",
 }
 def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}).get("pic", f"{shot}_1")
