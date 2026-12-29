@@ -15,11 +15,11 @@ right = lambda who: f"the small black pupils of {who} have moved all the way to 
 RING = {
     "r01": ({"off": "the ring has come off the grey finger, the two orange fingers hold it a little higher, in the air above the tip"}, "-:4 -/off:1 -:3 off:1 off:20"),
     "r02": ({"left": left("the shepherd"), "right": right("the shepherd")}, "-:8 left:5 right:30"),
-    "r03": ({"hop": "the four sheep and the shepherd have all hopped one step back from the crack"}, "-:8 -/hop:1 hop:30"),
-    "r04": ({"us": "the sheep's small black pupils look straight at us"}, "-:5 us:30"),
+    "r03": ({"hop": "the three sheep and the shepherd have all hopped one step away from the black crack"}, "-:8 -/hop:1 hop:30"),
+    "r04": ({"down": "the sheep's small black pupils look down at the crack in front of its hooves"}, "down:6 -:30"),
     "r05": ({"bend": "the small shepherd has bent forward and looks into the small door with his head in front of it"}, "-:15 -/bend:1 bend:30"),
     "r06": ({"open": "the small door stands wide open, inside it is pitch black, and the fist is held a little away from it"}, "-:4 open:30"),
-    "r07": ({"web": "a tiny brown spider hangs on a thin thread below the big nose"}, "-:14 web:30"),
+    "r07": ({"web": "a small round brown clay spider with eight legs sits in the middle of the cobweb"}, "-:14 web:30"),
     "r08": ({"fist": "the hand is closed to a fist around the ring"}, "-:6 -/fist:1 fist:30"),
     "r09": ({"left": left("the shepherd"), "right": right("the shepherd")}, "left:4 right:30"),
     "r10": ({"a": "the clay flames of the camp fire have another shape and lean to the left", "b": "the clay flames of the camp fire have another shape, higher and narrower"}, "-:2 a:2 b:2 -:2 a:2 b:2 -:2 a:2 b:2 -:2 a:2 b:2 -:2 a:2 b:2 -:2 a:2 b:2"),
@@ -30,16 +30,16 @@ RING = {
     "r15": ({"shut": SHUT, "us": "his eyes are wide open and the pupils look straight at us", "grin": "his eyes are wide open, the pupils look straight at us, and one corner of his small mouth is raised a little"}, "-:7 shut:1 -:6 us:9 grin:30"),
     "r16": ({"side": "all pupils of all the men and all the sheep have moved to the right edge of the eyeballs"}, "-:14 side:30"),
     "r17": ({"far": "there are four more footprints in the sand, further up the path, right in front of the gate"}, "-:12 far:30"),
-    "r18": ({"ajar": "the tall red door between the guards stands half open, behind it is darkness", "peek": "the tall red door between the guards stands wide open, behind it is darkness, and the pupils of the guard on the right look sideways at the door"}, "-:5 ajar:2 peek:30"),
-    "r19": ({"flat": "the yellow curtain hangs straight and flat, and the queen's pupils look into the mirror"}, "flat:12 -:30"),
+    "r18": ({"ajar": "the red door stands half open, behind it is darkness", "wide": "the red door stands wide open, both wings are turned to the inside, behind the door frame is only darkness", "peek": "the small black pupils of the guard have moved all the way to the left edge of the eyeballs"}, "-:4 ajar:2 wide:7 wide+peek:30"),
+    "r19": ({"side": "the small black pupils of the queen have moved all the way to the right edge of the eyeballs, she listens", "bulge": "the yellow curtain has a big bulge, as if somebody stood behind it"}, "-:8 side:8 side+bulge:30"),
     "r20": ({"bend": "all candle flames are bent to the right, as if somebody had just walked past them"}, "-:4 bend:2 -/bend:2 bend:30"),
     "r21": ({"side": left("the king")}, "-:4 side:30"),
     "r22": ({"shut": SHUT, "slip": "the big gold crown has slipped down and sits crooked over one of his eyebrows"}, "-:8 shut:1 -:9 slip:30"),
-    "r23": ({"look": "the pupils of the man in the middle look straight at us", "up": "the man in the middle looks up at the ceiling with his chin raised"}, "-:7 look:9 up:30"),
+    "r23": ({"up": "the man in front looks up at the ceiling, his pupils are at the upper edge of the eyeballs", "other": "his small black pupils have moved all the way to the left edge of the eyeballs"}, "-:7 up:8 up+other:30"),
     "r24": ({"write": "his hand with the pen has moved a little further to the right on the scroll", "up": "he has lifted his head, his white eyebrows are raised, and he looks straight at us; his hand with the pen rests on the scroll"}, "-:3 write:3 -:3 write:5 up:30"),
     "r25": ({"lie": "the ring has fallen over and lies flat on the scroll"}, "-:6 lie:30"),
-    "r26": ({"us": "he does not look at the ring any more, his pupils look straight at us", "grin": "one corner of his mouth is raised and one eyebrow is lifted"}, "-:10 grin:8 us:30"),
-    "r27": ({"grin": "one corner of his mouth is raised and one eyebrow is lifted"}, "-:8 grin:30"),
+    "r26": ({"look": "his small black pupils look down at the ring on his hand", "grin": "one corner of his mouth is raised in a small crooked smile and one eyebrow is lifted"}, "look:12 -:5 grin:30"),
+    "r27": ({"look": "his small black pupils look down at the ring on his hand", "grin": "one corner of his mouth is raised in a small crooked smile and one eyebrow is lifted"}, "look:7 grin:30"),
     "r28": ({"look": "the two men look at each other out of the corners of their eyes: the pupils of the left man are at the right edge, the pupils of the right man at the left edge"}, "-:5 look:30"),
     "r29": ({"sink": "the two heaps of clothes have sunk down flat on the floor"}, "-:4 sink:30"),
     "r30": ({"down": "his eyes look down, the thick eyelids are half closed"}, "down:6 -:30"),
@@ -50,7 +50,7 @@ RING = {
     "r35": ({"coins": "there are more coins in his open hand, and his pupils look down at them"}, "-:4 coins:30"),
     "r36": ({"fist": "the fingers are closed tightly around the coins, only two coins stick out between them"}, "-:16 -/fist:1 fist:30"),
     "r37": ({"step": "he has taken one more step: the other leg is in front now"}, "-:3 step:3 -:3 step:3 -:3 step:3"),
-    "r38": ({"turn": "the pigeon has turned its head down to the scratch in the door"}, "turn:6 -:30"),
+    "r38": ({"turn": "the pigeon has bent its head down and looks at the white scratch in the door"}, "turn:6 -:30"),
     "r39": ({"half": "the fingers are bent half way over the palm"}, "-:15 half:30"),
     "r40": ({"shut": SHUT, "side": "all the people have moved their pupils to the right edge of their eyeballs"}, "-:9 shut:1 -:8 side:30"),
     "r41": ({"left": "his face and his pupils are turned to the left side of the picture", "down": "he looks down at his hands under the table, the thick eyelids half closed"}, "-:4 left:6 down:30"),
@@ -60,7 +60,7 @@ RING = {
 BEETHOVEN = {
     "b01": ({"down": "the hand is lower and the white stick points down to the left", "side": "the white stick points far to the right"}, "-:3 down:3 -:3 side:3 -:2 down:30"),
     "b02": ({"left": "both his arms are swung to the left side of the picture", "low": "both his arms are down in front of his belly, the hands close together"}, "left:3 low:2 -:3 low:2 left:3 low:2 -:30"),
-    "b03": ({"bow": "the four bows of the violins are pulled further down", "us": "the musician in the middle looks straight at us, the others still look to the left"}, "-:3 bow:3 -:3 bow:3 -:3 us:5 bow:30"),
+    "b03": ({"bow": "the bows of the violins are pulled further down", "left": "the small black pupils of all the musicians have moved all the way to the left edge of the eyeballs"}, "-:3 bow:3 -:3 bow:3 left:30"),
     "b04": ({"shut": SHUT, "frown": "his thick dark eyebrows are pulled down low over his eyes"}, "-:7 shut:1 -:5 frown:30"),
     "b05": ({"next": "the hand with the feather has moved further to the right, and there is one more black note on the sheet"}, "-:4 next:5 -/next:1 next:30"),
     "b06": ({"bow": "the violin bow has moved further down", "look": "his pupil has moved to the trumpet and one eyebrow is raised"}, "-:3 bow:3 -:3 bow:3 -:3 look:30"),
@@ -77,7 +77,7 @@ BEETHOVEN = {
     "b18": ({"left": "the small man on the box has swung both arms to the left", "low": "the small man on the box has let both arms down"}, "-:4 left:4 low:3 left:4 -:4 low:3 left:4 -:30"),
     "b19": ({"wave": "his head is tilted to the other side and the hand with the white stick has moved to the left"}, "-:9 -/wave:1 wave:30"),
     "b20": ({"jump": "all the people have jumped up a little and their arms are stretched higher", "clap": "all the people hold their hands together above their heads"}, "-:2 jump:3 clap:2 jump:3 -:2 jump:3 clap:2 jump:3 -:2 jump:3 clap:2 jump:3 -:3"),
-    "b21": ({"shut": "all three mouths are closed", "fist": "the officer has lifted his fist high and all mouths are open even wider"}, "-:3 shut:2 fist:3 shut:2 -:3 fist:30"),
+    "b21": ({"shut": "all three mouths are closed", "fist": "the officer on the left has lifted one fist high above his cap"}, "-:3 shut:2 fist:4 shut:2 fist:30"),
     "b22": ({"lick": "he has put one finger to his mouth to lick it", "crowd": "the people far behind have all lifted their arms higher"}, "-:3 crowd:3 -:3 crowd:3 lick:30"),
     "b23": ({"side": "her pupils have moved to the other side", "brave": "her mouth is closed, her eyebrows are pulled together, she has made up her mind"}, "-:9 side:7 brave:30"),
     "b24": ({"step": "the small lilac shoes have come one step closer to the big black shoes"}, "-:4 -/step:1 step:30"),
@@ -112,7 +112,7 @@ def jobs(film, only=(), seed=0):
     for i, (k, (P, plan)) in enumerate(film.items()):
         base = pic(k)
         if (only and k not in only) or not os.path.exists(f"{IN}/pic_{base}.jpg"): continue
-        used = {x for t in plan.split() for x in t.split(":")[0].split("/")} - {"-"}; assert used <= set(P), (k, used)
+        used = {x for t in plan.split() for y in t.split(":")[0].split("/") for x in y.split("+")} - {"-"}; assert used <= set(P), (k, used)
         for n, (name, text) in enumerate(P.items()):
             i_ = f"{base}_{name}"
             if text == SHUT or name not in used or (os.path.exists(f"{IN}/pic_{i_}.jpg") and not only): continue

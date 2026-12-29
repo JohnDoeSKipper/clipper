@@ -1,0 +1,222 @@
+[
+ {
+  "id": "b30_1_flap",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: all the white handkerchiefs are held higher and on the other side. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9880,
+  "refs": [
+   "looks/in/pic_b30_1.jpg"
+  ]
+ },
+ {
+  "id": "b20_1_jump",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: all the people have jumped up a little and their arms are stretched higher. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 832,
+  "seed": 9780,
+  "refs": [
+   "looks/crops/b20_1_0_256_704_1088.png"
+  ]
+ },
+ {
+  "id": "b20_1_clap",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: all the people hold their hands together above their heads. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 832,
+  "seed": 9781,
+  "refs": [
+   "looks/crops/b20_1_0_256_704_1088.png"
+  ]
+ },
+ {
+  "id": "b03_1_bow",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the bows of the violins are pulled further down. Handmade clay stop-motion, sharp, no text.",
+  "w": 800,
+  "h": 544,
+  "seed": 9620,
+  "refs": [
+   "looks/crops/b03_1_0_480_704_960.png"
+  ]
+ },
+ {
+  "id": "b03_1_left",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the small black pupils of all the musicians have moved all the way to the left edge of the eyeballs. Handmade clay stop-motion, sharp, no text.",
+  "w": 800,
+  "h": 544,
+  "seed": 9621,
+  "refs": [
+   "looks/crops/b03_1_0_480_704_960.png"
+  ]
+ },
+ {
+  "id": "r18_2_ajar",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the red door stands half open, behind it is darkness. Handmade clay stop-motion, sharp, no text.",
+  "w": 480,
+  "h": 896,
+  "seed": 9770,
+  "refs": [
+   "looks/crops/r18_2_192_320_512_928.png"
+  ]
+ },
+ {
+  "id": "r18_2_wide",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the red door stands wide open, both wings are turned to the inside, behind the door frame is only darkness. Handmade clay stop-motion, sharp, no text.",
+  "w": 480,
+  "h": 896,
+  "seed": 9771,
+  "refs": [
+   "looks/crops/r18_2_192_320_512_928.png"
+  ]
+ },
+ {
+  "id": "r25_1_lie",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the ring has fallen over and lies flat on the scroll. Handmade clay stop-motion, sharp, no text.",
+  "w": 640,
+  "h": 672,
+  "seed": 9840,
+  "refs": [
+   "looks/crops/r25_1_160_512_576_960.png"
+  ]
+ },
+ {
+  "id": "r04_1_down",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the sheep's small black pupils look down at the crack in front of its hooves. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 608,
+  "seed": 9630,
+  "refs": [
+   "looks/crops/r04_1_160_320_576_672.png"
+  ]
+ },
+ {
+  "id": "r29_1_sink",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the two heaps of clothes have sunk down flat on the floor. Handmade clay stop-motion, sharp, no text.",
+  "w": 864,
+  "h": 480,
+  "seed": 9880,
+  "refs": [
+   "looks/crops/r29_1_0_704_704_1088.png"
+  ]
+ },
+ {
+  "id": "r19_1_side",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the small black pupils of the queen have moved all the way to the right edge of the eyeballs, she listens. Handmade clay stop-motion, sharp, no text.",
+  "w": 640,
+  "h": 640,
+  "seed": 9780,
+  "refs": [
+   "looks/crops/r19_1_224_416_544_736.png"
+  ]
+ },
+ {
+  "id": "r26_1_look",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: his small black pupils look down at the ring on his hand. Handmade clay stop-motion, sharp, no text.",
+  "w": 800,
+  "h": 512,
+  "seed": 9850,
+  "refs": [
+   "looks/crops/r26_1_160_416_608_704.png"
+  ]
+ },
+ {
+  "id": "r18_2_peek",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the small black pupils of the guard have moved all the way to the left edge of the eyeballs. Handmade clay stop-motion, sharp, no text.",
+  "w": 384,
+  "h": 448,
+  "seed": 9772,
+  "refs": [
+   "looks/crops/r18_2_480_480_672_704.png"
+  ]
+ },
+ {
+  "id": "r07_1_web",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: a small round brown clay spider with eight legs sits in the middle of the cobweb. Handmade clay stop-motion, sharp, no text.",
+  "w": 448,
+  "h": 448,
+  "seed": 9660,
+  "refs": [
+   "looks/crops/r07_1_176_304_400_528.png"
+  ]
+ },
+ {
+  "id": "r23_1_other",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: his small black pupils have moved all the way to the left edge of the eyeballs. Handmade clay stop-motion, sharp, no text.",
+  "w": 448,
+  "h": 576,
+  "seed": 9821,
+  "refs": [
+   "looks/crops/r23_1_0_480_224_768.png"
+  ]
+ },
+ {
+  "id": "r23_1_up",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the man in front looks up at the ceiling, his pupils are at the upper edge of the eyeballs. Handmade clay stop-motion, sharp, no text.",
+  "w": 512,
+  "h": 576,
+  "seed": 9820,
+  "refs": [
+   "looks/crops/r23_1_224_480_480_768.png"
+  ]
+ },
+ {
+  "id": "mend_r03_2",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the small sheep is seen from behind: only its round white woolly back, its two dark ears and its four short legs, no face and no eyes. Handmade clay stop-motion, sharp, no text.",
+  "w": 576,
+  "h": 640,
+  "seed": 9901,
+  "refs": [
+   "looks/crops/r03_1_0_704_288_1024.png"
+  ]
+ },
+ {
+  "id": "r19_1_bulge",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the yellow curtain has a big bulge, as if somebody stood behind it. Handmade clay stop-motion, sharp, no text.",
+  "w": 320,
+  "h": 1248,
+  "seed": 9781,
+  "refs": [
+   "looks/crops/r19_1_448_64_704_1024.png"
+  ]
+ },
+ {
+  "id": "b21_1_fist",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the officer on the left has lifted one fist high above his cap. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 576,
+  "seed": 9791,
+  "refs": [
+   "looks/crops/b21_1_0_352_704_928.png"
+  ]
+ },
+ {
+  "id": "b21_1_shut",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: all three mouths are closed. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 576,
+  "seed": 9790,
+  "refs": [
+   "looks/crops/b21_1_0_352_704_928.png"
+  ]
+ },
+ {
+  "id": "r38_1_turn",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the pigeon has bent its head down and looks at the white scratch in the door. Handmade clay stop-motion, sharp, no text.",
+  "w": 640,
+  "h": 640,
+  "seed": 9970,
+  "refs": [
+   "looks/crops/r38_1_224_288_544_608.png"
+  ]
+ },
+ {
+  "id": "r26_1_grin",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: one corner of his mouth is raised in a small crooked smile and one eyebrow is lifted. Handmade clay stop-motion, sharp, no text.",
+  "w": 640,
+  "h": 640,
+  "seed": 9851,
+  "refs": [
+   "looks/crops/r26_1_128_384_608_864.png"
+  ]
+ }
+]

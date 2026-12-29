@@ -1,3 +1,24 @@
 [
- {"new": "r27_2", "old": "r27_1", "box": [96, 800, 384, 1088], "text": "there is only one ring on the hand, the one on the pointing finger; the lower ring is gone, the finger there is bare smooth clay"}
+ {
+  "new": "r27_2",
+  "old": "r27_1",
+  "box": [
+   96,
+   800,
+   384,
+   1088
+  ],
+  "text": "there is only one ring on the hand, the one on the pointing finger; the lower ring is gone, the finger there is bare smooth clay"
+ },
+ {
+  "new": "r03_2",
+  "old": "r03_1",
+  "box": [
+   0,
+   704,
+   288,
+   1024
+  ],
+  "text": "the small sheep is seen from behind: only its round white woolly back, its two dark ears and its four short legs, no face and no eyes"
+ }
 ]
