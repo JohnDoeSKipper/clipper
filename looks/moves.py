@@ -80,7 +80,7 @@ BEETHOVEN = {
     "b14": ({"us": E(0, 0, .3), "side": E(.85, 0, .3), "shut": E(lid=1), "low": "he is bent down lower, his forehead nearly touches the floor"}, "-:3 low:6 -:3 us:30"),
     "b15": ({"half": "the big page stands straight up in the air, half turned", "flat": "the big page has been turned and lies flat on the other side"}, "-:5 half:2 flat:30"),
     "b16": ({"off": "the bow is lifted off the strings and hangs in the air above the violin"}, "-:3 -/off:1 off:30"),
-    "b17": ({"arm": "both arms of the man in front are swung down to the left, the white stick is still in his hand"}, "-:3 arm:3 -:3 arm:3 -:30"),
+    "b17": ({"left": "the man in front has swung both his arms over to the left side of the picture, both hands are on the left now", "low": "the man in front has both his arms down in front of his belly, the two fists close together"}, "-:3 low:2 left:3 low:2 -:3 low:2 left:30"),
     "b18": ({"left": "the small man on the box has swung both arms to the left", "low": "the small man on the box has let both arms down"}, "-:4 left:4 low:3 left:4 -:4 low:3 left:4 -:30"),
     "b19": ({"shut": E(lid=1), "lean": E(lid=1, tilt=3, dx=.05), "back": E(lid=1, tilt=-3, dx=-.05), "wave": "the hand with the white baton is a little higher and further to the left"}, "shut:4 wave+lean:5 shut:3 wave+back:5 wave+lean:30"),
     "b20": ({"jump": "all the people have jumped up a little and their arms are stretched higher", "clap": "all the people hold their hands together above their heads"}, "-:2 jump:3 clap:2 jump:3 -:2 jump:3 clap:2 jump:3 -:2 jump:3 clap:2 jump:3 -:3"),

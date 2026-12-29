@@ -1,0 +1,22 @@
+[
+ {
+  "id": "b17_2_left",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the man in front has swung both his arms over to the left side of the picture, both hands are on the left now. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 640,
+  "seed": 9750,
+  "refs": [
+   "looks/crops/b17_2_0_352_704_992.png"
+  ]
+ },
+ {
+  "id": "b17_2_low",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the man in front has both his arms down in front of his belly, the two fists close together. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 640,
+  "seed": 9751,
+  "refs": [
+   "looks/crops/b17_2_0_352_704_992.png"
+  ]
+ }
+]
