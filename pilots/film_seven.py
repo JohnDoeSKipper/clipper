@@ -29,6 +29,7 @@ def cuts(ch):
     for a, x in again: i, _, r = x[1:].partition("@"); r, _, z = r.partition("+"); T.append((max(0., start(d["lines"], a) - .06), i, float(r), float(z or 1), a))
     T.sort(); T[0] = (0., *T[0][1:]) if ch != "daedalus" else T[0]; return [(i, u, z, a, b, k) for (a, i, u, z, k), b in zip(T, [t[0] for t in T[1:]] + [d["total"]])]
 def pic(i): return CUT.get(i, {}).get("pic", f"{i}_1")
+def poses(i): import moves; return {**{**moves.RING, **moves.BEETHOVEN}.get(i, ({}, ""))[0], **CUT.get(i, {}).get("poses", {})}
 
 def kept(path, sources, make):
     """a picture that is made once and then read from the disk, as long as nothing it was made from has changed"""
@@ -48,7 +49,8 @@ class Puppet:
         if b: from poses import between; s.P[n] = between(s.pose(a), s.pose(b)); return s.P[n]
         a, _, b = n.partition("+")
         if b: q, r = s.pose(a), s.pose(b); d = (r != s.P["-"]).any(2); s.P[n] = np.where(d[..., None], r, q); return s.P[n]      # two poses at the same time, in different parts of the picture
-        if n.endswith("_shut") and not os.path.exists(f"{IN}/pic_{n}.jpg"): from lids import shut; s.P[n] = shut(s.P["-"], s.n, s.k, (round(s.small.shape[0] * s.k) - H) // 2); return s.P[n]
+        e = poses(s.shot).get(n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None
+        if isinstance(e, dict): from eyes import make; s.P[n] = make(s.P["-"], s.n, s.k, (round(s.small.shape[0] * s.k) - H) // 2, **e); return s.P[n]      # only the eyes move
         s.P[n] = kept(f"{s.n}--{n}", [f"{IN}/pic_{s.n}.jpg", f"{IN}/pic_{n}.jpg", f"{ROOT}/looks/boxes.json", f"{ROOT}/looks/poses.py"], lambda: s.lay(n)); return s.P[n]
     def lay(s, n):
         from mend import paste; from moves import box; new = cv2.imread(f"{IN}/pic_{n}.jpg"); assert new is not None, n; h, w = s.small.shape[:2]; b = CUT.get(s.shot, {}).get("box", {}).get(n) or (box(s.shot, n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None)
@@ -78,7 +80,7 @@ def shot(job):
         F = read(clip); q = (o.get("from", 0.) + u) * 24; have = len(F)
         for n in range(n0, n1): k = min(have - 1, int(q + (n - n0) // 2 * 2)); f = F[k]; f = f if f.shape[1] == W else cv2.resize(f, (W, round(f.shape[0] * W / f.shape[1])), interpolation=cv2.INTER_LANCZOS4); y = (f.shape[0] - H) // 2; save(n, closer(f[y:y + H] if y > 0 else f, z, at))
         return i, n1 - n0, f"clip {have}"
-    import moves; plan = (o.get("again", {}).get(key) or moves.AGAIN[key]) if key else o.get("plan") or {**moves.RING, **moves.BEETHOVEN}[i][1]; name = lambda n: "/".join("+".join(x if x == "-" or "_" in x else f"{p}_{x}" for x in y.split("+")) for y in n.split("/")); home = lambda n: all(x == "-" or x.endswith("_shut") or os.path.exists(f"{IN}/pic_{x}.jpg") for y in n.split("/") for x in y.split("+"))
+    import moves; plan = (o.get("again", {}).get(key) or moves.AGAIN[key]) if key else o.get("plan") or {**moves.RING, **moves.BEETHOVEN}[i][1]; name = lambda n: "/".join("+".join(x if x == "-" or "_" in x else f"{p}_{x}" for x in y.split("+")) for y in n.split("/")); spec = poses(i); eye = p in __import__("eyes").known(); home = lambda n: all(x == "-" or (eye if isinstance(spec.get(x[len(p) + 1:]), dict) and x.startswith(p + "_") else os.path.exists(f"{IN}/pic_{x}.jpg")) for y in n.split("/") for x in y.split("+"))
     P = Puppet(p, i); L = [n for n, k in ((name(n), int(k)) for n, k in (x.rsplit(":", 1) for x in plan.split())) for _ in range(k) if home(n)] or ["-"]; q = 0
     last = None
     for n in range(n0, n1):      # a pose that is held is the same file again
