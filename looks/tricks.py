@@ -38,6 +38,49 @@ def crowd(im, people, step, cloths=(), high=13, wide=9, seed=1, still=()):
     if still: h = 1 - smooth(1 - cv2.distanceTransform(255 - shape(im, *still), cv2.DIST_L2, 5) / 22); U, V = U * h, V * h
     return warp(im, x - cv2.GaussianBlur(U.astype(np.float32), (0, 0), 1.5), y - cv2.GaussianBlur(V.astype(np.float32), (0, 0), 1.5))
 
+def mouth(im, mouths, k):
+    """open mouths (x, y, half width, half height) that close: k = how much of the height is left, for each one"""
+    x, y = grid(im); Y = y.copy()
+    for (cx, cy, rx, ry), s in zip(mouths, k):
+        d = np.abs(y - cy); R = ry * 3.4; n = np.where(d < ry * s, d / s, np.where(d < R, ry + (d - ry * s) * (R - ry) / (R - ry * s), d)); w = 1 - smooth((np.abs(x - cx) - .9 * rx) / (1.2 * rx)); Y += np.where(d < R, (np.sign(y - cy) * n + cy - y) * w, 0)
+    return warp(im, x, Y)
+def pull(im, places):
+    """soft places of a face (a corner of the mouth, an eyebrow) are pushed a little: (x, y, half width, half height, to the right, down)"""
+    x, y = grid(im); U, V = np.zeros_like(x), np.zeros_like(x)
+    for cx, cy, rx, ry, dx, dy in places: w = 1 - smooth((np.hypot((x - cx) / (rx + abs(dx)), (y - cy) / (ry + abs(dy))) - .45) / .95); U += w * dx; V += w * dy
+    return warp(im, x - U, y - V)
+def gaze(im, base, e):
+    """the eyes look somewhere before something else happens (base: number of the picture, e: E(...) of looks/moves.py)"""
+    from eyes import make; return make(im, base, 1., 0, **e)
+def chain(im, steps):
+    """several of these things, one after the other"""
+    for s in steps: im = globals()[s["do"]](im, **{k: v for k, v in s.items() if k != "do"})
+    return im
+
+def cut(im, p, grow=9, keep=11, s=1.5):
+    """the exact mask of a thing inside a rough outline p"""
+    m = shape(im, *(p if isinstance(p[0][0], (tuple, list)) else [p])); ys, xs = np.nonzero(m); y0, y1, x0, x1 = max(0, ys.min() - 40), min(im.shape[0], ys.max() + 41), max(0, xs.min() - 40), min(im.shape[1], xs.max() + 41); q = m[y0:y1, x0:x1]; g = np.full(q.shape, cv2.GC_BGD, np.uint8); g[cv2.dilate(q, np.ones((grow, grow), np.uint8)) > 0] = cv2.GC_PR_BGD; g[q > 0] = cv2.GC_PR_FGD; g[cv2.erode(q, np.ones((keep, keep), np.uint8)) > 0] = cv2.GC_FGD
+    cv2.grabCut(im[y0:y1, x0:x1].copy(), g, None, np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_MASK); a = ((g == 1) | (g == 3)).astype(np.uint8) * 255; a = (cv2.GaussianBlur(cv2.morphologyEx(cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), (0, 0), s) > 120).astype(np.uint8) * 255; out = np.zeros_like(m); out[y0:y1, x0:x1] = a; return out
+def limb(im, parts, by, front=(), top=(), joint=18, grain=None, lines=None, across=False, smoothed=1.5, haze=0, like=None):
+    """an arm, a broom, a crown (rough outline, cut out exactly) that moves far: what is behind it is filled in, then it is laid back, by = (pivot x, pivot y, degrees, to the right, down, and if wanted: size, 1 = the other way round). front: outlines of things beside it whose colour must not run into the empty place and which stay as they are; top: outlines of what is in front of it (the hand that holds it); joint: this close to the pivot everything stays as it was drawn; haze: how unsharp the filled place is; like: (dx, dy) the empty place looks like the one so far to the right and down (written lines go on), but only below the last line; lines: upright lines behind it, as in heal.zones (across: lines from left to right)"""
+    x, y = grid(im); body = shape(im, *front, *top) if front or top else np.zeros(im.shape[:2], np.uint8); M = [cut(im, p, s=smoothed) for p in parts]; out = im; T = lambda a: a.transpose(1, 0, 2).copy() if a.ndim == 3 else a.T.copy()
+    for m, (px, py, *_) in zip(M, by):
+        hole = cv2.dilate(m, np.ones((9, 9), np.uint8)); hole[(body > 0) | (np.hypot(x - px, y - py) < joint)] = 0; skip = cv2.bitwise_or(body, cv2.dilate(m, np.ones((9, 9), np.uint8))) & (255 - hole)
+        out = (T(zones(T(out), T(hole), [[(b, a) for a, b in l] for l in lines], skip=T(skip))) if across else zones(out, hole, lines, skip=skip)) if lines else heal(out, hole, grain, skip=skip if skip.any() else None)
+        if like:
+            R = np.float32([[1, 0, -like[0]], [0, 1, -like[1]]]); far = cv2.warpAffine(255 - cv2.dilate(cv2.bitwise_or(np.max(M, 0), body), np.ones((9, 9), np.uint8)), R, im.shape[1::-1]); k = cv2.bitwise_and(cv2.erode(far, np.ones((9, 9), np.uint8)), hole); k = soft(k, 2.) * soft(cv2.dilate(hole, np.ones((3, 3), np.uint8)), 1.) * (smooth((y - np.interp(x, [a for a, _ in lines[-1]], [b for _, b in lines[-1]]) - 2) / 5)[..., None] if across and lines else 1); out = mix(out, cv2.warpAffine(im, R, im.shape[1::-1]), k)
+        if haze: out = mix(out, cv2.GaussianBlur(out, (0, 0), haze), soft(cv2.erode(hole, np.ones((3, 3), np.uint8)), 2.))
+    for m, (px, py, a, dx, dy, *z) in zip(M, by):
+        R = cv2.getRotationMatrix2D((px, py), -a, z[0] if z else 1); R[:, 2] += (dx, dy); R = R @ np.float64([[-1, 0, 2 * px], [0, 1, 0], [0, 0, 1]]) if len(z) > 1 and z[1] else R; out = mix(out, cv2.warpAffine(im, R, im.shape[1::-1], flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), soft(cv2.warpAffine(cv2.erode(m, np.ones((3, 3), np.uint8)), R, im.shape[1::-1]), .9))
+    out = mix(out, im, soft(shape(im, *top), 1.)) if top else out
+    for px, py, *_ in by if joint else (): out = mix(out, im, (1 - smooth((np.hypot(x - px, y - py) - joint * .7) / (joint * .6)))[..., None])
+    return out
+def drop(im, x, y, r, colour=(246, 226, 196)):
+    """one drop of clear, a little blue water that hangs on a face: a small lens with a light spot"""
+    X, Y = grid(im); u, v = (X - x) / r, (Y - y) / r; h = np.where(v < 0, v / 1.55, v); w = np.where(v < 0, np.sqrt(np.clip(1 - h ** 2, 1e-4, 1)) * (1 - .42 * np.clip(-h, 0, 1) ** 1.2), np.sqrt(np.clip(1 - h ** 2, 1e-4, 1))); d = np.where(np.abs(h) < 1, np.abs(u) / np.maximum(w, .02), 9.); d = np.maximum(d, np.abs(h)); e = (d - 1) * r * w; a = np.where(np.abs(h) < 1, 1 - smooth((e + .8) / 1.6), 0); a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), .7); q = np.clip(d, 0, 1)
+    big = warp(im, X - (X - x) * (1 - q ** 2) * .5, Y - (Y - y) * (1 - q ** 2) * .5).astype(np.float32); o = big * .52 + np.float32(colour) * .48; o = o * (1.02 + .10 * np.clip(v, -1, 1) - .16 * smooth((q - .7) / .3))[..., None]; k = 1 - smooth((np.hypot((u + .33) / .26, (v + .20) / .36) - .7) / .5); o = o * (1 - k[..., None]) + 255 * k[..., None]
+    s = cv2.GaussianBlur(cv2.warpAffine(a, np.float32([[1, 0, 1.5], [0, 1, r * .28]]), im.shape[1::-1]), (0, 0), r * .22) * .32 * (1 - a); return np.clip(im * (1 - s[..., None]) * (1 - a[..., None]) + o * a[..., None], 0, 255).astype(np.uint8)
+
 def appear(im, places, n, grain):
     """the places (outlines) are empty at first, then the first n of them are as they were drawn"""
     out = im
@@ -70,6 +113,15 @@ def sink(im, heaps, k, up=(0, 0), ground=None, corner=None):
 def come(im, empty, dx, dy, over=26, back=()):
     """something that stands at the left edge comes in: empty = the same picture without it (looks/in/pic_<empty>.jpg); it stands dx, dy away from where it was drawn"""
     e = cv2.imread(f"{IN}/pic_{empty}.jpg"); d = np.abs(cv2.GaussianBlur(im, (0, 0), 1.2).astype(np.int32) - cv2.GaussianBlur(e, (0, 0), 1.2)).max(2); m = (d > over).astype(np.uint8); n, L, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))); m = np.isin(L, [i for i in range(1, n) if st[i, 4] > 4000]).astype(np.uint8) * 255; M = np.float32([[1, 0, dx], [0, 1, dy]]); a = cv2.warpAffine(im, M, im.shape[1::-1], borderMode=cv2.BORDER_REPLICATE); q = cv2.warpAffine(m, M, im.shape[1::-1], borderMode=cv2.BORDER_REPLICATE); return mix(e, a, soft(q, 1.2))
+
+def stroll(im, empty, man, legs, k, foot, mid=341, ground=1190, up=210):
+    """a man seen from behind walks away through the empty picture: k = how small he is already, foot = 1: the other foot is lifted (his legs the other way round, the body leans to the other side)"""
+    e = cv2.imread(f"{IN}/pic_{empty}.jpg"); m = cut(im, man); l = cut(im, legs); top = min(q[1] for q in legs); f = im.astype(np.float32); body = m.copy(); body[top + 14:][l[top + 14:] > 0] = 0; lm = l if not foot else cv2.warpAffine(l, np.float32([[-1, 0, 2 * mid], [0, 1, 0]]), im.shape[1::-1]); li = f if not foot else cv2.warpAffine(f, np.float32([[-1, 0, 2 * mid], [0, 1, 0]]), im.shape[1::-1])
+    def place(a, q, turn, bob): R = cv2.getRotationMatrix2D((mid, top), turn, 1); R[:, 2] += (0, bob); S = np.float64([[k, 0, mid * (1 - k)], [0, k, ground * (1 - k) - up * (1 - k)], [0, 0, 1]]); R = (S @ np.vstack([R, [0, 0, 1]]))[:2]; return cv2.warpAffine(a, R, im.shape[1::-1], flags=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), cv2.warpAffine(cv2.erode(q, np.ones((3, 3), np.uint8)), R, im.shape[1::-1])
+    (la, lq), (ba, bq) = place(li, lm, 0, 0), place(f, body, -2.2 if foot else 1.4, -5 if foot else 0); s = cv2.GaussianBlur(cv2.warpAffine(lq, np.float32([[1, 0, 10], [0, .12, ground * .88 - up * (1 - k) + 6]]), im.shape[1::-1]).astype(np.float32) / 255, (0, 0), 7)[..., None] * .5; out = e * (1 - s); out = mix(out, la, soft(lq, .9)); return mix(out, ba, soft(bq, .9))
+def drive(im, empty, car, dx):
+    """a car rolls out of the picture; empty: the picture without it"""
+    e = cv2.imread(f"{IN}/pic_{empty}.jpg"); m = cut(im, car, s=2.4); R = np.float32([[1, 0, dx], [0, 1, 0]]); q = cv2.warpAffine(cv2.erode(m, np.ones((3, 3), np.uint8)), R, im.shape[1::-1], borderMode=cv2.BORDER_CONSTANT); return mix(e, cv2.warpAffine(im, R, im.shape[1::-1], borderMode=cv2.BORDER_REPLICATE), soft(q, 1.1))
 
 _H = {}
 def hat(n, colour, w, turn, flip):
