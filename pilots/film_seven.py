@@ -4,7 +4,7 @@ daedalus: the machine filmed by clay/stitch2.py (f_00000.jpg ... 30 a second) an
 python pilots/film_seven.py <channel> frames <outdir> [shots]        every picture of the film without words (outdir/f_00000.jpg ...)
 python pilots/film_seven.py <channel> join <outdir> <silent.mp4>     captions, the channel's name, the last card. Then: SET=seven pilots/mix4.py
 python pilots/film_seven.py <channel> look <outdir> <out.jpg> <seconds ...>      python pilots/film_seven.py <channel> cuts
-pilots/seven_cut.json: {"r01": {"pic": "r01_2", "poses": [["-", 6], ["r01_2_shut", 2], ["-/r01_2_left", 1], ["r01_2_left", 9]], "from": 0, "zoom": 1.1, "at": [.5, .4]}}   ("-" = the picture itself, a/b = halfway between two poses, the numbers are twelfths of a second)"""
+How the puppets move: looks/moves.py. What is different in this film: pilots/seven_cut.json: {"r01": {"pic": "r01_2", "plan": "-:6 off:30", "again": {"5:": "side:4 -:30"}, "zoom": 1.1, "at": [.5, .4]}}"""
 import importlib.util, json, math, os, subprocess, sys
 from multiprocessing import Pool
 import cv2, numpy as np
@@ -24,10 +24,10 @@ def start(L, a):
     if not w: return l["words"][0][1]
     w, n = (w.split("#") + ["1"])[:2]; c = [x for x in l["words"] if x[0].strip(".,!?:;\"'“”").lower() == w.lower()]; assert len(c) >= int(n), (a, [x[0] for x in l["words"]]); return c[int(n) - 1][1]
 def cuts(ch):
-    """[(shot, from, to)]; a shot that comes back is (id of the first, second in it, closer)"""
-    d = words(ch); shots, again = FILMS[ch]; T = [(max(0., start(d["lines"], s[1]) - .06), s[0], 0., 1.) for s in shots]
-    for a, x in again: i, _, r = x[1:].partition("@"); r, _, z = r.partition("+"); T.append((max(0., start(d["lines"], a) - .06), i, float(r), float(z or 1)))
-    T.sort(); T[0] = (0., *T[0][1:]) if ch != "daedalus" else T[0]; return [(i, u, z, a, b) for (a, i, u, z), b in zip(T, [t[0] for t in T[1:]] + [d["total"]])]
+    """[(shot, second in it, closer, from, to, place in the script)]; the last one only for a shot that comes back"""
+    d = words(ch); shots, again = FILMS[ch]; T = [(max(0., start(d["lines"], s[1]) - .06), s[0], 0., 1., "") for s in shots]
+    for a, x in again: i, _, r = x[1:].partition("@"); r, _, z = r.partition("+"); T.append((max(0., start(d["lines"], a) - .06), i, float(r), float(z or 1), a))
+    T.sort(); T[0] = (0., *T[0][1:]) if ch != "daedalus" else T[0]; return [(i, u, z, a, b, k) for (a, i, u, z, k), b in zip(T, [t[0] for t in T[1:]] + [d["total"]])]
 def pic(i): return CUT.get(i, {}).get("pic", f"{i}_1")
 
 class Puppet:
@@ -54,17 +54,18 @@ def read(path):
         F.append(f)
 def shot(job):
     """one shot, from its first to its last picture"""
-    ch, i, u, z, a, b, out = job; R = fps(ch); n0, n1 = math.ceil(a * R - 1e-6), math.ceil(b * R - 1e-6); o = CUT.get(i, {}); p = pic(i); z *= o.get("zoom", 1.); at = o.get("at", [.5, .40]); save = lambda n, f: cv2.imwrite(f"{out}/f_{n:05d}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 96])
+    ch, i, u, z, a, b, key, out = job; R = fps(ch); n0, n1 = math.ceil(a * R - 1e-6), math.ceil(b * R - 1e-6); o = CUT.get(i, {}); p = pic(i); z *= o.get("zoom", 1.); at = o.get("at", [.5, .40]); save = lambda n, f: cv2.imwrite(f"{out}/f_{n:05d}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 96])
     if ch == "daedalus":
         from glide import Still; mv = next(s[4] for s in plaster.SHOTS if s[0] == i); cam, focus = o.get("cam", dict(zip(("in", "back", "side", "up", "focus"), ((-.8, 0, 0, .8, 0, 5), (.8, 0, 6, -.8, 0, 0), (-1.8, 0, 1, 1.8, 0, 2), (0, 1.6, 0, 0, -1.6, 3), (-1.2, 0, 0, 1.2, 0, 2))))[mv]), o.get("focus", (.95, .5) if mv == "focus" else None); S = Still(f"{IN}/pic_{p}.jpg", f"{IN}/dep_{p}.png", cam=cam, focus=focus, **o.get("more", {}))
         for n in range(n0, n1): save(n, closer(S.frame((n - n0) / max(1, n1 - n0 - 1), (n - n0) / R), z, at))
         return i, n1 - n0, "glide"
     clip = f"{IN}/clip_{p}.mp4"
-    if os.path.exists(clip) and not o.get("poses"):
+    if os.path.exists(clip) and o.get("clip"):
         F = read(clip); q = (o.get("from", 0.) + u) * 24; have = len(F)
         for n in range(n0, n1): k = min(have - 1, int(q + (n - n0) // 2 * 2)); f = F[k]; f = f if f.shape[1] == W else cv2.resize(f, (W, round(f.shape[0] * W / f.shape[1])), interpolation=cv2.INTER_LANCZOS4); y = (f.shape[0] - H) // 2; save(n, closer(f[y:y + H] if y > 0 else f, z, at))
         return i, n1 - n0, f"clip {have}"
-    P = Puppet(p); L = [n for n, k in o.get("poses", [["-", 1]]) for _ in range(k)]; q = int(round((o.get("from", 0.) + u) * 12))
+    import moves; plan = (o.get("again", {}).get(key) or moves.AGAIN[key]) if key else o.get("plan") or {**moves.RING, **moves.BEETHOVEN}[i][1]; name = lambda n: "/".join(x if x == "-" or "_" in x else f"{p}_{x}" for x in n.split("/")); home = lambda n: all(x == "-" or os.path.exists(f"{IN}/pic_{x}.jpg") for x in n.split("/"))
+    P = Puppet(p); L = [n for n, k in ((name(n), int(k)) for n, k in (x.rsplit(":", 1) for x in plan.split())) for _ in range(k) if home(n)] or ["-"]; q = 0
     for n in range(n0, n1): save(n, closer(P.pose(L[min(len(L) - 1, q + (n - n0) // 2)]), z, at))
     return i, n1 - n0, f"{len(set(L))} poses"
 def frames(ch, out, *only):
@@ -94,5 +95,5 @@ def look(ch, folder, out, *ts):
     F = Film(ch, folder); I = [cv2.resize(F.at(round(float(t) * F.R)), (W // 3, H // 3) if len(ts) > 1 else (W, H), interpolation=cv2.INTER_AREA) for t in ts]; c = min(6, len(I)); I += [np.zeros_like(I[0])] * (-len(I) % c); cv2.imwrite(out, np.vstack([np.hstack(I[i:i + c]) for i in range(0, len(I), c)])[:, :, ::-1], [1, 90])
 if __name__ == "__main__":
     ch, what, *a = sys.argv[1:]
-    if what == "cuts": C = cuts(ch); print("\n".join(f"{c[3]:6.2f} {c[4] - c[3]:5.2f} s  {c[0]}{'' if c[1] == 0 and c[2] == 1 else ' again'}" for c in C)); print(len(C), "shots", words(ch)["total"], "s")
+    if what == "cuts": C = cuts(ch); print("\n".join(f"{c[3]:6.2f} {c[4] - c[3]:5.2f} s  {c[0]}{' again' if c[5] else ''}" for c in C)); print(len(C), "shots", words(ch)["total"], "s")
     else: dict(frames=frames, join=join, look=look)[what](ch, *a)

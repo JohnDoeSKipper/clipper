@@ -26,18 +26,18 @@ RING = {
     "r12": ({"half": "the four fingers are bent half way over the palm"}, "-:15 half:30"),
     "r13": ({"nod": "the old man's hand is lifted a little higher and he has turned his face to the round young man", "down": "both men look down at the empty place between them, their eyebrows raised high"}, "-:7 nod:9 -:6 down:30"),
     "r14": ({"jump": "the old man leans back in surprise, his eyebrows raised high", "slide": "the small black pupils of the man in the middle have moved to the left, to the old man"}, "-:2 jump:7 slide:30"),
-    "r15": ({"us": "his eyes are wide open and the pupils look straight at us", "grin": "his eyes are wide open, the pupils look straight at us, and one corner of his small mouth is raised a little"}, "-:14 us:9 grin:30"),
+    "r15": ({"shut": SHUT, "us": "his eyes are wide open and the pupils look straight at us", "grin": "his eyes are wide open, the pupils look straight at us, and one corner of his small mouth is raised a little"}, "-:7 shut:1 -:6 us:9 grin:30"),
     "r16": ({"side": "all pupils of all the men and all the sheep have moved to the right edge of the eyeballs"}, "-:14 side:30"),
     "r17": ({"far": "there are four more footprints in the sand, further up the path, right in front of the gate"}, "-:12 far:30"),
     "r18": ({"ajar": "the tall red door between the guards stands half open, behind it is darkness", "peek": "the tall red door between the guards stands wide open, behind it is darkness, and the pupils of the guard on the right look sideways at the door"}, "-:5 ajar:2 peek:30"),
     "r19": ({"flat": "the yellow curtain hangs straight and flat, and the queen's pupils look into the mirror"}, "flat:12 -:30"),
     "r20": ({"bend": "all candle flames are bent to the right, as if somebody had just walked past them"}, "-:4 bend:2 -/bend:2 bend:30"),
     "r21": ({"side": left("the king")}, "-:4 side:30"),
-    "r22": ({"slip": "the big gold crown has slipped down and sits crooked over one of his eyebrows"}, "-:16 slip:30"),
+    "r22": ({"shut": SHUT, "slip": "the big gold crown has slipped down and sits crooked over one of his eyebrows"}, "-:8 shut:1 -:9 slip:30"),
     "r23": ({"look": "the pupils of the man in the middle look straight at us", "up": "the man in the middle looks up at the ceiling with his chin raised"}, "-:7 look:9 up:30"),
-    "r24": ({"up": "he has lifted his head, his white eyebrows are raised, and he looks straight at us; his hand with the pen rests on the scroll"}, "-:4 -/up:1 up:30"),
+    "r24": ({"write": "his hand with the pen has moved a little further to the right on the scroll", "up": "he has lifted his head, his white eyebrows are raised, and he looks straight at us; his hand with the pen rests on the scroll"}, "-:3 write:3 -:3 write:5 up:30"),
     "r25": ({"lie": "the ring has fallen over and lies flat on the scroll"}, "-:6 lie:30"),
-    "r26": ({"grin": "one corner of his mouth is raised and one eyebrow is lifted"}, "-:12 grin:30"),
+    "r26": ({"us": "he does not look at the ring any more, his pupils look straight at us", "grin": "one corner of his mouth is raised and one eyebrow is lifted"}, "-:10 grin:8 us:30"),
     "r27": ({"grin": "one corner of his mouth is raised and one eyebrow is lifted"}, "-:8 grin:30"),
     "r28": ({"look": "the two men look at each other out of the corners of their eyes: the pupils of the left man are at the right edge, the pupils of the right man at the left edge"}, "-:5 look:30"),
     "r29": ({"sink": "the two heaps of clothes have sunk down flat on the floor"}, "-:4 sink:30"),
@@ -51,7 +51,7 @@ RING = {
     "r37": ({"step": "he has taken one more step: the other leg is in front now"}, "-:3 step:3 -:3 step:3 -:3 step:3"),
     "r38": ({"turn": "the pigeon has turned its head down to the scratch in the door"}, "turn:6 -:30"),
     "r39": ({"half": "the fingers are bent half way over the palm"}, "-:15 half:30"),
-    "r40": ({"side": "all the people have moved their pupils to the right edge of their eyeballs"}, "-:17 side:30"),
+    "r40": ({"shut": "the eyes of all the people are closed, the thick upper eyelids cover the eyeballs completely", "side": "all the people have moved their pupils to the right edge of their eyeballs"}, "-:9 shut:1 -:8 side:30"),
     "r41": ({"left": "his face and his pupils are turned to the left side of the picture", "down": "he looks down at his hands under the table, the thick eyelids half closed"}, "-:4 left:6 down:30"),
     "r42": ({"back": "the hand is turned round, so that we see the back of the hand and the fingernails"}, "-:18 back:12 -:30"),
 }
@@ -87,7 +87,7 @@ BEETHOVEN = {
     "b29": ({"flap": "all the handkerchiefs are blown to the other side"}, "-:3 flap:3 -:3 flap:3 -:3 flap:3 -:3 flap:3 -:3"),
     "b30": ({"flap": "all the white handkerchiefs are held higher and on the other side"}, "-:3 flap:3 -:3 flap:3 -:3 flap:3 -:3 flap:3"),
     "b31": ({"flap": "all the white handkerchiefs in the theatre are held higher and on the other side", "bow": "the small man in front has bent his back to bow"}, "-:3 flap:3 -:3 flap:3 -:3 bow:30"),
-    "b32": ({"sink": "her head has sunk down to the side", "blink": "the child's eyes are closed"}, "-:6 sink:6 -:2 sink:30"),
+    "b32": ({"sink": "her head has sunk down to the side"}, "-:6 sink:6 -:2 sink:30"),
     "b33": ({"comb": "the hand with the comb is lower, at the end of the hair"}, "-:4 comb:3 -:4 comb:30"),
     "b34": ({"mop": "the mop is pushed to the other side"}, "-:5 mop:5 -:5 mop:5 -:30"),
     "b35": ({"up": "she has lifted her head and listens, her pupils look to the side"}, "-:8 up:14 -:30"),
@@ -95,9 +95,14 @@ BEETHOVEN = {
     "b37": ({"look": "the boy looks up at the man, and the man looks down at the boy"}, "-:9 look:10 -:30"),
     "b38": ({"nod": "his chin is a little lower and his eyes look down at the handkerchief"}, "-:6 nod:4 -:30"),
     "b39": ({"tug": "the lilac sleeve is pulled further to the side and folded, the two fingers hold it tightly"}, "-:3 tug:2 -:2 tug:30"),
-    "b40": ({"smile": "her eyebrows are raised and both corners of her small mouth go up in a tiny warm smile"}, "-:16 smile:30"),
+    "b40": ({"shut": "both her eyes are closed, the thick upper eyelids of skin-coloured clay cover the eyeballs completely", "smile": "her eyebrows are raised and both corners of her small mouth go up in a tiny warm smile"}, "-:12 shut:1 -:7 smile:30"),
 }
 
+# the same set-up comes back later in the film: how it goes on (the key is the place in the script, as in looks/bright.py AGAIN)
+AGAIN = {
+    "2:and": "left:7 right:7 -:30", "4:as": "nod:8 -:4 down:30", "5:": "under:5 side:4 -:30", "5:He#2": "-:4 side:3 under:30", "5:Gone": "down:30", "9:It#2": "up:30",
+    "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "side:8 wide:30", "11:so": "up:9 -:30",
+}
 def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}).get("pic", f"{shot}_1")
 def jobs(film, only=()):
     o = []

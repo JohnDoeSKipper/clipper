@@ -22,7 +22,7 @@ def plan(channel):
         import film_six
         return [(name, start, end) for name, _, start, end in film_six.plan(channel)[0]], 30
     import film_seven
-    return [(name, start, end) for name, _, _, start, end in film_seven.cuts(channel)], film_seven.fps(channel)
+    return [(name, start, end) for name, _, _, start, end, _ in film_seven.cuts(channel)], film_seven.fps(channel)
 
 
 def row(folder, name, start, end):
