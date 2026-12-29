@@ -1,0 +1,52 @@
+[
+ {
+  "id": "b07_2_walk",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the people have each gone one step further up the stairs, and the carriage has rolled forward a little. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 576,
+  "seed": 9660,
+  "refs": [
+   "looks/crops/b07_2_0_512_704_1088.png"
+  ]
+ },
+ {
+  "id": "b24_2_bare",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the lilac dress and the lilac shoes are gone: on the left there is only the empty wooden floor and the red curtain behind it. Handmade clay stop-motion, sharp, no text.",
+  "w": 384,
+  "h": 1056,
+  "seed": 9820,
+  "refs": [
+   "looks/crops/b24_2_0_0_352_960.png"
+  ]
+ },
+ {
+  "id": "r13_1_nod",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the old man's pointing hand in front is lifted higher and its finger points up. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 448,
+  "seed": 9720,
+  "refs": [
+   "looks/crops/r13_1_96_608_448_832.png"
+  ]
+ },
+ {
+  "id": "r15_1_grin",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: one corner of his small mouth is raised a little to a tiny crooked smile. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 384,
+  "seed": 9744,
+  "refs": [
+   "looks/crops/r15_1_192_640_544_832.png"
+  ]
+ },
+ {
+  "id": "r27_2_grin",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: one corner of his mouth is raised in a small crooked smile. Handmade clay stop-motion, sharp, no text.",
+  "w": 608,
+  "h": 320,
+  "seed": 9862,
+  "refs": [
+   "looks/crops/r27_2_208_640_512_800.png"
+  ]
+ }
+]
