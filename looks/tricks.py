@@ -44,6 +44,11 @@ def mouth(im, mouths, k):
     for (cx, cy, rx, ry), s in zip(mouths, k):
         d = np.abs(y - cy); R = ry * 3.4; n = np.where(d < ry * s, d / s, np.where(d < R, ry + (d - ry * s) * (R - ry) / (R - ry * s), d)); w = 1 - smooth((np.abs(x - cx) - .9 * rx) / (1.2 * rx)); Y += np.where(d < R, (np.sign(y - cy) * n + cy - y) * w, 0)
     return warp(im, x, Y)
+def march(im, people, step, bob=5, turn=2.2, seed=1, **k):
+    """little figures go on in small steps: people = (outline, to the right, down in every step); every other step one of them is lifted a little and leans to the other side"""
+    r = np.random.default_rng(seed); by = []
+    for p, dx, dy in people: j = int(r.integers(2)); up = (step + j) % 2; y = max(q[1] for q in p); x = np.mean([q[0] for q in p if q[1] > y - 40]); by.append((x, y, turn if up else -turn, dx * step, dy * step - bob * up))
+    return limb(im, [p for p, *_ in people], by, joint=0, smoothed=2., **k)
 def pull(im, places):
     """soft places of a face (a corner of the mouth, an eyebrow) are pushed a little: (x, y, half width, half height, to the right, down)"""
     x, y = grid(im); U, V = np.zeros_like(x), np.zeros_like(x)
