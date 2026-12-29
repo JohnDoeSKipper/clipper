@@ -20,5 +20,16 @@
    1024
   ],
   "text": "the small sheep is seen from behind: only its round white woolly back, its two dark ears and its four short legs, no face and no eyes"
+ },
+ {
+  "new": "r31_2",
+  "old": "r31_1",
+  "box": [
+   192,
+   608,
+   448,
+   864
+  ],
+  "text": "the white point on the red car is gone, the side of the red car is plain smooth red clay; the white scratch is only on the turquoise car and starts at its edge"
  }
 ]

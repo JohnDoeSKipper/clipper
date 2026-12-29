@@ -106,10 +106,14 @@ class Film:
             y0, y1, dim = CUT.get("card", {}).get(s.ch, [1440, 1550, .3 if s.look == "stone" else .42]); p = soft((t - s.end) / .55); im = (im.astype(np.float32) * (1 - dim * p)).astype(np.uint8); lay(im, s.tx.draw(name, .97 + .03 * p, p, k["size"] * 1.18, y=y0)); q = soft((t - s.end - .25) / .5)
             if q > 0: lay(im, s.small.draw([LAST[s.ch]], 1, .92 * q, 42, y=y1, fill="#fff6e6"))
         return im
+def part(job):
+    ch, folder, out, a, b = job; F = Film(ch, folder); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-framerate", str(F.R), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-threads", "1", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", out], stdin=subprocess.PIPE)
+    for n in range(a, b): ff.stdin.write(F.at(n).tobytes())
+    ff.stdin.close(); assert ff.wait() == 0, out; return out
 def join(ch, folder, out):
-    F = Film(ch, folder); N = round(F.total * F.R); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-framerate", str(F.R), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", out], stdin=subprocess.PIPE)
-    for n in range(N): ff.stdin.write(F.at(n).tobytes())
-    ff.stdin.close(); ff.wait(); print(out, N, "pictures")
+    N = round(words(ch)["total"] * fps(ch)); c = [round(N * i / 8) for i in range(9)]; J = [(ch, folder, f"{out}.{i}.mp4", c[i], c[i + 1]) for i in range(8)]
+    with Pool(4) as P: L = P.map(part, J, 1)
+    open(f"{out}.txt", "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in L)); subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{out}.txt", "-c", "copy", out]); [os.remove(p) for p in L + [f"{out}.txt"]]; print(out, N, "pictures")
 def look(ch, folder, out, *ts):
     F = Film(ch, folder); I = [cv2.resize(F.at(round(float(t) * F.R)), (W // 3, H // 3) if len(ts) > 1 else (W, H), interpolation=cv2.INTER_AREA) for t in ts]; c = min(6, len(I)); I += [np.zeros_like(I[0])] * (-len(I) % c); cv2.imwrite(out, np.vstack([np.hstack(I[i:i + c]) for i in range(0, len(I), c)])[:, :, ::-1], [1, 90])
 if __name__ == "__main__":

@@ -1,0 +1,19 @@
+[
+ {
+  "id": "mend_r31_2",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the white point on the red car is gone, the side of the red car is plain smooth red clay; the white scratch is only on the turquoise car and starts at its edge. Handmade clay stop-motion, sharp, no text.",
+  "w": 512,
+  "h": 512,
+  "seed": 9902,
+  "refs": [
+   "looks/crops/r31_1_192_608_448_864.png"
+  ]
+ },
+ {
+  "id": "b28_2",
+  "prompt": "Looking up in a golden theatre: a dozen black, blue and brown clay top hats fly high through the air in front of a big candle chandelier. Far behind them are three curved golden balconies full of little people with their arms up. The foreground is empty, there is only air, nobody stands near us. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. The people are small clay puppets with big heads, big round cream white eyes with one black pupil each and heavy eyelids. Only the people have faces: houses, doors, carriages, animals' carts and things are just things, without eyes and without noses. Warm golden stage light, coral red velvet curtain, plain strong colours: bottle green, coral red, gold, deep turquoise. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9346
+ }
+]

@@ -43,7 +43,7 @@ RING = {
     "r28": ({"look": "the two men look at each other out of the corners of their eyes: the pupils of the left man are at the right edge, the pupils of the right man at the left edge"}, "-:5 look:30"),
     "r29": ({"sink": "the two heaps of clothes have sunk down flat on the floor"}, "-:4 sink:30"),
     "r30": ({"down": "his eyes look down, the thick eyelids are half closed"}, "down:6 -:30"),
-    "r31": ({"back": "the red car has rolled back a little and the long white scratch on the turquoise door is longer"}, "-:3 -/back:2 back:30"),
+    "r31": ({"back": "the red car has rolled away to the left, there is a gap between the two cars now, and only half of the red car can be seen"}, "-:7 -/back:1 back:30"),
     "r32": ({"left": "his face and his pupils are turned to the left side of the picture", "low": "he has sunk down behind the wheel, only his hair and his eyes can be seen above it"}, "-:4 left:5 low:30"),
     "r33": ({"up": "the thumb has moved up to the upper edge of the screen"}, "-:3 up:2 -:3 up:2 -:3 up:30"),
     "r34": ({"wide": "his eyes are wide open, the pupils have moved to the sleeping woman, and he presses the phone flat against his chest"}, "-:9 wide:30"),
