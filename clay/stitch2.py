@@ -2,7 +2,7 @@
 python stitch2.py sheet <out.jpg> <width> <samples> <seconds ...>      python stitch2.py frames <i/n> <outdir> <width> <samples>   (30 pictures a second; only the seconds that are filmed here, the people are pictures of their own)"""
 import stitch as st
 from stitch import *
-T2 = json.load(open(f"{HERE}/../pilots/work/daedalus_six.json")); L2 = T2["lines"]; ROOM = "#1d2025"
+T2 = json.load(open(f"{HERE}/../pilots/work/daedalus_seven.json")); L2 = T2["lines"]; ROOM = "#1d2025"
 st.C.update(white="#efece6", steel="#d2d5da", red="#75090a", blue="#d9a441", yellow="#c08a34", green="#8f969e", grey="#d8d6d1", mid="#bdbdbb"); st.PLAN = ROOM
 def w2(i, w, n=0, end=False): return [x[2 if end else 1] for x in L2[i]["words"] if x[0].strip(".,!?:;\"'").lower() == w.lower()][n]
 def weave(m, period=.105, depth=.034, rough=.95):
@@ -77,7 +77,7 @@ def closed(F, big=False): s = F.sets["stitch"]; F.big.hide_render = not big; F.f
 def cut_(F): s = F.sets["stitch"]; F.big.hide_render = True; F.floor.location = (0, 3, -3.02); [setattr(o, "hide_render", True) for o in s.front.children_recursive]; rest(s)
 def rest(s):
     [setattr(x, "location", (0, 0, 0)) or setattr(x, "rotation_euler", (0, 0, 0)) for p in s.cl for x in p]; s.case.location = (0, 0, 0); s.case.rotation_euler = (0, 0, 0); paint(s.m["hook"], C["white"]); paint(s.m["coil"], C["white"]); paint(s.m["blue"], C["white"])
-SHOTS = [("0:", "stitch", A1), ("0:The#2", "stitch", A2), ("0:far", "stitch", A3), ("1:", "whole", B1), ("1:never", "whole", B2), ("1:nobody", "whole", B3), ("2:", "stitch", C1), ("3:", "pair", D1), ("3:right", "pair", D2), ("3:So", "stitch", D3), ("4:", "stitch", E1), ("4:The", "stitch", E2), ("5:", "stitch", F1), ("5:The", "stitch", F2), ("6:", "stitch", G1), ("6:pulls", "stitch", G2), ("6:throws", "stitch", G3), ("7:", "stitch", H1), ("7:Two", "stitch", H2), ("7:And", "stitch", H3), ("8:", None, None)]
+SHOTS = [("0:", "stitch", A1), ("0:The#2", "stitch", A2), ("0:far", "stitch", A3), ("1:", "whole", B1), ("1:never", "whole", B2), ("1:nobody", "whole", B3), ("2:", "stitch", C1), ("3:", "pair", D1), ("3:right", "pair", D2), ("3:So", "stitch", D3), ("4:", "stitch", E1), ("4:The#2", "stitch", E2), ("5:", "stitch", F1), ("5:The", "stitch", F2), ("6:", "stitch", G1), ("6:pulls", "stitch", G2), ("6:throws", "stitch", G3), ("7:", "stitch", H1), ("7:Two", "stitch", H2), ("7:And", "stitch", H3), ("8:", None, None)]
 def at_(a): i, w = a.split(":"); w, n = (w.split("#") + ["1"])[:2]; return max(0, (L2[int(i)]["words"][0][1] if not w else w2(int(i), w, int(n) - 1)) - .07) if a != "0:" else 0.
 CUT = [at_(a) for a, _, _ in SHOTS]; END = CUT[-1]
 def view(F, u, K, side=-1, fill=1., rim=1., dim=1., glow=1., card=0.):
@@ -100,8 +100,8 @@ class Film2(st.Film):
         if "pair" in s.sets:
             q = s.sets["pair"]; spin(q.t1, q.m["red"], lie=1800, off=400); spin(q.t2, q.m["red"], lie=2600, off=600, seed=5); yarn(q.m["red"]); b = q.m["steel"].node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = .20
         if "whole" in s.sets:
-            a = s.sets["whole"].a; weave(a.m["cloth"], .085, .026); a.m["red"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*rgb(C["red"]), 1); bpy.data.objects.remove(a.thread.o); a.thread = st.Thread(a.m["red"], .040, 2600, 18, 2.6, a.root); spin(a.thread, a.m["red"], lie=5200, off=1100); yarn(a.m["red"]); b = a.m["metal"].node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = .22
-            x = -3.8; brass = st.plain(C["yellow"], .30); lid = st.rod(.80, (x, 0, -.10), (x, 0, .03), 96, .03); st.cut(lid, [st.block((x - .34, -.05, -.2), (x + .34, .05, -.055))]); st.done(lid, "lid", [a.m["metal"]], a.root); st.done(st.rod(.97, (x, 0, -.055), (x, 0, .03), 96, .02), "lidring", [brass], a.root); brass.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1
+            a = s.sets["whole"].a; weave(a.m["cloth"], .085, .026); b = a.m["metal"].node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = .85; b.inputs["Roughness"].default_value = .46; b.inputs["Base Color"].default_value = (*rgb("#c4c8cf"), 1); a.m["red"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*rgb(C["red"]), 1); bpy.data.objects.remove(a.thread.o); a.thread = st.Thread(a.m["red"], .040, 2600, 18, 2.6, a.root); spin(a.thread, a.m["red"], lie=5200, off=1100); yarn(a.m["red"]); b = a.m["metal"].node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = .22
+            x = -3.8; brass = st.plain(C["yellow"], .30); lid = st.rod(.80, (x, 0, -.10), (x, 0, .03), 96, .03); st.cut(lid, [st.block((x - .34, -.05, -.2), (x + .34, .05, -.055))]); st.done(lid, "lid", [a.m["body"] if "body" in a.m else a.m["metal"]], a.root); st.done(st.rod(.97, (x, 0, -.055), (x, 0, .03), 96, .02), "lidring", [brass], a.root); brass.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1
             for q in ((x - 1.05, -1.55), (x + 1.75, -1.55), (x - 1.05, 1.55), (x + 1.75, 1.55)): o = st.rod(.17, (*q, -.05), (*q, .03), 32, .02); st.cut(o, [st.block((q[0] - .3, q[1] - .02, -.2), (q[0] + .3, q[1] + .02, -.025))]); st.done(o, "screw", [a.m["metal"]], a.root)
     def total(s): return math.ceil(END * FPS)
     def pose(s, n):
@@ -110,10 +110,10 @@ class Film2(st.Film):
         return SHOTS[q][1]
     def shoot(s, n, path):
         """one picture; when the machine runs very fast it is a mean of several moments, as in a real camera"""
-        t = n / FPS; a, b = CUT[-2], CUT[-1]; m = lambda t: st.turns(min(48.9, 45.5 + (t - a) * 3.3 / (b - a))); v = m(min(b, t + 1 / FPS)) - m(t) if t >= a else 0; k = 1 if v < .036 else min(16, max(8, math.ceil(v * 110))); s.sc.render.filepath = path; spp = s.sc.cycles.samples
+        t = n / FPS; a, b = CUT[-2], CUT[-1]; m = lambda t: st.turns(min(48.9, 45.5 + (t - a) * 3.3 / (b - a))); v = m(min(b, t + 1 / FPS)) - m(t) if t >= a else 0; k = 1 if v < .036 else min(36, max(10, math.ceil(v * 200))); s.sc.render.filepath = path; spp = s.sc.cycles.samples
         if k == 1: s.pose(n); bpy.ops.render.render(write_still=True); return
-        from PIL import Image; s.sc.cycles.samples = max(2, round(spp * .2)); T = 0
-        for j in range(k): s.pose(min(n + j / k * .8, b * FPS - .01)); bpy.ops.render.render(write_still=True); T = T + np.asarray(Image.open(path).convert("RGB"), np.float32) ** 2.2
+        from PIL import Image; s.sc.cycles.samples = max(2, round(spp * 3 / k)); T = 0
+        for j in range(k): s.pose(min(n + (j + (j * 7919 % 97) / 97) / k * .9, b * FPS - .01)); bpy.ops.render.render(write_still=True); T = T + np.asarray(Image.open(path).convert("RGB"), np.float32) ** 2.2
         Image.fromarray(np.clip((T / k) ** (1 / 2.2), 0, 255).astype(np.uint8)).save(path, quality=96); s.sc.cycles.samples = spp
 def film(mode, *a):
     from PIL import Image; st.cam = lambda *q, **k: None; need = lambda t: SHOTS[max(i for i in range(len(CUT) - 1) if CUT[i] <= t + 1e-6)][1]
