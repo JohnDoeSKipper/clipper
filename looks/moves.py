@@ -50,7 +50,7 @@ RING = {
     "r34": ({"down": E(.25, .9, .25, dy=.05), "side": E(.9, .3, tilt=2), "shut": E(lid=1)}, "down:7 side:6 shut:1 down:30"),
     "r35": ({"coins": E(.6, .85, .1, [0, 1]), "sees": E(-.35, .7, 0, [2, 3], dy=.03), "away": E(.75, -.55, .15, [2, 3], tilt=3)}, "coins:3 coins+sees:4 coins+away:30"),
     "r36": ({"fist": "the fingers are closed tightly around the coins, only two coins stick out between them"}, "-:14 -/fist:1 fist:30"),
-    "r37": ({"step": "he has taken one more step: the other leg is in front now"}, "-:3 step:3 -:3 step:3 -:3 step:3"),
+    "r37": ({"step": "he has taken the next step: his left foot stands on the ground now, and his right foot is lifted behind him, so that we see its sole", "far": "he has walked further away from us, he is smaller now and stands higher up in the picture"}, "-:4 step:4 -:4 step:3 far:30"),
     "r38": ({"turn": E(None, .85, tilt=3, dy=.08)}, "-:3 turn:6 -:30"),
     "r39": ({"half": "the fingers are bent half way over the palm"}, "-:14 half:30"),
     "r40": ({"left": E(-.9, .1, 0, [2, 3], tilt=-1.5), "right": E(.9, .1, 0, [2, 3], tilt=1.5), "shut": E(lid=1, who=[2, 3])}, "-:8 left:6 -:5 shut:1 -:30"),
@@ -97,7 +97,7 @@ BEETHOVEN = {
     "b37": ({"up": E(.5, -.8, 0, [0, 1]), "down": E(-.5, .8, .2, [2, 3]), "shut": E(lid=1)}, "-:6 up:6 up+down:12 shut:1 -:30"),
     "b38": ({"down": E(0, .92, .62), "shut": E(lid=1)}, "-:5 down:6 shut:1 -:30"),
     "b39": ({"up": E(.6, -.8), "sleeve": E(.7, .6, .2), "tug": "he has pulled the lilac sleeve further towards himself, it is folded"}, "sleeve:3 tug+up:30"),
-    "b40": ({"half": E(lid=.55), "shut": E(lid=1), "smile": "both corners of her small mouth go up in a tiny warm smile"}, "-:12 half:1 shut:1 half:1 -:5 smile:30"),
+    "b40": ({"flat": "her mouth is one short thin straight line, she does not smile", "shut": "her heavy eyelids have come down all the way: both eyes are completely closed, no white and no black pupil can be seen any more", "lean": E(None, None, 0, None, tilt=-2.5)}, "flat:8 flat+shut:1 flat:6 -:10 shut:1 -:4 lean:30"),
 }
 
 # the same set-up comes back later in the film: how it goes on (the key is the place in the script, as in looks/bright.py AGAIN)

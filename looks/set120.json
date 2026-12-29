@@ -1,0 +1,42 @@
+[
+ {
+  "id": "r37_1_far",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: he has walked further away from us, he is smaller now and stands higher up in the picture. Handmade clay stop-motion, sharp, no text.",
+  "w": 512,
+  "h": 992,
+  "seed": 9961,
+  "refs": [
+   "looks/crops/r37_1_96_256_624_1248.png"
+  ]
+ },
+ {
+  "id": "r37_1_step",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: he has taken the next step: his left foot stands on the ground now, and his right foot is lifted behind him, so that we see its sole. Handmade clay stop-motion, sharp, no text.",
+  "w": 608,
+  "h": 512,
+  "seed": 9960,
+  "refs": [
+   "looks/crops/r37_1_192_976_496_1232.png"
+  ]
+ },
+ {
+  "id": "b40_2_shut",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: her heavy eyelids have come down all the way: both eyes are completely closed, no white and no black pupil can be seen any more. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 320,
+  "seed": 9981,
+  "refs": [
+   "looks/crops/b40_2_208_448_560_608.png"
+  ]
+ },
+ {
+  "id": "b40_2_flat",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: her mouth is one short thin straight line, she does not smile. Handmade clay stop-motion, sharp, no text.",
+  "w": 480,
+  "h": 288,
+  "seed": 9980,
+  "refs": [
+   "looks/crops/b40_2_256_640_496_784.png"
+  ]
+ }
+]
