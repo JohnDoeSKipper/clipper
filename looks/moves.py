@@ -47,7 +47,7 @@ RING = {
     "r31": ({"back": "the red car has rolled away to the left, there is a gap between the two cars now, and only half of the red car can be seen"}, "-:7 -/back:1 back:30"),
     "r32": ({"left": E(-.9, 0), "right": E(.9, 0), "low": "he has sunk down behind the wheel, only his hair and his eyes can be seen above it"}, "left:3 right:4 low:30"),
     "r33": ({"up": "the thumb has moved up to the upper edge of the screen"}, "-:3 up:2 -:3 up:2 -:3 up:30"),
-    "r34": ({"side": E(.9, 0), "down": E(0, .8, .25), "shut": E(lid=1)}, "down:7 side:6 down:30"),
+    "r34": ({"down": E(.25, .9, .25, dy=.05), "side": E(.9, .3, tilt=2), "shut": E(lid=1)}, "down:7 side:6 shut:1 down:30"),
     "r35": ({"down": E(0, .85, .2), "us": E(0, 0)}, "down:6 us:30"),
     "r36": ({"fist": "the fingers are closed tightly around the coins, only two coins stick out between them"}, "-:14 -/fist:1 fist:30"),
     "r37": ({"step": "he has taken one more step: the other leg is in front now"}, "-:3 step:3 -:3 step:3 -:3 step:3"),
