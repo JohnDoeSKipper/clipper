@@ -8,6 +8,7 @@ A shot: ({pose: what is different from the first picture}, "how long each pose s
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); IN = f"{HERE}/in"
 SAME = "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: "
+SAME_T = "Exactly the same picture again: the same clay things, the same shapes and colours, the same camera, the same light, the same background, nothing else has moved. There is no face, no doll and no person in the picture. Only one thing is different: "      # for pictures without a face: with the words above, the model puts puppets into them
 CLAY = " Handmade clay stop-motion, sharp, no text."
 def E(x=None, y=None, lid=0, who=None, tilt=0, dx=0, dy=0):
     """the eyes: x -1 = far left, 1 = far right, y -1 = up, 1 = down, None = as they are; lid 0 = open, 1 = shut; who = which eyes (numbers from looks/eyes.json); tilt, dx, dy = the head leans and moves a little with them"""
@@ -111,7 +112,7 @@ def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)
 def box(shot, pose):
     p = f"{HERE}/boxes.json"; b = (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}); return b.get(pose, b.get("*"))
 def jobs(film, only=(), seed=0):
-    import bright; back = {}; o = []
+    import bright; back = {}; o = []; empty = {s[0] for s in bright.RING_FILM + bright.BEETHOVEN_FILM if bright.NOBODY in s[2] or "No face" in s[2] or (not s[3] and s[5] in ("thing", "hand") and "sheep" not in s[2])}
     for a, x in bright.AGAIN + bright.AGAIN_B: back[x[1:].partition("@")[0]] = back.get(x[1:].partition("@")[0], "") + " " + AGAIN[a]      # what a shot does when it comes back
     for i, (k, (P, plan)) in enumerate(film.items()):
         base = pic(k)
@@ -122,7 +123,7 @@ def jobs(film, only=(), seed=0):
             if not isinstance(text, str) or name not in used or (os.path.exists(f"{IN}/pic_{i_}.jpg") and not only): continue
             r, w, h, b = f"looks/in/pic_{base}.jpg", 704, 1280, box(k, name)
             if b: from mend import crop; r, w, h = crop(base, b)
-            o.append({"id": i_, "prompt": SAME + text + "." + CLAY, "w": w, "h": h, "seed": 9600 + 10 * i + n + 500 * seed, "refs": [r]})
+            o.append({"id": i_, "prompt": (SAME_T if k in empty else SAME) + text + "." + CLAY, "w": w, "h": h, "seed": 9600 + 10 * i + n + 500 * seed, "refs": [r]})
     return o
 if __name__ == "__main__":
     out, film, *only = sys.argv[1:]; J = jobs(dict(ring=RING, beethoven=BEETHOVEN)[film], only, int(os.environ.get("SEED", 0))); json.dump(J, open(out, "w"), indent=1); print(len(J), "poses,", round(sum(j["w"] * j["h"] for j in J) / 704 / 1280, 1), "whole pictures of work")
