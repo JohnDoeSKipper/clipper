@@ -1,0 +1,22 @@
+[
+ {
+  "id": "b35_1_down",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: both small round black pupils look straight down, and her heavy eyelids hang lower. Handmade clay stop-motion, sharp, no text.",
+  "w": 608,
+  "h": 320,
+  "seed": 9931,
+  "refs": [
+   "looks/crops/b35_1_208_464_512_624.png"
+  ]
+ },
+ {
+  "id": "b35_1_shut",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: her heavy eyelids have come down all the way: both eyes are completely closed, no white and no black pupil can be seen any more. Handmade clay stop-motion, sharp, no text.",
+  "w": 608,
+  "h": 320,
+  "seed": 9932,
+  "refs": [
+   "looks/crops/b35_1_208_464_512_624.png"
+  ]
+ }
+]

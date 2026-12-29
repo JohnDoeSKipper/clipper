@@ -111,11 +111,12 @@ def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)
 def box(shot, pose):
     p = f"{HERE}/boxes.json"; b = (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}); return b.get(pose, b.get("*"))
 def jobs(film, only=(), seed=0):
-    o = []
+    import bright; back = {}; o = []
+    for a, x in bright.AGAIN + bright.AGAIN_B: back[x[1:].partition("@")[0]] = back.get(x[1:].partition("@")[0], "") + " " + AGAIN[a]      # what a shot does when it comes back
     for i, (k, (P, plan)) in enumerate(film.items()):
         base = pic(k)
         if (only and k not in only) or not os.path.exists(f"{IN}/pic_{base}.jpg"): continue
-        used = {x for t in plan.split() for y in t.split(":")[0].split("/") for x in y.split("+")} - {"-"}; assert used <= set(P), (k, used)
+        used = {x for t in (plan + back.get(k, "")).split() for y in t.split(":")[0].split("/") for x in y.split("+")} - {"-"}; assert used <= set(P), (k, used)
         for n, (name, text) in enumerate(P.items()):
             i_ = f"{base}_{name}"
             if not isinstance(text, str) or name not in used or (os.path.exists(f"{IN}/pic_{i_}.jpg") and not only): continue
