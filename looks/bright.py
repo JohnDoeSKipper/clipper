@@ -5,8 +5,8 @@ A shot: (id, where it starts, picture, people, movement, kind, light). Where it 
 """
 
 CLAY = "Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints."
-EYES = "Every person is a clay puppet with a very big smooth egg-shaped head on a small body and two very big round bulging eyeballs of cream white clay, each with one small round matte black pupil. The eyelids are heavy and sleepy: a thick pad of skin-coloured clay hangs down over the upper third of each eyeball, a second thick pad sits below it. Thick rolled eyebrows, a long soft sausage nose, a tiny thin straight mouth, simple round ears that stick out, hair made as one mass of combed clay strands. Deadpan, nobody smiles, no red cheeks."
-HANDS = "The hands are chunky clay hands with thick round fingers and small flat pressed-in nails, one even skin colour. No face and no head in the picture."
+EYES = "Every person is a clay puppet with a very big smooth oval head on a small body and two very big round bulging eyeballs of cream white clay, each with one small round matte black pupil. The eyelids are heavy and sleepy: a thick pad of skin-coloured clay hangs down over the upper third of each eyeball, a second thick pad sits below it. Thick rolled eyebrows, a long soft sausage nose, a tiny thin straight mouth, simple round ears that stick out, hair made as one mass of combed clay strands. Deadpan, nobody smiles, no red cheeks."
+HANDS = "The hands are puppet hands, modelled by hand from one piece of smooth matte plasticine: thick round fingers like short sausages, small flat pressed-in nails, soft thumb dents, no real skin, no wrinkles, no pores, one even skin colour. No face and no head in the picture."
 LIGHT = {
     "day": "Bright soft daylight, turquoise sky, plain strong colours.",
     "room": "Bright soft daylight with one slanting patch of sun on the wall, plain strong colours: coral red, mustard yellow, turquoise, lilac.",
