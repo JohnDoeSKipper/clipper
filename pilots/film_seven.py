@@ -71,7 +71,7 @@ def read(path):
         F.append(f)
 def shot(job):
     """one shot, from its first to its last picture"""
-    ch, i, u, z, a, b, key, out = job; R = fps(ch); n0, n1 = math.ceil(a * R - 1e-6), math.ceil(b * R - 1e-6); o = CUT.get(i, {}); p = pic(i); z *= o.get("zoom", 1.); at = AT.get(key) or o.get("at", [.5, .40]); save = lambda n, f: cv2.imwrite(f"{out}/f_{n:05d}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 96])
+    ch, i, u, z, a, b, key, out = job; R = fps(ch); n0, n1 = math.ceil(a * R - 1e-6), math.ceil(b * R - 1e-6); o = CUT.get(i, {}); p = pic(i); z *= o.get("zoom", 1.); at = AT.get(key) or o.get("at", [.5, .40]); fresh = lambda p: (os.path.exists(p) and os.remove(p), p)[1]; save = lambda n, f: cv2.imwrite(fresh(f"{out}/f_{n:05d}.jpg"), f, [cv2.IMWRITE_JPEG_QUALITY, 96])      # held poses are links to one file: never write into an old one
     if ch == "daedalus":
         from glide import Still; mv = next(s[4] for s in plaster.SHOTS if s[0] == i); cam, focus = o.get("cam", dict(zip(("in", "back", "side", "up", "focus"), ((-.8, 0, 0, .8, 0, 5), (.8, 0, 6, -.8, 0, 0), (-1.8, 0, 1, 1.8, 0, 2), (0, 1.6, 0, 0, -1.6, 3), (-1.2, 0, 0, 1.2, 0, 2))))[mv]), o.get("focus", (.95, .5) if mv == "focus" else None); S = Still(f"{IN}/pic_{p}.jpg", f"{IN}/dep_{p}.png", cam=cam, focus=focus, **o.get("more", {}))
         for n in range(n0, n1): save(n, closer(S.frame((n - n0) / max(1, n1 - n0 - 1), (n - n0) / R), z, at))
