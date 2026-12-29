@@ -1,0 +1,25 @@
+name: Order from fal.ai
+# looks/fal.txt: "<jobs file>" as in "fal1" (orders looks/fal1.json). Costs money: the limit is "cap" in looks/spent.json. Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['looks/fal.txt']
+permissions:
+  contents: write
+concurrency: fal
+jobs:
+  order:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FAL_KEY: ${{ secrets.FAL_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          [ -n "$FAL_KEY" ] || { echo "::error::The secret FAL_KEY is missing"; exit 1; }
+          pip install -q fal-client && read -r F < looks/fal.txt && python looks/fal.py "looks/$F.json" /tmp/out
