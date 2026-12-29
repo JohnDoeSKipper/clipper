@@ -15,6 +15,7 @@ def E(x=None, y=None, lid=0, who=None, tilt=0, dx=0, dy=0):
     return {"look": [x, y] if (x, y) != (None, None) else None, "lid": lid, "who": who, "tilt": tilt, "dx": dx, "dy": dy}
 
 PRINTS = [[(175, 1000), (200, 972), (245, 953), (284, 955), (304, 978), (324, 996), (322, 1030), (300, 1042), (312, 1075), (316, 1110), (300, 1152), (262, 1184), (225, 1186), (203, 1150), (183, 1080), (174, 1030)], [(370, 960), (393, 933), (440, 928), (482, 943), (508, 985), (512, 1040), (508, 1090), (487, 1134), (450, 1154), (420, 1142), (386, 1095), (382, 1060), (398, 1040), (376, 1000)], [(302, 838), (318, 808), (355, 793), (397, 798), (416, 830), (408, 862), (386, 888), (345, 896), (320, 877), (314, 855)], [(314, 740), (333, 723), (365, 718), (398, 733), (401, 755), (387, 778), (355, 785), (333, 772)], [(316, 690), (333, 674), (365, 671), (387, 688), (379, 704), (345, 714), (323, 706)]]      # outlines of the footprints in r17
+HAND_24 = [[(38, 655), (52, 648), (205, 818), (262, 850), (302, 868), (302, 890), (322, 935), (348, 985), (338, 988), (300, 962), (262, 985), (180, 990), (140, 962), (134, 915), (160, 862), (190, 842)]]      # the hand and the pen in r24
 def T(do, **k):
     """a small thing that moves by code (looks/tricks.py)"""
     return {"do": do, **k}
@@ -43,7 +44,7 @@ RING = {
     "r21": ({"side": E(-.9, 0)}, "-:3 side:30"),
     "r22": ({"shut": E(lid=1), "side": E(.85, .1), "us": E(0, .3), "slip": "the big gold crown has slipped down and sits crooked over one of his eyebrows"}, "-:6 side:6 shut:1 us:7 slip:30"),
     "r23": ({"up": E(0, -.9), "side": E(.6, 0), "down": E(0, .8)}, "-:6 up:7 side:30"),
-    "r24": ({"write": "his hand with the pen has moved a little to the left on the scroll", "down": "his head is bent and he looks down at the scroll", "turn": "his head is turned to the left", "shut": E(lid=1)}, "down:3 down+write:3 down:3 down+write:3 down:4 -:8 shut:1 -:5 turn:30"),
+    "r24": ({"write": T("nudge", parts=[HAND_24], by=[(145, 950, 2.4, -7, 3)]), "write2": T("nudge", parts=[HAND_24], by=[(145, 950, -1.6, 8, 1)]), "down": "his head is bent and he looks down at the scroll", "turn": "his head is turned to the left", "shut": E(lid=1)}, "down:2 down+write:2 down+write2:2 down+write:2 down:2 down+write2:2 down:3 -:8 shut:1 -:5 turn:30"),
     "r25": ({n: T("roll", thing=[(361 + 107 * math.cos(t / 36 * math.pi), 668 + 114 * math.sin(t / 36 * math.pi)) for t in range(72)], foot=(361, 781), by=by, r=113) for n, by in dict(a=-16, b=13, c=-7, d=3).items()}, "-:2 a:2 b:2 c:2 d:1 -:30"),
     "r26": ({"look": E(-.4, .85, .2, tilt=-1.5, dy=.04), "us": E(0, 0, .3), "shut": E(lid=1), "grin": "one corner of his mouth is raised in a small crooked smile"}, "look:8 us:5 shut:1 us:3 grin+us:30"),
     "r27": ({"look": E(-.4, .85, .2, tilt=-1.5, dy=.04), "us": E(0, 0, .25), "grin": "one corner of his mouth is raised in a small crooked smile"}, "look:6 us:4 grin+us:30"),
@@ -109,13 +110,18 @@ BEETHOVEN = {
 # the same set-up comes back later in the film: how it goes on (the key is the place in the script, as in looks/bright.py AGAIN)
 AGAIN = {
     "2:and": "down:7 half:1 right:6 -:30", "4:as": "nod:8 -:4 down:30", "5:": "under:5 side:4 -:30", "5:He#2": "-:4 side:3 under:30", "5:Gone": "down:8 us:30", "9:It#2": "down:9 shut:1 -:30",
-    "1:a": "door:5 bend:30", "8:wearing": "us:6 slip:30", "9:2,400": "down:4 down+write:3 down:3 down+write:3 down:30", "13:in": "-:4 -/fist:1 fist:30",
+    "1:a": "door:5 bend:30", "8:wearing": "us:6 slip:30", "9:2,400": "down:3 down+write:2 down+write2:2 down:2 down+write:3 down+write2:2 down:2 down+write:2 down+write2:3 down:30", "13:in": "-:4 -/fist:1 fist:30",
     "2:new": "up:3 blink:2 -:4 help:30", "2:musicians": "-:5 they:7 -:30", "6:with": "left:4 low:3 left:4 -:4 low:3 left:4 -:30", "7:whole": "clap:3 jump:3 -:3 clap:3 jump:3 -:3 clap:3 jump:3 -:30", "9:that": "-:3 jump:3 clap:3 jump:3 -:30", "9:he": "side:6 right:6 shut:1 us:30", "12:standing": "-:4 plate:4 -:4 plate:4 -:30", "12:everyone": "up+down:12 shut:1 -:30",
     "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "side:5 right:5 us:4 tear+us:6 low+us:30", "11:so": "side:6 shut:1 down:12 down+lean:30",
 }
 def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}).get("pic", f"{shot}_1")
 def box(shot, pose):
     p = f"{HERE}/boxes.json"; b = (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}); return b.get(pose, b.get("*"))
+def only(shot, pose, size):
+    """looks/boxes.json "only": {"*" or pose: [x0, y0, x1, y1]}: nothing outside this part of the picture is taken from the new drawing"""
+    p = f"{HERE}/boxes.json"; b = (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}).get("only", {}); b = b.get(pose, b.get("*"))
+    if not b: return 1.
+    import numpy as np, cv2; m = np.zeros(size, np.float32); m[b[1]:b[3], b[0]:b[2]] = 1; return cv2.GaussianBlur(m, (0, 0), 1.5)
 def jobs(film, only=(), seed=0):
     import bright; back = {}; o = []; empty = {s[0] for s in bright.RING_FILM + bright.BEETHOVEN_FILM if bright.NOBODY in s[2] or "No face" in s[2] or (not s[3] and s[5] in ("thing", "hand") and "sheep" not in s[2])}
     for a, x in bright.AGAIN + bright.AGAIN_B: back[x[1:].partition("@")[0]] = back.get(x[1:].partition("@")[0], "") + " " + AGAIN[a]      # what a shot does when it comes back

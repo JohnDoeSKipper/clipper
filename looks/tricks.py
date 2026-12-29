@@ -18,6 +18,14 @@ def lean(im, flames, by):
         t = np.clip((base - y) / (base - top), 0, 1.6); w = 1 - smooth((np.abs(x - cx) - 1.6 * r - abs(a)) / (2.2 * r)); w = w * (1 - smooth((top - 14 - y) / 40)); X -= a * t ** 1.5 * w; Y -= -abs(a) * .28 * t * w      # a bent flame is a little lower
     return warp(im, X, Y)
 
+def nudge(im, parts, by, fall=42):
+    """parts of the picture (outlines) that move a little as one piece: by = for each one (pivot x, pivot y, degrees, to the right, down); what is around it gives way within `fall` pixels"""
+    x, y = grid(im); X, Y = x.copy(), y.copy()
+    for p, (px, py, a, dx, dy) in zip(parts, by):
+        if not (a or dx or dy): continue
+        m = shape(im, *(p if isinstance(p[0][0], (tuple, list)) else [p])); w = 1 - smooth((cv2.distanceTransform(255 - m, cv2.DIST_L2, 5) - 2) / fall); w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 3); c, s = np.cos(np.radians(-a)), np.sin(np.radians(-a)); u, v = x - px - dx, y - py - dy; X += w * (px + c * u - s * v - x); Y += w * (py + s * u + c * v - y)
+    return warp(im, X, Y)
+
 def appear(im, places, n, grain):
     """the places (outlines) are empty at first, then the first n of them are as they were drawn"""
     out = im

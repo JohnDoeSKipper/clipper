@@ -56,6 +56,7 @@ class Puppet:
     def lay(s, n):
         from mend import paste; from moves import box; import tricks; h, w = s.small.shape[:2]; e = poses(s.shot).get(n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None; new = None if isinstance(e, dict) else cv2.imread(f"{IN}/pic_{n}.jpg"); assert new is not None or isinstance(e, dict), n; b = CUT.get(s.shot, {}).get("box", {}).get(n) or (box(s.shot, n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None)
         c, m = tricks.make(s.small, **e) if isinstance(e, dict) else paste(s.small, new, b)      # by code or drawn by the model
+        if not isinstance(e, dict): from moves import only; m = m * only(s.shot, n[len(s.n) + 1:], m.shape)
         y, x = np.where(m > .004); out = s.P["-"].copy()
         if len(y):      # only the part that moved is enlarged and laid over the first picture
             x0, x1, y0, y1 = max(0, x.min() - 8), min(w, x.max() + 9), max(0, y.min() - 8), min(h, y.max() + 9); X0, X1, Y0, Y1 = [round(v * s.k) for v in (x0, x1, y0, y1)]; o = (round(h * s.k) - s.h) // 2; big = cv2.resize(s.up(c[y0:y1, x0:x1], X1 - X0), (X1 - X0, Y1 - Y0)); a = cv2.resize(m[y0:y1, x0:x1], (X1 - X0, Y1 - Y0))[..., None]; t0, t1 = max(0, Y0 - o), min(s.h, Y1 - o); r = slice(t0 + o - Y0, t1 + o - Y0); out[t0:t1, X0:X1] = np.rint(out[t0:t1, X0:X1] * (1 - a[r]) + big[r] * a[r]).astype(np.uint8)
