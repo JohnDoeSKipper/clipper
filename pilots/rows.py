@@ -1,22 +1,32 @@
 """Every shot of a film as one row of ten stills, to find what goes wrong in the middle of it (an ear that breaks, a nose that grows).
 
-    SET=six python pilots/rows.py <channel> <folder with the film's pictures> <where to put them> [only these shots, with commas]
+    SET=seven python pilots/rows.py <channel> <folder with the film's pictures> <where to put them> [only these shots, with commas]
 
-Writes <where>01.jpg, <where>02.jpg ... with six shots each, a little brighter than the film. Repair a shot in pilots/six_cut.json.
+Writes <where>01.jpg, <where>02.jpg ... with six shots each, a little brighter than the film. Repair a shot in pilots/seven_cut.json.
 """
 import math
+import os
 import sys
 
 import cv2
 import numpy as np
 
-import film_six
+SET = os.environ.get("SET", "six")      # film_seven sets SET itself, so it is read first
+STILLS, ROWS, SIZE = 10, 6, (198, 352)
+fps = 30
 
-FPS, STILLS, ROWS, SIZE = 30, 10, 6, (198, 352)
+
+def plan(channel):
+    """(name, from, to) of every shot, and how many pictures a second the film has"""
+    if SET == "six":
+        import film_six
+        return [(name, start, end) for name, _, start, end in film_six.plan(channel)[0]], 30
+    import film_seven
+    return [(name, start, end) for name, _, _, start, end in film_seven.cuts(channel)], film_seven.fps(channel)
 
 
 def row(folder, name, start, end):
-    first, last = math.ceil(start * FPS - 1e-6), math.ceil(end * FPS - 1e-6) - 1
+    first, last = math.ceil(start * fps - 1e-6), math.ceil(end * fps - 1e-6) - 1
     stills = []
     for n in np.linspace(first, last, STILLS).round().astype(int):
         im = cv2.imread(f"{folder}/f_{n:05d}.jpg")
@@ -28,10 +38,11 @@ def row(folder, name, start, end):
 
 
 def main():
+    global fps
     channel, folder, where = sys.argv[1:4]
     only = sys.argv[4].split(",") if len(sys.argv) > 4 else None
-    shots, _ = film_six.plan(channel)
-    rows = [row(folder, name, start, end) for name, _, start, end in shots if not only or name in only]
+    shots, fps = plan(channel)
+    rows = [row(folder, name, start, end) for name, start, end in shots if (not only or name in only) and os.path.exists(f"{folder}/f_{math.ceil(start * fps - 1e-6):05d}.jpg")]
     for k in range(0, len(rows), ROWS):
         cv2.imwrite(f"{where}{k // ROWS + 1:02d}.jpg", np.vstack(rows[k:k + ROWS]), [cv2.IMWRITE_JPEG_QUALITY, 88])
     print(len(rows), "shots,", math.ceil(len(rows) / ROWS), "pictures")
