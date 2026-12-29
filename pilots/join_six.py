@@ -1,12 +1,12 @@
 """Puts the best take of every part together, at the pace of a man who talks to grown-ups: about 200 words a minute, almost no pause longer than a third of a second.
 python pilots/join_six.py <channel> <folder with vox_<channel>_<take>_<part>.wav> [part=take ...]   -> pilots/work/<channel>_six.json (when every word is said) + .flac
-judged.json in that folder (pilots/voice_judge.py) helps to choose. Pitch of the narrator, holds and speed: HOW below."""
+SET=seven writes <channel>_seven instead, with the holds of seven_how.json. judged.json in that folder (pilots/voice_judge.py) helps to choose. Pitch of the narrator, holds and speed: HOW below."""
 import difflib, glob, json, os, re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "../engine")); import voice as V
-ch, folder, *force = sys.argv[1:]; force = dict(a.split("=") for a in force); P = json.load(open(f"{HERE}/six.json"))[ch]; J = json.load(open(f"{folder}/judged.json")) if os.path.exists(f"{folder}/judged.json") else {}
+ch, folder, *force = sys.argv[1:]; force = dict(a.split("=") for a in force); SET = os.environ.get("SET", "six"); P = json.load(open(f"{HERE}/six.json"))[ch]; J = json.load(open(f"{folder}/judged.json")) if os.path.exists(f"{folder}/judged.json") else {}
 LEAD, TAIL, GAP, LONG = .06, 2.5, .36, .30
-HOW = json.load(open(f"{HERE}/six_how.json")).get(ch, {}); HOLD = {int(a): b for a, b in HOW.get("holds", {}).items()}; HOME = HOW.get("pitch", 112); PACE = HOW.get("pace", 205)
+HOW = json.load(open(f"{HERE}/{SET}_how.json")).get(ch, {}); HOLD = {int(a): b for a, b in HOW.get("holds", {}).items()}; HOME = HOW.get("pitch", 112); PACE = HOW.get("pace", 205); LONG = HOW.get("long", LONG); GAP = HOW.get("gap", GAP)
 def pitch(x, sr):
     o = []; n = int(.04 * sr)
     for i in range(0, len(x) - n, int(.03 * sr)):
@@ -61,7 +61,7 @@ y = np.concatenate([*parts, np.zeros(int(TAIL * sr), np.float32)])
 # close and warm, the same loudness from word to word
 with tempfile.TemporaryDirectory() as d: sf.write(d + "/a.wav", y, sr); subprocess.run(["ffmpeg", "-v", "error", "-i", d + "/a.wav", "-af", "highpass=f=55,equalizer=f=130:t=q:w=.9:g=2.2,equalizer=f=320:t=q:w=1.1:g=-1.5,equalizer=f=3600:t=q:w=1.1:g=1.6,acompressor=threshold=-22dB:ratio=2.4:attack=6:release=140:makeup=1.6", "-ar", str(sr), "-c:a", "pcm_f32le", d + "/b.wav"], check=True); y = sf.read(d + "/b.wav", dtype="float32")[0]
 y *= .9 / np.abs(y).max(); L = [dict(words=[[w, a, b] for li, w, a, b in W if li == i]) for i in range(len(P["lines"]))]; [l.update(start=l["words"][0][1], end=l["words"][-1][2]) for l in L]; total = round(len(y) / sr, 2)
-json.dump(dict(total=total, hook=P["hook"], lines=L), open(f"{HERE}/work/{ch}_six.json", "w")); sf.write(f"{HERE}/work/{ch}_six.flac", y, sr); e = quiet(y[:int(t * sr)], sr, int(.01 * sr)); n = 0; long_ = 0
+json.dump(dict(total=total, hook=P["hook"], lines=L), open(f"{HERE}/work/{ch}_{SET}.json", "w")); sf.write(f"{HERE}/work/{ch}_{SET}.flac", y, sr); e = quiet(y[:int(t * sr)], sr, int(.01 * sr)); n = 0; long_ = 0
 for v in list(e) + [False]:
     if v: n += 1
     else: long_ += n >= 35; n = 0

@@ -1,0 +1,19 @@
+name: Measure depth
+# looks/depth.txt: one picture of looks/in per line (without pic_ and .jpg). Never runs on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['looks/depth.txt']
+permissions:
+  contents: write
+jobs:
+  depth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu --break-system-packages && pip install -q transformers pillow opencv-python-headless --break-system-packages
+      - run: python3 looks/depth.py out $(sed 's|^|looks/in/pic_|; s|$|.jpg|' looks/depth.txt | xargs -n1 sh -c 'test -f "$0" && echo "$0"') && bash looks/keep.sh out/dep_*.png
