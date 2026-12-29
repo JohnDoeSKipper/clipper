@@ -122,11 +122,25 @@ BEETHOVEN_FILM = [
 AGAIN_B = [("3:Look#2", "=b11@2.0+1.3"), ("4:throws", "=b02@2.6"), ("9:So", "=b27@2.2+1.2"), ("11:so", "=b35@2.6+1.25")]
 
 
-def light(kind, name):
-    """The words for the look of one picture."""
-    parts = [CLAY]
-    if kind in ("face", "wide"):
-        parts.append(EYES)
-    if kind == "hand":
-        parts.append(HANDS)
-    return " ".join(parts + [LIGHT[name], END])
+import json, sys
+
+def words(shot):
+    """the whole description of one picture: what is to be seen first, then the look"""
+    k, start, pic, who, move, kind, li = shot; t = pic.replace("{", "\x00").replace("}", "\x01")
+    for p, d in PEOPLE.items(): t = t.replace("\x00" + p + "\x01", d, 1).replace("\x00" + p + "\x01", "the same person")
+    t = t[0].upper() + t[1:]
+    return " ".join([t, CLAY] + ([EYES] if kind in ("face", "wide") or who else []) + ([HANDS] if kind == "hand" else []) + [LIGHT[li], END])
+
+def jobs(film, seeds=(1,), refs=None, only=None, tag=""):
+    """drawings for looks/draw.py: one for each shot and seed; refs = {person: [pictures the puppet must follow]}"""
+    o = []
+    for i, s in enumerate(film):
+        if only and s[0] not in only: continue
+        for n in seeds:
+            j = {"id": f"{s[0]}{tag}_{n}", "prompt": words(s), "w": 704, "h": 1280, "seed": 9200 + 40 * n + i}; r = [x for p in s[3] for x in (refs or {}).get(p, [])][:3]
+            if r: j["refs"] = r
+            o.append(j)
+    return o
+
+if __name__ == "__main__":      # python looks/bright.py <out.json> <ring|beethoven> <seeds> [shots ...]
+    film = {"ring": RING_FILM, "beethoven": BEETHOVEN_FILM}[sys.argv[2]]; J = jobs(film, [int(x) for x in sys.argv[3].split(",")], globals().get("REFS"), set(sys.argv[4:]) or None); json.dump(J, open(sys.argv[1], "w"), indent=1); print(len(J), "drawings,", max(len(j["prompt"]) for j in J), "letters at most")

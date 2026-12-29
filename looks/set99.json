@@ -1,0 +1,82 @@
+[
+ {
+  "id": "pose_plato_blink",
+  "prompt": "Exactly the same picture again: the same clay puppet, the same face, the same clothes, the same camera, the same light, the same background, nothing moved. Only one thing is different: both his eyes are closed, the thick upper eyelids of skin-coloured clay cover the eyeballs completely. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9400,
+  "refs": [
+   "sun_plato"
+  ]
+ },
+ {
+  "id": "pose_plato_down",
+  "prompt": "Exactly the same picture again: the same clay puppet, the same face, the same clothes, the same camera, the same light, the same background, nothing moved. Only one thing is different: his small black pupils look down at the scroll, the thick upper eyelids are half closed. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9401,
+  "refs": [
+   "sun_plato"
+  ]
+ },
+ {
+  "id": "pose_plato_up",
+  "prompt": "Exactly the same picture again: the same clay puppet, the same face, the same clothes, the same camera, the same light, the same background, nothing moved. Only one thing is different: his white eyebrows are raised high, the eyes are wide open and the pupils look straight at us. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9402,
+  "refs": [
+   "sun_plato"
+  ]
+ },
+ {
+  "id": "pose_plato_turn",
+  "prompt": "Exactly the same picture again: the same clay puppet, the same face, the same clothes, the same camera, the same light, the same background, nothing moved. Only one thing is different: his whole head is turned a little to the left and the pupils look to the left. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9403,
+  "refs": [
+   "sun_plato"
+  ]
+ },
+ {
+  "id": "pose_beeth2_shut",
+  "prompt": "Exactly the same picture again: the same clay puppet, the same face, the same clothes, the same camera, the same light, the same background, nothing moved. Only one thing is different: both his eyes are shut tight, the thick upper eyelids of skin-coloured clay cover the eyeballs completely. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9400,
+  "refs": [
+   "sun_beeth2"
+  ]
+ },
+ {
+  "id": "pose_beeth2_left",
+  "prompt": "Exactly the same picture again: the same clay puppet, the same face, the same clothes, the same camera, the same light, the same background, nothing moved. Only one thing is different: both his arms are swung down to the left side of the picture, the white stick points down to the left. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9401,
+  "refs": [
+   "sun_beeth2"
+  ]
+ },
+ {
+  "id": "pose_beeth2_down",
+  "prompt": "Exactly the same picture again: the same clay puppet, the same face, the same clothes, the same camera, the same light, the same background, nothing moved. Only one thing is different: both his arms are down in front of his belly, the hands close together, the white stick points down. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9402,
+  "refs": [
+   "sun_beeth2"
+  ]
+ },
+ {
+  "id": "pose_beeth2_side",
+  "prompt": "Exactly the same picture again: the same clay puppet, the same face, the same clothes, the same camera, the same light, the same background, nothing moved. Only one thing is different: his small black pupils look far to the right, one eyebrow is raised. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9403,
+  "refs": [
+   "sun_beeth2"
+  ]
+ }
+]
