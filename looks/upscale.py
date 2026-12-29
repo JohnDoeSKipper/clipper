@@ -24,7 +24,9 @@ def build(k=.5):
         nodes.append(h.make_node("Conv", [x, f"body.{i}.weight", f"body.{i}.bias"], [f"o{i}"], pads=[1] * 4) if f"body.{i}.bias" in w else h.make_node("PRelu", [x, f"body.{i}.weight"], [f"o{i}"])); x = f"o{i}"
     init.append(nh.from_array(np.array([1, 1, 4, 4], np.float32), "sc")); nodes += [h.make_node("DepthToSpace", [x], ["d"], blocksize=4, mode="CRD"), h.make_node("Resize", ["x", "", "sc"], ["n"], mode="nearest", coordinate_transformation_mode="asymmetric", nearest_mode="floor"), h.make_node("Add", ["d", "n"], ["y"])]
     g = h.make_graph(nodes, "up", [h.make_tensor_value_info("x", T.FLOAT, [1, 3, None, None])], [h.make_tensor_value_info("y", T.FLOAT, None)], init)
-    return ort.InferenceSession(h.make_model(g, opset_imports=[h.make_opsetid("", 17)], ir_version=8).SerializeToString(), providers=["CPUExecutionProvider"])
+    return ort.InferenceSession(h.make_model(g, opset_imports=[h.make_opsetid("", 17)], ir_version=8).SerializeToString(), sess_options=slim(), providers=["CPUExecutionProvider"])
+def slim():      # as many threads as the caller wants (UP_THREADS), so that four processes do not stand in each other's way
+    o = ort.SessionOptions(); o.intra_op_num_threads = int(os.environ.get("UP_THREADS", 0)); return o
 net = build()
 def up(f, w=1080):   # a picture in BGR, any size, comes back w wide
     y = net.run(None, {"x": f[..., ::-1].transpose(2, 0, 1)[None].astype(np.float32) / 255})[0][0].clip(0, 1).transpose(1, 2, 0)[..., ::-1]
