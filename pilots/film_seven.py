@@ -48,10 +48,8 @@ class Puppet:
         if b: from poses import between; s.P[n] = between(s.pose(a), s.pose(b)); return s.P[n]
         s.P[n] = kept(f"{s.n}--{n}", [f"{IN}/pic_{s.n}.jpg", f"{IN}/pic_{n}.jpg", f"{ROOT}/looks/boxes.json", f"{ROOT}/looks/poses.py"], lambda: s.lay(n)); return s.P[n]
     def lay(s, n):
-        from poses import settle; from moves import box; new = cv2.imread(f"{IN}/pic_{n}.jpg"); assert new is not None, n; h, w = s.small.shape[:2]; b = CUT.get(s.shot, {}).get("box", {}).get(n) or (box(s.shot, n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None)
-        if b:      # only a part of the first picture was drawn again
-            bx, by, bx1, by1 = b; k, a = settle(s.small[by:by1, bx:bx1], new if new.shape[:2] == (by1 - by, bx1 - bx) else cv2.resize(new, (bx1 - bx, by1 - by), interpolation=cv2.INTER_AREA)); gx, gy = np.arange(bx1 - bx), np.arange(by1 - by); ex = np.minimum(np.where(bx > 0, gx, 99), np.where(bx1 < w, gx[::-1], 99)); ey = np.minimum(np.where(by > 0, gy, 99), np.where(by1 < h, gy[::-1], 99)); a = a * np.clip(np.minimum(ex[None], ey[:, None]) / 14, 0, 1).astype(np.float32); c, m = s.small.copy(), np.zeros((h, w), np.float32); c[by:by1, bx:bx1] = k; m[by:by1, bx:bx1] = a
-        else: c, m = settle(s.small, new if new.shape[:2] == (h, w) else cv2.resize(new, (w, h), interpolation=cv2.INTER_AREA))
+        from mend import paste; from moves import box; new = cv2.imread(f"{IN}/pic_{n}.jpg"); assert new is not None, n; h, w = s.small.shape[:2]; b = CUT.get(s.shot, {}).get("box", {}).get(n) or (box(s.shot, n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None)
+        c, m = paste(s.small, new, b)
         y, x = np.where(m > .004); out = s.P["-"].copy()
         if len(y):      # only the part that moved is enlarged and laid over the first picture
             x0, x1, y0, y1 = max(0, x.min() - 8), min(w, x.max() + 9), max(0, y.min() - 8), min(h, y.max() + 9); X0, X1, Y0, Y1 = [round(v * s.k) for v in (x0, x1, y0, y1)]; o = (round(h * s.k) - H) // 2; big = cv2.resize(s.up(c[y0:y1, x0:x1], X1 - X0), (X1 - X0, Y1 - Y0)); a = cv2.resize(m[y0:y1, x0:x1], (X1 - X0, Y1 - Y0))[..., None]; t0, t1 = max(0, Y0 - o), min(H, Y1 - o); r = slice(t0 + o - Y0, t1 + o - Y0); out[t0:t1, X0:X1] = np.rint(out[t0:t1, X0:X1] * (1 - a[r]) + big[r] * a[r]).astype(np.uint8)

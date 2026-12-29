@@ -8,7 +8,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); IN = f"{HERE}/in"
 SAME = "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: "
 CLAY = " Handmade clay stop-motion, sharp, no text."
-SHUT = "both his eyes are closed, the thick upper eyelids of skin-coloured clay cover the eyeballs completely"
+SHUT = "SHUT"      # a blink is made by code: skin over the eyeballs (looks/lids.py)
 left = lambda who: f"the small black pupils of {who} have moved all the way to the left edge of the eyeballs"
 right = lambda who: f"the small black pupils of {who} have moved all the way to the right edge of the eyeballs"
 
@@ -52,7 +52,7 @@ RING = {
     "r37": ({"step": "he has taken one more step: the other leg is in front now"}, "-:3 step:3 -:3 step:3 -:3 step:3"),
     "r38": ({"turn": "the pigeon has turned its head down to the scratch in the door"}, "turn:6 -:30"),
     "r39": ({"half": "the fingers are bent half way over the palm"}, "-:15 half:30"),
-    "r40": ({"shut": "the eyes of all the people are closed, the thick upper eyelids cover the eyeballs completely", "side": "all the people have moved their pupils to the right edge of their eyeballs"}, "-:9 shut:1 -:8 side:30"),
+    "r40": ({"shut": SHUT, "side": "all the people have moved their pupils to the right edge of their eyeballs"}, "-:9 shut:1 -:8 side:30"),
     "r41": ({"left": "his face and his pupils are turned to the left side of the picture", "down": "he looks down at his hands under the table, the thick eyelids half closed"}, "-:4 left:6 down:30"),
     "r42": ({"back": "the hand is turned round, so that we see the back of the hand and the fingernails"}, "-:18 back:12 -:30"),
 }
@@ -73,7 +73,7 @@ BEETHOVEN = {
     "b14": ({"up": "his head is lifted a little and his pupils look up at us", "low": "he is bent down lower, his forehead nearly touches the floor"}, "-:4 low:8 up:30"),
     "b15": ({"half": "the big page stands straight up in the air, half turned", "flat": "the big page has been turned and lies flat on the other side"}, "-:5 half:2 flat:30"),
     "b16": ({"off": "the bow is lifted off the strings and hangs in the air above the violin"}, "-:3 -/off:1 off:30"),
-    "b17": ({"arm": "the green arm with the white stick is on the other side of the picture", "shoes": "two of the musicians look down at their shoes"}, "-:3 arm:3 -:3 arm:3 shoes:30"),
+    "b17": ({"arm": "both arms of the man in front are swung down to the left, the white stick is still in his hand"}, "-:3 arm:3 -:3 arm:3 -:30"),
     "b18": ({"left": "the small man on the box has swung both arms to the left", "low": "the small man on the box has let both arms down"}, "-:4 left:4 low:3 left:4 -:4 low:3 left:4 -:30"),
     "b19": ({"wave": "his head is tilted to the other side and the hand with the white stick has moved to the left"}, "-:9 -/wave:1 wave:30"),
     "b20": ({"jump": "all the people have jumped up a little and their arms are stretched higher", "clap": "all the people hold their hands together above their heads"}, "-:2 jump:3 clap:2 jump:3 -:2 jump:3 clap:2 jump:3 -:2 jump:3 clap:2 jump:3 -:3"),
@@ -96,7 +96,7 @@ BEETHOVEN = {
     "b37": ({"look": "the boy looks up at the man, and the man looks down at the boy"}, "-:9 look:10 -:30"),
     "b38": ({"nod": "his chin is a little lower and his eyes look down at the handkerchief"}, "-:6 nod:4 -:30"),
     "b39": ({"tug": "the lilac sleeve is pulled further to the side and folded, the two fingers hold it tightly"}, "-:3 tug:2 -:2 tug:30"),
-    "b40": ({"shut": "both her eyes are closed, the thick upper eyelids of skin-coloured clay cover the eyeballs completely", "smile": "her eyebrows are raised and both corners of her small mouth go up in a tiny warm smile"}, "-:12 shut:1 -:7 smile:30"),
+    "b40": ({"shut": SHUT, "smile": "her eyebrows are raised and both corners of her small mouth go up in a tiny warm smile"}, "-:12 shut:1 -:7 smile:30"),
 }
 
 # the same set-up comes back later in the film: how it goes on (the key is the place in the script, as in looks/bright.py AGAIN)
@@ -108,16 +108,16 @@ def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)
 def box(shot, pose):
     p = f"{HERE}/boxes.json"; b = (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}); return b.get(pose, b.get("*"))
 def jobs(film, only=(), seed=0):
-    import cv2; o = []; os.makedirs(f"{HERE}/crops", exist_ok=True)
+    o = []
     for i, (k, (P, plan)) in enumerate(film.items()):
         base = pic(k)
         if (only and k not in only) or not os.path.exists(f"{IN}/pic_{base}.jpg"): continue
         used = {x for t in plan.split() for x in t.split(":")[0].split("/")} - {"-"}; assert used <= set(P), (k, used)
         for n, (name, text) in enumerate(P.items()):
             i_ = f"{base}_{name}"
-            if name not in used or (os.path.exists(f"{IN}/pic_{i_}.jpg") and not only): continue
+            if text == SHUT or name not in used or (os.path.exists(f"{IN}/pic_{i_}.jpg") and not only): continue
             r, w, h, b = f"looks/in/pic_{base}.jpg", 704, 1280, box(k, name)
-            if b: x0, y0, x1, y1 = b; w, h = x1 - x0, y1 - y0; assert w % 32 == 0 and h % 32 == 0, (k, name, w, h); r = f"looks/crops/{base}_{x0}_{y0}_{x1}_{y1}.png"; cv2.imwrite(f"{HERE}/../{r}", cv2.imread(f"{IN}/pic_{base}.jpg")[y0:y1, x0:x1])
+            if b: from mend import crop; r, w, h = crop(base, b)
             o.append({"id": i_, "prompt": SAME + text + "." + CLAY, "w": w, "h": h, "seed": 9600 + 10 * i + n + 500 * seed, "refs": [r]})
     return o
 if __name__ == "__main__":
