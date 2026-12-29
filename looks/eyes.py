@@ -1,5 +1,5 @@
 """Eyes of a clay puppet, moved by code: the pupils slide to another place, or skin-coloured lids come down. Nothing is drawn again, so nothing else can change.
-looks/eyes.json: {"<picture>": [[x, y, half width, half height], ...]} = the eyeballs in pixels of the first picture (704 x 1280)
+looks/eyes.json: {"<picture>": [[x, y, half width, half height], ...]} = the eyeballs in pixels of the first picture (704 x 1280); a fifth number = an eye with a thick clay pad as its lid (class Pad)
 python looks/eyes.py find <out.jpg> <pictures>                   looks for eyeballs, writes them into eyes.json (pictures that are already in it stay as they are) and shows them with their numbers
 python looks/eyes.py show <out.jpg> <picture> '{"look": [-0.8, 0], "lid": 0.4, "who": [0, 1]}'      the pose next to the first picture
 tilt, dx, dy = the head leans (degrees) and moves (parts of the distance between the eyes).
@@ -59,6 +59,54 @@ class Eye:
         if far >= 1: return lid
         o = np.clip(.5 - d / 1.6, 0, 1)[..., None]; shade = 1 - .30 * np.exp(-np.clip(d, 0, None) / (rx * .12))[..., None] * (d > 0)[..., None]; return now * shade * (1 - o) + lid * o      # half closed: the ball below the lid gets its shadow
 
+class Pad(Eye):
+    """an eye with a thick clay pad as its upper lid (a fifth number in eyes.json: where the lower edge of the pad is, -1 = top of the ball, 0 = middle): the pupil slides along the edge, the pad itself comes down"""
+    def __init__(s, big, e, k, off):
+        cx, cy, rx, ry = [v * k for v in e[:4]]; cy -= off; s.rx, s.ry = rx, ry; m = 1.7; s.x0, s.y0 = max(0, int(cx - rx * m)), max(0, int(cy - ry * m)); s.a = a = big[s.y0:int(cy + ry * m) + 1, s.x0:int(cx + rx * m) + 1]; h, w = a.shape[:2]; s.cx, s.cy = cx - s.x0, cy - s.y0; s.f = f = a.astype(np.float32); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); s.xx, s.yy = xx, yy; s.u, s.v = (xx - s.cx) / rx, (yy - s.cy) / ry
+        lab = cv2.cvtColor(cv2.GaussianBlur(a, (0, 0), max(.8, rx * .02)), cv2.COLOR_BGR2LAB).astype(np.float32); L = lab[..., 0]; r = np.hypot(s.u, s.v); low = (r < .8) & (s.v > e[4] + .25); white = np.percentile(L[low], 75); dark = ((L < white * .5) & (r < 1.05) & (s.v > e[4] - .3)).astype(np.uint8); dark = next(c & dark for c in (cv2.dilate(cv2.morphologyEx(dark, cv2.MORPH_OPEN, el(max(3, rx * q))), el(rx * .10)) for q in (.36, .26, .16, .05)) if (c & dark).any())      # the line under the pad is thin, the pupil is not
+        n, lb, st, ce = cv2.connectedComponentsWithStats(dark); near = lambda i: float(np.hypot((ce[i][0] - s.cx) / rx, (ce[i][1] - s.cy) / ry)); i = max(range(1, n), key=lambda i: min(st[i, 4], .25 * rx * ry * 3.14) * max(.01, 1.15 - near(i)) * min(1, st[i, 4] / (st[i, 2] * st[i, 3]) / .75) ** 3); pu = lb == i; c = np.flatnonzero(pu.any(0)); x0, x1 = c.min(), c.max() + 1
+        g = cv2.Sobel(L, cv2.CV_32F, 0, 1, ksize=3); P = []      # the edge of the pad: from top to bottom it gets lighter there
+        for x in range(int(s.cx - .86 * rx), int(s.cx + .86 * rx) + 1):
+            if x0 - .10 * rx <= x <= x1 + .10 * rx or not 0 <= x < w: continue
+            y = np.arange(max(0, int(s.cy + (e[4] - .32) * ry)), min(h, int(s.cy + (e[4] + .32) * ry))); c = g[y, x]; j = int(np.argmax(c)); P.append((x, y[j], c[j]))
+        P = np.array(P, float); u = (P[:, 0] - s.cx) / rx; ok = P[:, 2] > .35 * np.percentile(P[:, 2], 80)
+        for _ in range(6): q = np.polyfit(u[ok], P[ok, 1], 2, w=P[ok, 2] ** .5); d = np.abs(np.polyval(q, u) - P[:, 1]); ok = (d < max(1.5, 1.6 * np.median(d[ok]) + .5)) & (P[:, 2] > .2 * np.percentile(P[:, 2], 80))
+        s.edge_ = np.polyval(q, s.u); s.d = d = yy - s.edge_      # how far below the edge
+        ab = lab[..., 1:]; ok = low & (L > white * .85) & ~cv2.dilate(pu.astype(np.uint8), el(rx * .2)).astype(bool); c0 = np.median(ab[ok], 0); c1 = np.median(ab[(r > 1.2) & (r < 1.5) & (s.v > -.1) & (L > 60)], 0) - c0; to = ((ab - c0) @ c1) / max(1., c1 @ c1)      # 0 = the colour of the ball, 1 = the colour of the skin around it
+        big_ = lambda m: (lambda n, lb, st, _: (lb == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8))(*cv2.connectedComponentsWithStats(m)); m = (((r < .97) | ((to < .45) & (r < 1.05) & (L > white * .40))) & (d > 0)) | (pu & (d > -1)); m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, el(rx * .25)); m = big_(cv2.morphologyEx(m, cv2.MORPH_OPEN, el(rx * .30))); m = (cv2.GaussianBlur(m.astype(np.float32), (0, 0), rx * .05) > .5).astype(np.uint8); m[d < 0] = 0; s.ball = m
+        cs, _ = cv2.findContours((pu & (d > 1)).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); c = max(cs, key=cv2.contourArea)[:, 0].astype(float); c = c[(d[c[:, 1].astype(int), c[:, 0].astype(int)] > 2.5)]; A = np.c_[2 * c, np.ones(len(c))]; z = np.linalg.lstsq(A, (c ** 2).sum(1), rcond=None)[0]; s.pupil = px, py, pr = z[0], z[1], float(np.sqrt(z[2] + z[0] ** 2 + z[1] ** 2)) + .5
+        q = np.hypot(xx - px, yy - py) / pr; wide = 1.45; far = (m > 0) & (q > wide + .1) & (d > .12 * ry); X = lambda k_: np.stack([np.ones_like(s.u), s.u, s.v, s.u ** 2, s.v ** 2, s.u * s.v], -1)[k_]; C = np.linalg.lstsq(X(far), f[far], rcond=None)[0]; s.plain = plain = np.maximum((X(np.ones_like(far)) @ C).reshape(h, w, 3), 20.); plain[:] = np.minimum(plain, np.percentile(f[far], 97, 0))
+        side = (np.abs(xx - px) > pr * wide) & (np.abs(xx - px) < pr * wide + .45 * rx) & (np.abs(s.u) < .85); s.R = R = {}      # the edge and its shadow, step by step below the pad, from the two sides of the pupil
+        lo, hi = -int(.14 * ry) - 2, int(.22 * ry) + 2; prof = np.ones((2, hi - lo + 1, 3), np.float32)
+        for j, kk in enumerate(((xx < px), (xx > px))):
+            for i, z in enumerate(range(lo, hi + 1)):
+                o = side & kk & (np.abs(d - z) < .6)
+                prof[j, i] = np.median(f[o] / plain[o], 0) if o.sum() > 2 else np.nan
+        if np.isnan(prof[0]).all(): prof[0] = prof[1]
+        if np.isnan(prof[1]).all(): prof[1] = prof[0]
+        for j in (0, 1):
+            for c_ in range(3): v = prof[j, :, c_]; g_ = np.isnan(v); v[g_] = np.interp(np.flatnonzero(g_), np.flatnonzero(~g_), v[~g_])
+        t = np.clip((xx - (px - pr * wide)) / (2 * pr * wide), 0, 1); i_ = np.clip(d - lo, 0, hi - lo); i0 = np.floor(i_).astype(int); i1 = np.minimum(i0 + 1, hi - lo); fr = (i_ - i0)[..., None]; both = [prof[j][i0] * (1 - fr) + prof[j][i1] * fr for j in (0, 1)]; s.shade = both[0] * (1 - t[..., None]) + both[1] * t[..., None]; s.shade = np.where((d > hi)[..., None], 1, s.shade)
+        k_ = np.clip((wide + .12 - np.where(d > 0, q, np.maximum(np.abs(xx - px) / pr, .2))) / .3, 0, 1) * (d > lo + 1) * (d < 2.6 * pr + hi); k_ = cv2.GaussianBlur(k_.astype(np.float32), (0, 0), .8)[..., None]; base = plain * s.shade; c = ((m > 0) & (k_[..., 0] < .02) & (d > 1)).astype(np.float32); z = np.zeros_like(f)
+        for g_ in (.50, .28, .14):      # what the ball around the pupil has more or less of
+            g_ = max(1.5, rx * g_); n_ = cv2.GaussianBlur(c, (0, 0), g_)[..., None]; w_ = np.clip(n_ / .12, 0, 1); z = z * (1 - w_) + w_ * cv2.GaussianBlur((f - base) * c[..., None], (0, 0), g_) / np.maximum(n_, 1e-3)
+        s.clean = f * (1 - k_) + np.where((d > 0)[..., None], base + z * np.clip(d / 4, 0, 1)[..., None], base) * k_
+        n_ = 24; pq = np.array([np.median(f[(np.abs(q - z) < .06) & (d > .10 * ry)], 0) if ((np.abs(q - z) < .06) & (d > .10 * ry)).sum() > 2 else [np.nan] * 3 for z in np.linspace(0, 1.4, n_)])
+        for c_ in range(3): v = pq[:, c_]; g_ = np.isnan(v); v[g_] = np.interp(np.flatnonzero(g_), np.flatnonzero(~g_), v[~g_])
+        s.prof = pq; band = (d <= 0) & (d > -.10 * ry); s.m = cv2.dilate((m | (band & (np.abs(s.u) < 1.0) & (r < 1.1))).astype(np.uint8), el(3)); s.rest = np.zeros_like(m); o = (d < -.16 * ry) & (d > -.5 * ry) & (np.abs(s.u) < .6); s.skin = np.median(f[o], 0); g_ = lab - np.median(lab[o], 0); s.top = -.55 * ry
+        o = (np.hypot(g_[..., 1], g_[..., 2]) < 13) & (np.abs(g_[..., 0]) < 60) & (d <= 1) & (d > s.top - 2) & (r < 1.12); o = big_(cv2.morphologyEx(cv2.morphologyEx(o.astype(np.uint8), cv2.MORPH_CLOSE, el(rx * .2)), cv2.MORPH_OPEN, el(rx * .2))); s.both = cv2.morphologyEx((s.m | o | ((to < .45) & (L > white * .6) & (r < 1.05) & (d <= 0) & (d > -.30 * ry))).astype(np.uint8), cv2.MORPH_CLOSE, el(rx * .12))
+    def look(s, tx, ty):
+        px, py, pr = s.pupil; gx, gy = max(0, s.rx * .95 - pr), max(0, s.ry * .95 - pr); X = px if tx is None else s.cx + tx * gx; e = lambda x: float(np.interp(x, s.xx[0], s.edge_[0])); Y = py + e(X) - e(px) if ty is None else s.cy + ty * gy; n = np.hypot((X - s.cx) / max(gx, 1), (Y - s.cy) / max(gy, 1))
+        if n > 1: X, Y = s.cx + (X - s.cx) / n, s.cy + (Y - s.cy) / n
+        q = np.hypot((s.xx - X) / (1 - .13 * abs(X - s.cx) / s.rx), (s.yy - Y) / (1 - .13 * abs(Y - s.cy) / s.ry)) / pr; z = np.linspace(0, 1.4, len(s.prof)); disc = np.stack([np.interp(q, z, s.prof[:, c]) for c in range(3)], -1); a = np.clip((1.25 - q) / .25, 0, 1) * np.clip(s.d / 1.5 + .3, 0, 1) * cv2.GaussianBlur(cv2.erode(s.ball, el(3)).astype(np.float32), (0, 0), 1); near = np.clip(1 - s.d / max(2., .10 * s.ry), 0, 1); disc = disc * (1 - .35 * near[..., None]); s.now = s.clean * (1 - a[..., None]) + np.minimum(disc, s.clean) * a[..., None]; return s.now.astype(np.float32)
+    def lids(s, now, far, tone):
+        """the pad comes down: its own clay is drawn longer, its edge and shadow go along"""
+        hh = np.zeros(s.a.shape[1], np.float32); ys = np.where(s.ball > 0, s.yy, -1).max(0); e = s.edge_[0]; has = ys > 0; hh[has] = np.maximum(0, ys - e)[has]; c = max(1, int(np.flatnonzero(has).mean())) if has.any() else 0; full = np.max(hh); hh = cv2.GaussianBlur(hh[None], (0, 0), max(1, s.rx * .05))[0]; bend = np.sqrt(np.clip(1 - np.clip(s.u[0], -1, 1) ** 2, 0, 1)); move = min(far, 1) * .74 * np.minimum(full * (.35 + .65 * bend), hh * 1.02 + .02 * full); top = e + s.top; e2 = e + move; w_ = np.minimum(.16 * s.ry, .5 * (e - top)); src = np.where(s.yy < e2 - w_, top + (s.yy - top) * (e - w_ - top) / np.maximum(1, e2 - w_ - top), s.yy - move); src = np.where(s.yy < top, s.yy, src).astype(np.float32)      # the clay is drawn longer, its edge keeps its thickness
+        xs = np.clip(s.xx, s.cx - .80 * s.rx, s.cx + .80 * s.rx); ye = np.interp(xs.ravel(), s.xx[0], e).reshape(xs.shape); src = np.where(s.yy < top, s.yy, ye + src - e - 1.); lid = cv2.remap(s.clean.astype(np.float32), xs.astype(np.float32), src.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); d2 = s.yy - e2; inside = cv2.GaussianBlur(s.both.astype(np.float32), (0, 0), 1.0)[..., None]; s.m = s.both
+        if far >= 1:      # below the closed lid: the lower pad
+            v = np.clip(d2 / np.maximum(1, ys - e2), 0, 1)[..., None]; low = np.broadcast_to(s.skin, lid.shape) * (1.0 - .16 * v) * (1 - .35 * np.exp(-np.clip(d2 - 1, 0, None) / max(1.5, .05 * s.ry)))[..., None]; o = np.clip(d2 + .5, 0, 1)[..., None]; lid = lid * (1 - o) + low * o; return s.f * (1 - inside) + lid * inside
+        o = np.clip(.8 - d2, 0, 1)[..., None]; sh = (1 - .22 * np.exp(-np.clip(d2 - 1, 0, None) / max(1.5, .10 * s.ry)))[..., None]; z = lid * o + now * sh * (1 - o); return s.f * (1 - inside) + z * inside
+
 def turn(im, A, B, tilt=0., dx=0., dy=0.):
     """the head around the eyes A and B leans and moves a little, as one piece; the soft background gives way (tilt in degrees, dx and dy in parts of the distance between the eyes)"""
     (ax, ay), (bx, by) = A, B; D = float(np.hypot(bx - ax, by - ay)); cx, cy = (ax + bx) / 2, (ay + by) / 2; X0, X1, Y0, Y1 = [int(v) for v in (max(0, cx - 3.4 * D), min(im.shape[1], cx + 3.4 * D), max(0, cy - 3.9 * D), min(im.shape[0], cy + 3.4 * D))]; yy, xx = np.mgrid[Y0:Y1, X0:X1].astype(np.float32)
@@ -66,7 +114,7 @@ def turn(im, A, B, tilt=0., dx=0., dy=0.):
     c, s = np.cos(-t_), np.sin(-t_); ux, uy = xx - cx - dx * D * w, yy - py - dy * D * w; return X0, Y0, cv2.remap(im, (cx + c * ux - s * uy).astype(np.float32), (py + s * ux + c * uy).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 def make(big, name, k, off, look=None, lid=0, who=None, tilt=0, dx=0, dy=0):
     """the enlarged picture with other eyes (and the head leaning a little); k = how much larger it is than the first picture, off = rows cut away at the top"""
-    out = big.copy(); K = known()[name]; W = [i for i in range(len(K)) if who is None or i in who]; E = [Eye(big, K[i], k, off) for i in W] if look or lid else []; t = [e.skin for e in E if e.skin is not None]; tone = np.mean(t, 0) if t else np.float32([120, 160, 220])
+    out = big.copy(); K = known()[name]; W = [i for i in range(len(K)) if who is None or i in who]; E = [(Pad if len(K[i]) > 4 else Eye)(big, K[i], k, off) for i in W] if look or lid else []; t = [e.skin for e in E if e.skin is not None]; tone = np.mean(t, 0) if t else np.float32([120, 160, 220])
     for e in E:
         n = e.look(*look) if look else e.f; n = e.lids(n, lid, tone) if lid else n; w = cv2.GaussianBlur(cv2.dilate(e.m | (e.rest if look or lid >= 1 else 0), el(3)).astype(np.float32), (0, 0), 1.1)[..., None]; h, b = e.m.shape; p = out[e.y0:e.y0 + h, e.x0:e.x0 + b]; out[e.y0:e.y0 + h, e.x0:e.x0 + b] = np.rint(np.clip(p * (1 - w) + n * w, 0, 255)).astype(np.uint8)
     if tilt or dx or dy:
