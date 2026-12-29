@@ -1,6 +1,7 @@
 """How the puppets of the ring and of Beethoven move, for nothing: real stop-motion. Every shot is one picture and one to three poses drawn from it by the picture model; each pose is held for some twelfths of a second.
 
-python looks/moves.py <out.json> <ring|beethoven> [shots]      drawings for looks/draw.txt: one for every pose of the shots whose first picture is chosen (pilots/seven_cut.json) or home
+python looks/moves.py <out.json> <ring|beethoven> [shots]      drawings for looks/draw.txt: one for every pose that is not home yet, of the shots whose first picture is there
+looks/boxes.json: {"r02": {"*": [x0, y0, x1, y1], "hide": null}} = only this part of the first picture is drawn again (a third of the time, and the rest cannot change); "*" = for all poses of the shot, null = the whole picture
 A shot: ({pose: what is different from the first picture}, "how long each pose stays, in twelfths of a second"). "-" is the first picture, a/b is halfway between a and b, the last one stays until the cut.
 """
 import json, os, sys
@@ -104,14 +105,20 @@ AGAIN = {
     "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "side:8 wide:30", "11:so": "up:9 -:30",
 }
 def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}).get("pic", f"{shot}_1")
-def jobs(film, only=()):
-    o = []
+def box(shot, pose):
+    p = f"{HERE}/boxes.json"; b = (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}); return b.get(pose, b.get("*"))
+def jobs(film, only=(), seed=0):
+    import cv2; o = []; os.makedirs(f"{HERE}/crops", exist_ok=True)
     for i, (k, (P, plan)) in enumerate(film.items()):
         base = pic(k)
         if (only and k not in only) or not os.path.exists(f"{IN}/pic_{base}.jpg"): continue
         used = {x for t in plan.split() for x in t.split(":")[0].split("/")} - {"-"}; assert used <= set(P), (k, used)
         for n, (name, text) in enumerate(P.items()):
-            if name in used: o.append({"id": f"{base}_{name}", "prompt": SAME + text + "." + CLAY, "w": 704, "h": 1280, "seed": 9600 + 10 * i + n, "refs": [f"looks/in/pic_{base}.jpg"]})
+            i_ = f"{base}_{name}"
+            if name not in used or (os.path.exists(f"{IN}/pic_{i_}.jpg") and not only): continue
+            r, w, h, b = f"looks/in/pic_{base}.jpg", 704, 1280, box(k, name)
+            if b: x0, y0, x1, y1 = b; w, h = x1 - x0, y1 - y0; assert w % 32 == 0 and h % 32 == 0, (k, name, w, h); r = f"looks/crops/{base}_{x0}_{y0}_{x1}_{y1}.png"; cv2.imwrite(f"{HERE}/../{r}", cv2.imread(f"{IN}/pic_{base}.jpg")[y0:y1, x0:x1])
+            o.append({"id": i_, "prompt": SAME + text + "." + CLAY, "w": w, "h": h, "seed": 9600 + 10 * i + n + 500 * seed, "refs": [r]})
     return o
 if __name__ == "__main__":
-    out, film, *only = sys.argv[1:]; J = jobs(dict(ring=RING, beethoven=BEETHOVEN)[film], only); json.dump(J, open(out, "w"), indent=1); print(len(J), "poses")
+    out, film, *only = sys.argv[1:]; J = jobs(dict(ring=RING, beethoven=BEETHOVEN)[film], only, int(os.environ.get("SEED", 0))); json.dump(J, open(out, "w"), indent=1); print(len(J), "poses,", round(sum(j["w"] * j["h"] for j in J) / 704 / 1280, 1), "whole pictures of work")

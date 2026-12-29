@@ -32,14 +32,18 @@ def pic(i): return CUT.get(i, {}).get("pic", f"{i}_1")
 
 class Puppet:
     """a picture and its poses, in full size"""
-    def __init__(s, base):
-        from upscale import up; s.up = up; s.n = base; s.small = cv2.imread(f"{IN}/pic_{base}.jpg"); assert s.small is not None, base; s.k = W / s.small.shape[1]; s.P = {"-": s.fit(up(s.small, W))}
+    def __init__(s, base, shot=""):
+        from upscale import up; s.up = up; s.n = base; s.shot = shot; s.small = cv2.imread(f"{IN}/pic_{base}.jpg"); assert s.small is not None, base; s.k = W / s.small.shape[1]; s.P = {"-": s.fit(up(s.small, W))}
     def fit(s, x): o = (x.shape[0] - H) // 2; return x[o:o + H] if o >= 0 else cv2.copyMakeBorder(x, -o, H - x.shape[0] + o, 0, 0, cv2.BORDER_REPLICATE)
     def pose(s, n):
         if n in s.P: return s.P[n]
         a, _, b = n.partition("/")
         if b: from poses import between; s.P[n] = between(s.pose(a), s.pose(b)); return s.P[n]
-        from poses import settle; new = cv2.imread(f"{IN}/pic_{n}.jpg"); assert new is not None, n; h, w = s.small.shape[:2]; new = new if new.shape[:2] == (h, w) else cv2.resize(new, (w, h), interpolation=cv2.INTER_AREA); c, m = settle(s.small, new); y, x = np.where(m > .004); out = s.P["-"].copy()
+        from poses import settle; from moves import box; new = cv2.imread(f"{IN}/pic_{n}.jpg"); assert new is not None, n; h, w = s.small.shape[:2]; b = CUT.get(s.shot, {}).get("box", {}).get(n) or (box(s.shot, n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None)
+        if b:      # only a part of the first picture was drawn again
+            bx, by, bx1, by1 = b; k, a = settle(s.small[by:by1, bx:bx1], new if new.shape[:2] == (by1 - by, bx1 - bx) else cv2.resize(new, (bx1 - bx, by1 - by), interpolation=cv2.INTER_AREA)); gx, gy = np.arange(bx1 - bx), np.arange(by1 - by); ex = np.minimum(np.where(bx > 0, gx, 99), np.where(bx1 < w, gx[::-1], 99)); ey = np.minimum(np.where(by > 0, gy, 99), np.where(by1 < h, gy[::-1], 99)); a = a * np.clip(np.minimum(ex[None], ey[:, None]) / 14, 0, 1).astype(np.float32); c, m = s.small.copy(), np.zeros((h, w), np.float32); c[by:by1, bx:bx1] = k; m[by:by1, bx:bx1] = a
+        else: c, m = settle(s.small, new if new.shape[:2] == (h, w) else cv2.resize(new, (w, h), interpolation=cv2.INTER_AREA))
+        y, x = np.where(m > .004); out = s.P["-"].copy()
         if len(y):      # only the part that moved is enlarged and laid over the first picture
             x0, x1, y0, y1 = max(0, x.min() - 8), min(w, x.max() + 9), max(0, y.min() - 8), min(h, y.max() + 9); X0, X1, Y0, Y1 = [round(v * s.k) for v in (x0, x1, y0, y1)]; o = (round(h * s.k) - H) // 2; big = cv2.resize(s.up(c[y0:y1, x0:x1], X1 - X0), (X1 - X0, Y1 - Y0)); a = cv2.resize(m[y0:y1, x0:x1], (X1 - X0, Y1 - Y0))[..., None]; t0, t1 = max(0, Y0 - o), min(H, Y1 - o); r = slice(t0 + o - Y0, t1 + o - Y0); out[t0:t1, X0:X1] = np.rint(out[t0:t1, X0:X1] * (1 - a[r]) + big[r] * a[r]).astype(np.uint8)
         s.P[n] = out; return out
@@ -65,7 +69,7 @@ def shot(job):
         for n in range(n0, n1): k = min(have - 1, int(q + (n - n0) // 2 * 2)); f = F[k]; f = f if f.shape[1] == W else cv2.resize(f, (W, round(f.shape[0] * W / f.shape[1])), interpolation=cv2.INTER_LANCZOS4); y = (f.shape[0] - H) // 2; save(n, closer(f[y:y + H] if y > 0 else f, z, at))
         return i, n1 - n0, f"clip {have}"
     import moves; plan = (o.get("again", {}).get(key) or moves.AGAIN[key]) if key else o.get("plan") or {**moves.RING, **moves.BEETHOVEN}[i][1]; name = lambda n: "/".join(x if x == "-" or "_" in x else f"{p}_{x}" for x in n.split("/")); home = lambda n: all(x == "-" or os.path.exists(f"{IN}/pic_{x}.jpg") for x in n.split("/"))
-    P = Puppet(p); L = [n for n, k in ((name(n), int(k)) for n, k in (x.rsplit(":", 1) for x in plan.split())) for _ in range(k) if home(n)] or ["-"]; q = 0
+    P = Puppet(p, i); L = [n for n, k in ((name(n), int(k)) for n, k in (x.rsplit(":", 1) for x in plan.split())) for _ in range(k) if home(n)] or ["-"]; q = 0
     for n in range(n0, n1): save(n, closer(P.pose(L[min(len(L) - 1, q + (n - n0) // 2)]), z, at))
     return i, n1 - n0, f"{len(set(L))} poses"
 def frames(ch, out, *only):
