@@ -22,7 +22,7 @@ RING = {
     "r06": ({"open": "the small door stands wide open, inside it is pitch black, and the fist is held a little away from it"}, "-:4 open:30"),
     "r07": ({"web": "a small round brown clay spider with eight legs sits in the middle of the cobweb"}, "-:14 web:30"),
     "r08": ({"fist": "the hand is closed to a fist around the ring"}, "-:5 -/fist:1 fist:30"),
-    "r09": ({"left": E(-.85, 0), "right": E(.85, 0)}, "left:4 right:30"),
+    "r09": ({"left": E(-.85, 0, 0, [0, 1]), "right": E(.85, 0, 0, [0, 1]), "blink": E(lid=1, who=[3])}, "left:5 right:5 right+blink:1 right:30"),
     "r10": ({"a": "the clay flames of the camp fire have another shape and lean to the left", "b": "the clay flames of the camp fire have another shape, higher and narrower"}, "-:2 a:2 b:2 -:2 a:2 b:2 -:2 a:2 b:2 -:2 a:2 b:2 -:2 a:2 b:2 -:2 a:2 b:2"),
     "r11": ({"side": "the ring has been turned a quarter of a circle, the green stone now sits at the side of the finger", "under": "the ring has been turned round, on top of the finger there is only the plain narrow gold band, the green stone cannot be seen any more"}, "-:5 side:4 under:30"),
     "r12": ({"half": "the four fingers are bent half way over the palm"}, "-:14 half:30"),
