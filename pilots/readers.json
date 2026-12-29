@@ -2,22 +2,19 @@
  {
   "script": "six",
   "ch": "diogenes",
-  "ref": "try_g4_4",
-  "text": "g",
+  "ref": "diogenes_a",
   "takes": 4
  },
  {
   "script": "six",
   "ch": "dionysus",
-  "ref": "try_h2_2",
-  "text": "h",
+  "ref": "dionysus_a",
   "takes": 4
  },
  {
   "script": "six",
   "ch": "daedalus",
-  "ref": "try_e2_2",
-  "text": "e",
+  "ref": "daedalus_c",
   "takes": 4
  }
 ]

@@ -1,5 +1,5 @@
 name: Read a script in a chosen voice
-# pilots/readers.json: [{"script":"six","ch":"dionysus","ref":"try_h2_2","text":"h","takes":4}], text = the key of the words of the reference in pilots/try.json. Never runs on main.
+# pilots/readers.json: [{"script":"six","ch":"dionysus","ref":"try_h2_2","text":"h","takes":4}], text = the key of the words of the reference in pilots/try.json (a ref that lies in pilots/voices/ needs none). Never runs on main.
 on:
   push:
     branches: ['claude/**']
@@ -35,7 +35,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq sox libsndfile1
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q qwen-tts==0.1.1 faster-whisper
       - run: |
-          R=${{ matrix.j.ref }}; D=${R%_*}; gh release download pilot-assets --pattern "$D.tgz" --dir ref && tar xzf ref/$D.tgz -C ref
-          python pilots/voice_six.py pilots/${{ matrix.j.script }}.json ${{ matrix.j.ch }} ref/$R.wav "$(jq -r '.text["${{ matrix.j.text }}"]' pilots/try.json)" ${{ matrix.j.take }} out
+          R=${{ matrix.j.ref }}; mkdir -p ref
+          if [ -f pilots/voices/$R.wav ]; then cp pilots/voices/$R.wav ref/; W=$(python -c "import json; c = json.load(open('pilots/scripts.json'))['${{ matrix.j.ch }}']; print(' '.join(c.get('say', {}).get(str(i), s) for i, s in enumerate(c['lines'])))")      # a voice the owner picked
+          else D=${R%_*}; gh release download pilot-assets --pattern "$D.tgz" --dir ref && tar xzf ref/$D.tgz -C ref; W=$(jq -r '.text["${{ matrix.j.text }}"]' pilots/try.json); fi
+          python pilots/voice_six.py pilots/${{ matrix.j.script }}.json ${{ matrix.j.ch }} ref/$R.wav "$W" ${{ matrix.j.take }} out
           python pilots/voice_judge.py out || true; [ -f judged.json ] && cp judged.json out/judged.json      # how natural every part sounds, and what is heard
           D=vox_${{ matrix.j.script }}_${{ matrix.j.ch }}_$R.take${{ matrix.j.take }}; mkdir -p "$D"; cp out/*.json "$D"/ || true; for f in out/*.wav; do sox "$f" "$D/$(basename "${f%.wav}").flac"; done; bash looks/keep.sh "$D"
