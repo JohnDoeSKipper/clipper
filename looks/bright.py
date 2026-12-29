@@ -127,25 +127,25 @@ import json, sys
 REFS = {}      # person: picture the puppet must follow (looks/puppet_<person>.jpg), filled below from what is there
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
-for p_ in [*PEOPLE, "ring"]:
+for p_ in [*PEOPLE, "ring", "hand"]:
     if os.path.exists(f"{HERE}/puppet_{p_}.jpg"): REFS[p_] = f"looks/puppet_{p_}.jpg"
 
 def words(shot, follow=()):
     """the whole description of one picture: what is to be seen first, then the look. follow = the people who have a reference picture, in that order"""
     k, start, pic, who, move, kind, li = shot; t = pic
     for n, p in enumerate(follow):
-        if p != "ring": t = t.replace("{" + p + "}", f"{PEOPLE[p]} (exactly the same clay puppet as in image {n + 1}: the same face, hair and clothes)", 1)
+        if p not in ("ring", "hand"): t = t.replace("{" + p + "}", f"{PEOPLE[p]} (exactly the same clay puppet as in image {n + 1}: the same face, hair and clothes)", 1)
     for p, d in PEOPLE.items(): t = t.replace("{" + p + "}", d, 1).replace("{" + p + "}", "the same person")
     if "ring" in follow: t = t.replace(RING, f"{RING}, exactly the same ring as in image {follow.index('ring') + 1}", 1)
     t = t[0].upper() + t[1:]
-    return " ".join([t, CLAY] + ([EYES] if kind in ("face", "wide") or who else []) + ([HANDS] if kind == "hand" else []) + [LIGHT[li], END])
+    return " ".join([t, CLAY] + ([EYES] if kind in ("face", "wide") or who else []) + (["The hands are made exactly like the two hands in image 1: the same plump, smooth, soft clay fingers, the same simple shape; only what they do, their colour and their sleeves are different."] if "hand" in follow else []) + ([HANDS] if kind == "hand" else []) + [LIGHT[li], END])
 
 def jobs(film, seeds=(1,), only=None, tag="", refs=True):
     """drawings for looks/draw.py: one for each shot and seed"""
     o = []
     for i, s in enumerate(film):
         if only and s[0] not in only: continue
-        f = [p for p in s[3] if p in REFS] + (["ring"] if RING in s[2] and "ring" in REFS and s[5] == "hand" else []) if refs else []
+        f = (["hand"] if s[5] == "hand" and "hand" in REFS else []) + [p for p in s[3] if p in REFS] + (["ring"] if RING in s[2] and "ring" in REFS and s[5] == "hand" else []) if refs else []
         for n in seeds:
             j = {"id": f"{s[0]}{tag}_{n}", "prompt": words(s, f), "w": 704, "h": 1280, "seed": 9200 + 40 * n + i}
             if f: j["refs"] = [REFS[p] for p in f]

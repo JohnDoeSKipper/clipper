@@ -1,0 +1,32 @@
+[
+ {
+  "id": "tr01_1",
+  "prompt": "Extreme macro: two thick orange-brown clay fingers pull a thick gold ring with a round dark green stone off one stiff pale grey clay finger with a small flat nail that sticks up from below like a candle; the ring is just coming off its tip. Sunny yellow sand out of focus behind, turquoise sky. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. The hands are made exactly like the two hands in image 1: the same plump, smooth, soft clay fingers, the same simple shape; only what they do, their colour and their sleeves are different. The hands are puppet hands, modelled by hand from one piece of smooth matte plasticine: thick round fingers like short sausages, small flat pressed-in nails, soft thumb dents, no real skin, no wrinkles, no pores, one even skin colour. No face and no head in the picture. Bright soft daylight, turquoise sky, plain strong colours. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9240,
+  "refs": [
+   "looks/puppet_hand.jpg"
+  ]
+ },
+ {
+  "id": "tr08_1",
+  "prompt": "Macro: an open orange-brown clay hand, the palm up, with a thick gold ring with a round dark green stone lying in the middle of it. Yellow sand behind, out of focus. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. The hands are made exactly like the two hands in image 1: the same plump, smooth, soft clay fingers, the same simple shape; only what they do, their colour and their sleeves are different. The hands are puppet hands, modelled by hand from one piece of smooth matte plasticine: thick round fingers like short sausages, small flat pressed-in nails, soft thumb dents, no real skin, no wrinkles, no pores, one even skin colour. No face and no head in the picture. Bright soft daylight, turquoise sky, plain strong colours. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9247,
+  "refs": [
+   "looks/puppet_hand.jpg"
+  ]
+ },
+ {
+  "id": "tb25_1",
+  "prompt": "Extreme macro: a small clay hand with a lilac cuff takes hold of a bottle-green sleeve with two fingers. A cream lace cuff at its end. Coral red curtain behind, out of focus. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. The hands are made exactly like the two hands in image 1: the same plump, smooth, soft clay fingers, the same simple shape; only what they do, their colour and their sleeves are different. The hands are puppet hands, modelled by hand from one piece of smooth matte plasticine: thick round fingers like short sausages, small flat pressed-in nails, soft thumb dents, no real skin, no wrinkles, no pores, one even skin colour. No face and no head in the picture. Warm golden stage light, coral red velvet curtain, plain strong colours: bottle green, coral red, gold, deep turquoise. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9263,
+  "refs": [
+   "looks/puppet_hand.jpg"
+  ]
+ }
+]
