@@ -1,0 +1,12 @@
+[
+ {
+  "id": "r32_1_low",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: he has slid far down in his seat: only his hair, his eyebrows and his eyes can still be seen above the lower edge of the car window, his hands still hold the wheel. Handmade clay stop-motion, sharp, no text.",
+  "w": 608,
+  "h": 672,
+  "seed": 9912,
+  "refs": [
+   "looks/crops/r32_1_96_320_672_944.png"
+  ]
+ }
+]

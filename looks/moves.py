@@ -45,7 +45,7 @@ RING = {
     "r29": ({"sink": "the two heaps of clothes have sunk down flat on the floor"}, "-:4 sink:30"),
     "r30": ({"down": E(0, .8, .45), "shut": E(lid=1), "side": E(.8, .1)}, "down:7 shut:1 -:5 side:30"),
     "r31": ({"back": "the red car has rolled away to the left, there is a gap between the two cars now, and only half of the red car can be seen"}, "-:7 -/back:1 back:30"),
-    "r32": ({"left": E(-.9, 0), "right": E(.9, 0), "low": "he has sunk down behind the wheel, only his hair and his eyes can be seen above it"}, "left:3 right:4 low:30"),
+    "r32": ({"us": E(-.3, 0), "shut": E(lid=1), "low": "he has slid far down in his seat: only his hair, his eyebrows and his eyes can still be seen above the lower edge of the car window, his hands still hold the wheel"}, "-:2 us:5 shut:1 -:1 low:30"),
     "r33": ({"up": "the thumb has moved up to the upper edge of the screen"}, "-:3 up:2 -:3 up:2 -:3 up:30"),
     "r34": ({"down": E(.25, .9, .25, dy=.05), "side": E(.9, .3, tilt=2), "shut": E(lid=1)}, "down:7 side:6 shut:1 down:30"),
     "r35": ({"coins": E(.6, .85, .1, [0, 1]), "sees": E(-.35, .7, 0, [2, 3], dy=.03), "away": E(.75, -.55, .15, [2, 3], tilt=3)}, "coins:3 coins+sees:4 coins+away:30"),
