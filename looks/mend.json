@@ -64,5 +64,27 @@
    912
   ],
   "text": "between his fingers he holds one single small gold ring with a round dark green stone, seen from the front; there is nothing around this ring, the second bigger golden loop is gone"
+ },
+ {
+  "new": "b06_3",
+  "old": "b06_2",
+  "box": [
+   0,
+   416,
+   384,
+   960
+  ],
+  "text": "the thin end of the brass ear trumpet now sticks in his ear, and its wide round opening points away from his head to the left side; the trumpet does not touch his cheek any more"
+ },
+ {
+  "new": "b06_4",
+  "old": "b06_2",
+  "box": [
+   0,
+   352,
+   448,
+   1024
+  ],
+  "text": "his hand holds the brass ear trumpet further to the left and a little higher, so that its thin end goes into his ear and not to his cheek"
  }
 ]

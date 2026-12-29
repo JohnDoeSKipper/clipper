@@ -1,0 +1,32 @@
+[
+ {
+  "id": "mend_b06_3",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the thin end of the brass ear trumpet now sticks in his ear, and its wide round opening points away from his head to the left side; the trumpet does not touch his cheek any more. Handmade clay stop-motion, sharp, no text.",
+  "w": 544,
+  "h": 768,
+  "seed": 9950,
+  "refs": [
+   "looks/crops/b06_2_0_416_384_960.png"
+  ]
+ },
+ {
+  "id": "mend_b06_4",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: his hand holds the brass ear trumpet further to the left and a little higher, so that its thin end goes into his ear and not to his cheek. Handmade clay stop-motion, sharp, no text.",
+  "w": 544,
+  "h": 800,
+  "seed": 9951,
+  "refs": [
+   "looks/crops/b06_2_0_352_448_1024.png"
+  ]
+ },
+ {
+  "id": "b06_5",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: he holds the brass ear trumpet to his ear: the thin end of the trumpet sticks in his ear and the wide round opening points to the left, away from his head. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9960,
+  "refs": [
+   "looks/in/pic_b06_2.jpg"
+  ]
+ }
+]
