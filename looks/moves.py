@@ -15,7 +15,7 @@ def E(x=None, y=None, lid=0, who=None, tilt=0, dx=0, dy=0):
 
 RING = {
     "r01": ({"off": "the ring has come off the grey finger, the two orange fingers hold it a little higher, in the air above the tip"}, "-:5 -/off:1 -:3 off:1 off:20"),
-    "r02": ({"left": E(-.85, .1), "right": E(.85, .1), "down": E(0, .8, .25), "half": E(lid=.55), "shut": E(lid=1)}, "-:4 left:5 right:5 shut:1 -:30"),
+    "r02": ({"left": E(-.85, .1), "right": E(.85, .1), "down": E(0, .8, .25), "half": E(.4, .6, .5), "shut": E(lid=1)}, "-:4 left:5 right:5 shut:1 -:30"),
     "r03": ({"hop": "the three sheep and the shepherd have all hopped one step away from the black crack"}, "-:7 -/hop:1 hop:30"),
     "r04": ({"down": E(0, .85), "shut": E(lid=1)}, "-:3 down:5 shut:1 -:30"),
     "r05": ({"door": E(-.75, .8), "shut": E(lid=1), "scratch": "the fingers of his raised hand have moved a little higher into his hair", "bend": "he has bent forward and down to the left, his face is now right in front of the small square door in the belly of the horse and he looks into it, both hands rest on his knees"}, "-:4 scratch:2 -:2 scratch:2 -:2 shut:1 door:30"),
@@ -35,7 +35,7 @@ RING = {
     "r19": ({"side": E(.9, 0, tilt=2, dx=.05), "shut": E(lid=1), "bulge": "the yellow curtain has a big bulge, as if somebody stood behind it"}, "-:6 shut:1 -:3 side:7 bulge+side:30"),
     "r20": ({"bend": "all candle flames are bent to the right, as if somebody had just walked past them"}, "-:4 bend:2 -/bend:2 bend:30"),
     "r21": ({"side": E(-.9, 0)}, "-:3 side:30"),
-    "r22": ({"shut": E(lid=1), "side": E(.85, .1), "us": E(0, 0), "slip": "the big gold crown has slipped down and sits crooked over one of his eyebrows"}, "-:6 side:6 shut:1 us:7 slip:30"),
+    "r22": ({"shut": E(lid=1), "side": E(.85, .1), "us": E(0, .3), "slip": "the big gold crown has slipped down and sits crooked over one of his eyebrows"}, "-:6 side:6 shut:1 us:7 slip:30"),
     "r23": ({"up": E(0, -.9), "side": E(.6, 0), "down": E(0, .8)}, "-:6 up:7 side:30"),
     "r24": ({"write": "his hand with the pen has moved a little to the left on the scroll", "down": "his head is bent and he looks down at the scroll", "turn": "his head is turned to the left", "shut": E(lid=1)}, "down:3 down+write:3 down:3 down+write:3 down:4 -:8 shut:1 -:5 turn:30"),
     "r25": ({"lie": "the ring has fallen over and lies flat on the scroll"}, "-:6 lie:30"),
