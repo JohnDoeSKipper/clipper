@@ -1,0 +1,22 @@
+[
+ {
+  "id": "r05_1_bend",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: he has bent forward and down to the left, his face is now right in front of the small square door in the belly of the horse and he looks into it, both hands rest on his knees. Handmade clay stop-motion, sharp, no text.",
+  "w": 512,
+  "h": 832,
+  "seed": 9643,
+  "refs": [
+   "looks/crops/r05_1_320_352_704_976.png"
+  ]
+ },
+ {
+  "id": "r05_1_scratch",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: the fingers of his raised hand have moved a little higher into his hair. Handmade clay stop-motion, sharp, no text.",
+  "w": 288,
+  "h": 288,
+  "seed": 9642,
+  "refs": [
+   "looks/crops/r05_1_384_432_528_576.png"
+  ]
+ }
+]

@@ -18,7 +18,7 @@ RING = {
     "r02": ({"left": E(-.85, .1), "right": E(.85, .1), "down": E(0, .8, .25), "half": E(lid=.55), "shut": E(lid=1)}, "-:4 left:5 right:5 shut:1 -:30"),
     "r03": ({"hop": "the three sheep and the shepherd have all hopped one step away from the black crack"}, "-:7 -/hop:1 hop:30"),
     "r04": ({"down": E(0, .85), "shut": E(lid=1)}, "-:3 down:5 shut:1 -:30"),
-    "r05": ({"bend": "the small shepherd has bent forward and looks into the small door with his head in front of it"}, "-:15 -/bend:1 bend:30"),
+    "r05": ({"door": E(-.75, .8), "shut": E(lid=1), "scratch": "the fingers of his raised hand have moved a little higher into his hair", "bend": "he has bent forward and down to the left, his face is now right in front of the small square door in the belly of the horse and he looks into it, both hands rest on his knees"}, "-:4 scratch:2 -:2 scratch:2 -:2 shut:1 door:30"),
     "r06": ({"open": "the small door stands wide open, inside it is pitch black, and the fist is held a little away from it"}, "-:4 open:30"),
     "r07": ({"web": "a small round brown clay spider with eight legs sits in the middle of the cobweb"}, "-:14 web:30"),
     "r08": ({"fist": "the hand is closed to a fist around the ring"}, "-:5 -/fist:1 fist:30"),
@@ -103,7 +103,7 @@ BEETHOVEN = {
 # the same set-up comes back later in the film: how it goes on (the key is the place in the script, as in looks/bright.py AGAIN)
 AGAIN = {
     "2:and": "down:7 half:1 right:6 -:30", "4:as": "nod:8 -:4 down:30", "5:": "under:5 side:4 -:30", "5:He#2": "-:4 side:3 under:30", "5:Gone": "down:8 us:30", "9:It#2": "down:9 shut:1 -:30",
-    "1:a": "bend:30", "8:wearing": "us:6 slip:30", "9:2,400": "down:4 down+write:3 down:3 down+write:3 down:30", "13:in": "-:4 -/fist:1 fist:30",
+    "1:a": "door:5 bend:30", "8:wearing": "us:6 slip:30", "9:2,400": "down:4 down+write:3 down:3 down+write:3 down:30", "13:in": "-:4 -/fist:1 fist:30",
     "2:new": "up:4 -:4 up:3 -:30", "2:musicians": "-:5 they:7 -:30", "6:with": "left:4 low:3 left:4 -:4 low:3 left:4 -:30", "7:whole": "clap:3 jump:3 -:3 clap:3 jump:3 -:3 clap:3 jump:3 -:30", "9:that": "-:3 jump:3 clap:3 jump:3 -:30", "9:he": "side:6 right:6 shut:1 us:30", "12:standing": "-:4 plate:4 -:4 plate:4 -:30", "12:everyone": "up+down:12 shut:1 -:30",
     "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "tear+us:6 tear+side:7 tear+us:30", "11:so": "side:6 shut:1 down:12 down+lean:30",
 }

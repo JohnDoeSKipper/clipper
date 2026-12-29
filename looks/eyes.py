@@ -32,6 +32,7 @@ class Eye:
         ball = np.median(A[(m > 0) & (s.L > white * .8)]); skin = (cv2.dilate(m, el(rx * .12)) == 0) & (r < 1.6) & (s.v > -.3) & (A > ball + 6) & (s.L > 80); ring = (cv2.dilate(m, el(rx * .12)) == 0) & (r < 1.45); s.skin = None
         if skin.sum() > 20: l_ = s.L[skin]; c = s.f[skin][(l_ >= np.percentile(l_, 50)) & (l_ <= np.percentile(l_, 88))]; s.skin = np.median(c, 0)      # the lit skin, not the shadow beside the nose
         elif np.median(s.L[ring]) < 80: s.skin = np.median(s.f[ring], 0)      # a black sheep has black lids
+        s.rest = ((cv2.dilate(p, el(5)) > 0) & (cv2.erode(m, el(3)) == 0) & (r < 1.3)).astype(np.uint8) if pick else np.zeros_like(m); s.under = cv2.inpaint(a, cv2.dilate(s.rest | p, el(3)), 3, cv2.INPAINT_TELEA).astype(np.float32) if s.rest.any() else s.f      # a bit of the pupil on the edge of a lid
         s.clean = s.f.copy()
         if s.pupil:      # the ball without its pupil: the light of the rest of it
             px, py, pr = s.pupil; q = np.hypot(xx - px, yy - py) / pr; inn = cv2.erode(m, el(rx * .06)) > 0; far = np.median(s.L[inn & (q > 1.9)]) if (inn & (q > 1.9)).sum() > 9 else white; edge = 1.25
@@ -48,7 +49,7 @@ class Eye:
         px, py, pr = s.pupil; q = np.hypot(s.xx - px, s.yy - py) / pr; part = np.where(q[..., None] < s.edge + .55, s.f / np.maximum(s.clean, 1), 1); fade = (np.clip((s.edge + .3 - q) / .4, 0, 1) * cv2.GaussianBlur(cv2.erode(s.m, el(3)).astype(np.float32), (0, 0), 1))[..., None]; part = np.where((q > .92)[..., None], np.minimum(part, 1.01), part); part = 1 + (part - 1) * fade
         gx, gy = max(0, s.rx * .97 - pr), max(0, s.ry * .97 - pr); X = px if tx is None else s.cx + tx * gx; Y = py if ty is None else s.cy + ty * gy; n = np.hypot((X - s.cx) / max(gx, 1), (Y - s.cy) / max(gy, 1))
         if n > 1: X, Y = s.cx + (X - s.cx) / n, s.cy + (Y - s.cy) / n
-        kx, ky = 1 - .13 * abs(X - s.cx) / s.rx, 1 - .13 * abs(Y - s.cy) / s.ry; M = np.float32([[1 / kx, 0, px - X / kx], [0, 1 / ky, py - Y / ky]]); part = cv2.warpAffine(part.astype(np.float32), M, (s.a.shape[1], s.a.shape[0]), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderValue=(1, 1, 1)); return s.clean * part
+        kx, ky = 1 - .13 * abs(X - s.cx) / s.rx, 1 - .13 * abs(Y - s.cy) / s.ry; M = np.float32([[1 / kx, 0, px - X / kx], [0, 1 / ky, py - Y / ky]]); part = cv2.warpAffine(part.astype(np.float32), M, (s.a.shape[1], s.a.shape[0]), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderValue=(1, 1, 1)); o = ((cv2.dilate(s.rest, el(9)) > 0) & (s.m == 0))[..., None]; return np.where(o, s.under, s.clean * part)
     def lids(s, now, far, tone):
         """skin-coloured clay over the ball with the light of the ball; one thin crease where the lids meet"""
         m, rx, ry, u, v = s.m, s.rx, s.ry, s.u, s.v; core = cv2.erode(m, el(rx * .10)); G = cv2.cvtColor(np.clip(s.clean, 0, 255).astype(np.uint8), cv2.COLOR_BGR2LAB)[..., 0].astype(np.float32); c = (core > 0).astype(np.float32); g = rx * .25; light = cv2.GaussianBlur(G * c, (0, 0), g) / np.maximum(cv2.GaussianBlur(c, (0, 0), g), 1e-3); light = np.clip(light / np.percentile(light[core > 0], 60), .82, 1.08)
@@ -67,7 +68,7 @@ def make(big, name, k, off, look=None, lid=0, who=None, tilt=0, dx=0, dy=0):
     """the enlarged picture with other eyes (and the head leaning a little); k = how much larger it is than the first picture, off = rows cut away at the top"""
     out = big.copy(); K = known()[name]; W = [i for i in range(len(K)) if who is None or i in who]; E = [Eye(big, K[i], k, off) for i in W] if look or lid else []; t = [e.skin for e in E if e.skin is not None]; tone = np.mean(t, 0) if t else np.float32([120, 160, 220])
     for e in E:
-        n = e.look(*look) if look else e.f; n = e.lids(n, lid, tone) if lid else n; w = cv2.GaussianBlur(cv2.dilate(e.m, el(3)).astype(np.float32), (0, 0), 1.1)[..., None]; h, b = e.m.shape; p = out[e.y0:e.y0 + h, e.x0:e.x0 + b]; out[e.y0:e.y0 + h, e.x0:e.x0 + b] = np.rint(np.clip(p * (1 - w) + n * w, 0, 255)).astype(np.uint8)
+        n = e.look(*look) if look else e.f; n = e.lids(n, lid, tone) if lid else n; w = cv2.GaussianBlur(cv2.dilate(e.m | (e.rest if look or lid >= 1 else 0), el(3)).astype(np.float32), (0, 0), 1.1)[..., None]; h, b = e.m.shape; p = out[e.y0:e.y0 + h, e.x0:e.x0 + b]; out[e.y0:e.y0 + h, e.x0:e.x0 + b] = np.rint(np.clip(p * (1 - w) + n * w, 0, 255)).astype(np.uint8)
     if tilt or dx or dy:
         for i, j in zip(W[::2], W[1::2]): x, y, c = turn(out, *[(K[q][0] * k, K[q][1] * k - off) for q in (i, j)], tilt, dx, dy); out[y:y + c.shape[0], x:x + c.shape[1]] = c
     return out
