@@ -1,0 +1,22 @@
+[
+ {
+  "id": "b34_1_boots",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: two big muddy brown rubber boots with blue trouser legs stand in the front of the picture on the right, seen from close up and cut off by the upper edge, and behind them lies a row of brown muddy footprints on the clean turquoise floor. Handmade clay stop-motion, sharp, no text.",
+  "w": 544,
+  "h": 768,
+  "seed": 9921,
+  "refs": [
+   "looks/crops/b34_1_288_704_704_1280.png"
+  ]
+ },
+ {
+  "id": "b34_1_mop",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: she has pulled the broom back: its wooden handle points straight down now and its brush stands on the floor right beside her shoe. Handmade clay stop-motion, sharp, no text.",
+  "w": 512,
+  "h": 640,
+  "seed": 9920,
+  "refs": [
+   "looks/crops/b34_1_64_752_320_1072.png"
+  ]
+ }
+]
