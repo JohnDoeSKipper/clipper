@@ -82,6 +82,13 @@ def limb(im, parts, by, front=(), top=(), joint=18, grain=None, lines=None, acro
     out = mix(out, im, soft(shape(im, *top), 1.)) if top else out
     for px, py, *_ in by if joint else (): out = mix(out, im, (1 - smooth((np.hypot(x - px, y - py) - joint * .7) / (joint * .6)))[..., None])
     return out
+def signet(im, stone, gone, band, outline, to, step):
+    """a ring with a big stone is turned on its finger: 1 = the stone has moved a little, 2 = it is half gone behind the finger, 3 = only the band is left. stone: (x, y, half width, half height), gone: outline of everything that belongs to stone and setting, band: outline of what stays, outline: the edge of the finger, over which the stone goes [(x, y), ...], to: the direction (x, y)"""
+    x, y = grid(im); cx, cy, rx, ry = stone; u = np.float64(to) / np.hypot(*to); hole = shape(im, gone); keep = shape(im, band); hole[keep > 0] = 0; inside = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(inside, [np.int32(list(outline) + [(outline[-1][0], im.shape[0]), (im.shape[1], im.shape[0]), (im.shape[1], outline[0][1])])], 255); hole &= cv2.erode(inside, np.ones((3, 3), np.uint8)); empty = mix(heal(im, hole, skip=keep | cv2.dilate(255 - inside, np.ones((9, 9), np.uint8)) & ~hole), im, soft(keep, .9))
+    if step == 3: return empty
+    d, q = ((12, .84), (30, .52))[step - 1]; S = np.eye(2) + (q - 1) * np.outer(u, u); c = np.float64([cx, cy]); R = np.hstack([S, (c + u * d - S @ c)[:, None]]); e = np.zeros(im.shape[:2], np.uint8); cv2.ellipse(e, (round(cx), round(cy)), (round(rx), round(ry)), 0, 0, 360, 255, -1); m = cv2.warpAffine(e, R, im.shape[1::-1]); a = cv2.warpAffine(im, R, im.shape[1::-1], flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    if step == 1: return mix(heal(im, cv2.dilate(e, np.ones((5, 5), np.uint8)) & ~keep, skip=keep), a, soft(m, .9))
+    return mix(empty, a, soft(m, .9) * (1 - soft(inside, .9)))
 def drop(im, x, y, r, colour=(246, 226, 196)):
     """one drop of clear, a little blue water that hangs on a face: a small lens with a light spot"""
     X, Y = grid(im); u, v = (X - x) / r, (Y - y) / r; h = np.where(v < 0, v / 1.55, v); w = np.where(v < 0, np.sqrt(np.clip(1 - h ** 2, 1e-4, 1)) * (1 - .42 * np.clip(-h, 0, 1) ** 1.2), np.sqrt(np.clip(1 - h ** 2, 1e-4, 1))); d = np.where(np.abs(h) < 1, np.abs(u) / np.maximum(w, .02), 9.); d = np.maximum(d, np.abs(h)); e = (d - 1) * r * w; a = np.where(np.abs(h) < 1, 1 - smooth((e + .8) / 1.6), 0); a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), .7); q = np.clip(d, 0, 1)
