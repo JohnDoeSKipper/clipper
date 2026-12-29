@@ -141,7 +141,7 @@ RING = {
     "r34": ({"down": E(.25, .9, .25, dy=.05), "side": E(.9, .3, tilt=2), "shut": E(lid=1)}, "down:7 side:6 shut:1 down:30"),
     "r35": ({"coins": E(.6, .85, .1, [0, 1]), "sees": E(-.35, .7, 0, [2, 3], dy=.03), "away": E(.75, -.55, .15, [2, 3], tilt=3)}, "coins:3 coins+sees:4 coins+away:30"),
     "r36": ({"b1": weigh(-2.2), "b2": weigh(1.6), "f1": fold(.45), "f2": fold(1)}, "-:3 b1:2 b2:2 b1:1 -:2 b1:2 b2:2 -:3 f1:1 f2:30"),
-    "r37": ({"bare": "the man in the yellow sweater is gone: the street is empty, only the cobblestones, the colourful houses and the shop with its window are there", **{f"w{i}": T("stroll", empty="r37_1_bare", man=MAN_37, legs=LEGS_37, k=k, foot=i % 2) for i, k in enumerate((1, 1, .965, .93, .90, .87, .84, .81))}}, "bare:0 w0:4 w1:4 w2:4 w3:4 w4:4 w5:4 w6:4 w7:30"),
+    "r37": ({"bare": "the man in the yellow sweater is gone: the street is empty, only the cobblestones, the colourful houses and the shop with its window are there", **{f"w{i}": T("stroll", empty="r37_1_bare", man=MAN_37, legs=LEGS_37, k=k, foot=i % 2, clear=690) for i, k in enumerate((1, 1, .965, .93, .90, .87, .84, .81))}}, "bare:0 w0:4 w1:4 w2:4 w3:4 w4:4 w5:4 w6:4 w7:30"),
     "r38": ({"turn": E(None, .85, tilt=3, dy=.08)}, "-:3 turn:6 -:30"),
     "r39": ({"b1": bent(.72, .6, .6, .66), "b2": bent(.84, .78, .77, .81), "b3": bent(.94, .92, .91, .93)}, "-:9 b3:1 b2:3 b1:30"),
     "r40": ({"left": E(-.9, .1, 0, [2, 3], tilt=-1.5), "right": E(.9, .1, 0, [2, 3], tilt=1.5), "shut": E(lid=1, who=[2, 3])}, "-:8 left:6 -:5 shut:1 -:30"),
