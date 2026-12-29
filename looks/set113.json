@@ -1,0 +1,62 @@
+[
+ {
+  "id": "r01_2",
+  "prompt": "A skinny young shepherd of ancient Greece with a mop of chestnut brown wavy hair, light sunburnt skin, a long drooping nose and a cream wool tunic with a rope as a belt (exactly the same clay puppet as in image 1: the same face, hair and clothes) kneels in front of us and pulls with two thick fingers at a thick gold ring with a round dark green stone, which still sits on one stiff finger of a lifeless hand of pale grey clay. The grey hand is huge, it reaches up into the picture from the lower edge and is as big as his head. His big face is right behind the ring, and both his pupils look down at the ring. Clear turquoise sky behind him, nobody else, nothing in the foreground but the grey hand. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. Every person is a clay puppet with a very big smooth oval head on a small body and two very big round bulging eyeballs of cream white clay, each with one small round matte black pupil. The eyelids are heavy and sleepy: a thick pad of skin-coloured clay hangs down over the upper third of each eyeball, a second thick pad sits below it. Thick rolled eyebrows, a long soft sausage nose, a tiny thin straight mouth, simple round ears that stick out, hair made as one mass of combed clay strands. Deadpan, nobody smiles, no red cheeks. Bright soft daylight, turquoise sky, plain strong colours. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9280,
+  "refs": [
+   "looks/puppet_shep.jpg"
+  ]
+ },
+ {
+  "id": "r01_3",
+  "prompt": "A skinny young shepherd of ancient Greece with a mop of chestnut brown wavy hair, light sunburnt skin, a long drooping nose and a cream wool tunic with a rope as a belt (exactly the same clay puppet as in image 1: the same face, hair and clothes) kneels in front of us and pulls with two thick fingers at a thick gold ring with a round dark green stone, which still sits on one stiff finger of a lifeless hand of pale grey clay. The grey hand is huge, it reaches up into the picture from the lower edge and is as big as his head. His big face is right behind the ring, and both his pupils look down at the ring. Clear turquoise sky behind him, nobody else, nothing in the foreground but the grey hand. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. Every person is a clay puppet with a very big smooth oval head on a small body and two very big round bulging eyeballs of cream white clay, each with one small round matte black pupil. The eyelids are heavy and sleepy: a thick pad of skin-coloured clay hangs down over the upper third of each eyeball, a second thick pad sits below it. Thick rolled eyebrows, a long soft sausage nose, a tiny thin straight mouth, simple round ears that stick out, hair made as one mass of combed clay strands. Deadpan, nobody smiles, no red cheeks. Bright soft daylight, turquoise sky, plain strong colours. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9320,
+  "refs": [
+   "looks/puppet_shep.jpg"
+  ]
+ },
+ {
+  "id": "b06_2",
+  "prompt": "Close-up from the front: Ludwig van Beethoven, a stocky man of fifty with a huge swirling mane of grey hair that stands up in all directions, thick dark eyebrows, a grumpy frown, a bottle-green tailcoat and a cream scarf tied at the neck (exactly the same clay puppet as in image 1: the same face, hair and clothes) holds a big shining brass ear trumpet to his ear with one hand; its narrow end sits in his ear, its wide round mouth points up to the left edge of the picture. He squints and hears nothing. There is nothing else in his hands. Turquoise wall behind him, out of focus. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. Every person is a clay puppet with a very big smooth oval head on a small body and two very big round bulging eyeballs of cream white clay, each with one small round matte black pupil. The eyelids are heavy and sleepy: a thick pad of skin-coloured clay hangs down over the upper third of each eyeball, a second thick pad sits below it. Thick rolled eyebrows, a long soft sausage nose, a tiny thin straight mouth, simple round ears that stick out, hair made as one mass of combed clay strands. Deadpan, nobody smiles, no red cheeks. Bright soft daylight with one slanting patch of sun on the wall, plain strong colours: coral red, mustard yellow, turquoise, lilac. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9285,
+  "refs": [
+   "looks/puppet_beeth.jpg"
+  ]
+ },
+ {
+  "id": "b31_1_flap",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: all the white handkerchiefs in the theatre are held higher and on the other side. Handmade clay stop-motion, sharp, no text.",
+  "w": 704,
+  "h": 640,
+  "seed": 9890,
+  "refs": [
+   "looks/crops/b31_1_0_464_704_1088.png"
+  ]
+ },
+ {
+  "id": "b36_1_plate",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: her right hand has lifted the red plate a little higher out of the sink. Handmade clay stop-motion, sharp, no text.",
+  "w": 640,
+  "h": 672,
+  "seed": 9940,
+  "refs": [
+   "looks/crops/b36_1_320_688_704_1088.png"
+  ]
+ },
+ {
+  "id": "b32_1_shut",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: her heavy eyelids have come down all the way: both her eyes are completely closed now, no white and no black pupil can be seen any more. Handmade clay stop-motion, sharp, no text.",
+  "w": 608,
+  "h": 512,
+  "seed": 9900,
+  "refs": [
+   "looks/crops/b32_1_160_336_464_592.png"
+  ]
+ }
+]

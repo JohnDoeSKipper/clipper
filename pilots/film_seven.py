@@ -23,10 +23,11 @@ def start(L, a):
     i, w = a.split(":"); l = L[int(i)]
     if not w: return l["words"][0][1]
     w, n = (w.split("#") + ["1"])[:2]; c = [x for x in l["words"] if x[0].strip(".,!?:;\"'“”").lower() == w.lower()]; assert len(c) >= int(n), (a, [x[0] for x in l["words"]]); return c[int(n) - 1][1]
+AT = {}      # where a closer view looks to: the place in the script -> (x, y), 0 to 1
 def cuts(ch):
     """[(shot, second in it, closer, from, to, place in the script)]; the last one only for a shot that comes back"""
     d = words(ch); shots, again = FILMS[ch]; T = [(max(0., start(d["lines"], s[1]) - .06), s[0], 0., 1., "") for s in shots]
-    for a, x in again: i, _, r = x[1:].partition("@"); r, _, z = r.partition("+"); T.append((max(0., start(d["lines"], a) - .06), i, float(r), float(z or 1), a))
+    for a, x in again: i, _, r = x[1:].partition("@"); r, _, z = r.partition("+"); z, _, at = z.partition("^"); AT.update({a: [float(v) for v in at.split(",")]} if at else {}); T.append((max(0., start(d["lines"], a) - .06), i, float(r), float(z or 1), a))
     T.sort(); T[0] = (0., *T[0][1:]) if ch != "daedalus" else T[0]; return [(i, u, z, a, b, k) for (a, i, u, z, k), b in zip(T, [t[0] for t in T[1:]] + [d["total"]])]
 def pic(i): return CUT.get(i, {}).get("pic", f"{i}_1")
 def poses(i): import moves; return {**{**moves.RING, **moves.BEETHOVEN}.get(i, ({}, ""))[0], **CUT.get(i, {}).get("poses", {})}
@@ -40,23 +41,24 @@ def kept(path, sources, make):
     x = make(); tmp = f"{p}.{os.getpid()}.png"; cv2.imwrite(tmp, x, [cv2.IMWRITE_PNG_COMPRESSION, 1]); os.replace(tmp, p); return x
 class Puppet:
     """a picture and its poses, in full size"""
-    def __init__(s, base, shot=""):
-        from upscale import up; s.up = up; s.n = base; s.shot = shot; s.small = cv2.imread(f"{IN}/pic_{base}.jpg"); assert s.small is not None, base; s.k = W / s.small.shape[1]; s.P = {"-": kept(base, [f"{IN}/pic_{base}.jpg"], lambda: s.fit(up(s.small, W)))}
-    def fit(s, x): o = (x.shape[0] - H) // 2; return x[o:o + H] if o >= 0 else cv2.copyMakeBorder(x, -o, H - x.shape[0] + o, 0, 0, cv2.BORDER_REPLICATE)
+    def __init__(s, base, shot="", z=1.):      # z = how much closer: the picture is enlarged from the drawing for this size, so a closer view is as sharp as a wide one
+        from upscale import up; s.up = up; s.n = base; s.shot = shot; s.small = cv2.imread(f"{IN}/pic_{base}.jpg"); assert s.small is not None, base; s.w, s.h = round(W * z / 2) * 2, round(H * z / 2) * 2; s.size = "" if s.w == W else f"@{s.w}"; s.k = s.w / s.small.shape[1]; s.P = {"-": kept(base + s.size, [f"{IN}/pic_{base}.jpg"], lambda: s.fit(up(s.small, s.w)))}
+    def fit(s, x): o = (x.shape[0] - s.h) // 2; return x[o:o + s.h] if o >= 0 else cv2.copyMakeBorder(x, -o, s.h - x.shape[0] + o, 0, 0, cv2.BORDER_REPLICATE)
+    def view(s, n, at): x, y = [round(min(max(a * d - v / 2, 0), d - v)) for a, d, v in ((at[0], s.w, W), (at[1], s.h, H))]; return s.pose(n)[y:y + H, x:x + W]      # what the camera sees
     def pose(s, n):
         if n in s.P: return s.P[n]
         a, _, b = n.partition("/")
         if b: from poses import between; s.P[n] = between(s.pose(a), s.pose(b)); return s.P[n]
         a, _, b = n.rpartition("+"); e = poses(s.shot).get(b[len(s.n) + 1:]) if b.startswith(s.n + "_") else None
-        if isinstance(e, dict): from eyes import make; s.P[n] = make(s.pose(a) if a else s.P["-"], s.n, s.k, (round(s.small.shape[0] * s.k) - H) // 2, **e); return s.P[n]      # only the eyes and the head move, whatever the rest does
+        if isinstance(e, dict): from eyes import make; s.P[n] = make(s.pose(a) if a else s.P["-"], s.n, s.k, (round(s.small.shape[0] * s.k) - s.h) // 2, **e); return s.P[n]      # only the eyes and the head move, whatever the rest does
         if a: q, r = s.pose(a), s.pose(b); d = (r != s.P["-"]).any(2); s.P[n] = np.where(d[..., None], r, q); return s.P[n]      # two drawn poses at the same time, in different parts of the picture
-        s.P[n] = kept(f"{s.n}--{n}", [f"{IN}/pic_{s.n}.jpg", f"{IN}/pic_{n}.jpg", f"{ROOT}/looks/boxes.json", f"{ROOT}/looks/poses.py"], lambda: s.lay(n)); return s.P[n]
+        s.P[n] = kept(f"{s.n}--{n}{s.size}", [f"{IN}/pic_{s.n}.jpg", f"{IN}/pic_{n}.jpg", f"{ROOT}/looks/boxes.json", f"{ROOT}/looks/poses.py"], lambda: s.lay(n)); return s.P[n]
     def lay(s, n):
         from mend import paste; from moves import box; new = cv2.imread(f"{IN}/pic_{n}.jpg"); assert new is not None, n; h, w = s.small.shape[:2]; b = CUT.get(s.shot, {}).get("box", {}).get(n) or (box(s.shot, n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None)
         c, m = paste(s.small, new, b)
         y, x = np.where(m > .004); out = s.P["-"].copy()
         if len(y):      # only the part that moved is enlarged and laid over the first picture
-            x0, x1, y0, y1 = max(0, x.min() - 8), min(w, x.max() + 9), max(0, y.min() - 8), min(h, y.max() + 9); X0, X1, Y0, Y1 = [round(v * s.k) for v in (x0, x1, y0, y1)]; o = (round(h * s.k) - H) // 2; big = cv2.resize(s.up(c[y0:y1, x0:x1], X1 - X0), (X1 - X0, Y1 - Y0)); a = cv2.resize(m[y0:y1, x0:x1], (X1 - X0, Y1 - Y0))[..., None]; t0, t1 = max(0, Y0 - o), min(H, Y1 - o); r = slice(t0 + o - Y0, t1 + o - Y0); out[t0:t1, X0:X1] = np.rint(out[t0:t1, X0:X1] * (1 - a[r]) + big[r] * a[r]).astype(np.uint8)
+            x0, x1, y0, y1 = max(0, x.min() - 8), min(w, x.max() + 9), max(0, y.min() - 8), min(h, y.max() + 9); X0, X1, Y0, Y1 = [round(v * s.k) for v in (x0, x1, y0, y1)]; o = (round(h * s.k) - s.h) // 2; big = cv2.resize(s.up(c[y0:y1, x0:x1], X1 - X0), (X1 - X0, Y1 - Y0)); a = cv2.resize(m[y0:y1, x0:x1], (X1 - X0, Y1 - Y0))[..., None]; t0, t1 = max(0, Y0 - o), min(s.h, Y1 - o); r = slice(t0 + o - Y0, t1 + o - Y0); out[t0:t1, X0:X1] = np.rint(out[t0:t1, X0:X1] * (1 - a[r]) + big[r] * a[r]).astype(np.uint8)
         return out
 def closer(f, z, at):
     if abs(z - 1) < .003: return f
@@ -69,7 +71,7 @@ def read(path):
         F.append(f)
 def shot(job):
     """one shot, from its first to its last picture"""
-    ch, i, u, z, a, b, key, out = job; R = fps(ch); n0, n1 = math.ceil(a * R - 1e-6), math.ceil(b * R - 1e-6); o = CUT.get(i, {}); p = pic(i); z *= o.get("zoom", 1.); at = o.get("at", [.5, .40]); save = lambda n, f: cv2.imwrite(f"{out}/f_{n:05d}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 96])
+    ch, i, u, z, a, b, key, out = job; R = fps(ch); n0, n1 = math.ceil(a * R - 1e-6), math.ceil(b * R - 1e-6); o = CUT.get(i, {}); p = pic(i); z *= o.get("zoom", 1.); at = AT.get(key) or o.get("at", [.5, .40]); save = lambda n, f: cv2.imwrite(f"{out}/f_{n:05d}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 96])
     if ch == "daedalus":
         from glide import Still; mv = next(s[4] for s in plaster.SHOTS if s[0] == i); cam, focus = o.get("cam", dict(zip(("in", "back", "side", "up", "focus"), ((-.8, 0, 0, .8, 0, 5), (.8, 0, 6, -.8, 0, 0), (-1.8, 0, 1, 1.8, 0, 2), (0, 1.6, 0, 0, -1.6, 3), (-1.2, 0, 0, 1.2, 0, 2))))[mv]), o.get("focus", (.95, .5) if mv == "focus" else None); S = Still(f"{IN}/pic_{p}.jpg", f"{IN}/dep_{p}.png", cam=cam, focus=focus, **o.get("more", {}))
         for n in range(n0, n1): save(n, closer(S.frame((n - n0) / max(1, n1 - n0 - 1), (n - n0) / R), z, at))
@@ -80,12 +82,12 @@ def shot(job):
         for n in range(n0, n1): k = min(have - 1, int(q + (n - n0) // 2 * 2)); f = F[k]; f = f if f.shape[1] == W else cv2.resize(f, (W, round(f.shape[0] * W / f.shape[1])), interpolation=cv2.INTER_LANCZOS4); y = (f.shape[0] - H) // 2; save(n, closer(f[y:y + H] if y > 0 else f, z, at))
         return i, n1 - n0, f"clip {have}"
     import moves; plan = (o.get("again", {}).get(key) or moves.AGAIN[key]) if key else o.get("plan") or {**moves.RING, **moves.BEETHOVEN}[i][1]; name = lambda n: "/".join("+".join(x if x == "-" or "_" in x else f"{p}_{x}" for x in y.split("+")) for y in n.split("/")); spec = poses(i); eye = p in __import__("eyes").known(); home = lambda n: all(x == "-" or (eye if isinstance(spec.get(x[len(p) + 1:]), dict) and x.startswith(p + "_") else os.path.exists(f"{IN}/pic_{x}.jpg")) for y in n.split("/") for x in y.split("+"))
-    P = Puppet(p, i); L = [n for n, k in ((name(n), int(k)) for n, k in (x.rsplit(":", 1) for x in plan.split())) for _ in range(k) if home(n)] or ["-"]; q = 0
+    P = Puppet(p, i, z); L = [n for n, k in ((name(n), int(k)) for n, k in (x.rsplit(":", 1) for x in plan.split())) for _ in range(k) if home(n)] or ["-"]; q = 0
     last = None
     for n in range(n0, n1):      # a pose that is held is the same file again
         k = L[min(len(L) - 1, q + (n - n0) // 2)]
         if k == last: d = f"{out}/f_{n:05d}.jpg"; os.path.exists(d) and os.remove(d); os.link(f"{out}/f_{n - 1:05d}.jpg", d)
-        else: save(n, closer(P.pose(k), z, at)); last = k
+        else: save(n, P.view(k, at)); last = k
     return i, n1 - n0, f"{len(set(L))} poses"
 def frames(ch, out, *only):
     os.makedirs(out, exist_ok=True); J = [(ch, *c, out) for c in cuts(ch) if (not only or c[0] in only) and os.path.exists(f"{IN}/pic_{pic(c[0])}.jpg")]

@@ -14,13 +14,24 @@ class Eye:
     def __init__(s, big, e, k, off):
         cx, cy, rx, ry = [v * k for v in e[:4]]; cy -= off; s.rx, s.ry = rx, ry; m = 1.7; s.x0, s.y0 = max(0, int(cx - rx * m)), max(0, int(cy - ry * m)); s.a = a = big[s.y0:int(cy + ry * m) + 1, s.x0:int(cx + rx * m) + 1]; h, w = a.shape[:2]; s.cx, s.cy = cx - s.x0, cy - s.y0; s.f = a.astype(np.float32)
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); s.xx, s.yy = xx, yy; s.u, s.v = (xx - s.cx) / rx, (yy - s.cy) / ry; r = np.sqrt(s.u ** 2 + s.v ** 2); lab = cv2.cvtColor(a, cv2.COLOR_BGR2LAB).astype(np.float32); s.L, A = lab[..., 0], lab[..., 1] - 128; white = np.percentile(s.L[r < .8], 70)
-        d = ((s.L < white * .52) & (r < 1.25)).astype(np.uint8); n, lb, st, ce = cv2.connectedComponentsWithStats(d); pick = [(np.hypot((ce[i][0] - s.cx) / rx, (ce[i][1] - s.cy) / ry), i) for i in range(1, n) if st[i, 4] > .012 * rx * ry * 3.14]; pick = [(q, i) for q, i in pick if q < .85 and (r[lb == i] > 1.08).mean() < .06] or [(q, i) for q, i in pick if q < .6] or [(np.hypot((ce[i][0] - s.cx) / rx, (ce[i][1] - s.cy) / ry), i) for i in range(1, n) if .02 < st[i, 4] / (rx * ry * 3.14) < .30 and (r[lb == i] > 1.08).mean() < .30]; round_ = lambda i: min(1, st[i, 4] / (.785 * max(st[i, 2], st[i, 3]) ** 2)); s.pupil = None
-        g = np.full((h, w), cv2.GC_BGD, np.uint8); g[r < 1.14] = cv2.GC_PR_BGD; g[r < 1.0] = cv2.GC_PR_FGD; g[r < .5] = cv2.GC_FGD; g[(d > 0) & (r > .5)] = cv2.GC_BGD
+        dark = ((s.L < white * .52) & (r < 1.25)).astype(np.uint8); black = np.percentile(s.L[r < 1.], 1); s.pupil = None
+        pick = []
+        for f in (.52, .38, .28, .20):      # a dark curtain right behind the eye must not swallow the pupil: look for it darker and darker
+            n, lb, st, ce = cv2.connectedComponentsWithStats(((s.L < white * f) & (r < 1.25)).astype(np.uint8))
+            for i in range(1, n):      # the pupil: a full round or oval spot, nearly black, inside the ball (an eyebrow reaches far out of it, a shadow is not black)
+                q = float(np.hypot((ce[i][0] - s.cx) / rx, (ce[i][1] - s.cy) / ry)); size = st[i, 4] / (rx * ry * 3.14); p = lb == i; out = float((r[p] > 1.08).mean())
+                if not .012 < size < .40 or q > 1.02 or out > (.06 if q < .85 else .22): continue
+                (_, (w2, h2), _) = cv2.minAreaRect(np.argwhere(p).astype(np.float32)); w2, h2 = w2 + 1, h2 + 1; full = min(1, st[i, 4] / (.785 * w2 * h2)); deep = float(np.percentile(s.L[p], 20))
+                pick.append((st[i, 4] ** .5 * full ** 2 * (min(w2, h2) / max(w2, h2)) ** .7 * (1 - .5 * q) * float(np.clip(1 - (deep - black) / (white * .30), .05, 1)) * (1 if f > .5 else .95), f, p.astype(np.uint8)))
+        g = np.full((h, w), cv2.GC_BGD, np.uint8); g[r < 1.14] = cv2.GC_PR_BGD; g[r < 1.0] = cv2.GC_PR_FGD; g[r < .5] = cv2.GC_FGD; g[(dark > 0) & (r > .5)] = cv2.GC_BGD
         if pick:
-            i = max(pick, key=lambda q: st[q[1], 4] ** .5 * round_(q[1]) ** 2 * (1 - .6 * q[0]))[1]; p = (lb == i).astype(np.uint8); cs, _ = cv2.findContours(p, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); c = max(cs, key=cv2.contourArea); (px, py), pr = cv2.minEnclosingCircle(c); area = cv2.contourArea(c); pr = min(pr, 1.12 * (area / np.pi) ** .5); s.pupil = (px, py, pr); g[cv2.dilate(p, el(3)) > 0] = cv2.GC_FGD
+            _, f, p = max(pick, key=lambda c: c[0]); cs, _ = cv2.findContours(p, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); c = max(cs, key=cv2.contourArea); (px, py), pr = cv2.minEnclosingCircle(c); area = cv2.contourArea(c); pr = min(pr, 1.12 * (area / np.pi) ** .5); s.pupil = (px, py, pr); g[(np.hypot(xx - px, yy - py) < (2.3 * pr if f < .5 else 0)) & (r < .84) & (g == cv2.GC_BGD)] = cv2.GC_FGD; g[cv2.dilate(p, el(3)) > 0] = cv2.GC_FGD
         F, G = np.zeros((1, 65)), np.zeros((1, 65)); cv2.grabCut(cv2.cvtColor(cv2.GaussianBlur(a, (0, 0), .8), cv2.COLOR_BGR2LAB), g, None, F, G, 6, cv2.GC_INIT_WITH_MASK); m = ((g == 1) | (g == 3)).astype(np.uint8)      # the ball without nose, lid and eyebrow
+        ok = (r < .7) & (s.L > white * .8); m[(A > np.median(A[ok]) + 9) & (r > 1.) & (s.L > white * .45)] = 0; B = lab[..., 2]; m[(B < np.median(B[(r < .7) & (s.L > white * .8)]) - 20) & (s.L > white * .45) & (r > .4)] = 0      # a lilac hat behind the eye is no eye
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, el(rx * .25)); n, lb, st, _ = cv2.connectedComponentsWithStats(m); m = (lb == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8); cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m = cv2.drawContours(np.zeros_like(m), cs, -1, 1, -1); s.m = m = (cv2.GaussianBlur(m.astype(np.float32), (0, 0), rx * .06) > .5).astype(np.uint8)
-        ball = np.median(A[(m > 0) & (s.L > white * .8)]); skin = (cv2.dilate(m, el(rx * .12)) == 0) & (r < 1.6) & (s.v > -.3) & (A > ball + 6) & (s.L > 80); s.skin = np.median(s.f[skin], 0) if skin.sum() > 20 else None
+        ball = np.median(A[(m > 0) & (s.L > white * .8)]); skin = (cv2.dilate(m, el(rx * .12)) == 0) & (r < 1.6) & (s.v > -.3) & (A > ball + 6) & (s.L > 80); ring = (cv2.dilate(m, el(rx * .12)) == 0) & (r < 1.45); s.skin = None
+        if skin.sum() > 20: l_ = s.L[skin]; c = s.f[skin][(l_ >= np.percentile(l_, 50)) & (l_ <= np.percentile(l_, 88))]; s.skin = np.median(c, 0)      # the lit skin, not the shadow beside the nose
+        elif np.median(s.L[ring]) < 80: s.skin = np.median(s.f[ring], 0)      # a black sheep has black lids
         s.clean = s.f.copy()
         if s.pupil:      # the ball without its pupil: the light of the rest of it
             px, py, pr = s.pupil; q = np.hypot(xx - px, yy - py) / pr; inn = cv2.erode(m, el(rx * .06)) > 0; far = np.median(s.L[inn & (q > 1.9)]) if (inn & (q > 1.9)).sum() > 9 else white; edge = 1.25
@@ -34,7 +45,7 @@ class Eye:
     def look(s, tx, ty):
         """the eye with its pupil in another place"""
         if not s.pupil: return s.f
-        px, py, pr = s.pupil; q = np.hypot(s.xx - px, s.yy - py) / pr; part = np.where(q[..., None] < s.edge + .55, s.f / np.maximum(s.clean, 1), 1); fade = (np.clip((s.edge + .3 - q) / .4, 0, 1) * cv2.GaussianBlur(cv2.erode(s.m, el(3)).astype(np.float32), (0, 0), 1))[..., None]; part = 1 + (part - 1) * fade
+        px, py, pr = s.pupil; q = np.hypot(s.xx - px, s.yy - py) / pr; part = np.where(q[..., None] < s.edge + .55, s.f / np.maximum(s.clean, 1), 1); fade = (np.clip((s.edge + .3 - q) / .4, 0, 1) * cv2.GaussianBlur(cv2.erode(s.m, el(3)).astype(np.float32), (0, 0), 1))[..., None]; part = np.where((q > .92)[..., None], np.minimum(part, 1.01), part); part = 1 + (part - 1) * fade
         gx, gy = max(0, s.rx * .97 - pr), max(0, s.ry * .97 - pr); X = px if tx is None else s.cx + tx * gx; Y = py if ty is None else s.cy + ty * gy; n = np.hypot((X - s.cx) / max(gx, 1), (Y - s.cy) / max(gy, 1))
         if n > 1: X, Y = s.cx + (X - s.cx) / n, s.cy + (Y - s.cy) / n
         kx, ky = 1 - .13 * abs(X - s.cx) / s.rx, 1 - .13 * abs(Y - s.cy) / s.ry; M = np.float32([[1 / kx, 0, px - X / kx], [0, 1 / ky, py - Y / ky]]); part = cv2.warpAffine(part.astype(np.float32), M, (s.a.shape[1], s.a.shape[0]), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderValue=(1, 1, 1)); return s.clean * part
