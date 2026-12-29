@@ -35,7 +35,7 @@ class Group(Band):
         C = chart.split(); k = 0
         while a + k * 8 * q < z - .1:
             r0, c = CHORDS[C[k % len(C)]]; nxt = CHORDS[C[(k + 1) % len(C)]][0]; t = a + k * 8 * q; fifth = r0 + 7 if r0 < 43 else r0 - 5
-            pat = {"two": ((0, r0, 3.4), (4, fifth, 2.6), (7, nxt + (1 if nxt < r0 else -1), .8)), "walk": ((0, r0, 1.8), (2, c[0] - 12 if c[0] - 12 > 33 else c[0], 1.8), (4, fifth, 1.8), (6, nxt + (1 if nxt < r0 else -1), 1.6)), "one": ((0, r0, 7),), "tip": ((0, r0, .7), (3, fifth, .6), (4, r0, .7), (6, r0 + 12 if r0 < 41 else r0, .6))}[kind]
+            pat = {"two": ((0, r0, 3.4), (4, fifth, 2.6), (7, nxt + (1 if nxt < r0 else -1), .8)), "walk": ((0, r0, 1.8), (2, c[0] - 12 if c[0] - 12 > 33 else c[0], 1.8), (4, fifth, 1.8), (6, nxt + (1 if nxt < r0 else -1), 1.6)), "one": ((0, r0, 7),), "plain": ((0, r0, 3.6), (4, fifth, 3.4)), "tip": ((0, r0, .7), (3, fifth, .6), (4, r0, .7), (6, r0 + 12 if r0 < 41 else r0, .6))}[kind]
             for b, p, d in pat:
                 if t + b * q < z - .05: s.n(inst, t + b * q, p, min(d * q, z - t - b * q), v + (8 if b == 0 else 0))
             k += 1
@@ -85,7 +85,7 @@ def diogenes():
     q, n = b.fit(A[3] - .1, gone - .06); m, c = sly(0, n); a, z = A[3] - .1, gone - .06; b.low(a, z, c, q, 84, "walk"); b.comp(a, z, c, q, 54); b.brush(a, z, q, 40, SW); b.sing("cl", a, m, q, 70, 0, swing=SW, end=z)
     t = gone + .60; b.n("bsn", t, 38, .22, 78); b.n("bsn", t + .24, 45, .30, 70)
     # an honest man. Or only a watched one
-    z = pal - .15; b.n("str", only - .05, (50, 57, 62, 65), w(6, "Or") - only, 50); b.n("gtr", only, (50, 57, 65), 1.8, 60); t = w(6, "Or") - .05; b.n("str", t, (46, 58, 62, 65), (z - t) / 2, 52); b.n("str", t + (z - t) / 2, (45, 55, 61, 64), (z - t) / 2, 56); [b.n("gtr", t + k * (z - t) / 8, tone(p), .9, 66) for k, p in enumerate("F5 D5 C5 Bb4 A4 G4 E4 C#4".split())]
+    z = pal - .15; b.n("str", only - .05, (50, 57, 62, 65), w(6, "Or") - only, 50); b.n("gtr", only, (50, 57, 65), 1.8, 60); t = w(6, "Or") - .05; b.n("str", t, (46, 58, 62, 65), (z - t) / 2, 52); b.n("str", t + (z - t) / 2, (45, 55, 61, 64), (z - t) / 2, 56); [b.n("gtr", t + k * (z - t) / 8, tone(p), (z - t) / 8 * .95, 66) for k, p in enumerate("F5 D5 C5 Bb4 A4 G4 E4 C#4".split())]
     # he walks past the guards: on tiptoe, one step after the other
     q, n = b.fit(pal - .1, king - .05, .27); a, z = pal - .1, king - .05; c = " ".join(("Dm Dm Gm A7 Dm Bb Gm A7").split()[:n]); b.low(a, z, c, q, 84, "tip"); b.brush(a, z, q, 34, 0, False)
     for k in range(n * 8): x = CHORDS[c.split()[k // 8]][1]; b.n("piz", a + k * q, x[(0, 2, 1, 2, 0, 2, 1, 2)[k % 8]] + (12 if k % 16 > 7 else 0), .12, 50 + min(24, 2 * k)); k % 8 == 6 and b.n("bsn", a + k * q, x[0] - 12, .4, 66)
@@ -131,7 +131,7 @@ def hall_band(t0, t1, q, loud=1.):
         for t, p, d in tune(line)[0]:
             u = a + t * q
             if u < t1 - .06: x = min(d * q * .97, t1 - u); b.n("str", u, (p, p + 12), x, 84 * loud); b.n("vn", u, p + 12, x, 70 * loud); b.n("cl", u, p, x, 62 * loud); b.n("fl", u, p + 12, x, 54 * loud)
-        b.low(a, min(t1, a + 32 * q), ch_, q, 84 * loud, "walk"); b.held("hn", a, min(t1, a + 32 * q), ch_, q, 58 * loud); [b.n("vc", a + i * 4 * q, CHORDS[c][0], 4 * q, 78 * loud) for i, c in enumerate([c for c in ch_.split() for _ in "ab"]) if a + i * 4 * q < t1 - .1]; [b.n("tim", a + i * 8 * q, 38 if i % 2 == 0 else 45, .5, 78 * loud) for i in range(4) if a + i * 8 * q < t1 - .1]
+        b.low(a, min(t1, a + 32 * q), ch_, q, 84 * loud, "plain"); b.held("hn", a, min(t1, a + 32 * q), ch_, q, 58 * loud); [b.n("vc", a + i * 4 * q, CHORDS[c][0], 4 * q, 78 * loud) for i, c in enumerate([c for c in ch_.split() for _ in "ab"]) if a + i * 4 * q < t1 - .1]; [b.n("tim", a + i * 8 * q, 38 if i % 2 == 0 else 45, .5, 78 * loud) for i in range(4) if a + i * 8 * q < t1 - .1]
         a += 32 * q; k += 1
     for i, p in (("str", (50, 57, 62, 66, 74)), ("hn", (50, 57, 62)), ("bass", 38), ("tim", 38), ("vn", (78, 81)), ("cl", 74)): b.n(i, t1, p, .75, 104 * loud)      # the last chord
     return room(b.play(), wet=.30, d=2.2)
@@ -157,7 +157,7 @@ def dionysus():
     for t, p, d in mel:
         u = a + t * q; x = min(d * q * 1.0, z - u); up = u > wave - .1
         if u < z - .1: b.n("str", u, (p, p + 12) if up else p, x, 84 if up else 66); b.n("vn", u, p + 12, x, 80 if up else 52); up and b.n("hn", u, p, x, 62); S_.bow("violin", u, u + x, p + 12, .26 if up else .16, .10, .35, 9000, -.2, 3, .55); S_.bow("cello", u, u + x, p - 12, .22, .12, .4, 6000, .25, 2, .5)
-    b.low(a, z, " ".join(c[:n]), q, 86, "two"); [b.n("vc", a + k * 8 * q, CHORDS[x][0], 8 * q, 74) for k, x in enumerate(c[:n])]; [b.n("tim", u, 38, .6, v) for u, v in ((turned, 60), (wave, 104), (w(9, "They", 1) - .05, 88), (w(9, "Hundreds") - .05, 96))]; b.swell("str", turned, wave, 78, 118); b.swell("str", w(9, "So"), you - .1, 118, 66); [b.n("harp", wave - .6 + k * .07, p, 1.6, 62) for k, p in enumerate((50, 57, 62, 66, 69, 74, 78, 81))]
+    b.low(a, z, " ".join(c[:n]), q, 86, "plain"); [b.n("vc", a + k * 8 * q, CHORDS[x][0], 8 * q, 74) for k, x in enumerate(c[:n])]; [b.n("tim", u, 38, .6, v) for u, v in ((turned, 60), (wave, 104), (w(9, "They", 1) - .05, 88), (w(9, "Hundreds") - .05, 96))]; b.swell("str", turned, wave, 78, 118); b.swell("str", w(9, "So"), you - .1, 118, 66); [b.n("harp", wave - .6 + k * .07, p, 1.6, 62) for k, p in enumerate((50, 57, 62, 66, 69, 74, 78, 81))]
     # behind your back: a piano, and nobody listens
     q = (last - .1 - you) / (8 * max(1, round((last - .1 - you) / (8 * .36)))); a = you - .05; bars = round((last - .1 - you) / (8 * q)); C2 = (HC1 + " " + HC2 + " " + HC3 + " " + HC2).split()
     for t, p, d in tune(HYMN1 + " " + HYMN2 + " " + HYMN3 + " " + HYMN2)[0]:
