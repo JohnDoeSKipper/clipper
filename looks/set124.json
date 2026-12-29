@@ -1,0 +1,34 @@
+[
+ {
+  "id": "b37_2",
+  "prompt": "An evening kitchen with royal blue walls. In front, big, in the lower half of the picture, a tired woman of forty with auburn hair in a loose bun, freckles and a lilac cardigan (exactly the same clay puppet as in image 1: the same face, hair and clothes) stands behind a yellow sink with her face towards us and looks down at the coral red plate in her hands. She does not know that anybody is there. Far behind her on the left, small, a boy of ten with messy auburn hair, freckles and a striped turquoise and white shirt (exactly the same clay puppet as in image 2: the same face, hair and clothes) stands in an open door full of warm golden light and looks at her back. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. Every person is a clay puppet with a very big smooth oval head on a small body and two very big round bulging eyeballs of cream white clay, each with one small round matte black pupil. The eyelids are heavy and sleepy: a thick pad of skin-coloured clay hangs down over the upper third of each eyeball, a second thick pad sits below it. Thick rolled eyebrows, a long soft sausage nose, a tiny thin straight mouth, simple round ears that stick out, hair made as one mass of combed clay strands. Deadpan, nobody smiles, no red cheeks. Night: plain deep royal blue background, warm orange light on the clay from the left. Plain strong colours. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9315,
+  "refs": [
+   "looks/puppet_she.jpg",
+   "looks/puppet_boy.jpg"
+  ]
+ },
+ {
+  "id": "b37_3",
+  "prompt": "An evening kitchen with royal blue walls. In front, big, in the lower half of the picture, a tired woman of forty with auburn hair in a loose bun, freckles and a lilac cardigan (exactly the same clay puppet as in image 1: the same face, hair and clothes) stands behind a yellow sink with her face towards us and looks down at the coral red plate in her hands. She does not know that anybody is there. Far behind her on the left, small, a boy of ten with messy auburn hair, freckles and a striped turquoise and white shirt (exactly the same clay puppet as in image 2: the same face, hair and clothes) stands in an open door full of warm golden light and looks at her back. Still frame from a bright, dry-humoured handmade clay stop-motion film, photographed with a macro lens on a small miniature set. Everything is sculpted from real matte plasticine in simple chunky shapes, with soft thumb dents, fine tool strokes and faint fingerprints. Every person is a clay puppet with a very big smooth oval head on a small body and two very big round bulging eyeballs of cream white clay, each with one small round matte black pupil. The eyelids are heavy and sleepy: a thick pad of skin-coloured clay hangs down over the upper third of each eyeball, a second thick pad sits below it. Thick rolled eyebrows, a long soft sausage nose, a tiny thin straight mouth, simple round ears that stick out, hair made as one mass of combed clay strands. Deadpan, nobody smiles, no red cheeks. Night: plain deep royal blue background, warm orange light on the clay from the left. Plain strong colours. Clean, simple picture with one clear subject in the middle, sharp focus on it, soft blurred background. Vertical picture 9:16. No text, no letters, no watermark.",
+  "w": 704,
+  "h": 1280,
+  "seed": 9355,
+  "refs": [
+   "looks/puppet_she.jpg",
+   "looks/puppet_boy.jpg"
+  ]
+ },
+ {
+  "id": "mend_r02_2",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: between his fingers he holds one single small gold ring with a round dark green stone, seen from the front; there is nothing around this ring, the second bigger golden loop is gone. Handmade clay stop-motion, sharp, no text.",
+  "w": 512,
+  "h": 640,
+  "seed": 9905,
+  "refs": [
+   "looks/crops/r02_1_224_592_480_912.png"
+  ]
+ }
+]
