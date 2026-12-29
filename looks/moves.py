@@ -70,7 +70,7 @@ BEETHOVEN = {
     "b09": ({"glow": "more candles of the chandelier are burning, and it is a little brighter"}, "-:8 glow:30"),
     "b10": ({"side": E(.9, -.1, .1, [0, 1]), "they": E(.7, .4, 0, [2, 3, 4]), "shut": E(lid=1, who=[0, 1])}, "-:9 shut:1 side:8 -:30"),
     "b11": ({"eye": "his finger now points at his own eye, and the eye is wide open"}, "-:8 eye:30"),
-    "b12": ({"swing": "both arms of the man in front are swung to the left", "sign": "the man behind him has lifted his finger higher"}, "-:3 swing:3 sign:3 swing:3 -:3 swing:3 sign:3 swing:3 -:30"),
+    "b12": ({"swing": "both arms of the man in front are swung over to the left side", "sign": "the man behind has bent his raised finger, his hand is a little lower", "him": E(-.75, .5, 0, [0, 1]), "us": E(0, 0, .25, [0, 1])}, "-:3 swing:3 sign:3 swing:3 him:5 swing+him:3 sign+him:3 swing+us:3 us:3 sign+us:3 swing+us:30"),
     "b14": ({"us": E(0, 0, .3), "side": E(.85, 0, .3), "shut": E(lid=1), "low": "he is bent down lower, his forehead nearly touches the floor"}, "-:3 low:6 -:3 us:30"),
     "b15": ({"half": "the big page stands straight up in the air, half turned", "flat": "the big page has been turned and lies flat on the other side"}, "-:5 half:2 flat:30"),
     "b16": ({"off": "the bow is lifted off the strings and hangs in the air above the violin"}, "-:3 -/off:1 off:30"),
