@@ -63,14 +63,14 @@ def D1(F, u, d): st.pair(F, 19.45 + u * .55); s = F.sets["pair"]; [setattr(r, "h
 def D2(F, u, d): st.pair(F, 21.4 + u * .3); s = F.sets["pair"]; s.r1.hide_render = True; s.r2.hide_render = True; view(F, u, [(0, 20, 5, (1.05, 0, 1.0), 1.75), (d, 26, 5, (1.05, 0, .86), 1.45)], card=1., glow=1.5)
 def D3(F, u, d): old(F, 22.50 + 1.42 * soft(seg(u, .05, d * .92))); view(F, u, [(0, 36, 12, (0, -.3, 3.0), 3.5), (d, 41, 11, (0, -.3, 1.75), 3.0)])
 def E1(F, u, d): old(F, 25.05 + .80 * soft(seg(u, d * .25, d * .9))); view(F, u, [(0, 50, 9, (.03, -.35, 1.35), 1.65), (d, 52, 9, (.03, -.35, 1.45), 1.55)])
-def E2(F, u, d): old(F, 25.75 + 3.05 * soft(seg(u, 0, d * .85))); view(F, u, [(0, 56, 8, (.04, -.45, 1.75), 1.75), (d, 62, 8, (.04, -.55, 1.70), 1.45)])
+def E2(F, u, d): old(F, 25.85 + 2.95 * soft(seg(u, 0, d * .85))); view(F, u, [(0, 52, 9, (.03, -.35, 1.45), 1.55), (d, 62, 8, (.04, -.55, 1.70), 1.45)])      # goes on where E1 stops: a cut between two views that are nearly the same looks like a fault
 def F1(F, u, d): old(F, 28.85); view(F, u, [(0, 103, 3, (.04, -.55, 1.69), 1.26), (d, 90, 1, (.04, -.55, 1.72), 1.02)])          # time stands still: from the other side, in the dark
 def F2(F, u, d): old(F, 28.62 + .35 * seg(u, 0, d)); view(F, u, [(0, 34, 9, (0, -.4, 1.6), 2.6), (d, 20, 10, (0, -.4, .95), 6.4)])
 def G1(F, u, d): old(F, 29.1 + 2.75 * smooth(seg(u, 0, d))); view(F, u, [(0, 40, 10, (.05, -.5, 1.65), 2.5), (d, 34, 11, (.35, -.5, 1.45), 3.0)])
 def G2(F, u, d): old(F, 31.9 + 3.7 * smooth(seg(u, 0, d))); view(F, u, [(0, 24, 11, (.15, -.4, .95), 4.7), (d, 20, 11, (0, -.4, .70), 5.0)])
 def G3(F, u, d): old(F, 39.45 + 2.88 * smooth(seg(u, 0, d * .96))); view(F, u, [(0, 62, 8, (0, -.35, .75), 4.4), (d, 56, 9, (0, -.35, .95), 4.6)], side=1, fill=5, glow=1.6)
 def H1(F, u, d): old(F, 42.36 + 1.0 * soft(seg(u, 0, d * .95))); view(F, u, [(0, 20, 6, (-.1, -.25, 2.25), 3.0), (d, 14, 5, (-.15, -.2, 2.62), 2.2)])
-def H2(F, u, d): old(F, 43.36 + .5 * seg(u, 0, d)); view(F, u, [(0, 10, 3, (-.42, -.2, 2.84), 1.55), (d, -6, 3, (-.60, -.2, 2.84), 1.15)])
+def H2(F, u, d): old(F, 43.36 + .5 * seg(u, 0, d)); view(F, u, [(0, 14, 5, (-.15, -.2, 2.62), 2.2), (d, -6, 3, (-.60, -.2, 2.84), 1.15)])      # goes on where H1 stops
 H3T = [0.]                                     # when the fast part starts
 def H3(F, u, d): F.big.hide_render = True; st.factory(F, min(48.9, 45.5 + u * 3.3 / max(d, .1))); view(F, u, [(0, 14, 6, (-.4, -.25, 2.6), 2.8), (d * .55, 21, 10, (0, -.35, 1.45), 5.6), (d, 22, 10, (0, -.35, 1.40), 5.9)])
 def closed(F, big=False): s = F.sets["stitch"]; F.big.hide_render = not big; F.floor.location = (0, 3, -3.02); s.front.location = (0, 0, 0); s.front.rotation_euler = (0, 0, 0); [setattr(o, "hide_render", False) for o in s.front.children_recursive]; rest(s)

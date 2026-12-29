@@ -1,1 +1,2 @@
-stitch2 36 1080 14
+stitch2 4 1080 14 E2
+stitch2 3 1080 14 H2
