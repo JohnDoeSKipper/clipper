@@ -9,9 +9,9 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); IN = f"{HERE}/in"
 SAME = "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: "
 CLAY = " Handmade clay stop-motion, sharp, no text."
-def E(x=None, y=None, lid=0, who=None):
-    """the eyes: x -1 = far left, 1 = far right, y -1 = up, 1 = down, None = as they are; lid 0 = open, 1 = shut; who = which eyes (numbers from looks/eyes.json)"""
-    return {"look": [x, y] if (x, y) != (None, None) else None, "lid": lid, "who": who}
+def E(x=None, y=None, lid=0, who=None, tilt=0, dx=0, dy=0):
+    """the eyes: x -1 = far left, 1 = far right, y -1 = up, 1 = down, None = as they are; lid 0 = open, 1 = shut; who = which eyes (numbers from looks/eyes.json); tilt, dx, dy = the head leans and moves a little with them"""
+    return {"look": [x, y] if (x, y) != (None, None) else None, "lid": lid, "who": who, "tilt": tilt, "dx": dx, "dy": dy}
 
 RING = {
     "r01": ({"off": "the ring has come off the grey finger, the two orange fingers hold it a little higher, in the air above the tip"}, "-:5 -/off:1 -:3 off:1 off:20"),
@@ -28,19 +28,19 @@ RING = {
     "r12": ({"half": "the four fingers are bent half way over the palm"}, "-:14 half:30"),
     "r13": ({"nod": "the old man's hand is lifted a little higher and he has turned his face to the round young man", "down": E(0, .85, .2), "us": E(0, 0)}, "-:5 nod:7 -:30"),
     "r14": ({"jump": "the old man leans back in surprise, his eyebrows raised high", "slide": E(-.85, 0), "shut": E(lid=1)}, "-:2 jump:9 -:30"),
-    "r15": ({"shut": E(lid=1), "half": E(lid=.55), "side": E(.85, 0), "us": E(0, 0), "grin": "one corner of his small mouth is raised a little to a tiny crooked smile"}, "-:7 half:1 shut:1 half:1 side:7 us:5 us+grin:30"),
+    "r15": ({"shut": E(lid=1), "half": E(lid=.55), "side": E(.85, 0, .2, tilt=2), "us": E(0, 0, .3), "grin": "one corner of his small mouth is raised a little to a tiny crooked smile"}, "-:7 half:1 shut:1 half:1 side:7 us:5 grin+us:30"),
     "r16": ({"side": E(.85, 0), "down": E(0, .8), "shut": E(lid=1)}, "-:8 side:9 shut:1 -:30"),
     "r17": ({"clean": "there are no footprints, the yellow sand of the path is smooth"}, "clean:3 -:30"),
     "r18": ({"ajar": "the red door stands half open, behind it is darkness", "wide": "the red door stands wide open, both wings are turned to the inside, behind the door frame is only darkness", "left": E(.8, 0, 0, [0, 1]), "right": E(-.8, 0, 0, [2, 3]), "both": E(None, None)}, "-:3 ajar:2 wide:5 wide+left:4 wide+right:30"),
-    "r19": ({"side": E(.9, 0), "shut": E(lid=1), "bulge": "the yellow curtain has a big bulge, as if somebody stood behind it"}, "-:6 shut:1 -:3 side:7 side+bulge:30"),
+    "r19": ({"side": E(.9, 0, tilt=2, dx=.05), "shut": E(lid=1), "bulge": "the yellow curtain has a big bulge, as if somebody stood behind it"}, "-:6 shut:1 -:3 side:7 bulge+side:30"),
     "r20": ({"bend": "all candle flames are bent to the right, as if somebody had just walked past them"}, "-:4 bend:2 -/bend:2 bend:30"),
     "r21": ({"side": E(-.9, 0)}, "-:3 side:30"),
     "r22": ({"shut": E(lid=1), "side": E(.85, .1), "us": E(0, 0), "slip": "the big gold crown has slipped down and sits crooked over one of his eyebrows"}, "-:6 side:6 shut:1 us:7 slip:30"),
     "r23": ({"up": E(0, -.9), "side": E(.85, 0), "down": E(0, .8)}, "-:6 up:7 side:30"),
     "r24": ({"write": "his hand with the pen has moved a little to the left on the scroll", "down": "his head is bent and he looks down at the scroll", "turn": "his head is turned to the left", "shut": E(lid=1)}, "down:3 down+write:3 down:3 down+write:3 down:4 -:8 shut:1 -:5 turn:30"),
     "r25": ({"lie": "the ring has fallen over and lies flat on the scroll"}, "-:6 lie:30"),
-    "r26": ({"look": E(-.4, .85), "us": E(0, 0), "side": E(.85, 0), "shut": E(lid=1), "grin": "one corner of his mouth is raised in a small crooked smile"}, "look:8 us:5 shut:1 us:3 us+grin:30"),
-    "r27": ({"look": E(-.4, .85), "us": E(0, 0), "grin": "one corner of his mouth is raised in a small crooked smile"}, "look:6 us:4 us+grin:30"),
+    "r26": ({"look": E(-.4, .85, .2, tilt=-1.5, dy=.04), "us": E(0, 0, .3), "shut": E(lid=1), "grin": "one corner of his mouth is raised in a small crooked smile"}, "look:8 us:5 shut:1 us:3 grin+us:30"),
+    "r27": ({"look": E(-.4, .85, .2, tilt=-1.5, dy=.04), "us": E(0, 0, .25), "grin": "one corner of his mouth is raised in a small crooked smile"}, "look:6 us:4 grin+us:30"),
     "r28": ({"look": E(.85, 0, 0, [0, 1]), "back": E(-.85, 0, 0, [2, 3])}, "-:3 look:3 look+back:30"),
     "r29": ({"sink": "the two heaps of clothes have sunk down flat on the floor"}, "-:4 sink:30"),
     "r30": ({"down": E(0, .8, .45), "shut": E(lid=1), "side": E(.8, .1)}, "down:7 shut:1 -:5 side:30"),
@@ -51,7 +51,7 @@ RING = {
     "r35": ({"down": E(0, .85, .2), "us": E(0, 0)}, "down:6 us:30"),
     "r36": ({"fist": "the fingers are closed tightly around the coins, only two coins stick out between them"}, "-:14 -/fist:1 fist:30"),
     "r37": ({"step": "he has taken one more step: the other leg is in front now"}, "-:3 step:3 -:3 step:3 -:3 step:3"),
-    "r38": ({"turn": E(None, .85), "shut": E(lid=1)}, "-:3 turn:5 shut:1 -:30"),
+    "r38": ({"turn": E(None, .85, tilt=3, dy=.08), "shut": E(lid=1)}, "-:3 turn:5 shut:1 -:30"),
     "r39": ({"half": "the fingers are bent half way over the palm"}, "-:14 half:30"),
     "r40": ({"shut": E(lid=1), "side": E(.85, 0), "us": E(0, 0)}, "-:9 shut:1 -:6 side:30"),
     "r41": ({"left": E(-.85, 0), "down": E(0, .8, .4), "shut": E(lid=1)}, "-:4 left:6 down:30"),
@@ -62,7 +62,7 @@ BEETHOVEN = {
     "b01": ({"down": "the hand is lower and the white stick points down to the left", "side": "the white stick points far to the right"}, "-:3 down:3 -:3 side:3 -:2 down:30"),
     "b02": ({"left": "both his arms are swung to the left side of the picture", "low": "both his arms are down in front of his belly, the hands close together"}, "left:3 low:2 -:3 low:2 left:3 low:2 -:30"),
     "b03": ({"bow": "the bows of the violins are pulled further down", "left": E(-.85, 0), "right": E(.85, 0), "down": E(0, .8)}, "-:3 bow:3 -:3 bow:3 left:7 right:30"),
-    "b04": ({"shut": E(lid=1), "half": E(lid=.5), "side": E(.85, 0, .3), "us": E(0, 0, .3)}, "-:6 half:1 shut:1 half:1 side:6 us:30"),
+    "b04": ({"half": E(lid=.55), "shut": E(lid=1), "side": E(.85, 0, .36, tilt=2.5, dx=.03), "us": E(0, 0, .34)}, "-:6 half:1 shut:1 half:1 side:7 us:30"),
     "b05": ({"next": "the hand with the feather has moved further to the right, and there is one more black note on the sheet"}, "-:4 next:5 -/next:1 next:30"),
     "b06": ({"bow": "the violin bow has moved further down", "look": E(.85, 0)}, "-:3 bow:3 -:3 bow:3 -:3 bow:3 look:30"),
     "b07": ({"walk": "the people have each gone one step further up the stairs, and the carriage has rolled forward a little"}, "-:5 walk:5 -:0 walk:30"),
@@ -84,13 +84,13 @@ BEETHOVEN = {
     "b24": ({"step": "the small lilac shoes have come one step closer to the big black shoes"}, "-:4 -/step:1 step:30"),
     "b25": ({"tug": "the green sleeve is pulled further to the right and folded, the two fingers hold it tightly"}, "-:4 tug:3 -:3 tug:30"),
     "b26": ({"us": E(0, 0), "side": E(.85, 0), "shut": E(lid=1)}, "-:6 side:5 shut:1 us:30"),
-    "b27": ({"side": E(-.85, 0), "right": E(.85, 0), "us": E(0, 0), "shut": E(lid=1), "tear": "a small shining round clay tear hangs below one eye"}, "-:6 side:7 right:7 shut:1 us:9 us+tear:30"),
+    "b27": ({"side": E(-.85, 0), "right": E(.85, 0), "us": E(0, 0), "shut": E(lid=1), "tear": "a small shining round clay tear hangs below one eye"}, "-:6 side:7 right:7 shut:1 us:9 tear+us:30"),
     "b28": ({"high": "all the hats have flown higher and are turned over", "low": "all the hats are lower, some of them upside down"}, "low:3 -:4 high:7 -:4 low:30"),
     "b29": ({"flap": "all the handkerchiefs are blown to the other side"}, "-:3 flap:3 -:3 flap:3 -:3 flap:3 -:3 flap:3 -:3"),
     "b30": ({"flap": "all the white handkerchiefs are held higher and on the other side"}, "-:3 flap:3 -:3 flap:3 -:3 flap:3 -:3 flap:3"),
     "b31": ({"flap": "all the white handkerchiefs in the theatre are held higher and on the other side", "bow": "the small man in front has bent his back to bow"}, "-:3 flap:3 -:3 flap:3 -:3 bow:30"),
     "b32": ({"half": E(None, .6, .55), "shut": E(lid=1)}, "-:4 half:4 shut:3 half:2 shut:30"),
-    "b33": ({"comb": "the hand with the comb is lower, at the end of the hair"}, "-:4 comb:3 -:4 comb:30"),
+    "b33": ({"comb": "the hand with the comb is lower, at the end of the hair", "up": E(-.4, -.8, 0, [2, 3], tilt=-2)}, "-:4 comb:3 -:2 up:4 comb+up:30"),
     "b34": ({"mop": "the mop is pushed to the other side"}, "-:5 mop:5 -:5 mop:5 -:30"),
     "b35": ({"side": E(.85, -.2), "shut": E(lid=1), "up": "she has lifted her head and listens"}, "-:30"),
     "b36": ({"plate": "her elbows are lifted, and there is one more plate on top of the pile"}, "-:4 -/plate:2 -:4 -/plate:2 -:5 plate:30"),
@@ -103,7 +103,7 @@ BEETHOVEN = {
 # the same set-up comes back later in the film: how it goes on (the key is the place in the script, as in looks/bright.py AGAIN)
 AGAIN = {
     "2:and": "down:7 half:1 right:6 -:30", "4:as": "nod:8 -:4 down:30", "5:": "under:5 side:4 -:30", "5:He#2": "-:4 side:3 under:30", "5:Gone": "down:8 us:30", "9:It#2": "down:9 shut:1 -:30",
-    "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "us+tear:6 side+tear:7 us+tear:30", "11:so": "up:9 up+side:8 up:30",
+    "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "tear+us:6 tear+side:7 tear+us:30", "11:so": "up:9 up+side:8 up:30",
 }
 def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}).get("pic", f"{shot}_1")
 def box(shot, pose):

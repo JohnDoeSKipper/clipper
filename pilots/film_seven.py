@@ -47,10 +47,9 @@ class Puppet:
         if n in s.P: return s.P[n]
         a, _, b = n.partition("/")
         if b: from poses import between; s.P[n] = between(s.pose(a), s.pose(b)); return s.P[n]
-        a, _, b = n.partition("+")
-        if b: q, r = s.pose(a), s.pose(b); d = (r != s.P["-"]).any(2); s.P[n] = np.where(d[..., None], r, q); return s.P[n]      # two poses at the same time, in different parts of the picture
-        e = poses(s.shot).get(n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None
-        if isinstance(e, dict): from eyes import make; s.P[n] = make(s.P["-"], s.n, s.k, (round(s.small.shape[0] * s.k) - H) // 2, **e); return s.P[n]      # only the eyes move
+        a, _, b = n.rpartition("+"); e = poses(s.shot).get(b[len(s.n) + 1:]) if b.startswith(s.n + "_") else None
+        if isinstance(e, dict): from eyes import make; s.P[n] = make(s.pose(a) if a else s.P["-"], s.n, s.k, (round(s.small.shape[0] * s.k) - H) // 2, **e); return s.P[n]      # only the eyes and the head move, whatever the rest does
+        if a: q, r = s.pose(a), s.pose(b); d = (r != s.P["-"]).any(2); s.P[n] = np.where(d[..., None], r, q); return s.P[n]      # two drawn poses at the same time, in different parts of the picture
         s.P[n] = kept(f"{s.n}--{n}", [f"{IN}/pic_{s.n}.jpg", f"{IN}/pic_{n}.jpg", f"{ROOT}/looks/boxes.json", f"{ROOT}/looks/poses.py"], lambda: s.lay(n)); return s.P[n]
     def lay(s, n):
         from mend import paste; from moves import box; new = cv2.imread(f"{IN}/pic_{n}.jpg"); assert new is not None, n; h, w = s.small.shape[:2]; b = CUT.get(s.shot, {}).get("box", {}).get(n) or (box(s.shot, n[len(s.n) + 1:]) if n.startswith(s.n + "_") else None)
