@@ -92,7 +92,7 @@ BEETHOVEN = {
     "b32": ({"shut": "her heavy eyelids have come down all the way: both her eyes are completely closed now, no white and no black pupil can be seen any more", "lean": E(None, None, 0, [0, 1], tilt=4, dy=.06), "kid": E(-.6, -.8, 0, [2, 3])}, "-:4 shut:3 shut+lean:4 shut+lean+kid:30"),
     "b33": ({"comb": "the hand with the comb is lower, at the end of the hair", "up": E(-.4, -.8, 0, [2, 3], tilt=-2)}, "-:4 comb:3 -:2 up:4 comb+up:30"),
     "b34": ({"mop": "the mop is pushed to the other side"}, "-:5 mop:5 -:5 mop:5 -:30"),
-    "b35": ({"side": E(.85, -.2), "shut": E(lid=1), "up": "she has lifted her head and listens"}, "-:30"),
+    "b35": ({"side": "both small round black pupils have slid all the way to the right edge of the eyes, she listens to something beside her", "down": "both small round black pupils look straight down, and her heavy eyelids hang lower", "shut": "her heavy eyelids have come down all the way: both eyes are completely closed, no white and no black pupil can be seen any more", "lean": E(None, None, 0, None, tilt=3)}, "-:3 side:30"),
     "b36": ({"plate": "her right hand has lifted the red plate a little higher out of the sink"}, "-:5 plate:4 -:5 plate:4 -:5 plate:4 -:30"),
     "b37": ({"up": E(.5, -.8, 0, [0, 1]), "down": E(-.5, .8, .2, [2, 3]), "shut": E(lid=1)}, "-:6 up:6 up+down:12 shut:1 -:30"),
     "b38": ({"down": E(0, .92, .62), "shut": E(lid=1)}, "-:5 down:6 shut:1 -:30"),
@@ -105,7 +105,7 @@ AGAIN = {
     "2:and": "down:7 half:1 right:6 -:30", "4:as": "nod:8 -:4 down:30", "5:": "under:5 side:4 -:30", "5:He#2": "-:4 side:3 under:30", "5:Gone": "down:8 us:30", "9:It#2": "down:9 shut:1 -:30",
     "1:a": "bend:30", "8:wearing": "us:6 slip:30", "9:2,400": "down:4 down+write:3 down:3 down+write:3 down:30", "13:in": "-:4 -/fist:1 fist:30",
     "2:new": "up:4 -:4 up:3 -:30", "2:musicians": "-:5 they:7 -:30", "6:with": "left:4 low:3 left:4 -:4 low:3 left:4 -:30", "7:whole": "clap:3 jump:3 -:3 clap:3 jump:3 -:3 clap:3 jump:3 -:30", "9:that": "-:3 jump:3 clap:3 jump:3 -:30", "9:he": "side:6 right:6 shut:1 us:30", "12:standing": "-:4 plate:4 -:4 plate:4 -:30", "12:everyone": "up+down:12 shut:1 -:30",
-    "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "tear+us:6 tear+side:7 tear+us:30", "11:so": "up:9 up+side:8 up:30",
+    "3:Look#2": "eye:30", "4:throws": "low:4 -:30", "9:So": "tear+us:6 tear+side:7 tear+us:30", "11:so": "side:6 shut:1 down:12 down+lean:30",
 }
 def pic(shot): p = f"{HERE}/../pilots/seven_cut.json"; return (json.load(open(p)) if os.path.exists(p) else {}).get(shot, {}).get("pic", f"{shot}_1")
 def box(shot, pose):

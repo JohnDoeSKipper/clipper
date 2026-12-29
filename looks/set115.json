@@ -1,0 +1,12 @@
+[
+ {
+  "id": "b35_1_side",
+  "prompt": "Exactly the same picture again: the same clay puppets, the same faces, the same clothes and things, the same camera, the same light, the same background, nothing else has moved. Only one thing is different: both small round black pupils have slid all the way to the right edge of the eyes, she listens to something beside her. Handmade clay stop-motion, sharp, no text.",
+  "w": 608,
+  "h": 320,
+  "seed": 9930,
+  "refs": [
+   "looks/crops/b35_1_208_464_512_624.png"
+  ]
+ }
+]
