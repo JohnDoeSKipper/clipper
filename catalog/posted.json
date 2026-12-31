@@ -199,6 +199,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-31",
    "at": "2026-12-31T14:03+08:00"
+  },
+  "art-of-painting": {
+   "channel": "paintings",
+   "handed_out": "2027-01-01",
+   "at": "2027-01-01T07:58+08:00"
   }
  },
  "philosophy": {
