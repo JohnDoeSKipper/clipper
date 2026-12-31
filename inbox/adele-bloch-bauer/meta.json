@@ -14,39 +14,15 @@
  "inserts": {
   "adele": [
    {
-    "title": "File:Adele Bloch-Bauer.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Adele_Bloch-Bauer.jpg/1920px-Adele_Bloch-Bauer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Adele_Bloch-Bauer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3096,
-    "height": 4128,
-    "licence": "Public domain",
-    "artist": "Gustav Klimt",
-    "credit": "",
-    "desc": ""
-   }
-  ],
-  "belvedere": [
-   {
-    "title": "File:Upper Belvedere palace Vienna.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Upper_Belvedere_palace_Vienna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Upper_Belvedere_palace_Vienna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 2272,
-    "height": 1704,
-    "licence": "CC BY-SA 2.0 de",
-    "artist": "User Wolf3012 on de.wikipedia",
-    "credit": "User Wolf3012 on de.wikipedia / CC BY-SA 2.0 de",
-    "desc": "de:Schloss Belvedere - Wien; Verwenden fuer Schl\u00f6sser, Wien, Sehensw\u00fcrdigkeiten"
-   },
-   {
-    "title": "File:Vienna - Belvedere Palace - 6934.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Vienna_-_Belvedere_Palace_-_6934.jpg/3840px-Vienna_-_Belvedere_Palace_-_6934.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Vienna_-_Belvedere_Palace_-_6934.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 4288,
-    "height": 2847,
-    "licence": "CC BY-SA 3.0",
-    "artist": "Jorge Royan",
-    "credit": "Jorge Royan / CC BY-SA 3.0",
-    "desc": "Belvedere Palace, Vienna, Austria"
+    "title": "File:Adele Bloch Bauer vers 1910 (coloris\u00e9e).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Adele_Bloch_Bauer_vers_1910_%28coloris%C3%A9e%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/5/57/Adele_Bloch_Bauer_vers_1910_%28coloris%C3%A9e%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2934,
+    "height": 3918,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Madelgarius",
+    "credit": "Madelgarius / CC BY-SA 4.0",
+    "desc": "Adele Bloch Bauer vers 1910 (coloris\u00e9e)"
    }
   ]
  }

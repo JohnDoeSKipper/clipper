@@ -15,7 +15,44 @@
     "desc": ""
    }
   ],
-  "zeshin": [],
-  "descartes": []
+  "caterpillar": [
+   {
+    "title": "File:Tobacco Hornworm 1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Tobacco_Hornworm_1.jpg/3840px-Tobacco_Hornworm_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Tobacco_Hornworm_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4368,
+    "height": 2912,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Daniel Schwen",
+    "credit": "Daniel Schwen / CC BY-SA 4.0",
+    "desc": "Tobacco Hornworm, found in Urbana, Illinois, USA"
+   }
+  ],
+  "pupa": [
+   {
+    "title": "File:Manduca Pupae.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Manduca_Pupae.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/25/Manduca_Pupae.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3008,
+    "height": 2000,
+    "licence": "CC BY-SA 3.0",
+    "artist": "7and",
+    "credit": "7and / CC BY-SA 3.0",
+    "desc": "Pupae of Manduca sexta (2 Days old)"
+   }
+  ],
+  "moth": [
+   {
+    "title": "File:Manduca sexta male sjh.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Manduca_sexta_male_sjh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/4/49/Manduca_sexta_male_sjh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2304,
+    "height": 1728,
+    "licence": "CC BY-SA 2.5",
+    "artist": "No machine-readable author provided. Kugamazog~commonswiki assumed (based on cop",
+    "credit": "No machine-readable author provided. Kugamazog~commonswiki assumed (based on cop / CC BY-SA 2.5",
+    "desc": "Manduca sexta adult male taken by Shawn Hanrahan at the Texas A&amp;M University Insect Collection in College Station, Texas."
+   }
+  ]
  }
 }
