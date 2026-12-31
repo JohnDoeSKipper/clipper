@@ -1,0 +1,2014 @@
+{
+ "id": "butterfly-dream",
+ "channel": "philosophy",
+ "style": "ps2",
+ "title": "THE BUTTERFLY DREAM",
+ "angle": "If you wake from being a butterfly, which of the two was the dream?",
+ "logline": "You wake from being a butterfly and must choose which life was the dream, but every test could be dreamed too, so the answer comes from an insect that really does change and still remembers, therefore the question moves to who wakes up tomorrow.",
+ "story": {
+  "who": "you, as Zhuang Zhou",
+  "wants": "to know which of your two lives is real",
+  "moment": "the first minute after waking",
+  "obstacle": "any test you try could be part of the dream",
+  "change": "you stop choosing, because one thing can become another",
+  "shape": "choice"
+ },
+ "hook_text": "WHICH ONE IS THE DREAM?",
+ "hooks": [
+  "You're lying in bed, and you can still feel your wings.",
+  "You fell asleep as a butterfly. You woke up as a man."
+ ],
+ "world": {
+  "scenery": "open",
+  "ground": "#6FA36B"
+ },
+ "script": [
+  {
+   "text": "You wake up, and your wings are gone.",
+   "beat": "hook"
+  },
+  {
+   "text": "A second ago, you were a butterfly.",
+   "beat": "hook",
+   "link": "because"
+  },
+  {
+   "text": "So which one is the dream: the butterfly, or you?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "The story goes that you're Zhuang Zhou, in China, over two thousand years ago.",
+   "beat": "reveal1",
+   "link": "answer",
+   "say": "The story goes that you're Jwahng Joe, in China, over two thousand years ago."
+  },
+  {
+   "text": "You check. Hands. Bed. Door.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "It all feels real. The wings did, too.",
+   "beat": "reveal1",
+   "link": "but"
+  },
+  {
+   "text": "And the butterfly was happy. It had never heard of you.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "Now you have to choose.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "Say you're the man. Then all that joy was nothing.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "Or say you're the butterfly, asleep somewhere, dreaming this.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "When it wakes, your bed, your name and your friends are gone.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "You want to test it. But you could be dreaming the test.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "There is an animal, though, that really does wake up as something else.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "In a Washington lab, a caterpillar smells pear drops, and gets a small shock.",
+   "beat": "reveal3",
+   "link": "detail"
+  },
+  {
+   "text": "It learns to stay away from that smell.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "Then it seals itself in, and its body is rebuilt, with wings.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "A month later, the moth meets the smell. Three out of four turn away.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "The moth remembers the caterpillar.",
+   "beat": "turn",
+   "link": "so"
+  },
+  {
+   "text": "You see, you were five once. That child is gone, and you remember.",
+   "beat": "mirror",
+   "link": "so"
+  },
+  {
+   "text": "Zhuang Zhou never chose. He called it \"the transformation of things.\"",
+   "beat": "payoff",
+   "link": "but",
+   "say": "Jwahng Joe never chose. He called it \"the transformation of things.\""
+  },
+  {
+   "text": "Tonight, you close your eyes, and forget your own name.",
+   "beat": "payoff",
+   "link": "so"
+  },
+  {
+   "text": "So who wakes up?",
+   "beat": "payoff",
+   "link": "but"
+  }
+ ],
+ "objects": [
+  {
+   "id": "bed",
+   "kind": "bed",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "tint": "#8EC5FF"
+  },
+  {
+   "id": "sleeper",
+   "kind": "person",
+   "at": [
+    0,
+    0.95,
+    1.1
+   ],
+   "look": "you",
+   "tip": -90
+  },
+  {
+   "id": "you",
+   "kind": "person",
+   "at": [
+    1.9,
+    0,
+    0.9
+   ],
+   "look": "you",
+   "face": 25,
+   "show": false
+  },
+  {
+   "id": "door",
+   "kind": "door",
+   "at": [
+    3.6,
+    0,
+    -1.6
+   ],
+   "face": -20
+  },
+  {
+   "id": "w1",
+   "kind": "wall",
+   "at": [
+    -1.5,
+    0,
+    -2.6
+   ],
+   "tint": "#D9A86C"
+  },
+  {
+   "id": "w2",
+   "kind": "wall",
+   "at": [
+    1.6,
+    0,
+    -2.6
+   ],
+   "tint": "#D9A86C"
+  },
+  {
+   "id": "fly",
+   "kind": "butterfly",
+   "at": [
+    30,
+    2.0,
+    0
+   ],
+   "face": 25,
+   "scale": 1.1
+  },
+  {
+   "id": "t1",
+   "kind": "tree",
+   "at": [
+    26.4,
+    0,
+    -3
+   ]
+  },
+  {
+   "id": "t2",
+   "kind": "tree",
+   "at": [
+    33.8,
+    0,
+    -3.6
+   ]
+  },
+  {
+   "id": "fl0",
+   "kind": "ball",
+   "at": [
+    28.4,
+    0,
+    0.6
+   ],
+   "tint": "#FF7BAC",
+   "scale": 0.5
+  },
+  {
+   "id": "fl1",
+   "kind": "ball",
+   "at": [
+    31.7,
+    0,
+    0.2
+   ],
+   "tint": "#FFD23F",
+   "scale": 0.5
+  },
+  {
+   "id": "fl2",
+   "kind": "ball",
+   "at": [
+    29.5,
+    0,
+    -1.4
+   ],
+   "tint": "#B48CFF",
+   "scale": 0.5
+  },
+  {
+   "id": "fl3",
+   "kind": "ball",
+   "at": [
+    30.9,
+    0,
+    1.5
+   ],
+   "tint": "#FF7BAC",
+   "scale": 0.5
+  },
+  {
+   "id": "fl4",
+   "kind": "ball",
+   "at": [
+    32.9,
+    0,
+    -1
+   ],
+   "tint": "#FF7BAC",
+   "scale": 0.5
+  },
+  {
+   "id": "fl5",
+   "kind": "ball",
+   "at": [
+    27.2,
+    0,
+    -1
+   ],
+   "tint": "#FFD23F",
+   "scale": 0.5
+  },
+  {
+   "id": "yg",
+   "kind": "person",
+   "at": [
+    59.0,
+    0,
+    0
+   ],
+   "look": "you",
+   "face": 20
+  },
+  {
+   "id": "fg",
+   "kind": "butterfly",
+   "at": [
+    61.0,
+    1.1,
+    0
+   ],
+   "face": -10,
+   "scale": 0.85
+  },
+  {
+   "id": "rock",
+   "kind": "rock",
+   "at": [
+    90,
+    0,
+    0
+   ],
+   "scale": 1.0
+  },
+  {
+   "id": "fs",
+   "kind": "butterfly",
+   "at": [
+    90,
+    1.0,
+    0
+   ],
+   "face": 30,
+   "scale": 1.2
+  },
+  {
+   "id": "mini",
+   "kind": "person",
+   "at": [
+    91.4,
+    2.1,
+    -0.6
+   ],
+   "look": "you",
+   "ghost": true,
+   "scale": 0.6,
+   "face": 0,
+   "show": false
+  },
+  {
+   "id": "tab",
+   "kind": "table",
+   "at": [
+    120,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "cat",
+   "kind": "caterpillar",
+   "at": [
+    119.8,
+    1.08,
+    0
+   ],
+   "face": 60,
+   "scale": 0.8
+  },
+  {
+   "id": "coc",
+   "kind": "cocoon",
+   "at": [
+    119.8,
+    1.08,
+    0
+   ],
+   "face": 60,
+   "scale": 0.8,
+   "show": false
+  },
+  {
+   "id": "moth",
+   "kind": "butterfly",
+   "at": [
+    119.8,
+    1.2,
+    0
+   ],
+   "face": 60,
+   "scale": 0.8,
+   "tint": "#A98467",
+   "show": false
+  },
+  {
+   "id": "jar",
+   "kind": "jar",
+   "at": [
+    120.85,
+    1.08,
+    0.1
+   ],
+   "tint": "#C8E06A",
+   "scale": 1.6
+  },
+  {
+   "id": "doc",
+   "kind": "person",
+   "at": [
+    120.2,
+    0,
+    -1.6
+   ],
+   "look": "b",
+   "face": 0
+  },
+  {
+   "id": "kid",
+   "kind": "person",
+   "at": [
+    150.35,
+    0,
+    0
+   ],
+   "look": "you",
+   "scale": 0.55,
+   "ghost": true,
+   "face": 20
+  },
+  {
+   "id": "grown",
+   "kind": "person",
+   "at": [
+    151.6,
+    0,
+    0
+   ],
+   "look": "you",
+   "face": -20
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "cam": {
+    "pos": [
+     2.6,
+     3.4,
+     3.6
+    ],
+    "look": [
+     0,
+     1,
+     0
+    ],
+    "fov": 50,
+    "to": {
+     "pos": [
+      2.0,
+      2.9,
+      2.9
+     ]
+    }
+   }
+  },
+  {
+   "at": "1",
+   "cam": {
+    "pos": [
+     31.4,
+     4.8,
+     6.2
+    ],
+    "look": [
+     30.3,
+     2.5,
+     0.2
+    ],
+    "fov": 50,
+    "to": {
+     "pos": [
+      30.2,
+      4.4,
+      5.6
+     ]
+    }
+   }
+  },
+  {
+   "at": "2",
+   "cam": {
+    "pos": [
+     60.2,
+     3.0,
+     8.0
+    ],
+    "look": [
+     60,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "3",
+   "cam": {
+    "pos": [
+     -2.4,
+     2.6,
+     5.4
+    ],
+    "look": [
+     1,
+     1.2,
+     -0.4
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "4",
+   "cam": {
+    "pos": [
+     2.8,
+     2.2,
+     4.2
+    ],
+    "look": [
+     1.9,
+     1.5,
+     0.8
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "4:Bed-0.1",
+   "cam": {
+    "pos": [
+     3.0,
+     2.6,
+     4.4
+    ],
+    "look": [
+     0,
+     0.8,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "4:Door-0.1",
+   "cam": {
+    "pos": [
+     2.0,
+     2.0,
+     3.4
+    ],
+    "look": [
+     3.5,
+     1.5,
+     -1.6
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "5",
+   "cam": {
+    "pos": [
+     1.2,
+     2.1,
+     4.0
+    ],
+    "look": [
+     1.9,
+     1.6,
+     0.9
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "5:wings-0.2",
+   "cam": {
+    "pos": [
+     28.6,
+     4.6,
+     5.2
+    ],
+    "look": [
+     30,
+     2.8,
+     0.2
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "6",
+   "cam": {
+    "pos": [
+     32.2,
+     4.6,
+     6.4
+    ],
+    "look": [
+     30.4,
+     2.6,
+     0.4
+    ],
+    "fov": 50,
+    "to": {
+     "pos": [
+      31.4,
+      4.8,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "at": "6:never-0.2",
+   "cam": {
+    "pos": [
+     28.4,
+     5.4,
+     8.4
+    ],
+    "look": [
+     30.7,
+     2,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "7",
+   "cam": {
+    "pos": [
+     59.6,
+     2.8,
+     7.4
+    ],
+    "look": [
+     60,
+     1.5,
+     0
+    ],
+    "fov": 52
+   }
+  },
+  {
+   "at": "8",
+   "cam": {
+    "pos": [
+     59.4,
+     2.0,
+     3.6
+    ],
+    "look": [
+     59.0,
+     1.6,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "8:joy-0.2",
+   "cam": {
+    "pos": [
+     60.6,
+     3.2,
+     4.2
+    ],
+    "look": [
+     61.0,
+     1.6,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "9",
+   "cam": {
+    "pos": [
+     91.4,
+     3.8,
+     5.6
+    ],
+    "look": [
+     90,
+     1.4,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "9:dreaming-0.2",
+   "cam": {
+    "pos": [
+     91.0,
+     3.6,
+     7.6
+    ],
+    "look": [
+     90.7,
+     1.9,
+     -0.3
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "10",
+   "cam": {
+    "pos": [
+     -1.2,
+     3.4,
+     8.2
+    ],
+    "look": [
+     1.3,
+     1.2,
+     -0.4
+    ],
+    "fov": 52
+   }
+  },
+  {
+   "at": "10:name-0.2",
+   "cam": {
+    "pos": [
+     0.9,
+     2.1,
+     3.8
+    ],
+    "look": [
+     1.9,
+     1.6,
+     0.9
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "11",
+   "cam": {
+    "pos": [
+     2.6,
+     1.9,
+     3.6
+    ],
+    "look": [
+     1.9,
+     1.6,
+     0.9
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "11:But-0.1",
+   "cam": {
+    "pos": [
+     3.4,
+     3.0,
+     6.4
+    ],
+    "look": [
+     1.6,
+     1.4,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "12",
+   "cam": {
+    "pos": [
+     118.4,
+     2.4,
+     3.4
+    ],
+    "look": [
+     119.9,
+     1.3,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "13",
+   "cam": {
+    "pos": [
+     122.2,
+     2.7,
+     4.6
+    ],
+    "look": [
+     120.1,
+     1.4,
+     -0.4
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "13:pear-0.3",
+   "cam": {
+    "pos": [
+     121.6,
+     2.0,
+     2.4
+    ],
+    "look": [
+     120.2,
+     1.35,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "14",
+   "cam": {
+    "pos": [
+     118.6,
+     2.1,
+     2.6
+    ],
+    "look": [
+     119.9,
+     1.4,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "15",
+   "cam": {
+    "pos": [
+     121.3,
+     2.3,
+     2.6
+    ],
+    "look": [
+     119.8,
+     1.4,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "15:rebuilt+0.3",
+   "cam": {
+    "pos": [
+     118.8,
+     2.2,
+     2.6
+    ],
+    "look": [
+     119.8,
+     1.6,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "16",
+   "cam": {
+    "pos": [
+     121.8,
+     2.3,
+     3.4
+    ],
+    "look": [
+     120.2,
+     1.6,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "16:Three-0.1",
+   "cam": {
+    "pos": [
+     118.4,
+     3.4,
+     5.4
+    ],
+    "look": [
+     119.4,
+     2.0,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "17",
+   "cam": {
+    "pos": [
+     119.8,
+     3.5,
+     3.6
+    ],
+    "look": [
+     118.7,
+     2.4,
+     0.2
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "18",
+   "cam": {
+    "pos": [
+     151,
+     2.2,
+     6.4
+    ],
+    "look": [
+     151,
+     1.3,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "18:remember-0.8",
+   "cam": {
+    "pos": [
+     151,
+     2.1,
+     3.4
+    ],
+    "look": [
+     151.6,
+     1.6,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "19",
+   "cam": {
+    "pos": [
+     60.2,
+     3.0,
+     8.0
+    ],
+    "look": [
+     60,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "19:called-0.1",
+   "cam": {
+    "pos": [
+     61.8,
+     3.0,
+     7.4
+    ],
+    "look": [
+     60,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "20",
+   "cam": {
+    "pos": [
+     2.6,
+     3.4,
+     3.6
+    ],
+    "look": [
+     0,
+     1,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "20:forget-0.1",
+   "cam": {
+    "pos": [
+     1.4,
+     2.6,
+     1.6
+    ],
+    "look": [
+     0,
+     1.05,
+     -0.4
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "21",
+   "cam": {
+    "pos": [
+     0.9,
+     2.3,
+     0.6
+    ],
+    "look": [
+     0,
+     1.1,
+     -0.75
+    ],
+    "fov": 50
+   }
+  }
+ ],
+ "actions": [
+  {
+   "id": "fly",
+   "at": 0,
+   "to": "8",
+   "part": "fr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fly",
+   "at": 0,
+   "to": "8",
+   "part": "fl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fly",
+   "at": 0,
+   "to": "8",
+   "part": "hr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fly",
+   "at": 0,
+   "to": "8",
+   "part": "hl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fly",
+   "at": 0,
+   "to": "8",
+   "part": "sr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fly",
+   "at": 0,
+   "to": "8",
+   "part": "sl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "2",
+   "to": "9",
+   "part": "fr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "2",
+   "to": "9",
+   "part": "fl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "2",
+   "to": "9",
+   "part": "hr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "2",
+   "to": "9",
+   "part": "hl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "2",
+   "to": "9",
+   "part": "sr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "2",
+   "to": "9",
+   "part": "sl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "19",
+   "to": "20",
+   "part": "fr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "19",
+   "to": "20",
+   "part": "fl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "19",
+   "to": "20",
+   "part": "hr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "19",
+   "to": "20",
+   "part": "hl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "19",
+   "to": "20",
+   "part": "sr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "fg",
+   "at": "19",
+   "to": "20",
+   "part": "sl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.55
+  },
+  {
+   "id": "moth",
+   "at": "15:rebuilt",
+   "to": "18",
+   "part": "fr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.35
+  },
+  {
+   "id": "moth",
+   "at": "15:rebuilt",
+   "to": "18",
+   "part": "fl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.35
+  },
+  {
+   "id": "moth",
+   "at": "15:rebuilt",
+   "to": "18",
+   "part": "hr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.35
+  },
+  {
+   "id": "moth",
+   "at": "15:rebuilt",
+   "to": "18",
+   "part": "hl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.35
+  },
+  {
+   "id": "moth",
+   "at": "15:rebuilt",
+   "to": "18",
+   "part": "sr",
+   "osc": [
+    -12,
+    48
+   ],
+   "period": 0.35
+  },
+  {
+   "id": "moth",
+   "at": "15:rebuilt",
+   "to": "18",
+   "part": "sl",
+   "osc": [
+    12,
+    -48
+   ],
+   "period": 0.35
+  },
+  {
+   "id": "fs",
+   "at": "9",
+   "to": "11",
+   "part": "fr",
+   "osc": [
+    0,
+    18
+   ],
+   "period": 2.4
+  },
+  {
+   "id": "fs",
+   "at": "9",
+   "to": "11",
+   "part": "fl",
+   "osc": [
+    0,
+    -18
+   ],
+   "period": 2.4
+  },
+  {
+   "id": "fs",
+   "at": "9",
+   "to": "11",
+   "part": "hr",
+   "osc": [
+    0,
+    18
+   ],
+   "period": 2.4
+  },
+  {
+   "id": "fs",
+   "at": "9",
+   "to": "11",
+   "part": "hl",
+   "osc": [
+    0,
+    -18
+   ],
+   "period": 2.4
+  },
+  {
+   "id": "fs",
+   "at": "9",
+   "to": "11",
+   "part": "sr",
+   "osc": [
+    0,
+    18
+   ],
+   "period": 2.4
+  },
+  {
+   "id": "fs",
+   "at": "9",
+   "to": "11",
+   "part": "sl",
+   "osc": [
+    0,
+    -18
+   ],
+   "period": 2.4
+  },
+  {
+   "id": "fly",
+   "at": "1",
+   "until": "2",
+   "pos": [
+    30.8,
+    2.3,
+    0.6
+   ],
+   "ease": "linear"
+  },
+  {
+   "id": "fly",
+   "at": "5:wings-0.2",
+   "until": "6",
+   "pos": [
+    29.6,
+    2.6,
+    0.2
+   ]
+  },
+  {
+   "id": "fly",
+   "at": "6",
+   "until": "7",
+   "pos": [
+    31.2,
+    2.2,
+    0.8
+   ]
+  },
+  {
+   "id": "sleeper",
+   "at": "2",
+   "dur": 0.1,
+   "show": false
+  },
+  {
+   "id": "you",
+   "at": "2",
+   "dur": 0.1,
+   "show": true
+  },
+  {
+   "id": "yg",
+   "at": "2:you",
+   "dur": 0.3,
+   "pose": "think"
+  },
+  {
+   "id": "you",
+   "at": "4",
+   "dur": 0.3,
+   "pose": "reach"
+  },
+  {
+   "id": "you",
+   "at": "4:Bed-0.1",
+   "dur": 0.3,
+   "pose": "stand"
+  },
+  {
+   "id": "door",
+   "at": "4:Door",
+   "dur": 0.6,
+   "part": "leaf",
+   "rot": [
+    0,
+    -70,
+    0
+   ]
+  },
+  {
+   "id": "you",
+   "at": "5",
+   "dur": 0.3,
+   "pose": "think"
+  },
+  {
+   "id": "yg",
+   "at": "7",
+   "dur": 0.3,
+   "pose": "shrug"
+  },
+  {
+   "id": "yg",
+   "at": "8",
+   "dur": 0.3,
+   "pose": "point"
+  },
+  {
+   "id": "fg",
+   "at": "8:nothing",
+   "dur": 0.4,
+   "scale": 0.01
+  },
+  {
+   "id": "fg",
+   "at": "18",
+   "dur": 0.1,
+   "scale": 0.85
+  },
+  {
+   "id": "mini",
+   "at": "9:dreaming",
+   "dur": 0.3,
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "10",
+   "dur": 0.3,
+   "pose": "shock"
+  },
+  {
+   "id": "bed",
+   "at": "10:bed",
+   "dur": 0.4,
+   "scale": 0.01
+  },
+  {
+   "id": "door",
+   "at": "10:name",
+   "dur": 0.3,
+   "scale": 0.01
+  },
+  {
+   "id": "you",
+   "at": "10:friends",
+   "dur": 0.5,
+   "scale": 0.01
+  },
+  {
+   "id": "you",
+   "at": "11-0.05",
+   "dur": 0.05,
+   "scale": 1
+  },
+  {
+   "id": "bed",
+   "at": "11-0.05",
+   "dur": 0.05,
+   "scale": 1
+  },
+  {
+   "id": "door",
+   "at": "11-0.05",
+   "dur": 0.05,
+   "scale": 1
+  },
+  {
+   "id": "you",
+   "at": "11",
+   "dur": 0.3,
+   "pose": "reach"
+  },
+  {
+   "id": "you",
+   "at": "11:But",
+   "dur": 0.4,
+   "pose": "sad"
+  },
+  {
+   "id": "doc",
+   "at": "13",
+   "dur": 0.3,
+   "pose": "point"
+  },
+  {
+   "id": "jar",
+   "at": "13:pear-0.4",
+   "dur": 0.5,
+   "pos": [
+    120.55,
+    1.08,
+    0.1
+   ]
+  },
+  {
+   "id": "cat",
+   "at": "13:shock",
+   "dur": 0.8,
+   "wobble": 0.12
+  },
+  {
+   "id": "cat",
+   "at": "14:away-0.2",
+   "until": "15-0.1",
+   "pos": [
+    119.2,
+    1.08,
+    0.05
+   ]
+  },
+  {
+   "id": "cat",
+   "at": "15:seals",
+   "dur": 0.2,
+   "show": false
+  },
+  {
+   "id": "coc",
+   "at": "15:seals",
+   "dur": 0.2,
+   "show": true
+  },
+  {
+   "id": "coc",
+   "at": "15:wings",
+   "dur": 0.2,
+   "show": false
+  },
+  {
+   "id": "moth",
+   "at": "15:wings",
+   "dur": 0.2,
+   "show": true
+  },
+  {
+   "id": "moth",
+   "at": "15:wings+0.2",
+   "dur": 0.6,
+   "y": 1.6
+  },
+  {
+   "id": "moth",
+   "at": "16:turn-0.3",
+   "dur": 1.2,
+   "pos": [
+    118.7,
+    2.0,
+    0.2
+   ]
+  },
+  {
+   "id": "moth",
+   "at": "16:turn-0.3",
+   "dur": 0.5,
+   "face": -70
+  },
+  {
+   "id": "doc",
+   "at": "17",
+   "dur": 0.4,
+   "pose": "shock"
+  },
+  {
+   "id": "kid",
+   "at": "18",
+   "dur": 0.3,
+   "pose": "wave"
+  },
+  {
+   "id": "kid",
+   "at": "18:gone-0.2",
+   "dur": 0.8,
+   "scale": 0.01
+  },
+  {
+   "id": "grown",
+   "at": "18:remember",
+   "dur": 0.3,
+   "pose": "think"
+  },
+  {
+   "id": "yg",
+   "at": "19",
+   "dur": 0.3,
+   "pose": "shrug"
+  },
+  {
+   "id": "you",
+   "at": "19",
+   "dur": 0.1,
+   "show": false
+  },
+  {
+   "id": "sleeper",
+   "at": "19",
+   "dur": 0.1,
+   "show": true
+  }
+ ],
+ "overlays": [
+  {
+   "type": "label",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "fly",
+   "from": "1",
+   "to": "2-0.1"
+  },
+  {
+   "type": "question",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "2:dream-0.2",
+   "to": "3-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "dream",
+    0
+   ],
+   "caption": "Zhuangzi dreaming, painted in the 1500s",
+   "from": "3:Zhuang-0.2",
+   "to": "4-0.1"
+  },
+  {
+   "type": "check",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "4:Hands",
+   "to": "4:Bed-0.1"
+  },
+  {
+   "type": "check",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "4:Bed",
+   "to": "4:Door-0.1"
+  },
+  {
+   "type": "check",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "4:Door",
+   "to": "5-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "5:real",
+   "to": "5:wings-0.2"
+  },
+  {
+   "type": "icon",
+   "icon": "heart",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "6:happy",
+   "to": "6:never-0.2"
+  },
+  {
+   "type": "xmark",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "6:never",
+   "to": "7-0.1"
+  },
+  {
+   "type": "question",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "7:choose-0.1",
+   "to": "8-0.1"
+  },
+  {
+   "type": "xmark",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "8:nothing-0.1",
+   "to": "9-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "zzz",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "9:asleep",
+   "to": "10-0.1"
+  },
+  {
+   "type": "stop",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "10:gone",
+   "to": "11-0.1"
+  },
+  {
+   "type": "question",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "11:dreaming",
+   "to": "12-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "caterpillar",
+    0
+   ],
+   "caption": "A tobacco hornworm, the species in the study",
+   "from": "12:animal",
+   "to": "13-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "bolt",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "13:shock-0.2",
+   "to": "14-0.1"
+  },
+  {
+   "type": "cross",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "14:away",
+   "to": "15-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "pupa",
+    0
+   ],
+   "caption": "Its pupa",
+   "from": "15:seals+0.3",
+   "to": "15:rebuilt+0.2"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "moth",
+    0
+   ],
+   "caption": "The moth it becomes",
+   "from": "16:moth-0.3",
+   "to": "16:Three-0.2"
+  },
+  {
+   "type": "label",
+   "text": "3 OF 4",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "16:Three",
+   "to": "17-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "brain",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "17:remembers-0.2",
+   "to": "18-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "heart",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "18:remember-0.1",
+   "to": "19-0.1"
+  },
+  {
+   "type": "xmark",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "19:never",
+   "to": "19:called-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "dream",
+    0
+   ],
+   "caption": "Zhuangzi dreaming, painted in the 1500s",
+   "from": "19:called+0.1",
+   "to": "20-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "zzz",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "20:close",
+   "to": "20:forget"
+  },
+  {
+   "type": "xmark",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "20:forget",
+   "to": "21-0.1"
+  },
+  {
+   "type": "pill",
+   "text": "Who wakes up tomorrow?",
+   "from": "21:wakes-0.1"
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "s": "whoosh",
+   "gain": 0.25
+  },
+  {
+   "at": "1",
+   "s": "whoosh",
+   "gain": 0.2
+  },
+  {
+   "at": "4:Hands",
+   "s": "select",
+   "gain": 0.25
+  },
+  {
+   "at": "4:Bed",
+   "s": "select",
+   "gain": 0.25
+  },
+  {
+   "at": "4:Door",
+   "s": "thud",
+   "gain": 0.3
+  },
+  {
+   "at": "8:nothing",
+   "s": "drop",
+   "gain": 0.3
+  },
+  {
+   "at": "9:dreaming",
+   "s": "pluck",
+   "gain": 0.25
+  },
+  {
+   "at": "10:bed",
+   "s": "drop",
+   "gain": 0.25
+  },
+  {
+   "at": "10:name",
+   "s": "drop",
+   "gain": 0.25
+  },
+  {
+   "at": "10:friends",
+   "s": "drop",
+   "gain": 0.25
+  },
+  {
+   "at": "13:shock",
+   "s": "error",
+   "gain": 0.3
+  },
+  {
+   "at": "15:seals",
+   "s": "thud",
+   "gain": 0.25
+  },
+  {
+   "at": "15:wings",
+   "s": "pluck",
+   "gain": 0.3
+  },
+  {
+   "at": "16:turn",
+   "s": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "18:gone",
+   "s": "drop",
+   "gain": 0.25
+  },
+  {
+   "at": "20:close",
+   "s": "switch",
+   "gain": 0.3
+  }
+ ],
+ "music": {
+  "mood": "wonder"
+ },
+ "sources": [
+  "https://edspace.american.edu/justinjacobs/wp-content/uploads/sites/986/2022/12/7-Zhuangzi-Discussion-on-Making-All-Things-Equal.pdf",
+  "https://pages.ucsd.edu/~dkjordan/chin/LaoJuang/ButterflyDream-e.html",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC2248710",
+  "https://www.nationalgeographic.com/science/article/moths-remember-what-they-learn-as-caterpillars"
+ ],
+ "post": {
+  "caption": "A man dreams he's a butterfly. Then he wakes up, and can't prove which of the two he is.\nWhich one would you rather be?",
+  "tags": [
+   "#philosophy",
+   "#zhuangzi",
+   "#butterflydream",
+   "#thoughtexperiment",
+   "#dreams"
+  ],
+  "youtube_title": "Are You Dreaming This Right Now?"
+ }
+}

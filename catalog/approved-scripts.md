@@ -1,6 +1,35 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## butterfly-dream (philosophy, 2027-01-01, shape: choice)
+
+Angle: If you wake from being a butterfly, which of the two was the dream?
+Logline: You wake from being a butterfly and must choose which life was the dream, but every test could be dreamed too, so the answer comes from an insect that really does change and still remembers, therefore the question moves to who wakes up tomorrow.
+On-screen hook: WHICH ONE IS THE DREAM?
+
+[hook] You wake up, and your wings are gone.
+[hook / because] A second ago, you were a butterfly.
+[question / so] So which one is the dream: the butterfly, or you?
+[reveal1 / answer] The story goes that you're Zhuang Zhou, in China, over two thousand years ago.
+[reveal1 / so] You check. Hands. Bed. Door.
+[reveal1 / but] It all feels real. The wings did, too.
+[reveal1 / detail] And the butterfly was happy. It had never heard of you.
+[reveal2 / so] Now you have to choose.
+[reveal2 / detail] Say you're the man. Then all that joy was nothing.
+[reveal2 / but] Or say you're the butterfly, asleep somewhere, dreaming this.
+[reveal2 / so] When it wakes, your bed, your name and your friends are gone.
+[reveal2 / but] You want to test it. But you could be dreaming the test.
+[reveal3 / but] There is an animal, though, that really does wake up as something else.
+[reveal3 / detail] In a Washington lab, a caterpillar smells pear drops, and gets a small shock.
+[reveal3 / so] It learns to stay away from that smell.
+[reveal3 / but] Then it seals itself in, and its body is rebuilt, with wings.
+[reveal3 / so] A month later, the moth meets the smell. Three out of four turn away.
+[turn / so] The moth remembers the caterpillar.
+[mirror / so] You see, you were five once. That child is gone, and you remember.
+[payoff / but] Zhuang Zhou never chose. He called it "the transformation of things."
+[payoff / so] Tonight, you close your eyes, and forget your own name.
+[payoff / but] So who wakes up?
+
 ## adele-bloch-bauer (paintings, 2027-01-01, shape: trial)
 
 Angle: How did this woman lose her name, and who got it back?
@@ -349,33 +378,4 @@ Logline: A king builds a tower no flood can reach, but God will take away the on
 [turn / but] It's the last day they understood each other.
 [payoff / but] Nobody down there knows it.
 [payoff / so] We never do.
-
-## socrates-escape (philosophy, 2026-12-25, shape: choice)
-
-Angle: If your friend can get you out of prison before your execution, why would you stay?
-Logline: You are days from execution and a friend can get you out, but you ask him whether a wrong may be answered with a wrong, so you imagine the laws themselves blocking the door, therefore he has nothing left to say and you stay, but you once swore to break one law yourself.
-On-screen hook: HE CAN GET YOU OUT TONIGHT
-
-[hook] You wake up in prison, and an old friend is watching you.
-[hook / detail] He's been here in the dark, letting you sleep.
-[question / because] In days, you'll be put to death, and he can get you out.
-[question / so] Why would you stay?
-[reveal1 / answer] Athens, 399 BC. You're Socrates, condemned for the way you think.
-[reveal1 / so] Crito has the money, and friends waiting in Thessaly.
-[reveal1 / because] If you die, he says, people will think he was too cheap to save you.
-[reveal1 / but] You don't move.
-[reveal1 / so] He aims lower. You'd be "betraying your children."
-[reveal2 / but] You ask him one question. May you do wrong, because someone wronged you?
-[reveal2 / answer] No, says Crito.
-[reveal2 / so] Then imagine the laws of Athens, you say, standing in that doorway.
-[reveal3 / so] For seventy years, they say, you were free to leave. You stayed.
-[reveal3 / detail] At your trial, you could have asked for exile. You said you preferred death.
-[reveal3 / but] And now you'd run, wrapped in a goatskin?
-[reveal3 / because] Men wronged you, they say. We didn't.
-[reveal3 / so] You ask Crito for his answer.
-[turn / but] "I have nothing to say, Socrates."
-[mirror / so] You see, you've stood at that door too. The rule you liked, until it landed on you.
-[payoff / so] So you stay. You drink the poison. Crito closes your eyes.
-[payoff / but] But you once told the jury you'd never obey an order to stop asking questions.
-[payoff / so] So which laws would you die for, and which would you break?
 
