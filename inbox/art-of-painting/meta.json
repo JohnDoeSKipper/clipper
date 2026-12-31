@@ -12,6 +12,30 @@
   "desc": ""
  },
  "inserts": {
+  "leeuwenhoek": [
+   {
+    "title": "File:Anthonie van Leeuwenhoek (1632-1723). Natuurkundige te Delft Rijksmuseum SK-A-957.jpeg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Anthonie_van_Leeuwenhoek_%281632-1723%29._Natuurkundige_te_Delft_Rijksmuseum_SK-A-957.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Anthonie_van_Leeuwenhoek_%281632-1723%29._Natuurkundige_te_Delft_Rijksmuseum_SK-A-957.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2148,
+    "height": 2547,
+    "licence": "Public domain",
+    "artist": "Jan Verkolje",
+    "credit": "",
+    "desc": "Portrait of Anthonie van Leeuwenhoek (1632-1723), natural philosopher, in Delft. Knee piece, sitting at a writing table on which a certificate lies from his app"
+   },
+   {
+    "title": "File:Jan Verkolje - Antonie van Leeuwenhoek.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Jan_Verkolje_-_Antonie_van_Leeuwenhoek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/9/94/Jan_Verkolje_-_Antonie_van_Leeuwenhoek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2662,
+    "height": 3156,
+    "licence": "Public domain",
+    "artist": "Jan Verkolje",
+    "credit": "",
+    "desc": ""
+   }
+  ],
   "mine": [
    {
     "title": "File:Altaussee Salt Art Mine 05.jpg",
