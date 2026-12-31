@@ -1,0 +1,29 @@
+{
+ "id": "lady-with-ermine",
+ "painting": {
+  "title": "File:Lady with an Ermine - Leonardo da Vinci - Google Art Project.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg/3840px-Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 30894,
+  "height": 41545,
+  "licence": "Public domain",
+  "artist": "Leonardo da Vinci",
+  "credit": "",
+  "desc": "Lady with an Ermine by Leonardo da Vinci, who died on this day in 1519."
+ },
+ "inserts": {
+  "museum": [
+   {
+    "title": "File:Lady with an ermine in museum - detail.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Lady_with_an_ermine_in_museum_-_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Lady_with_an_ermine_in_museum_-_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1447,
+    "height": 1013,
+    "licence": "CC BY-SA 4.0",
+    "artist": "Leonardo da Vinci",
+    "credit": "Leonardo da Vinci / CC BY-SA 4.0",
+    "desc": "A young woman holds an ermine in her arms."
+   }
+  ]
+ }
+}

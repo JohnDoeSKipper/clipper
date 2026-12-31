@@ -1,0 +1,53 @@
+{
+ "id": "olympia",
+ "painting": {
+  "title": "File:Edouard Manet - Olympia - Google Art Project 3FXD.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Edouard_Manet_-_Olympia_-_Google_Art_Project_3FXD.jpg/3840px-Edouard_Manet_-_Olympia_-_Google_Art_Project_3FXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Edouard_Manet_-_Olympia_-_Google_Art_Project_3FXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 4346,
+  "height": 2945,
+  "licence": "Public domain",
+  "artist": "\u00c9douard Manet",
+  "credit": "",
+  "desc": "This is a derivative work based on the Google Art Project image (see gallery below). The flesh tone has been warmed."
+ },
+ "inserts": {
+  "titian": [
+   {
+    "title": "File:Tiziano - Venere di Urbino - Google Art Project.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3000,
+    "height": 2110,
+    "licence": "Public domain",
+    "artist": "Titian",
+    "credit": "",
+    "desc": "Toilet of Venus"
+   }
+  ],
+  "victorine": [
+   {
+    "title": "File:Edouard Manet - Victorine Meurent - Google Art Project.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Edouard_Manet_-_Victorine_Meurent_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Edouard_Manet_-_Victorine_Meurent_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3523,
+    "height": 3547,
+    "licence": "Public domain",
+    "artist": "\u00c9douard Manet",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:Olympia Bertall.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Olympia_Bertall.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/81/Olympia_Bertall.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1104,
+    "height": 784,
+    "licence": "Public domain",
+    "artist": "Bertall",
+    "credit": "",
+    "desc": "Karikatur zu Olympia von Edouard Manet"
+   }
+  ]
+ }
+}
