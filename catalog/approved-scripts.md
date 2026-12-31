@@ -1,6 +1,37 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## art-of-painting (paintings, 2027-01-01, shape: secret)
+
+Angle: Why did Vermeer's best painting carry another man's name?
+Logline: Vermeer never sold this painting, but he dies in debt, so his widow signs it over to her mother, but the man in charge of the debts comes for it, so it slips away and turns up under another painter's name, but the real one had been on the wall behind the girl all along.
+
+[hook] Somebody hid a lie in this painting.
+[question / so] Take a good look.
+[question / so] Can you find it?
+[reveal1 / answer] There's a heavy curtain, pulled aside.
+[reveal1 / detail] A girl in blue, with a trumpet and a book.
+[reveal1 / detail] A painter, who only shows us his back.
+[reveal1 / but] And down here, under his stool... a signature.
+[reveal1 / detail] Too dark to read now, but it says: Pieter de Hooch.
+[reveal1 / but] He never touched it.
+[reveal2 / because] This is by Johannes Vermeer, and he never sold it.
+[reveal2 / but] Then war comes, and nobody buys pictures.
+[reveal2 / so] "In a day and a half," says his widow, "he went from being healthy to being dead."
+[reveal2 / so] Catharina has eleven children, and owes the baker for three years of bread.
+[reveal2 / so] The baker gets two Vermeers.
+[reveal2 / but] But not this one.
+[reveal3 / so] She signs it over to her mother, out of reach.
+[reveal3 / but] But the man settling the debts comes for it anyway.
+[reveal3 / detail] He's Antonie van Leeuwenhoek, the first person ever to see bacteria.
+[reveal3 / but] Then the trail goes cold.
+[reveal3 / so] Over a century later, a count in Vienna buys it, as a de Hooch.
+[turn / but] But look behind the girl's collar, at the edge of the map.
+[turn / because] That's where Vermeer had signed it.
+[payoff / so] She's dressed as Clio, the muse of history.
+[payoff / but] His name was right behind her.
+[payoff / but] She was looking the other way.
+
 ## floating-man (philosophy, 2026-12-29, shape: reversal)
 
 Angle: If everything you could see, touch and feel were gone, what would you still know?
@@ -312,62 +343,4 @@ On-screen hook: THE FORGER NOBODY BELIEVED
 [payoff / answer] "Had I sold them for low prices, it would have been obvious they were fake."
 [payoff / so] He gets a year, and dies before serving it.
 [payoff / but] The museum kept this picture. It just changed the name.
-
-## clever-hans (philosophy, 2026-12-24, shape: secret)
-
-Angle: If the horse isn't doing the sums, who is?
-Logline: You ask a horse sums and he gets them right, but he fails when you don't know the answer or he can't see you, so you watch his owner and spot a tiny movement of the head that tells the horse when to stop, but then you catch your own head doing it too.
-On-screen hook: THIS HORSE DOES MATHS
-
-[hook] You're asking a horse to do sums.
-[hook / detail] He gets them right.
-[question / so] So who's doing the thinking?
-[reveal1 / answer] Berlin, 1904. Your name is Oskar Pfungst. His is Clever Hans.
-[reveal1 / because] His owner, Wilhelm von Osten, has taught him like a schoolboy.
-[reveal1 / so] Hans taps out each answer with his hoof.
-[reveal1 / but] Thirteen experts came looking for a trick. They found none.
-[reveal2 / but] But what if you don't know the answer either?
-[reveal2 / answer] You test it. Three right, out of thirty-one.
-[reveal2 / so] You put big blinders on him, so he can't see you.
-[reveal2 / but] He strains to get a look at you.
-[reveal2 / so] He's lost. Von Osten rages at the horse.
-[reveal2 / but] By the next day, he believes in him again.
-[reveal3 / so] Why does a horse need to see you to count?
-[reveal3 / so] You stop watching Hans, and watch his owner.
-[reveal3 / answer] Von Osten asks, and leans forward, just a little. The hoof starts.
-[reveal3 / so] At the right number, his head lifts. The hoof stops.
-[reveal3 / so] A fraud, or a genius? "In truth he probably was neither," your professor writes.
-[turn / but] Then you check yourself. Your head moves too.
-[mirror / so] Next, you play the horse. Twenty-five people think of a number, and you tap.
-[mirror / but] Nearly all give it away.
-[payoff / so] Hans never read a number. He read you.
-[payoff / so] What did you tell someone today, without saying a word?
-
-## american-gothic (paintings, 2026-12-24, shape: secret)
-
-Angle: How long could the man in American Gothic keep his face a secret?
-Logline: A dentist refuses to pose, but the painter promises to disguise his face, so he puts on overalls, but the picture becomes famous and the face is plainly his, so he denies it to everybody until, five years later, he gives up and tells the truth.
-On-screen hook: HE MADE THE PAINTER PROMISE
-
-[hook] This farmer is a dentist, and nobody was supposed to know.
-[question / so] How do you hide a face like that?
-[reveal1 / answer] Cedar Rapids, Iowa, 1930. Grant Wood asks his dentist to pose.
-[reveal1 / but] The dentist says no.
-[reveal1 / so] Wood promises to exaggerate his face, so nobody will know it.
-[reveal1 / so] Byron McKeeby gives in.
-[reveal1 / detail] In his dental office, he puts on overalls, and holds a prop pitchfork.
-[reveal2 / but] But the woman beside him was never in the room.
-[reveal2 / because] She's Nan, the artist's sister, and she poses on her own.
-[reveal2 / so] It's the perfect disguise.
-[reveal3 / but] Then Chicago gives the picture a medal, and newspapers print that face.
-[reveal3 / so] One Iowa woman writes that Nan's face "would positively sour milk."
-[reveal3 / but] And the dentist's? His friends know exactly who it is.
-[reveal3 / so] They tease him about that pitchfork and his patients.
-[reveal3 / but] McKeeby says it isn't him.
-[reveal3 / detail] He keeps saying it.
-[turn / because] Wood never kept his promise.
-[payoff / so] In 1935, McKeeby finally admits it.
-[payoff / but] Later, on live radio, he says: "Nobody could really be mad at Grant Wood."
-[payoff / detail] Look at that mouth.
-[payoff / because] It lied for five years.
 

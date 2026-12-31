@@ -1,0 +1,424 @@
+{
+ "id": "art-of-painting",
+ "channel": "paintings",
+ "angle": "Why did Vermeer's best painting carry another man's name?",
+ "logline": "Vermeer never sold this painting, but he dies in debt, so his widow signs it over to her mother, but the man in charge of the debts comes for it, so it slips away and turns up under another painter's name, but the real one had been on the wall behind the girl all along.",
+ "story": {
+  "who": "Catharina Bolnes, Vermeer's widow",
+  "wants": "to keep this one painting",
+  "moment": "Delft, the winter after his death, February 1676",
+  "obstacle": "the creditors, and the man appointed to settle the debts",
+  "change": "she loses it, and it loses its name",
+  "shape": "secret"
+ },
+ "hooks": [
+  "The name on this painting is a fake.",
+  "A widow fought half of Delft to keep this painting."
+ ],
+ "painting": {
+  "title": "The Art of Painting",
+  "artist": "Johannes Vermeer",
+  "year": "about 1666-68",
+  "museum": "Kunsthistorisches Museum, Vienna"
+ },
+ "script": [
+  {
+   "text": "Somebody hid a lie in this painting.",
+   "beat": "hook",
+   "gap": 0.6
+  },
+  {
+   "text": "Take a good look.",
+   "beat": "question",
+   "link": "so",
+   "gap": 0.3
+  },
+  {
+   "text": "Can you find it?",
+   "beat": "question",
+   "link": "so",
+   "gap": 1.6
+  },
+  {
+   "text": "There's a heavy curtain, pulled aside.",
+   "beat": "reveal1",
+   "link": "answer"
+  },
+  {
+   "text": "A girl in blue, with a trumpet and a book.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "A painter, who only shows us his back.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.8
+  },
+  {
+   "text": "And down here, under his stool... a signature.",
+   "beat": "reveal1",
+   "link": "but",
+   "gap": 0.6
+  },
+  {
+   "text": "Too dark to read now, but it says: Pieter de Hooch.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.6,
+   "say": "Too dark to read now, but it says: Peeter de Hoakh."
+  },
+  {
+   "text": "He never touched it.",
+   "beat": "reveal1",
+   "link": "but",
+   "gap": 0.9
+  },
+  {
+   "text": "This is by Johannes Vermeer, and he never sold it.",
+   "beat": "reveal2",
+   "link": "because",
+   "gap": 0.5,
+   "say": "This is by Yohannes Vermeer, and he never sold it."
+  },
+  {
+   "text": "Then war comes, and nobody buys pictures.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "\"In a day and a half,\" says his widow, \"he went from being healthy to being dead.\"",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.8
+  },
+  {
+   "text": "Catharina has eleven children, and owes the baker for three years of bread.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.5,
+   "say": "Catarina has eleven children, and owes the baker for three years of bread."
+  },
+  {
+   "text": "The baker gets two Vermeers.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "But not this one.",
+   "beat": "reveal2",
+   "link": "but",
+   "gap": 0.7
+  },
+  {
+   "text": "She signs it over to her mother, out of reach.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "But the man settling the debts comes for it anyway.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "He's Antonie van Leeuwenhoek, the first person ever to see bacteria.",
+   "beat": "reveal3",
+   "link": "detail",
+   "gap": 0.5,
+   "say": "He's Antony van Layvenhook, the first person ever to see bacteria."
+  },
+  {
+   "text": "Then the trail goes cold.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.8
+  },
+  {
+   "text": "Over a century later, a count in Vienna buys it, as a de Hooch.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.7,
+   "say": "Over a century later, a count in Vienna buys it, as a de Hoakh."
+  },
+  {
+   "text": "But look behind the girl's collar, at the edge of the map.",
+   "beat": "turn",
+   "link": "but",
+   "gap": 0.6
+  },
+  {
+   "text": "That's where Vermeer had signed it.",
+   "beat": "turn",
+   "link": "because",
+   "gap": 1.0
+  },
+  {
+   "text": "She's dressed as Clio, the muse of history.",
+   "beat": "payoff",
+   "link": "so",
+   "gap": 0.5,
+   "say": "She's dressed as Clee-oh, the muse of history."
+  },
+  {
+   "text": "His name was right behind her.",
+   "beat": "payoff",
+   "link": "but",
+   "gap": 1.1
+  },
+  {
+   "text": "She was looking the other way.",
+   "beat": "payoff",
+   "link": "but"
+  }
+ ],
+ "music": {
+  "piece": "mussorgsky-old-castle"
+ },
+ "timeline": [
+  {
+   "type": "look",
+   "at": "3:curtain",
+   "to": "3:aside+0.5",
+   "region": [
+    0.22,
+    0.36,
+    0.2,
+    0.18
+   ],
+   "pan": [
+    0.18,
+    0.45
+   ]
+  },
+  {
+   "type": "look",
+   "at": "4:blue",
+   "to": "4:book+0.5",
+   "region": [
+    0.46,
+    0.5,
+    0.12,
+    0.13
+   ],
+   "pan": [
+    0.45,
+    0.48
+   ]
+  },
+  {
+   "type": "look",
+   "at": "5:painter+0.2",
+   "to": "5:back+0.6",
+   "region": [
+    0.71,
+    0.58,
+    0.17,
+    0.18
+   ]
+  },
+  {
+   "type": "look",
+   "at": "6:stool",
+   "to": "8+0.2",
+   "region": [
+    0.665,
+    0.88,
+    0.12,
+    0.08
+   ],
+   "pan": [
+    0.665,
+    0.9
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "8:touched+0.5",
+   "to": "9:sold+0.2"
+  },
+  {
+   "type": "title",
+   "at": "9+0.3",
+   "to": "10-0.1"
+  },
+  {
+   "type": "look",
+   "at": "10:nobody",
+   "to": "10:pictures+0.4",
+   "region": [
+    0.68,
+    0.32,
+    0.2,
+    0.14
+   ],
+   "pan": [
+    0.62,
+    0.35
+   ]
+  },
+  {
+   "type": "look",
+   "at": "11:half+0.4",
+   "to": "11:dead+0.6",
+   "region": [
+    0.3,
+    0.93,
+    0.17,
+    0.1
+   ],
+   "pan": [
+    0.32,
+    0.92
+   ]
+  },
+  {
+   "type": "look",
+   "at": "12:eleven",
+   "to": "13:Vermeers+0.3",
+   "region": [
+    0.36,
+    0.67,
+    0.16,
+    0.12
+   ],
+   "pan": [
+    0.42,
+    0.68
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "14:this",
+   "to": "15:signs"
+  },
+  {
+   "type": "look",
+   "at": "15:mother+0.2",
+   "to": "16:man",
+   "region": [
+    0.46,
+    0.44,
+    0.09,
+    0.08
+   ],
+   "pan": [
+    0.46,
+    0.46
+   ]
+  },
+  {
+   "type": "look",
+   "at": "16:debts",
+   "to": "17-0.1",
+   "region": [
+    0.72,
+    0.48,
+    0.14,
+    0.12
+   ]
+  },
+  {
+   "type": "picture",
+   "at": "17:Antonie",
+   "to": "17:bacteria+0.5",
+   "pick": [
+    "leeuwenhoek",
+    0
+   ],
+   "title": "Antonie van Leeuwenhoek",
+   "by": "Jan Verkolje · about 1680"
+  },
+  {
+   "type": "look",
+   "at": "18:trail+0.2",
+   "to": "18:cold+0.7",
+   "region": [
+    0.13,
+    0.7,
+    0.13,
+    0.18
+   ],
+   "pan": [
+    0.13,
+    0.75
+   ]
+  },
+  {
+   "type": "look",
+   "at": "19:count",
+   "to": "19:Hooch+0.5",
+   "region": [
+    0.665,
+    0.88,
+    0.12,
+    0.08
+   ]
+  },
+  {
+   "type": "look",
+   "at": "20:collar",
+   "to": "22-0.4",
+   "region": [
+    0.53,
+    0.485,
+    0.075,
+    0.055
+   ],
+   "pan": [
+    0.55,
+    0.495
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "22:Clio",
+   "to": "23-0.3"
+  },
+  {
+   "type": "light",
+   "at": "22:Clio-0.1",
+   "to": "23-0.3",
+   "region": [
+    0.46,
+    0.53,
+    0.13,
+    0.17
+   ]
+  },
+  {
+   "type": "look",
+   "at": "23:behind",
+   "to": "end",
+   "region": [
+    0.49,
+    0.46,
+    0.1,
+    0.085
+   ],
+   "pan": [
+    0.47,
+    0.45
+   ]
+  }
+ ],
+ "sources": [
+  "https://khm.at/en/artworks/the-art-of-painting-2574",
+  "https://essentialvermeer.com/catalogue/art_of_painting.html",
+  "https://www.essentialvermeer.com/history/provenance-art-of-painting.html",
+  "https://www.essentialvermeer.com/vermeer's_life_04.html",
+  "https://www.lensonleeuwenhoek.net/node/7452",
+  "https://www.theartnewspaper.com/2025/09/29/vermeer-art-of-painting-lost-work"
+ ],
+ "post": {
+  "caption": "For generations, this Vermeer carried another painter's name, and the real one was in plain sight.\nDid you spot the signature before we got there?",
+  "tags": [
+   "#arthistory",
+   "#vermeer",
+   "#theartofpainting",
+   "#hiddendetails",
+   "#dutchart"
+  ],
+  "youtube_title": "The Wrong Name Hidden in a Vermeer"
+ }
+}
