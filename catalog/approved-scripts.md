@@ -1,6 +1,38 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## toxin-puzzle (philosophy, 2027-01-01, shape: secret)
+
+Angle: Can you mean to do something you know you won't do?
+Logline: You're offered a million just for meaning to drink a poison, but a plan to cheat isn't meaning it, so you try to force yourself, but the game was really about the bomb, therefore the question is whether anyone can honestly mean the worst.
+On-screen hook: $1,000,000 FOR A THOUGHT
+
+[hook] You're facing a billionaire, and a small glass of poison.
+[hook / detail] It won't kill you. You'll just be horribly sick for a day.
+[question / but] He'll pay a million dollars, and you don't have to drink it. So what's the catch?
+[reveal1 / answer] At midnight tonight, you have to mean to drink it tomorrow.
+[reveal1 / detail] Just mean it.
+[reveal1 / because] A machine will look inside your brain.
+[reveal1 / so] If you do, you're paid by morning, and can pour the poison away.
+[reveal1 / so] Easy. Mean it tonight, change your mind tomorrow.
+[reveal2 / but] But the machine can see that plan, too.
+[reveal2 / because] If you know you'll pour it away, you never meant to drink it.
+[reveal2 / so] Your son works at the Pentagon. "Hire a hitman," he says, "so you have to drink."
+[reveal2 / but] Your daughter, a lawyer, checks the contract. No hitmen.
+[reveal2 / so] One minute to midnight.
+[reveal2 / so] You mutter: "I will drink that toxin."
+[reveal3 / but] But this game was never about poison.
+[reveal3 / because] Gregory Kavka invented it while puzzling over the bomb.
+[reveal3 / because] You're safe if your enemy believes you'd strike back.
+[reveal3 / but] But once his missiles land, striking back saves nobody.
+[reveal3 / but] Still, somebody has to mean it.
+[reveal3 / so] In Britain, that was once Prime Minister James Callaghan. Would he have pressed the button?
+[turn / answer] "I would have done it," he said.
+[turn / but] "I could never ever have forgiven myself."
+[payoff / but] He never had to find out.
+[payoff / but] It's midnight. The machine is looking at you.
+[payoff / so] Do you mean it?
+
 ## art-of-painting (paintings, 2027-01-01, shape: secret)
 
 Angle: Why did Vermeer's best painting carry another man's name?
@@ -315,32 +347,4 @@ On-screen hook: HE CAN GET YOU OUT TONIGHT
 [payoff / so] So you stay. You drink the poison. Crito closes your eyes.
 [payoff / but] But you once told the jury you'd never obey an order to stop asking questions.
 [payoff / so] So which laws would you die for, and which would you break?
-
-## van-meegeren (paintings, 2026-12-25, shape: trial)
-
-Angle: How do you prove that your masterpiece is a fake?
-Logline: A painter is arrested for selling a Vermeer to the Nazis, but he says he forged it, but nobody believes him, so he must paint another one under guard, so the first charge falls, but now he has proved himself a criminal.
-On-screen hook: THE FORGER NOBODY BELIEVED
-
-[hook] This is a fake, and a man's life depends on proving it.
-[question / so] How do you prove you're a liar?
-[reveal1 / answer] Amsterdam, 1945. Han van Meegeren is under arrest.
-[reveal1 / because] A Vermeer he sold has turned up with Hermann Göring.
-[reveal1 / so] Helping the enemy can mean death.
-[reveal1 / but] That's no Vermeer, he says. "I painted the picture!"
-[reveal1 / detail] And he painted this one too.
-[reveal2 / but] Nobody believes him.
-[reveal2 / because] An expert has called it "the masterpiece of Johannes Vermeer."
-[reveal2 / detail] A restorer points at the cracks. Only age does that.
-[reveal2 / but] Or an oven.
-[reveal2 / because] He mixed his paint with plastic, and baked it.
-[reveal3 / so] Then prove it. He must forge one more Vermeer, under guard.
-[reveal3 / so] Week after week, a young Jesus appears, with heavy, sleepy eyes.
-[reveal3 / detail] These eyes.
-[reveal3 / so] The charge of helping the enemy is dropped.
-[turn / but] But now he's on trial for forgery.
-[payoff / so] The judge asks about his prices.
-[payoff / answer] "Had I sold them for low prices, it would have been obvious they were fake."
-[payoff / so] He gets a year, and dies before serving it.
-[payoff / but] The museum kept this picture. It just changed the name.
 

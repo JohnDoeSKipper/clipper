@@ -1,0 +1,1590 @@
+{
+ "id": "toxin-puzzle",
+ "channel": "philosophy",
+ "style": "clay",
+ "title": "THE TOXIN PUZZLE",
+ "angle": "Can you mean to do something you know you won't do?",
+ "logline": "You're offered a million just for meaning to drink a poison, but a plan to cheat isn't meaning it, so you try to force yourself, but the game was really about the bomb, therefore the question is whether anyone can honestly mean the worst.",
+ "story": {
+  "who": "you",
+  "wants": "a million dollars, without the poison",
+  "moment": "the evening before midnight, at a billionaire's table",
+  "obstacle": "a machine that sees what you really intend",
+  "change": "the silly game turns out to be about nuclear war",
+  "shape": "secret"
+ },
+ "hook_text": "$1,000,000 FOR A THOUGHT",
+ "hooks": [
+  "You can have a million dollars, if you can fool yourself.",
+  "You're one minute away from a million dollars, and a glass of poison."
+ ],
+ "world": {
+  "scenery": "open",
+  "ground": "#F3D3B0"
+ },
+ "script": [
+  {
+   "text": "You're facing a billionaire, and a small glass of poison.",
+   "beat": "hook"
+  },
+  {
+   "text": "It won't kill you. You'll just be horribly sick for a day.",
+   "beat": "hook",
+   "link": "detail"
+  },
+  {
+   "text": "He'll pay a million dollars, and you don't have to drink it. So what's the catch?",
+   "beat": "question",
+   "link": "but"
+  },
+  {
+   "text": "At midnight tonight, you have to mean to drink it tomorrow.",
+   "beat": "reveal1",
+   "link": "answer"
+  },
+  {
+   "text": "Just mean it.",
+   "beat": "reveal1",
+   "link": "detail"
+  },
+  {
+   "text": "A machine will look inside your brain.",
+   "beat": "reveal1",
+   "link": "because"
+  },
+  {
+   "text": "If you do, you're paid by morning, and can pour the poison away.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "Easy. Mean it tonight, change your mind tomorrow.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "But the machine can see that plan, too.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "If you know you'll pour it away, you never meant to drink it.",
+   "beat": "reveal2",
+   "link": "because"
+  },
+  {
+   "text": "Your son works at the Pentagon. \"Hire a hitman,\" he says, \"so you have to drink.\"",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "Your daughter, a lawyer, checks the contract. No hitmen.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "One minute to midnight.",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "You mutter: \"I will drink that toxin.\"",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "But this game was never about poison.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "Gregory Kavka invented it while puzzling over the bomb.",
+   "beat": "reveal3",
+   "link": "because"
+  },
+  {
+   "text": "You're safe if your enemy believes you'd strike back.",
+   "beat": "reveal3",
+   "link": "because"
+  },
+  {
+   "text": "But once his missiles land, striking back saves nobody.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "Still, somebody has to mean it.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "In Britain, that was once Prime Minister James Callaghan. Would he have pressed the button?",
+   "beat": "reveal3",
+   "link": "so",
+   "say": "In Britain, that was once Prime Minister James Calla-han. Would he have pressed the button?"
+  },
+  {
+   "text": "\"I would have done it,\" he said.",
+   "beat": "turn",
+   "link": "answer"
+  },
+  {
+   "text": "\"I could never ever have forgiven myself.\"",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "He never had to find out.",
+   "beat": "payoff",
+   "link": "but"
+  },
+  {
+   "text": "It's midnight. The machine is looking at you.",
+   "beat": "payoff",
+   "link": "but"
+  },
+  {
+   "text": "Do you mean it?",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "objects": [
+  {
+   "id": "tab",
+   "kind": "table",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tox",
+   "kind": "jar",
+   "at": [
+    0,
+    1.08,
+    0
+   ],
+   "scale": 1.3,
+   "tint": "#5BE37D"
+  },
+  {
+   "id": "you",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    -1.55,
+    0,
+    0.2
+   ],
+   "face": 90
+  },
+  {
+   "id": "bill",
+   "kind": "person",
+   "look": "elder",
+   "at": [
+    1.55,
+    0,
+    0.2
+   ],
+   "face": -90
+  },
+  {
+   "id": "cash",
+   "kind": "cash",
+   "at": [
+    0.65,
+    1.08,
+    0
+   ],
+   "scale": 0.7,
+   "show": false
+  },
+  {
+   "id": "wa",
+   "kind": "wall",
+   "at": [
+    -2,
+    0,
+    -3.8
+   ],
+   "tint": "#8EC5FF"
+  },
+  {
+   "id": "wb",
+   "kind": "wall",
+   "at": [
+    2,
+    0,
+    -3.8
+   ],
+   "tint": "#8EC5FF"
+  },
+  {
+   "id": "son",
+   "kind": "person",
+   "look": "d",
+   "at": [
+    -2.4,
+    0,
+    -1.2
+   ],
+   "face": 60,
+   "show": false
+  },
+  {
+   "id": "dau",
+   "kind": "person",
+   "look": "b",
+   "at": [
+    -0.6,
+    0,
+    -1.6
+   ],
+   "face": -20,
+   "show": false
+  },
+  {
+   "id": "doc",
+   "kind": "book",
+   "at": [
+    -0.65,
+    1.08,
+    0.05
+   ],
+   "scale": 0.6,
+   "show": false,
+   "tint": "#FFFFFF"
+  },
+  {
+   "id": "hit",
+   "kind": "person",
+   "look": "stranger",
+   "at": [
+    2.2,
+    0,
+    -1.3
+   ],
+   "face": -70,
+   "ghost": true,
+   "show": false
+  },
+  {
+   "id": "you2",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    20,
+    0,
+    0
+   ],
+   "face": 0
+  },
+  {
+   "id": "ped2",
+   "kind": "pedestal",
+   "at": [
+    21.5,
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "tox2",
+   "kind": "jar",
+   "at": [
+    21.5,
+    1.1,
+    0.5
+   ],
+   "scale": 1.2,
+   "tint": "#5BE37D"
+  },
+  {
+   "id": "bot",
+   "kind": "robot",
+   "at": [
+    18.2,
+    0,
+    0.9
+   ],
+   "face": 65
+  },
+  {
+   "id": "wc",
+   "kind": "wall",
+   "at": [
+    18,
+    0,
+    -3
+   ],
+   "tint": "#8D87D6"
+  },
+  {
+   "id": "wd",
+   "kind": "wall",
+   "at": [
+    22,
+    0,
+    -3
+   ],
+   "tint": "#8D87D6"
+  },
+  {
+   "id": "gx",
+   "kind": "person",
+   "look": "you",
+   "at": [
+    23,
+    0,
+    -0.6
+   ],
+   "ghost": true,
+   "face": -60,
+   "pose": "reach",
+   "show": false
+  },
+  {
+   "id": "pa",
+   "kind": "person",
+   "look": "elder",
+   "at": [
+    39.2,
+    0,
+    0
+   ],
+   "face": 90
+  },
+  {
+   "id": "ba",
+   "kind": "button",
+   "at": [
+    40.2,
+    0,
+    0.3
+   ]
+  },
+  {
+   "id": "pb",
+   "kind": "person",
+   "look": "stranger",
+   "at": [
+    42.4,
+    0,
+    0
+   ],
+   "face": -90
+  },
+  {
+   "id": "bb",
+   "kind": "button",
+   "at": [
+    41.4,
+    0,
+    0.3
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "cam": {
+    "pos": [
+     0.8,
+     2.8,
+     10.2
+    ],
+    "look": [
+     0,
+     1.4,
+     0
+    ],
+    "fov": 50,
+    "to": {
+     "pos": [
+      0.3,
+      2.6,
+      9.4
+     ]
+    }
+   }
+  },
+  {
+   "at": "0:small-0.1",
+   "cam": {
+    "pos": [
+     0.7,
+     1.8,
+     2.9
+    ],
+    "look": [
+     0,
+     1.35,
+     0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "1",
+   "cam": {
+    "pos": [
+     -0.3,
+     2.0,
+     3.2
+    ],
+    "look": [
+     -1.8,
+     1.6,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "2",
+   "cam": {
+    "pos": [
+     -0.2,
+     2.0,
+     3.4
+    ],
+    "look": [
+     1.6,
+     1.6,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "2:and",
+   "cam": {
+    "pos": [
+     0.6,
+     2.7,
+     9.6
+    ],
+    "look": [
+     0,
+     1.4,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "2:So-0.1",
+   "cam": {
+    "pos": [
+     -0.4,
+     2.0,
+     2.9
+    ],
+    "look": [
+     -1.8,
+     1.7,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "3",
+   "cam": {
+    "pos": [
+     20.4,
+     2.8,
+     10.0
+    ],
+    "look": [
+     19.95,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "3:drink",
+   "cam": {
+    "pos": [
+     21.2,
+     2.0,
+     3.6
+    ],
+    "look": [
+     21.2,
+     1.4,
+     0.2
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "4",
+   "cam": {
+    "pos": [
+     20.4,
+     2.0,
+     3.2
+    ],
+    "look": [
+     20,
+     1.75,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "5",
+   "cam": {
+    "pos": [
+     20.4,
+     2.3,
+     5.4
+    ],
+    "look": [
+     18.9,
+     1.3,
+     0.4
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "6",
+   "cam": {
+    "pos": [
+     0.4,
+     2.3,
+     5.4
+    ],
+    "look": [
+     0.9,
+     1.4,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "6:pour-0.2",
+   "cam": {
+    "pos": [
+     0.7,
+     1.8,
+     3.0
+    ],
+    "look": [
+     0,
+     1.35,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "7",
+   "cam": {
+    "pos": [
+     -0.3,
+     2.0,
+     3.2
+    ],
+    "look": [
+     -1.8,
+     1.6,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "8",
+   "cam": {
+    "pos": [
+     19.6,
+     1.9,
+     4.2
+    ],
+    "look": [
+     18.3,
+     1.2,
+     0.8
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "9",
+   "cam": {
+    "pos": [
+     21.7,
+     2.7,
+     8.6
+    ],
+    "look": [
+     21.4,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "10",
+   "cam": {
+    "pos": [
+     -3.4,
+     2.1,
+     2.6
+    ],
+    "look": [
+     -2.2,
+     1.6,
+     -1.2
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "10:Hire-0.1",
+   "cam": {
+    "pos": [
+     0.1,
+     3.3,
+     11.0
+    ],
+    "look": [
+     0,
+     1.4,
+     -0.5
+    ],
+    "fov": 52
+   }
+  },
+  {
+   "at": "11",
+   "cam": {
+    "pos": [
+     0.4,
+     2.2,
+     3.4
+    ],
+    "look": [
+     -0.6,
+     1.6,
+     -1.2
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "11:No-0.1",
+   "cam": {
+    "pos": [
+     0.1,
+     3.3,
+     11.0
+    ],
+    "look": [
+     0,
+     1.4,
+     -0.5
+    ],
+    "fov": 52
+   }
+  },
+  {
+   "at": "12",
+   "cam": {
+    "pos": [
+     20.4,
+     2.8,
+     10.0
+    ],
+    "look": [
+     19.95,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "13",
+   "cam": {
+    "pos": [
+     20.5,
+     2.0,
+     3.0
+    ],
+    "look": [
+     20,
+     1.8,
+     0
+    ],
+    "fov": 50,
+    "to": {
+     "pos": [
+      20.3,
+      2.0,
+      2.5
+     ]
+    }
+   }
+  },
+  {
+   "at": "14",
+   "cam": {
+    "pos": [
+     21.9,
+     1.8,
+     3.2
+    ],
+    "look": [
+     21.5,
+     1.4,
+     0.5
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "at": "15",
+   "cam": {
+    "pos": [
+     40.8,
+     3.2,
+     10.4
+    ],
+    "look": [
+     40.8,
+     1.3,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "16",
+   "cam": {
+    "pos": [
+     40.8,
+     3.2,
+     10.4
+    ],
+    "look": [
+     40.8,
+     1.3,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "16:believes",
+   "cam": {
+    "pos": [
+     40.6,
+     2.1,
+     3.7
+    ],
+    "look": [
+     42.0,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "17",
+   "cam": {
+    "pos": [
+     39.8,
+     3.0,
+     10.0
+    ],
+    "look": [
+     40.8,
+     1.3,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "18",
+   "cam": {
+    "pos": [
+     40.9,
+     2.1,
+     3.9
+    ],
+    "look": [
+     39.6,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "19",
+   "cam": {
+    "pos": [
+     40.9,
+     2.1,
+     3.9
+    ],
+    "look": [
+     39.6,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "19:Would-0.1",
+   "cam": {
+    "pos": [
+     40.9,
+     2.1,
+     3.3
+    ],
+    "look": [
+     39.8,
+     1.3,
+     0.1
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "20",
+   "cam": {
+    "pos": [
+     40.9,
+     2.1,
+     3.9
+    ],
+    "look": [
+     39.6,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "21",
+   "cam": {
+    "pos": [
+     40.4,
+     2.0,
+     2.5
+    ],
+    "look": [
+     39.3,
+     1.75,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "22",
+   "cam": {
+    "pos": [
+     40.8,
+     3.2,
+     10.4
+    ],
+    "look": [
+     40.8,
+     1.3,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "23",
+   "cam": {
+    "pos": [
+     20.4,
+     2.8,
+     10.0
+    ],
+    "look": [
+     19.95,
+     1.5,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "23:machine-0.1",
+   "cam": {
+    "pos": [
+     19.6,
+     1.9,
+     4.2
+    ],
+    "look": [
+     18.3,
+     1.2,
+     0.8
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "at": "24-0.1",
+   "cam": {
+    "pos": [
+     20.4,
+     2.0,
+     2.7
+    ],
+    "look": [
+     20,
+     1.8,
+     0
+    ],
+    "fov": 50
+   }
+  }
+ ],
+ "actions": [
+  {
+   "id": "bill",
+   "at": "0:billionaire",
+   "dur": 0.4,
+   "pose": "wave"
+  },
+  {
+   "id": "bill",
+   "at": "1",
+   "dur": 0.3,
+   "pose": "stand"
+  },
+  {
+   "id": "you",
+   "at": "1:horribly",
+   "dur": 0.4,
+   "pose": "shock"
+  },
+  {
+   "id": "cash",
+   "at": "2:million-0.1",
+   "dur": 0.2,
+   "show": true
+  },
+  {
+   "id": "bill",
+   "at": "2:million",
+   "dur": 0.3,
+   "pose": "point"
+  },
+  {
+   "id": "you",
+   "at": "2:So",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "you2",
+   "at": "3:mean",
+   "dur": 0.4,
+   "pose": "reach"
+  },
+  {
+   "id": "you2",
+   "at": "4",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "bot",
+   "at": "5:look",
+   "dur": 0.6,
+   "pos": [
+    18.7,
+    0,
+    0.8
+   ]
+  },
+  {
+   "id": "bill",
+   "at": "6:paid",
+   "dur": 0.3,
+   "pose": "cheer"
+  },
+  {
+   "id": "tox",
+   "at": "6:pour",
+   "dur": 0.7,
+   "tip": 100
+  },
+  {
+   "id": "tox",
+   "at": "7",
+   "dur": 0.1,
+   "tip": 0
+  },
+  {
+   "id": "you",
+   "at": "7",
+   "dur": 0.4,
+   "pose": "cheer"
+  },
+  {
+   "id": "bot",
+   "at": "8:see",
+   "dur": 0.4,
+   "pos": [
+    19.0,
+    0,
+    0.8
+   ]
+  },
+  {
+   "id": "gx",
+   "at": "9",
+   "dur": 0.1,
+   "show": true
+  },
+  {
+   "id": "tox2",
+   "at": "9:pour",
+   "dur": 0.6,
+   "tip": 100
+  },
+  {
+   "id": "tox2",
+   "at": "10",
+   "dur": 0.1,
+   "tip": 0
+  },
+  {
+   "id": "gx",
+   "at": "10",
+   "dur": 0.1,
+   "show": false
+  },
+  {
+   "id": "bot",
+   "at": "10",
+   "dur": 0.1,
+   "pos": [
+    18.2,
+    0,
+    0.9
+   ]
+  },
+  {
+   "id": "you",
+   "at": "10",
+   "dur": 0.1,
+   "pose": "stand"
+  },
+  {
+   "id": "son",
+   "at": "10-0.1",
+   "dur": 0.1,
+   "show": true
+  },
+  {
+   "id": "son",
+   "at": "10:Hire",
+   "dur": 0.3,
+   "pose": "point"
+  },
+  {
+   "id": "hit",
+   "at": "10:hitman",
+   "dur": 0.1,
+   "show": true
+  },
+  {
+   "id": "you",
+   "at": "10:hitman",
+   "dur": 0.3,
+   "pose": "shock"
+  },
+  {
+   "id": [
+    "dau",
+    "doc"
+   ],
+   "at": "11-0.1",
+   "dur": 0.1,
+   "show": true
+  },
+  {
+   "id": "dau",
+   "at": "11:checks",
+   "dur": 0.4,
+   "pose": "reach"
+  },
+  {
+   "id": "dau",
+   "at": "11:No",
+   "dur": 0.3,
+   "pose": "shrug"
+  },
+  {
+   "id": "hit",
+   "at": "11:No+0.3",
+   "dur": 0.2,
+   "show": false
+  },
+  {
+   "id": "you",
+   "at": "11:No",
+   "dur": 0.4,
+   "pose": "sad"
+  },
+  {
+   "id": "you2",
+   "at": "12",
+   "dur": 0.4,
+   "pose": "shock"
+  },
+  {
+   "id": "you2",
+   "at": "13",
+   "dur": 0.4,
+   "pose": "think"
+  },
+  {
+   "id": "tox2",
+   "at": "14:poison",
+   "dur": 0.4,
+   "scale": 1.5
+  },
+  {
+   "id": "pa",
+   "at": "16:strike",
+   "dur": 0.4,
+   "pose": "point"
+  },
+  {
+   "id": "pb",
+   "at": "16:believes",
+   "dur": 0.4,
+   "pose": "shock"
+  },
+  {
+   "id": "pa",
+   "at": "17:saves",
+   "dur": 0.4,
+   "pose": "sad"
+  },
+  {
+   "id": "pa",
+   "at": "18:mean",
+   "dur": 0.4,
+   "pose": "reach"
+  },
+  {
+   "id": "pa",
+   "at": "21",
+   "dur": 0.5,
+   "pose": "sad"
+  },
+  {
+   "id": "pa",
+   "at": "22",
+   "dur": 0.4,
+   "pose": "stand"
+  },
+  {
+   "id": "pb",
+   "at": "22",
+   "dur": 0.4,
+   "pose": "stand"
+  },
+  {
+   "id": "tox2",
+   "at": "22",
+   "dur": 0.1,
+   "scale": 1.2
+  },
+  {
+   "id": "bot",
+   "at": "23:looking",
+   "dur": 0.7,
+   "pos": [
+    18.8,
+    0,
+    0.8
+   ]
+  },
+  {
+   "id": "you2",
+   "at": "23",
+   "dur": 0.4,
+   "pose": "stand"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "label",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "you",
+   "up": 2.7,
+   "from": 0.3,
+   "to": "0:small-0.2"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "poison",
+    0
+   ],
+   "caption": "A real bottle of poison, London",
+   "from": "1",
+   "to": "1:just-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "zzz",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "1:horribly",
+   "to": "2-0.1"
+  },
+  {
+   "type": "label",
+   "text": "$1,000,000",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "2:million-0.1",
+   "to": "2:and-0.1"
+  },
+  {
+   "type": "xmark",
+   "on": "tox",
+   "from": "2:have",
+   "to": "2:So-0.1"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "2:catch-0.2",
+   "to": "3-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "clock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "3:midnight-0.1",
+   "to": "3:drink-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "brain",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "4:mean-0.1",
+   "to": "5-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "eye",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "5:look",
+   "to": "6-0.1"
+  },
+  {
+   "type": "check",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "6:paid",
+   "to": "6:pour-0.2"
+  },
+  {
+   "type": "icon",
+   "icon": "star",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "7:Easy",
+   "to": "8-0.1"
+  },
+  {
+   "type": "cross",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "8:plan",
+   "to": "9-0.1"
+  },
+  {
+   "type": "cross",
+   "on": "you2",
+   "from": "9:never",
+   "to": "10-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "pentagon",
+    0
+   ],
+   "caption": "The Pentagon, Virginia",
+   "from": "10:Pentagon-0.5",
+   "to": "10:Hire-0.1"
+  },
+  {
+   "type": "stop",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "11:No",
+   "to": "12-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "clock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "12",
+   "to": "13-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "brain",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "13:I",
+   "to": "14-0.1"
+  },
+  {
+   "type": "xmark",
+   "on": "tox2",
+   "from": "14:never",
+   "to": "15-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "bomb",
+    0
+   ],
+   "caption": "Castle Bravo test, 1954",
+   "from": "15:puzzling",
+   "to": "16-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "lock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "16:safe",
+   "to": "16:believes-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "bolt",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "16:strike",
+   "to": "17-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "skull",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "17:land",
+   "to": "18-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "keys",
+    0
+   ],
+   "caption": "Launch keys for nuclear missiles",
+   "from": "18",
+   "to": "19-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "callaghan",
+    0
+   ],
+   "caption": "James Callaghan",
+   "from": "19:James-0.1",
+   "to": "19:Would-0.2"
+  },
+  {
+   "type": "question",
+   "on": "pa",
+   "from": "19:button-0.2",
+   "to": "20-0.1"
+  },
+  {
+   "type": "check",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "20:done",
+   "to": "21-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "heart",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "21:never",
+   "to": "22-0.1"
+  },
+  {
+   "type": "xmark",
+   "on": "ba",
+   "from": "22:never",
+   "to": "23-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "clock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "23:midnight-0.1",
+   "to": "23:machine-0.2"
+  },
+  {
+   "type": "pill",
+   "text": "Can you mean it?",
+   "from": "24:mean"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "0:glass",
+   "s": "clank",
+   "gain": 0.2
+  },
+  {
+   "at": "2:million",
+   "s": "drop",
+   "gain": 0.3
+  },
+  {
+   "at": "5:look",
+   "s": "switch",
+   "gain": 0.3
+  },
+  {
+   "at": "6:pour",
+   "s": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "8:see",
+   "s": "select",
+   "gain": 0.3
+  },
+  {
+   "at": "9:pour",
+   "s": "whoosh",
+   "gain": 0.25
+  },
+  {
+   "at": "10:hitman",
+   "s": "thud",
+   "gain": 0.35
+  },
+  {
+   "at": "11:checks",
+   "s": "scratch",
+   "gain": 0.25
+  },
+  {
+   "at": "12",
+   "s": "bong",
+   "gain": 0.35
+  },
+  {
+   "at": "17:land",
+   "s": "thud",
+   "gain": 0.4
+  },
+  {
+   "at": "19:button",
+   "s": "click",
+   "gain": 0.35
+  },
+  {
+   "at": "23:midnight",
+   "s": "bong",
+   "gain": 0.35
+  }
+ ],
+ "music": {
+  "mood": "tense"
+ },
+ "sources": [
+  "https://archive.law.upenn.edu/live/files/1298-kavka-g-the-toxin-puzzle-1983",
+  "https://en.wikipedia.org/wiki/Kavka%27s_toxin_puzzle",
+  "https://www.penncerl.org/wp-content/uploads/2021/12/1324-kavka-some-paradoxes-of-deterrence.pdf",
+  "https://www.huffingtonpost.co.uk/amp/entry/trident-submarines-corbyn-snp-nuclear_n_8219608/"
+ ],
+ "post": {
+  "caption": "A million dollars, just for meaning to drink a poison you'll never have to touch. It sounds like a game, until you hear what it was really about.\nCould you honestly mean it?",
+  "tags": [
+   "#philosophy",
+   "#thoughtexperiment",
+   "#toxinpuzzle",
+   "#paradox",
+   "#coldwar"
+  ],
+  "youtube_title": "$1,000,000 If You Can Mean It"
+ }
+}
