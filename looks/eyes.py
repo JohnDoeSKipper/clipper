@@ -1,5 +1,5 @@
 """Eyes of a clay puppet, moved by code: the pupils slide to another place, or skin-coloured lids come down. Nothing is drawn again, so nothing else can change.
-looks/eyes.json: {"<picture>": [[x, y, half width, half height], ...]} = the eyeballs in pixels of the first picture (704 x 1280); a fifth number = an eye with a thick clay pad as its lid (class Pad); a seventh thing for hard cases = {"edge": [middle, slope, bend] of the pad's lower edge in half heights, "pupil": [x, y, radius]} (without a pad it is the fifth thing)
+looks/eyes.json: {"<picture>": [[x, y, half width, half height], ...]} = the eyeballs in pixels of the first picture (704 x 1280); a fifth number = an eye with a thick clay pad as its lid (class Pad); a seventh thing for hard cases = {"edge": [middle, slope, bend] of the pad's lower edge in half heights, "pupil": [x, y, radius]} (without a pad it is the fifth thing; "dark": how light a pupil out of focus may be, .6 = normal)
 python looks/eyes.py find <out.jpg> <pictures>                   looks for eyeballs, writes them into eyes.json (pictures that are already in it stay as they are) and shows them with their numbers
 python looks/eyes.py show <out.jpg> <picture> '{"look": [-0.8, 0], "lid": 0.4, "who": [0, 1]}'      the pose next to the first picture
 tilt, dx, dy = the head leans (degrees) and moves (parts of the distance between the eyes).
@@ -23,7 +23,7 @@ class Eye:
                 if not .012 < size < .40 or q > 1.02 or out > (.06 if q < .85 else .22): continue
                 (_, (w2, h2), _) = cv2.minAreaRect(np.argwhere(p).astype(np.float32)); w2, h2 = w2 + 1, h2 + 1; full = min(1, st[i, 4] / (.785 * w2 * h2)); deep = float(np.percentile(s.L[p], 20))
                 pick.append((st[i, 4] ** .5 * full ** 2 * (min(w2, h2) / max(w2, h2)) ** .7 * (1 - .5 * q) * float(np.clip(1 - (deep - black) / (white * .30), .05, 1)) * (1 if f > .5 else .95), f, p.astype(np.uint8)))
-        if len(e) > 4 and "pupil" in e[4]: x_, y_, r_ = [v * k for v in e[4]["pupil"]]; pick = [(1, .3, ((np.hypot(xx + s.x0 - x_, yy + s.y0 + off - y_) < r_ * 1.15) & (s.L < white * .6) & (r < .99)).astype(np.uint8))]      # by hand: a pupil that the search does not find
+        if len(e) > 4 and "pupil" in e[4]: x_, y_, r_ = [v * k for v in e[4]["pupil"]]; pick = [(1, .3, ((np.hypot(xx + s.x0 - x_, yy + s.y0 + off - y_) < r_ * 1.15) & (s.L < white * e[4].get("dark", .6)) & (r < .99)).astype(np.uint8))]      # by hand: a pupil that the search does not find
         g = np.full((h, w), cv2.GC_BGD, np.uint8); g[r < 1.14] = cv2.GC_PR_BGD; g[r < 1.0] = cv2.GC_PR_FGD; g[r < .5] = cv2.GC_FGD; g[(dark > 0) & (r > .5)] = cv2.GC_BGD
         if pick:
             _, f, p = max(pick, key=lambda c: c[0]); cs, _ = cv2.findContours(p, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); c = max(cs, key=cv2.contourArea); (px, py), pr = cv2.minEnclosingCircle(c); area = cv2.contourArea(c); pr = min(pr, 1.12 * (area / np.pi) ** .5); s.pupil = (px, py, pr); g[(np.hypot(xx - px, yy - py) < (2.3 * pr if f < .5 else 0)) & (r < .84) & (g == cv2.GC_BGD)] = cv2.GC_FGD; g[cv2.dilate(p, el(3)) > 0] = cv2.GC_FGD
