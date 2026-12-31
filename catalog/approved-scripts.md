@@ -1,6 +1,37 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## adele-bloch-bauer (paintings, 2027-01-01, shape: trial)
+
+Angle: How did this woman lose her name, and who got it back?
+Logline: A niece inherits the diamonds in this portrait, but the Nazis take the diamonds, the painting and the sitter's name, so at eighty-two she takes a whole country to court and gets Adele back.
+
+[hook] This woman's name was taken off her own portrait.
+[question / so] Take a good look.
+[question / so] Who is she?
+[reveal1 / answer] She folds her hands, to hide a damaged finger.
+[reveal1 / detail] Her dress is full of open eyes.
+[reveal1 / detail] And around her neck, a collar of diamonds.
+[reveal1 / so] Her name is Adele.
+[reveal2 / but] But Adele dies young, and years later her niece Maria gets the diamonds, as a wedding present.
+[reveal2 / but] Three months later, the Nazis are in Vienna.
+[reveal2 / so] They come to Maria's home, and ask for her jewellery.
+[reveal2 / so] "That went to Mrs. Göring," she says later.
+[reveal3 / so] Then they take the painting.
+[reveal3 / but] One problem: Adele was Jewish.
+[reveal3 / so] So in 1943, when Vienna hangs her on a wall, the label says: "Lady with Gold Background."
+[reveal3 / detail] The gold gets a mention.
+[reveal3 / but] She doesn't.
+[reveal3 / but] Maria escapes to America.
+[reveal3 / so] At eighty-two, she asks Austria to give Adele back.
+[reveal3 / but] Austria says no.
+[reveal3 / so] She takes a whole country to court.
+[reveal3 / so] After eight years, Maria wins.
+[turn / so] So this isn't a lady with a gold background.
+[turn / but] It's Adele Bloch-Bauer.
+[payoff / because] The real diamonds went to a Nazi's wife.
+[payoff / but] But look at her neck. Here, they're still hers.
+
 ## toxin-puzzle (philosophy, 2027-01-01, shape: secret)
 
 Angle: Can you mean to do something you know you won't do?

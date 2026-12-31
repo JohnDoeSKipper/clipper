@@ -1,0 +1,403 @@
+{
+ "id": "adele-bloch-bauer",
+ "channel": "paintings",
+ "angle": "How did this woman lose her name, and who got it back?",
+ "logline": "A niece inherits the diamonds in this portrait, but the Nazis take the diamonds, the painting and the sitter's name, so at eighty-two she takes a whole country to court and gets Adele back.",
+ "story": {
+  "who": "Maria Altmann, Adele's niece",
+  "wants": "to get her aunt's portrait back",
+  "moment": "the case against Austria, won in January 2006",
+  "obstacle": "a whole country says no",
+  "change": "the lady with the gold background is Adele again",
+  "shape": "trial"
+ },
+ "hooks": [
+  "This portrait was stolen, and so was the name of the woman in it.",
+  "The diamonds in this painting were stolen from a bride."
+ ],
+ "painting": {
+  "title": "Portrait of Adele Bloch-Bauer I",
+  "artist": "Gustav Klimt",
+  "year": "1907",
+  "museum": "Neue Galerie, New York"
+ },
+ "script": [
+  {
+   "text": "This woman's name was taken off her own portrait.",
+   "beat": "hook",
+   "gap": 0.6
+  },
+  {
+   "text": "Take a good look.",
+   "beat": "question",
+   "link": "so",
+   "gap": 0.3
+  },
+  {
+   "text": "Who is she?",
+   "beat": "question",
+   "link": "so",
+   "gap": 1.6
+  },
+  {
+   "text": "She folds her hands, to hide a damaged finger.",
+   "beat": "reveal1",
+   "link": "answer",
+   "gap": 0.6
+  },
+  {
+   "text": "Her dress is full of open eyes.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.6
+  },
+  {
+   "text": "And around her neck, a collar of diamonds.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 1.1
+  },
+  {
+   "text": "Her name is Adele.",
+   "beat": "reveal1",
+   "link": "so",
+   "gap": 1.3
+  },
+  {
+   "text": "But Adele dies young, and years later her niece Maria gets the diamonds, as a wedding present.",
+   "beat": "reveal2",
+   "link": "but",
+   "gap": 0.6
+  },
+  {
+   "text": "Three months later, the Nazis are in Vienna.",
+   "beat": "reveal2",
+   "link": "but",
+   "gap": 0.5
+  },
+  {
+   "text": "They come to Maria's home, and ask for her jewellery.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.6
+  },
+  {
+   "text": "\"That went to Mrs. Göring,\" she says later.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.8,
+   "say": "\"That went to Missus Gerring,\" she says later."
+  },
+  {
+   "text": "Then they take the painting.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "One problem: Adele was Jewish.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.5
+  },
+  {
+   "text": "So in 1943, when Vienna hangs her on a wall, the label says: \"Lady with Gold Background.\"",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.6,
+   "say": "So in nineteen forty-three, when Vienna hangs her on a wall, the label says: \"Lady with Gold Background.\""
+  },
+  {
+   "text": "The gold gets a mention.",
+   "beat": "reveal3",
+   "link": "detail",
+   "gap": 0.4
+  },
+  {
+   "text": "She doesn't.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 1.0
+  },
+  {
+   "text": "Maria escapes to America.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.4
+  },
+  {
+   "text": "At eighty-two, she asks Austria to give Adele back.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.4
+  },
+  {
+   "text": "Austria says no.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.6
+  },
+  {
+   "text": "She takes a whole country to court.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "After eight years, Maria wins.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.9
+  },
+  {
+   "text": "So this isn't a lady with a gold background.",
+   "beat": "turn",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "It's Adele Bloch-Bauer.",
+   "beat": "turn",
+   "link": "but",
+   "gap": 1.2,
+   "say": "It's Adele Block-Bower."
+  },
+  {
+   "text": "The real diamonds went to a Nazi's wife.",
+   "beat": "payoff",
+   "link": "because",
+   "gap": 0.7
+  },
+  {
+   "text": "But look at her neck. Here, they're still hers.",
+   "beat": "payoff",
+   "link": "but"
+  }
+ ],
+ "music": {
+  "piece": "mussorgsky-old-castle"
+ },
+ "timeline": [
+  {
+   "type": "look",
+   "at": "3:hands",
+   "to": "4-0.4",
+   "region": [
+    0.585,
+    0.3,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "type": "look",
+   "at": "4:dress",
+   "to": "5-0.4",
+   "region": [
+    0.63,
+    0.55,
+    0.15,
+    0.14
+   ],
+   "pan": [
+    0.63,
+    0.72
+   ]
+  },
+  {
+   "type": "look",
+   "at": "5:neck",
+   "to": "6-0.4",
+   "region": [
+    0.62,
+    0.19,
+    0.09,
+    0.08
+   ]
+  },
+  {
+   "type": "look",
+   "at": "6:name",
+   "to": "7-0.3",
+   "region": [
+    0.615,
+    0.13,
+    0.12,
+    0.12
+   ]
+  },
+  {
+   "type": "title",
+   "at": "6:Adele",
+   "to": "7:But+0.6"
+  },
+  {
+   "type": "picture",
+   "at": "7:Adele",
+   "to": "7:young+0.5",
+   "pick": [
+    "adele",
+    0
+   ],
+   "title": "Adele Bloch-Bauer",
+   "by": "Photograph, about 1910 · coloured later"
+  },
+  {
+   "type": "look",
+   "at": "7:diamonds",
+   "to": "8-0.4",
+   "region": [
+    0.62,
+    0.19,
+    0.09,
+    0.08
+   ]
+  },
+  {
+   "type": "look",
+   "at": "8:Nazis",
+   "to": "9-0.4",
+   "region": [
+    0.2,
+    0.4,
+    0.2,
+    0.2
+   ],
+   "pan": [
+    0.2,
+    0.55
+   ]
+  },
+  {
+   "type": "look",
+   "at": "9:jewellery",
+   "to": "10-0.3",
+   "region": [
+    0.675,
+    0.37,
+    0.09,
+    0.08
+   ]
+  },
+  {
+   "type": "look",
+   "at": "10:Göring",
+   "to": "11-0.3",
+   "region": [
+    0.62,
+    0.19,
+    0.09,
+    0.08
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "11:painting",
+   "to": "11:painting+0.4"
+  },
+  {
+   "type": "look",
+   "at": "12:Jewish",
+   "to": "13-0.4",
+   "region": [
+    0.615,
+    0.13,
+    0.12,
+    0.12
+   ]
+  },
+  {
+   "type": "look",
+   "at": "13:Vienna",
+   "to": "13:label",
+   "region": [
+    0.25,
+    0.25,
+    0.22,
+    0.2
+   ]
+  },
+  {
+   "type": "look",
+   "at": "13:Gold",
+   "to": "15-0.4",
+   "region": [
+    0.8,
+    0.17,
+    0.13,
+    0.15
+   ],
+   "pan": [
+    0.82,
+    0.24
+   ]
+  },
+  {
+   "type": "look",
+   "at": "15:doesn't",
+   "to": "17-0.3",
+   "region": [
+    0.615,
+    0.13,
+    0.12,
+    0.12
+   ]
+  },
+  {
+   "type": "look",
+   "at": "17:Adele",
+   "to": "19-0.4",
+   "region": [
+    0.585,
+    0.3,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "type": "look",
+   "at": "19:whole",
+   "to": "21-0.4",
+   "region": [
+    0.63,
+    0.76,
+    0.15,
+    0.14
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "21:gold",
+   "to": "23:diamonds-0.6"
+  },
+  {
+   "type": "look",
+   "at": "24:neck",
+   "to": "end",
+   "region": [
+    0.62,
+    0.19,
+    0.09,
+    0.08
+   ]
+  }
+ ],
+ "sources": [
+  "https://app.cuseum.com/art/timeline-what-happened-next",
+  "https://www.npr.org/2015/06/23/416518188/immortalized-as-the-woman-in-gold-how-a-young-jew-became-a-secular-icon",
+  "https://www.npr.org/transcripts/148542712",
+  "https://historyvshollywood.com/reelfaces/woman-in-gold",
+  "https://www.theartnewspaper.com/archive/morally-this-is-a-gain-for-austria-not-a-loss-says-maria-altmann"
+ ],
+ "post": {
+  "caption": "In 1943 this portrait hung in Vienna under a new title, because nobody was meant to know who she was.\nDid you know her name before today?",
+  "tags": [
+   "#arthistory",
+   "#klimt",
+   "#womaningold",
+   "#painting",
+   "#arttok"
+  ],
+  "youtube_title": "They Took Her Name Off Her Own Portrait"
+ }
+}
