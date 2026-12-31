@@ -1,0 +1,44 @@
+{
+ "id": "cow-in-the-field",
+ "painting": null,
+ "inserts": {
+  "gettier": [
+   {
+    "title": "File:Edmund L Gettier III ca 1960s umass.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Edmund_L_Gettier_III_ca_1960s_umass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Edmund_L_Gettier_III_ca_1960s_umass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2023,
+    "height": 3000,
+    "licence": "CC BY-SA 4.0",
+    "artist": "DaveGettier",
+    "credit": "DaveGettier / CC BY-SA 4.0",
+    "desc": "Edmund L. Gettier III. Photo taken earlier in his career."
+   }
+  ],
+  "cow": [
+   {
+    "title": "File:Holstein-Friesian in Dundee, Quebec.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Holstein-Friesian_in_Dundee%2C_Quebec.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Holstein-Friesian_in_Dundee%2C_Quebec.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2812,
+    "height": 2108,
+    "licence": "CC BY 4.0",
+    "artist": "Hayden Soloviev",
+    "credit": "Hayden Soloviev / CC BY 4.0",
+    "desc": "default"
+   },
+   {
+    "title": "File:Holstein cow in Hokkaido, Japan, 2021-1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Holstein_cow_in_Hokkaido%2C_Japan%2C_2021-1.jpg/3840px-Holstein_cow_in_Hokkaido%2C_Japan%2C_2021-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Holstein_cow_in_Hokkaido%2C_Japan%2C_2021-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4032,
+    "height": 3024,
+    "licence": "CC BY-SA 3.0",
+    "artist": "\u30ce\u30dc\u30db\u30b7\u30e7\u30b3\u30ed\u30c8\u30bd",
+    "credit": "\u30ce\u30dc\u30db\u30b7\u30e7\u30b3\u30ed\u30c8\u30bd / CC BY-SA 3.0",
+    "desc": "Holstein Friesian cattle in Japan"
+   }
+  ],
+  "russell": []
+ }
+}
