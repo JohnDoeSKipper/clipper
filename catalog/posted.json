@@ -194,6 +194,11 @@
    "channel": "paintings",
    "handed_out": "2026-12-30",
    "at": "2026-12-30T00:28+08:00"
+  },
+  "rokeby-venus": {
+   "channel": "paintings",
+   "handed_out": "2026-12-31",
+   "at": "2026-12-31T14:03+08:00"
   }
  },
  "philosophy": {
@@ -391,6 +396,11 @@
    "channel": "philosophy",
    "handed_out": "2026-12-30",
    "at": "2026-12-30T00:28+08:00"
+  },
+  "floating-man": {
+   "channel": "philosophy",
+   "handed_out": "2026-12-31",
+   "at": "2026-12-31T14:03+08:00"
   }
  }
 }
