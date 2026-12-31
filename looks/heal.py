@@ -1,6 +1,6 @@
 """Small things painted out of a finished drawing by code, when the picture model does not do it (looks/mend.json asked twice).
-heal(): the place is filled smoothly from its edge, with the grain of the clay around it. zones(): for a place crossed by upright lines (a car door, a pillar): strip by strip.
-python looks/heal.py <new id>      what is done for each picture stands in DO"""
+heal(): the place is filled smoothly from its edge, with the grain of the clay around it. zones(): for a place crossed by upright lines (a car door, a pillar): strip by strip. shape(): the mask of outlines [(x, y), ...].
+Used by looks/tricks.py. By hand: im = cv2.imread(...); cv2.imwrite(..., heal(im, shape(im, [(x, y), ...]), (x, y of clean clay))). On a plain wall give fill() only pixels of that wall as known, or the neighbour's colour runs in."""
 import sys, os
 import cv2, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); IN = HERE + "/in"
