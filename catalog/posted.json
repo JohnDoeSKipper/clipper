@@ -204,6 +204,11 @@
    "channel": "paintings",
    "handed_out": "2027-01-01",
    "at": "2027-01-01T07:58+08:00"
+  },
+  "adele-bloch-bauer": {
+   "channel": "paintings",
+   "handed_out": "2027-01-02",
+   "at": "2027-01-02T00:35+08:00"
   }
  },
  "philosophy": {
@@ -411,6 +416,11 @@
    "channel": "philosophy",
    "handed_out": "2027-01-01",
    "at": "2027-01-01T09:55+08:00"
+  },
+  "toxin-puzzle": {
+   "channel": "philosophy",
+   "handed_out": "2027-01-02",
+   "at": "2027-01-02T00:35+08:00"
   }
  }
 }
