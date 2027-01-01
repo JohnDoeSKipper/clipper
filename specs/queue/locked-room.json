@@ -1,0 +1,1914 @@
+{
+ "id": "locked-room",
+ "channel": "philosophy",
+ "style": "clay",
+ "title": "THE LOCKED ROOM",
+ "angle": "If you stay because you want to, but the door was locked, did you choose to stay?",
+ "logline": "You happily stay all night with a friend, but the door was locked all along, so the staying was yours and the freedom wasn't, but the man who built this puzzle had once hidden in such a room himself, and when he could leave he stayed, therefore the question is whether you would ever check.",
+ "story": {
+  "who": "you",
+  "wants": "one more hour with a friend you've missed for years",
+  "moment": "one night at a table in a strange room",
+  "obstacle": "a locked door you don't know about",
+  "change": "the night you thought you chose turns out to have had no way out",
+  "shape": "reversal"
+ },
+ "hook_text": "YOU HAVEN'T CHECKED THE DOOR",
+ "hooks": [
+  "You stay all night. Nobody tells you the door was locked.",
+  "You're having the best night of your life, in a locked room."
+ ],
+ "world": {
+  "scenery": "open",
+  "ground": "#EBCDB0"
+ },
+ "script": [
+  {
+   "text": "You wake up in a locked room.",
+   "beat": "hook"
+  },
+  {
+   "text": "You don't know it's locked.",
+   "beat": "hook",
+   "link": "but"
+  },
+  {
+   "text": "Across the table sits a friend you've missed for years.",
+   "beat": "question",
+   "link": "because"
+  },
+  {
+   "text": "So you stay all night. But was that your choice?",
+   "beat": "question",
+   "link": "so"
+  },
+  {
+   "text": "You drink coffee, and laugh until it hurts.",
+   "beat": "reveal1",
+   "link": "answer"
+  },
+  {
+   "text": "At midnight, you say: \"I should go.\" Then: \"One more story.\"",
+   "beat": "reveal1",
+   "link": "but"
+  },
+  {
+   "text": "You never touch the handle.",
+   "beat": "reveal1",
+   "link": "so"
+  },
+  {
+   "text": "At dawn, you finally do. It doesn't move.",
+   "beat": "reveal1",
+   "link": "but"
+  },
+  {
+   "text": "Somebody carried you in here asleep, and turned the key.",
+   "beat": "reveal2",
+   "link": "because"
+  },
+  {
+   "text": "So who kept you here: you, or the lock?",
+   "beat": "reveal2",
+   "link": "so"
+  },
+  {
+   "text": "The man who built this room was called, believe it or not, John Locke.",
+   "beat": "reveal2",
+   "link": "answer"
+  },
+  {
+   "text": "You stayed willingly, he says.",
+   "beat": "reveal2",
+   "link": "detail"
+  },
+  {
+   "text": "But you were never free.",
+   "beat": "reveal2",
+   "link": "but"
+  },
+  {
+   "text": "Because being free means you could have done the other thing.",
+   "beat": "reveal3",
+   "link": "because"
+  },
+  {
+   "text": "Locke had lived in a room like yours.",
+   "beat": "reveal3",
+   "link": "because"
+  },
+  {
+   "text": "1685. The King of England wants him, so a doctor in Amsterdam hides him.",
+   "beat": "reveal3",
+   "link": "detail",
+   "say": "Sixteen eighty-five. The King of England wants him, so a doctor in Amsterdam hides him."
+  },
+  {
+   "text": "Friends visit. He has a false name, and he can't go out.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "Then William Penn, of Pennsylvania, offers to get him a royal pardon.",
+   "beat": "reveal3",
+   "link": "but"
+  },
+  {
+   "text": "One word, and he can walk out the door.",
+   "beat": "reveal3",
+   "link": "so"
+  },
+  {
+   "text": "He won't say it.",
+   "beat": "turn",
+   "link": "but"
+  },
+  {
+   "text": "He's \"guilty of no crime,\" he says, and has \"no occasion for a pardon.\"",
+   "beat": "turn",
+   "link": "because"
+  },
+  {
+   "text": "He could have left, and he stayed. You stayed too. You just never checked.",
+   "beat": "mirror",
+   "link": "so"
+  },
+  {
+   "text": "Now your friend starts one more story.",
+   "beat": "payoff",
+   "link": "so"
+  },
+  {
+   "text": "The door is right behind you.",
+   "beat": "payoff",
+   "link": "but"
+  },
+  {
+   "text": "Do you try the handle?",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "objects": [
+  {
+   "id": "w0",
+   "kind": "wall",
+   "at": [
+    -6.15,
+    0,
+    -2.6
+   ],
+   "tint": "#FFD9C2"
+  },
+  {
+   "id": "w1",
+   "kind": "wall",
+   "at": [
+    -0.65,
+    0,
+    -2.6
+   ],
+   "tint": "#FFD9C2"
+  },
+  {
+   "id": "w2",
+   "kind": "wall",
+   "at": [
+    3.35,
+    0,
+    -2.6
+   ],
+   "tint": "#FFD9C2"
+  },
+  {
+   "id": "w3",
+   "kind": "wall",
+   "at": [
+    7.35,
+    0,
+    -2.6
+   ],
+   "tint": "#FFD9C2"
+  },
+  {
+   "id": "door",
+   "kind": "door",
+   "at": [
+    -3.4,
+    0,
+    -2.6
+   ],
+   "face": 0
+  },
+  {
+   "id": "tab",
+   "kind": "table",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "c1",
+   "kind": "chair",
+   "at": [
+    -1.9,
+    0,
+    0
+   ],
+   "face": 90,
+   "tint": "#8EC5FF"
+  },
+  {
+   "id": "c2",
+   "kind": "chair",
+   "at": [
+    1.9,
+    0,
+    0
+   ],
+   "face": -90,
+   "tint": "#FFB3A7"
+  },
+  {
+   "id": "cand",
+   "kind": "candle",
+   "at": [
+    0,
+    1.07,
+    -0.25
+   ]
+  },
+  {
+   "id": "cu1",
+   "kind": "cup",
+   "at": [
+    -0.7,
+    1.07,
+    0.25
+   ]
+  },
+  {
+   "id": "cu2",
+   "kind": "cup",
+   "at": [
+    0.7,
+    1.07,
+    0.25
+   ],
+   "tint": "#FFB3A7"
+  },
+  {
+   "id": "you",
+   "kind": "person",
+   "at": [
+    -1.9,
+    0.5,
+    0
+   ],
+   "look": "you",
+   "face": 90,
+   "pose": "sit"
+  },
+  {
+   "id": "fr",
+   "kind": "person",
+   "at": [
+    1.9,
+    0.5,
+    0
+   ],
+   "look": "c",
+   "face": -90,
+   "pose": "sit"
+  },
+  {
+   "id": "b0",
+   "kind": "wall",
+   "at": [
+    57.25,
+    0,
+    -2.6
+   ],
+   "tint": "#CFE3FF"
+  },
+  {
+   "id": "b1",
+   "kind": "wall",
+   "at": [
+    62.75,
+    0,
+    -2.6
+   ],
+   "tint": "#CFE3FF"
+  },
+  {
+   "id": "bdoor",
+   "kind": "door",
+   "at": [
+    60,
+    0,
+    -2.6
+   ],
+   "face": 0
+  },
+  {
+   "id": "y2",
+   "kind": "person",
+   "at": [
+    60.0,
+    1.35,
+    0.2
+   ],
+   "look": "you",
+   "tip": -90,
+   "face": 90
+  },
+  {
+   "id": "m1",
+   "kind": "person",
+   "at": [
+    57.4,
+    0,
+    0.2
+   ],
+   "look": "elder",
+   "face": 90,
+   "pose": "carry"
+  },
+  {
+   "id": "m2",
+   "kind": "person",
+   "at": [
+    60.6,
+    0,
+    0.2
+   ],
+   "look": "stranger",
+   "face": -90,
+   "pose": "carry"
+  },
+  {
+   "id": "l0",
+   "kind": "wall",
+   "at": [
+    24.25,
+    0,
+    -2.6
+   ],
+   "tint": "#CDE7D8"
+  },
+  {
+   "id": "l1",
+   "kind": "wall",
+   "at": [
+    29.75,
+    0,
+    -2.6
+   ],
+   "tint": "#CDE7D8"
+  },
+  {
+   "id": "l2",
+   "kind": "wall",
+   "at": [
+    33.75,
+    0,
+    -2.6
+   ],
+   "tint": "#CDE7D8"
+  },
+  {
+   "id": "l3",
+   "kind": "wall",
+   "at": [
+    37.75,
+    0,
+    -2.6
+   ],
+   "tint": "#CDE7D8"
+  },
+  {
+   "id": "ldoor",
+   "kind": "door",
+   "at": [
+    27.0,
+    0,
+    -2.6
+   ],
+   "face": 0,
+   "tint": "#E8B79A"
+  },
+  {
+   "id": "ltab",
+   "kind": "table",
+   "at": [
+    31,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lch",
+   "kind": "chair",
+   "at": [
+    32.9,
+    0,
+    0
+   ],
+   "face": -90,
+   "tint": "#C98B5E"
+  },
+  {
+   "id": "lc",
+   "kind": "candle",
+   "at": [
+    31.2,
+    1.07,
+    -0.3
+   ]
+  },
+  {
+   "id": "bk",
+   "kind": "book",
+   "at": [
+    31.5,
+    1.07,
+    0.1
+   ],
+   "scale": 0.6,
+   "face": 20
+  },
+  {
+   "id": "locke",
+   "kind": "person",
+   "at": [
+    32.9,
+    0.5,
+    0
+   ],
+   "look": "elder",
+   "face": -90,
+   "pose": "sit"
+  },
+  {
+   "id": "doc",
+   "kind": "person",
+   "at": [
+    29.4,
+    0,
+    0.3
+   ],
+   "look": "b",
+   "face": 90
+  },
+  {
+   "id": "g1",
+   "kind": "person",
+   "at": [
+    29.0,
+    0,
+    1.5
+   ],
+   "look": "a",
+   "face": 90,
+   "show": false
+  },
+  {
+   "id": "g2",
+   "kind": "person",
+   "at": [
+    28.4,
+    0,
+    0.9
+   ],
+   "look": "d",
+   "face": 90,
+   "show": false
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "cam": {
+    "pos": [
+     1.0,
+     2.0,
+     2.5
+    ],
+    "look": [
+     -1.9,
+     1.75,
+     0
+    ],
+    "fov": 48,
+    "to": {
+     "pos": [
+      0.6,
+      2.0,
+      2.2
+     ]
+    }
+   }
+  },
+  {
+   "at": "1",
+   "cam": {
+    "pos": [
+     2.6,
+     2.3,
+     3.2
+    ],
+    "look": [
+     -2.3,
+     1.5,
+     -1.2
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "2",
+   "cam": {
+    "pos": [
+     -1.1,
+     2.0,
+     2.5
+    ],
+    "look": [
+     1.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "3",
+   "cam": {
+    "pos": [
+     5.6,
+     3.3,
+     5.8
+    ],
+    "look": [
+     0.2,
+     1.35,
+     -0.2
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "3:But",
+   "cam": {
+    "pos": [
+     2.6,
+     2.3,
+     3.2
+    ],
+    "look": [
+     -2.3,
+     1.5,
+     -1.2
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "4",
+   "cam": {
+    "pos": [
+     1.0,
+     2.0,
+     2.5
+    ],
+    "look": [
+     -1.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "4:laugh",
+   "cam": {
+    "pos": [
+     -1.1,
+     2.0,
+     2.5
+    ],
+    "look": [
+     1.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "5",
+   "cam": {
+    "pos": [
+     1.0,
+     2.0,
+     2.5
+    ],
+    "look": [
+     -1.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "5:Then",
+   "cam": {
+    "pos": [
+     -1.1,
+     2.0,
+     2.5
+    ],
+    "look": [
+     1.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "6",
+   "cam": {
+    "pos": [
+     -2.7,
+     1.8,
+     1.9
+    ],
+    "look": [
+     -3.3,
+     1.45,
+     -2.6
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "7",
+   "cam": {
+    "pos": [
+     5.5,
+     4.2,
+     8.5
+    ],
+    "look": [
+     -0.9,
+     1.35,
+     -1.0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "7:It",
+   "cam": {
+    "pos": [
+     -2.7,
+     1.8,
+     1.9
+    ],
+    "look": [
+     -3.3,
+     1.45,
+     -2.6
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "8",
+   "cam": {
+    "pos": [
+     55.5,
+     3.0,
+     7.5
+    ],
+    "look": [
+     60,
+     1.4,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "8:turned",
+   "cam": {
+    "pos": [
+     61,
+     2.0,
+     2.6
+    ],
+    "look": [
+     60,
+     1.5,
+     -2.6
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "9",
+   "cam": {
+    "pos": [
+     5.5,
+     4.2,
+     8.5
+    ],
+    "look": [
+     -0.9,
+     1.35,
+     -1.0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "10",
+   "cam": {
+    "pos": [
+     5.6,
+     3.3,
+     5.8
+    ],
+    "look": [
+     0.2,
+     1.35,
+     -0.2
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "11",
+   "cam": {
+    "pos": [
+     1.0,
+     2.0,
+     2.5
+    ],
+    "look": [
+     -1.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "12",
+   "cam": {
+    "pos": [
+     -2.7,
+     1.8,
+     1.9
+    ],
+    "look": [
+     -3.3,
+     1.45,
+     -2.6
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "13",
+   "cam": {
+    "pos": [
+     5.5,
+     4.2,
+     8.5
+    ],
+    "look": [
+     -0.9,
+     1.35,
+     -1.0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "13:could",
+   "cam": {
+    "pos": [
+     2.6,
+     2.3,
+     3.2
+    ],
+    "look": [
+     -2.3,
+     1.5,
+     -1.2
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "14",
+   "cam": {
+    "pos": [
+     36.5,
+     4.0,
+     8.5
+    ],
+    "look": [
+     30.2,
+     1.4,
+     -0.8
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "15",
+   "cam": {
+    "pos": [
+     30.0,
+     2.1,
+     2.7
+    ],
+    "look": [
+     32.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "15:doctor",
+   "cam": {
+    "pos": [
+     36.5,
+     4.0,
+     8.5
+    ],
+    "look": [
+     30.2,
+     1.4,
+     -0.8
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "16",
+   "cam": {
+    "pos": [
+     36.5,
+     4.0,
+     8.5
+    ],
+    "look": [
+     30.2,
+     1.4,
+     -0.8
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "16:false-0.2",
+   "cam": {
+    "pos": [
+     30.0,
+     2.1,
+     2.7
+    ],
+    "look": [
+     32.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "16:can't-0.2",
+   "cam": {
+    "pos": [
+     27.9,
+     1.9,
+     2.4
+    ],
+    "look": [
+     27.0,
+     1.45,
+     -2.6
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "17",
+   "cam": {
+    "pos": [
+     36.5,
+     4.0,
+     8.5
+    ],
+    "look": [
+     30.2,
+     1.4,
+     -0.8
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "18",
+   "cam": {
+    "pos": [
+     30.0,
+     2.1,
+     2.7
+    ],
+    "look": [
+     32.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "18:walk-0.2",
+   "cam": {
+    "pos": [
+     27.9,
+     1.9,
+     2.4
+    ],
+    "look": [
+     27.0,
+     1.45,
+     -2.6
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "19",
+   "cam": {
+    "pos": [
+     30.0,
+     2.1,
+     2.7
+    ],
+    "look": [
+     32.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "20",
+   "cam": {
+    "pos": [
+     36.5,
+     4.0,
+     8.5
+    ],
+    "look": [
+     30.2,
+     1.4,
+     -0.8
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "21",
+   "cam": {
+    "pos": [
+     30.0,
+     2.1,
+     2.7
+    ],
+    "look": [
+     32.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "21:You#2-0.1",
+   "cam": {
+    "pos": [
+     5.5,
+     4.2,
+     8.5
+    ],
+    "look": [
+     -0.9,
+     1.35,
+     -1.0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "21:never-0.2",
+   "cam": {
+    "pos": [
+     -2.7,
+     1.8,
+     1.9
+    ],
+    "look": [
+     -3.3,
+     1.45,
+     -2.6
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "22",
+   "cam": {
+    "pos": [
+     -1.1,
+     2.0,
+     2.5
+    ],
+    "look": [
+     1.9,
+     1.75,
+     0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "23",
+   "cam": {
+    "pos": [
+     2.6,
+     2.3,
+     3.2
+    ],
+    "look": [
+     -2.3,
+     1.5,
+     -1.2
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "at": "24",
+   "cam": {
+    "pos": [
+     -0.3,
+     2.0,
+     2.0
+    ],
+    "look": [
+     -1.9,
+     1.75,
+     0
+    ],
+    "fov": 44
+   }
+  }
+ ],
+ "actions": [
+  {
+   "id": "you",
+   "at": 0.0,
+   "dur": 0.01,
+   "pose": {
+    "nod": 22.0,
+    "lean": 8.0,
+    "lz": 4.0,
+    "rz": -4.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "you",
+   "at": 0.9,
+   "dur": 0.5,
+   "pose": "sit"
+  },
+  {
+   "id": "you",
+   "at": "1",
+   "dur": 0.4,
+   "pose": {
+    "lz": 38.0,
+    "rz": -38.0,
+    "le": -70.0,
+    "re": -70.0,
+    "tilt": 6.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "fr",
+   "at": "2:friend",
+   "dur": 0.4,
+   "pose": {
+    "rz": -150.0,
+    "re": -30.0,
+    "open": 0.5,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "you",
+   "at": "2-0.05",
+   "dur": 0.01,
+   "pose": "sit"
+  },
+  {
+   "id": "fr",
+   "at": "3-0.05",
+   "dur": 0.01,
+   "pose": "sit"
+  },
+  {
+   "id": "you",
+   "at": "3:choice-0.3",
+   "dur": 0.3,
+   "pose": {
+    "rx": -30.0,
+    "re": -128.0,
+    "rz": 6.0,
+    "tilt": -7.0,
+    "nod": 4.0,
+    "lz": 6.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "you",
+   "at": "4-0.05",
+   "dur": 0.01,
+   "pose": "sit"
+  },
+  {
+   "id": "cu1",
+   "at": "4:drink",
+   "dur": 0.4,
+   "pos": [
+    -1.4,
+    1.65,
+    0.1
+   ]
+  },
+  {
+   "id": "cu1",
+   "at": "4:laugh",
+   "dur": 0.3,
+   "pos": [
+    -0.7,
+    1.07,
+    0.25
+   ]
+  },
+  {
+   "id": [
+    "you",
+    "fr"
+   ],
+   "at": "4:laugh",
+   "dur": 0.3,
+   "pose": {
+    "lz": 150.0,
+    "rz": -150.0,
+    "le": -14.0,
+    "re": -14.0,
+    "open": 1.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": [
+    "you",
+    "fr"
+   ],
+   "at": "5-0.05",
+   "dur": 0.01,
+   "pose": "sit"
+  },
+  {
+   "id": "cand",
+   "at": "5-0.04",
+   "dur": 0.01,
+   "scale": 0.7
+  },
+  {
+   "id": "you",
+   "at": "5:go-0.2",
+   "dur": 0.4,
+   "pose": {
+    "rx": -82.0,
+    "re": -4.0,
+    "lean": 3.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "fr",
+   "at": "5:One",
+   "dur": 0.3,
+   "pose": {
+    "lx": -70.0,
+    "rx": -70.0,
+    "le": -20.0,
+    "re": -20.0,
+    "lean": 8.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": [
+    "you",
+    "fr"
+   ],
+   "at": "6-0.05",
+   "dur": 0.01,
+   "pose": "sit"
+  },
+  {
+   "id": "cand",
+   "at": "7-0.05",
+   "dur": 0.01,
+   "scale": 0.4
+  },
+  {
+   "id": "you",
+   "at": "7-0.04",
+   "dur": 0.01,
+   "pos": [
+    -2.2,
+    0,
+    -0.9
+   ],
+   "pose": "stand",
+   "face": -150
+  },
+  {
+   "id": "you",
+   "at": "7",
+   "until": "7:do",
+   "pos": [
+    -3.1,
+    0,
+    -1.5
+   ],
+   "walk": true,
+   "ease": "linear"
+  },
+  {
+   "id": "you",
+   "at": "7:do+0.05",
+   "dur": 0.2,
+   "face": 180,
+   "pose": "reach"
+  },
+  {
+   "id": "door",
+   "at": "7:It",
+   "dur": 0.15,
+   "wobble": 0.5
+  },
+  {
+   "id": "you",
+   "at": "7:move",
+   "dur": 0.3,
+   "pose": "shock"
+  },
+  {
+   "id": "y2",
+   "at": "8+0.1",
+   "dur": 1.4,
+   "pos": [
+    60.9,
+    1.35,
+    0.2
+   ],
+   "ease": "linear"
+  },
+  {
+   "id": "m1",
+   "at": "8+0.1",
+   "dur": 1.4,
+   "pos": [
+    58.3,
+    0,
+    0.2
+   ],
+   "ease": "linear"
+  },
+  {
+   "id": "m2",
+   "at": "8+0.1",
+   "dur": 1.4,
+   "pos": [
+    61.5,
+    0,
+    0.2
+   ],
+   "ease": "linear"
+  },
+  {
+   "id": [
+    "y2",
+    "m1",
+    "m2"
+   ],
+   "at": "8:turned-0.15",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "ldoor",
+   "at": 0.0,
+   "dur": 0.01,
+   "part": "leaf",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": [
+    "g1",
+    "g2"
+   ],
+   "at": "16:can't-0.25",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "bdoor",
+   "at": "8",
+   "dur": 0.01,
+   "part": "leaf",
+   "rot": [
+    0,
+    -95,
+    0
+   ]
+  },
+  {
+   "id": "bdoor",
+   "at": "8:turned-0.1",
+   "dur": 0.35,
+   "part": "leaf",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "you",
+   "at": "9-0.05",
+   "dur": 0.01,
+   "pos": [
+    -2.6,
+    0,
+    -0.9
+   ],
+   "face": 60,
+   "pose": "think"
+  },
+  {
+   "id": "you",
+   "at": "11-0.05",
+   "dur": 0.01,
+   "pos": [
+    -1.9,
+    0.5,
+    0
+   ],
+   "face": 90,
+   "pose": "sit"
+  },
+  {
+   "id": "you",
+   "at": "11:willingly",
+   "dur": 0.3,
+   "pose": {
+    "lz": 150.0,
+    "rz": -150.0,
+    "le": -14.0,
+    "re": -14.0,
+    "open": 1.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "you",
+   "at": "12-0.05",
+   "dur": 0.01,
+   "pos": [
+    -3.1,
+    0,
+    -1.5
+   ],
+   "face": 180,
+   "pose": "reach"
+  },
+  {
+   "id": "you",
+   "at": "13-0.05",
+   "dur": 0.01,
+   "pos": [
+    -2.6,
+    0,
+    -0.9
+   ],
+   "face": 40,
+   "pose": "shrug"
+  },
+  {
+   "id": "you",
+   "at": "13:could",
+   "dur": 0.3,
+   "face": -140,
+   "pose": "point"
+  },
+  {
+   "id": "locke",
+   "at": "14:lived",
+   "dur": 0.3,
+   "pose": {
+    "rx": -30.0,
+    "re": -128.0,
+    "rz": 6.0,
+    "tilt": -7.0,
+    "nod": 4.0,
+    "lz": 6.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "locke",
+   "at": "15-0.05",
+   "dur": 0.01,
+   "pose": {
+    "lz": 60.0,
+    "rz": -60.0,
+    "le": -60.0,
+    "re": -60.0,
+    "lean": -6.0,
+    "open": 1.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "doc",
+   "at": "15:hides",
+   "dur": 0.3,
+   "pose": "reach"
+  },
+  {
+   "id": "locke",
+   "at": "16-0.05",
+   "dur": 0.01,
+   "pose": "sit"
+  },
+  {
+   "id": [
+    "g1",
+    "g2"
+   ],
+   "at": "16-0.05",
+   "dur": 0.01,
+   "show": true
+  },
+  {
+   "id": [
+    "g1",
+    "g2"
+   ],
+   "at": "16",
+   "dur": 0.4,
+   "pose": "wave"
+  },
+  {
+   "id": "doc",
+   "at": "16-0.05",
+   "dur": 0.01,
+   "pose": "stand"
+  },
+  {
+   "id": [
+    "g1",
+    "g2"
+   ],
+   "at": "17-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "doc",
+   "at": "18-0.05",
+   "dur": 0.01,
+   "show": false
+  },
+  {
+   "id": "locke",
+   "at": "18",
+   "dur": 0.3,
+   "pose": {
+    "rx": -30.0,
+    "re": -128.0,
+    "rz": 6.0,
+    "tilt": -7.0,
+    "nod": 4.0,
+    "lz": 6.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "ldoor",
+   "at": "18:walk-0.1",
+   "dur": 0.6,
+   "part": "leaf",
+   "rot": [
+    0,
+    -100,
+    0
+   ]
+  },
+  {
+   "id": "locke",
+   "at": "19",
+   "dur": 0.3,
+   "pose": {
+    "lx": -86.0,
+    "rx": -86.0,
+    "le": -4.0,
+    "re": -4.0,
+    "lean": 12.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "locke",
+   "at": "20-0.05",
+   "dur": 0.01,
+   "pose": "sit"
+  },
+  {
+   "id": "locke",
+   "at": "20:no",
+   "dur": 0.3,
+   "pose": {
+    "lz": 38.0,
+    "rz": -38.0,
+    "le": -70.0,
+    "re": -70.0,
+    "tilt": 6.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "you",
+   "at": "21-0.05",
+   "dur": 0.01,
+   "pos": [
+    -1.9,
+    0.5,
+    0
+   ],
+   "face": 90,
+   "pose": "sit"
+  },
+  {
+   "id": "cand",
+   "at": "22-0.05",
+   "dur": 0.01,
+   "scale": 1
+  },
+  {
+   "id": "fr",
+   "at": "22:starts",
+   "dur": 0.4,
+   "pose": {
+    "lx": -70.0,
+    "rx": -70.0,
+    "le": -20.0,
+    "re": -20.0,
+    "lean": 8.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  },
+  {
+   "id": "you",
+   "at": "23",
+   "dur": 0.5,
+   "pose": {
+    "rx": -30.0,
+    "re": -128.0,
+    "rz": 6.0,
+    "tilt": -7.0,
+    "nod": 4.0,
+    "lz": 6.0,
+    "ll": -85,
+    "rl": -85,
+    "sit": 1
+   }
+  }
+ ],
+ "overlays": [
+  {
+   "type": "label",
+   "text": "YOU",
+   "color": "yellow",
+   "on": "you",
+   "up": 1.15,
+   "from": 0.3,
+   "to": "1-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "lock",
+   "on": "door",
+   "from": "1:locked-0.3",
+   "to": "2-0.1"
+  },
+  {
+   "type": "label",
+   "text": "YOUR FRIEND",
+   "on": "fr",
+   "from": "2:friend-0.2",
+   "to": "3-0.1"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "3:But",
+   "to": "4-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "clock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "5",
+   "to": "5:Then-0.1"
+  },
+  {
+   "type": "xmark",
+   "on": "door",
+   "from": "7:move-0.2",
+   "to": "8-0.1"
+  },
+  {
+   "type": "icon",
+   "icon": "zzz",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "8:asleep-0.2",
+   "to": "8:turned-0.15"
+  },
+  {
+   "type": "icon",
+   "icon": "lock",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "8:key-0.1",
+   "to": "9-0.1"
+  },
+  {
+   "type": "question",
+   "on": "you",
+   "from": "9:who",
+   "to": "10-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "locke",
+    0
+   ],
+   "caption": "John Locke, who wrote it in 1690",
+   "from": "10:called-0.3",
+   "to": "11-0.1"
+  },
+  {
+   "type": "check",
+   "on": "you",
+   "from": "11:willingly",
+   "to": "12-0.1"
+  },
+  {
+   "type": "cross",
+   "on": "door",
+   "from": "12:never-0.1",
+   "to": "13-0.1"
+  },
+  {
+   "type": "label",
+   "text": "JOHN LOCKE",
+   "on": "locke",
+   "from": "14+0.1",
+   "to": "15-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "king",
+    0
+   ],
+   "caption": "King James II",
+   "from": "15:King-0.15",
+   "to": "15:so"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "amsterdam",
+    1
+   ],
+   "caption": "Amsterdam, around 1670",
+   "from": "15:Amsterdam-0.2",
+   "to": "16-0.1"
+  },
+  {
+   "type": "label",
+   "text": "\"DR. VAN DER LINDEN\"",
+   "on": "locke",
+   "from": "16:false-0.1",
+   "to": "16:can't-0.3"
+  },
+  {
+   "type": "stop",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "16:can't",
+   "to": "17-0.1"
+  },
+  {
+   "type": "photo",
+   "pick": [
+    "penn",
+    0
+   ],
+   "caption": "William Penn",
+   "from": "17:William-0.1",
+   "to": "17:get"
+  },
+  {
+   "type": "icon",
+   "icon": "crown",
+   "pos": [
+    540,
+    430
+   ],
+   "from": "17:royal",
+   "to": "18-0.1"
+  },
+  {
+   "type": "xmark",
+   "on": "ldoor",
+   "from": "20:no-0.1",
+   "to": "21-0.1"
+  },
+  {
+   "type": "check",
+   "on": "locke",
+   "from": "21:stayed",
+   "to": "21:You#2-0.15"
+  },
+  {
+   "type": "icon",
+   "icon": "lock",
+   "on": "door",
+   "from": "21:never-0.1",
+   "to": "22-0.1"
+  },
+  {
+   "type": "pill",
+   "text": "Do you try the handle?",
+   "from": "24+0.2"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "1:locked",
+   "s": "clank",
+   "gain": 0.3
+  },
+  {
+   "at": "4:drink",
+   "s": "click",
+   "gain": 0.25
+  },
+  {
+   "at": "5",
+   "s": "tick",
+   "gain": 0.25
+  },
+  {
+   "at": "7:It",
+   "s": "clank",
+   "gain": 0.35
+  },
+  {
+   "at": "7:move",
+   "s": "thud",
+   "gain": 0.3
+  },
+  {
+   "at": "8:turned+0.2",
+   "s": "thud",
+   "gain": 0.35
+  },
+  {
+   "at": "8:key",
+   "s": "switch",
+   "gain": 0.3
+  },
+  {
+   "at": "18:walk",
+   "s": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "21:never",
+   "s": "clank",
+   "gain": 0.3
+  }
+ ],
+ "music": {
+  "mood": "warm"
+ },
+ "sources": [
+  "https://plato.stanford.edu/entries/locke-freedom/",
+  "https://www.siue.edu/~evailat/mo-lk-power.html",
+  "https://gutenberg.org/files/46130/old/46130-h/46130-h.htm",
+  "https://kwx.liehendr.com/content/wikisource_en_all_maxi_2022-09/A/Page%3ADictionary_of_National_Biography_volume_34.djvu/37"
+ ],
+ "post": {
+  "caption": "You stay all night because you want to. In the morning you find out the door was locked the whole time.\nDid you choose to stay?",
+  "tags": [
+   "#philosophy",
+   "#freewill",
+   "#johnlocke",
+   "#thoughtexperiment",
+   "#freedom"
+  ],
+  "youtube_title": "The Door Was Locked. Did You Choose to Stay?"
+ }
+}

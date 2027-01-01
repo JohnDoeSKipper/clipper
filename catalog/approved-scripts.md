@@ -1,6 +1,70 @@
 # Model scripts (newest first)
 The writer reads the top two of its channel before writing and matches or beats them: same spine (beats in order, every sentence linked to the one before), never the same facts or hooks. Each script the writer makes is added at the top in this format. Kept to the last 12.
 
+## locked-room (philosophy, 2027-01-02, shape: reversal)
+
+Angle: If you stay because you want to, but the door was locked, did you choose to stay?
+Logline: You happily stay all night with a friend, but the door was locked all along, so the staying was yours and the freedom wasn't, but the man who built this puzzle had once hidden in such a room himself, and when he could leave he stayed, therefore the question is whether you would ever check.
+On-screen hook: YOU HAVEN'T CHECKED THE DOOR
+
+[hook] You wake up in a locked room.
+[hook / but] You don't know it's locked.
+[question / because] Across the table sits a friend you've missed for years.
+[question / so] So you stay all night. But was that your choice?
+[reveal1 / answer] You drink coffee, and laugh until it hurts.
+[reveal1 / but] At midnight, you say: "I should go." Then: "One more story."
+[reveal1 / so] You never touch the handle.
+[reveal1 / but] At dawn, you finally do. It doesn't move.
+[reveal2 / because] Somebody carried you in here asleep, and turned the key.
+[reveal2 / so] So who kept you here: you, or the lock?
+[reveal2 / answer] The man who built this room was called, believe it or not, John Locke.
+[reveal2 / detail] You stayed willingly, he says.
+[reveal2 / but] But you were never free.
+[reveal3 / because] Because being free means you could have done the other thing.
+[reveal3 / because] Locke had lived in a room like yours.
+[reveal3 / detail] 1685. The King of England wants him, so a doctor in Amsterdam hides him.
+[reveal3 / so] Friends visit. He has a false name, and he can't go out.
+[reveal3 / but] Then William Penn, of Pennsylvania, offers to get him a royal pardon.
+[reveal3 / so] One word, and he can walk out the door.
+[turn / but] He won't say it.
+[turn / because] He's "guilty of no crime," he says, and has "no occasion for a pardon."
+[mirror / so] He could have left, and he stayed. You stayed too. You just never checked.
+[payoff / so] Now your friend starts one more story.
+[payoff / but] The door is right behind you.
+[payoff / so] Do you try the handle?
+
+## olympia (paintings, 2027-01-02, shape: reversal)
+
+Angle: Who was the woman all Paris laughed at?
+Logline: Paris laughs at the woman in this painting so hard that it has to be guarded, but she was only a model who wanted to paint, so she learns, and eleven years later the same exhibition refuses the painter and hangs her.
+
+[hook] This painting needed bodyguards.
+[question / so] Take a good look.
+[question / so] What did she do?
+[reveal1 / answer] She's lying on white pillows, with a flower in her hair.
+[reveal1 / detail] A maid brings her a huge bouquet.
+[reveal1 / detail] A black cat arches its back.
+[reveal1 / but] She ignores them all, and looks straight at you.
+[reveal1 / because] Paris, 1865. People push through the crowd to laugh at her.
+[reveal2 / so] One critic calls her a female gorilla.
+[reveal2 / so] "They are raining insults upon me," says the painter, Édouard Manet.
+[reveal2 / so] In the end, they move her high above a door, out of reach.
+[reveal3 / because] The woman in the painting is a courtesan.
+[reveal3 / but] The woman on the pillows isn't.
+[reveal3 / so] She's Victorine Meurent, a model, about nineteen years old.
+[reveal3 / detail] She plays the guitar.
+[reveal3 / but] And she wants to paint.
+[reveal3 / so] So she studies, and she paints herself.
+[reveal3 / detail] This might be the one. A flower in her hair, again.
+[reveal3 / so] Eleven years after the gorilla, she sends a self-portrait to the same exhibition.
+[reveal3 / but] Manet sends his paintings, too.
+[reveal3 / but] The judges throw his out.
+[turn / but] They hang hers.
+[payoff / so] So look at her again.
+[payoff / because] All Paris thought it was looking at a model.
+[payoff / but] That's a painter.
+[payoff / so] And she's staring at you.
+
 ## butterfly-dream (philosophy, 2027-01-01, shape: choice)
 
 Angle: If you wake from being a butterfly, which of the two was the dream?
@@ -314,68 +378,4 @@ Logline: A painter and a famous beauty want all Paris to talk, but it laughs at 
 [turn / detail] Look at the strap.
 [payoff / so] Now look at her once more.
 [payoff / so] Does she look sorry to you?
-
-## simulation-argument (philosophy, 2026-12-26, shape: reversal)
-
-Angle: How could switching on a simulated world prove that you are in one yourself?
-Logline: You are about to switch on a world full of people who think they're real, but they will build a machine and a world of their own, so there are many made worlds and one real one, therefore pressing the button almost certainly means that somebody pressed yours.
-On-screen hook: DON'T PRESS IT YET
-
-[hook] You're about to switch on a world.
-[hook / detail] The people inside will be sure they're real.
-[question / so] So how could one button prove that you aren't?
-[reveal1 / answer] It's the far future. Worlds on a screen once looked like this.
-[reveal1 / but] Your computer is as big as a planet.
-[reveal1 / so] It could replay every thought anyone ever had, in one second.
-[reveal1 / detail] On a millionth of its power.
-[reveal2 / but] But you've cut a few corners.
-[reveal2 / detail] The far stars aren't there, until somebody looks up.
-[reveal2 / but] And if they spot a mistake?
-[reveal2 / answer] You skip back a few seconds, and run it again.
-[reveal2 / so] They'll never know.
-[reveal3 / but] But give them time, and they'll build a computer too.
-[reveal3 / so] One of them will stand like you, with a hand over a button.
-[reveal3 / so] Worlds inside worlds, and in every one, somebody says: "I'm real."
-[reveal3 / so] In Oxford, in 2003, the philosopher Nick Bostrom works out what that means.
-[reveal3 / answer] Either nobody survives long enough to build your machine, or almost nobody uses it.
-[reveal3 / but] Or "we are almost certainly living in a computer simulation."
-[turn / so] You look up.
-[mirror / because] You see, the fridge light is on every time you open the door.
-[mirror / detail] So are the stars.
-[payoff / so] Leave the button alone, and you may still be real.
-[payoff / but] Press it, and you almost certainly aren't.
-[payoff / so] Your hand is on the button. Do you press it?
-
-## tower-of-babel (paintings, 2026-12-26, shape: reversal)
-
-Angle: Why did Bruegel paint the Tower of Babel with nothing going wrong?
-Logline: A king builds a tower no flood can reach, but God will take away the one language that makes it possible, so we look for the disaster, but Bruegel shows everyone still working together, therefore this is the last day they understood each other.
-
-[hook] Everyone in this painting is about to stop understanding each other.
-[question / so] Take a good look.
-[question / so] Can you see it coming?
-[reveal1 / answer] There's a tower, so tall it wears a cloud.
-[reveal1 / detail] A harbour, full of ships.
-[reveal1 / detail] A whole city, as small as toys.
-[reveal1 / but] And down here... a king.
-[reveal1 / so] That's Nimrod.
-[reveal1 / because] The old legend says he's angry with God, for the flood.
-[reveal1 / so] So he wants a tower no water can ever reach.
-[reveal2 / but] But in the Bible, God looks down.
-[reveal2 / detail] They all speak one language.
-[reveal2 / so] "Nothing they plan to do will be impossible for them."
-[reveal2 / so] So he mixes up their words.
-[reveal2 / so] And the building stops.
-[reveal2 / because] Bruegel had been to Rome. He knew how a giant ends.
-[reveal3 / but] But look what he painted.
-[reveal3 / detail] Three men are walking inside a wheel, to lift one stone.
-[reveal3 / detail] Somebody has moved in, and put plants under the window.
-[reveal3 / detail] A mason drops to his knees.
-[reveal3 / but] Nobody is arguing.
-[reveal3 / but] Only the tower looks wrong.
-[reveal3 / detail] It leans, as if it's sinking on this side.
-[turn / so] So this isn't the day they were punished.
-[turn / but] It's the last day they understood each other.
-[payoff / but] Nobody down there knows it.
-[payoff / so] We never do.
 

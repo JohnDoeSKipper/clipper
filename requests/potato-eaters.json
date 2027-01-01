@@ -1,0 +1,12 @@
+{
+ "items": [
+  {
+   "id": "potato-eaters",
+   "painting": "File:Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg",
+   "look_for": {
+    "print": "File:The Potato Eaters - Lithography by Vincent van Gogh.jpg|File:Vincent van Gogh, Potato Eaters, 1885, NGA 39824.jpg",
+    "scan": "File:De aardappeleters - s0005V1962 - Van Gogh Museum.jpg|File:The Potato Eaters - Vincent Van Gogh.jpg"
+   }
+  }
+ ]
+}

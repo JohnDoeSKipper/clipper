@@ -1,0 +1,12 @@
+{
+ "items": [
+  {
+   "id": "molyneux-cube",
+   "look_for": {
+    "locke": "File:Godfrey Kneller - Portrait of John Locke (Hermitage).jpg",
+    "molyneux": "William Molyneux portrait",
+    "cheselden": "File:William Cheselden giving an anatomical demonstration to six Wellcome V0048054.jpg|File:William Cheselden giving an anatomical demonstration to six Wellcome L0020563.jpg"
+   }
+  }
+ ]
+}

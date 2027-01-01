@@ -1,0 +1,461 @@
+{
+ "id": "olympia",
+ "channel": "paintings",
+ "angle": "Who was the woman all Paris laughed at?",
+ "logline": "Paris laughs at the woman in this painting so hard that it has to be guarded, but she was only a model who wanted to paint, so she learns, and eleven years later the same exhibition refuses the painter and hangs her.",
+ "story": {
+  "who": "Victorine Meurent, a nineteen-year-old model",
+  "wants": "to be a painter herself",
+  "moment": "the Paris Salon, 1865, in front of the laughing crowd",
+  "obstacle": "everyone takes her for the woman she plays",
+  "change": "the same exhibition refuses the painter and hangs the model",
+  "shape": "reversal"
+ },
+ "hooks": [
+  "All Paris came to laugh at this woman.",
+  "They had to hang this painting out of reach."
+ ],
+ "painting": {
+  "title": "Olympia",
+  "artist": "Édouard Manet",
+  "year": "1863",
+  "museum": "Musée d'Orsay, Paris"
+ },
+ "script": [
+  {
+   "text": "This painting needed bodyguards.",
+   "beat": "hook",
+   "gap": 0.6
+  },
+  {
+   "text": "Take a good look.",
+   "beat": "question",
+   "link": "so",
+   "gap": 0.3
+  },
+  {
+   "text": "What did she do?",
+   "beat": "question",
+   "link": "so",
+   "gap": 1.6
+  },
+  {
+   "text": "She's lying on white pillows, with a flower in her hair.",
+   "beat": "reveal1",
+   "link": "answer",
+   "gap": 0.5
+  },
+  {
+   "text": "A maid brings her a huge bouquet.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.5
+  },
+  {
+   "text": "A black cat arches its back.",
+   "beat": "reveal1",
+   "link": "detail",
+   "gap": 0.6
+  },
+  {
+   "text": "She ignores them all, and looks straight at you.",
+   "beat": "reveal1",
+   "link": "but",
+   "gap": 0.9
+  },
+  {
+   "text": "Paris, 1865. People push through the crowd to laugh at her.",
+   "beat": "reveal1",
+   "link": "because",
+   "gap": 0.5
+  },
+  {
+   "text": "One critic calls her a female gorilla.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.6
+  },
+  {
+   "text": "\"They are raining insults upon me,\" says the painter, Édouard Manet.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.5,
+   "say": "\"They are raining insults upon me,\" says the painter, Edwar Mannay."
+  },
+  {
+   "text": "In the end, they move her high above a door, out of reach.",
+   "beat": "reveal2",
+   "link": "so",
+   "gap": 0.9
+  },
+  {
+   "text": "The woman in the painting is a courtesan.",
+   "beat": "reveal3",
+   "link": "because",
+   "gap": 0.5
+  },
+  {
+   "text": "The woman on the pillows isn't.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.7
+  },
+  {
+   "text": "She's Victorine Meurent, a model, about nineteen years old.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.5,
+   "say": "She's Victoreen Muhrahn, a model, about nineteen years old."
+  },
+  {
+   "text": "She plays the guitar.",
+   "beat": "reveal3",
+   "link": "detail",
+   "gap": 0.5
+  },
+  {
+   "text": "And she wants to paint.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.8
+  },
+  {
+   "text": "So she studies, and she paints herself.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "This might be the one. A flower in her hair, again.",
+   "beat": "reveal3",
+   "link": "detail",
+   "gap": 0.9
+  },
+  {
+   "text": "Eleven years after the gorilla, she sends a self-portrait to the same exhibition.",
+   "beat": "reveal3",
+   "link": "so",
+   "gap": 0.5
+  },
+  {
+   "text": "Manet sends his paintings, too.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 0.5,
+   "say": "Mannay sends his paintings, too."
+  },
+  {
+   "text": "The judges throw his out.",
+   "beat": "reveal3",
+   "link": "but",
+   "gap": 1.1
+  },
+  {
+   "text": "They hang hers.",
+   "beat": "turn",
+   "link": "but",
+   "gap": 1.4
+  },
+  {
+   "text": "So look at her again.",
+   "beat": "payoff",
+   "link": "so",
+   "gap": 0.7
+  },
+  {
+   "text": "All Paris thought it was looking at a model.",
+   "beat": "payoff",
+   "link": "because",
+   "gap": 0.6
+  },
+  {
+   "text": "That's a painter.",
+   "beat": "payoff",
+   "link": "but",
+   "gap": 1.1
+  },
+  {
+   "text": "And she's staring at you.",
+   "beat": "payoff",
+   "link": "so"
+  }
+ ],
+ "music": {
+  "piece": "mussorgsky-old-castle"
+ },
+ "timeline": [
+  {
+   "type": "look",
+   "at": "3:pillows",
+   "to": "3:flower-0.3",
+   "region": [
+    0.17,
+    0.5,
+    0.17,
+    0.24
+   ],
+   "pan": [
+    0.19,
+    0.44
+   ]
+  },
+  {
+   "type": "look",
+   "at": "3:hair",
+   "to": "4-0.4",
+   "region": [
+    0.275,
+    0.27,
+    0.11,
+    0.13
+   ],
+   "pan": [
+    0.285,
+    0.26
+   ]
+  },
+  {
+   "type": "look",
+   "at": "4:bouquet",
+   "to": "5-0.4",
+   "region": [
+    0.66,
+    0.43,
+    0.16,
+    0.17
+   ],
+   "pan": [
+    0.665,
+    0.41
+   ]
+  },
+  {
+   "type": "look",
+   "at": "5:cat",
+   "to": "6-0.4",
+   "region": [
+    0.93,
+    0.58,
+    0.07,
+    0.2
+   ],
+   "pan": [
+    0.94,
+    0.55
+   ]
+  },
+  {
+   "type": "look",
+   "at": "6:straight",
+   "to": "7-0.5",
+   "region": [
+    0.25,
+    0.3,
+    0.1,
+    0.13
+   ],
+   "pan": [
+    0.255,
+    0.295
+   ]
+  },
+  {
+   "type": "title",
+   "at": "6+0.3",
+   "to": "7-0.5"
+  },
+  {
+   "type": "whole",
+   "at": "7:push",
+   "to": "8-0.3"
+  },
+  {
+   "type": "picture",
+   "at": "8:critic",
+   "to": "9-0.2",
+   "pick": [
+    "bertall",
+    0
+   ],
+   "title": "A newspaper makes fun of her",
+   "by": "Caricature by Bertall · 1865"
+  },
+  {
+   "type": "look",
+   "at": "9:painter",
+   "to": "10-0.2",
+   "region": [
+    0.185,
+    0.92,
+    0.09,
+    0.05
+   ],
+   "pan": [
+    0.18,
+    0.93
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "10:move",
+   "to": "11-0.4"
+  },
+  {
+   "type": "look",
+   "at": "11:courtesan",
+   "to": "12-0.2",
+   "region": [
+    0.78,
+    0.63,
+    0.09,
+    0.1
+   ],
+   "pan": [
+    0.79,
+    0.62
+   ]
+  },
+  {
+   "type": "look",
+   "at": "12:pillows",
+   "to": "13-0.3",
+   "region": [
+    0.16,
+    0.36,
+    0.14,
+    0.14
+   ],
+   "pan": [
+    0.19,
+    0.33
+   ]
+  },
+  {
+   "type": "look",
+   "at": "13:Victorine",
+   "to": "14-0.4",
+   "region": [
+    0.25,
+    0.26,
+    0.09,
+    0.11
+   ],
+   "pan": [
+    0.255,
+    0.25
+   ]
+  },
+  {
+   "type": "look",
+   "at": "14:guitar",
+   "to": "15-0.3",
+   "region": [
+    0.25,
+    0.35,
+    0.07,
+    0.07
+   ],
+   "pan": [
+    0.25,
+    0.36
+   ]
+  },
+  {
+   "type": "look",
+   "at": "15:paint",
+   "to": "16-0.1",
+   "region": [
+    0.3,
+    0.24,
+    0.06,
+    0.07
+   ],
+   "pan": [
+    0.3,
+    0.235
+   ]
+  },
+  {
+   "type": "picture",
+   "at": "16:herself",
+   "to": "18-0.3",
+   "pick": [
+    "self",
+    0
+   ],
+   "title": "Self-Portrait",
+   "by": "Victorine Meurent · about 1876"
+  },
+  {
+   "type": "look",
+   "at": "18:self-portrait",
+   "to": "19-0.3",
+   "region": [
+    0.265,
+    0.25,
+    0.13,
+    0.14
+   ],
+   "pan": [
+    0.26,
+    0.24
+   ]
+  },
+  {
+   "type": "whole",
+   "at": "19:sends",
+   "to": "23-0.5"
+  },
+  {
+   "type": "look",
+   "at": "23:looking",
+   "to": "24-0.3",
+   "region": [
+    0.27,
+    0.36,
+    0.17,
+    0.2
+   ],
+   "pan": [
+    0.265,
+    0.33
+   ]
+  },
+  {
+   "type": "look",
+   "at": "24:painter",
+   "to": "end",
+   "region": [
+    0.255,
+    0.27,
+    0.07,
+    0.09
+   ],
+   "pan": [
+    0.255,
+    0.265
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.pbs.org/wgbh/cultureshock/flashpoints/visualarts/olympiat.html",
+  "https://smarthistory.org/?p=20654",
+  "https://collections.mfa.org/objects/696863/selfportrait",
+  "https://en.wikipedia.org/wiki/Victorine_Meurent",
+  "https://www.thehistoryofart.org/fr/edouard-manet/linge/",
+  "https://bonjourparis.com/art/victorine-meurent-the-unvarnished-story-of-manets-muse",
+  "https://www.shafe.co.uk/essay_manets_olympia"
+ ],
+ "post": {
+  "caption": "All Paris laughed at the woman in this painting. Eleven years later, she beat the man who painted her.\nWho do you think is staring at whom?",
+  "tags": [
+   "#arthistory",
+   "#manet",
+   "#olympia",
+   "#victorinemeurent",
+   "#womenartists",
+   "#arttok"
+  ],
+  "youtube_title": "Paris Laughed at Her. Then She Beat Manet."
+ }
+}
