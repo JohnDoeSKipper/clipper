@@ -1,6 +1,5 @@
-{"items": [
- {"id": "olympia", "painting": "File:Edouard Manet - Olympia - Google Art Project 3FXD.jpg", "look_for": {
-  "titian": "File:Tiziano - Venere di Urbino - Google Art Project.jpg",
-  "victorine": "File:Edouard Manet - Victorine Meurent - Google Art Project.jpg|File:Olympia Bertall.JPG"}},
- {"id": "lady-with-ermine", "painting": "File:Lady with an Ermine - Leonardo da Vinci - Google Art Project.jpg", "look_for": {
-  "museum": "File:Lady with an ermine in museum - detail.jpg"}}]}
+{"items":[{"id":"olympia","painting":"File:Edouard Manet - Olympia - Google Art Project 3FXD.jpg","look_for":{
+"self":"File:Autoportrait-victorine-meurent.jpg",
+"victorine":"File:Edouard Manet - Victorine Meurent - Google Art Project.jpg",
+"titian":"File:Tiziano - Venere di Urbino - Google Art Project.jpg",
+"bertall":"File:Olympia Bertall.JPG"}}]}

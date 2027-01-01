@@ -12,17 +12,17 @@
   "desc": "This is a derivative work based on the Google Art Project image (see gallery below). The flesh tone has been warmed."
  },
  "inserts": {
-  "titian": [
+  "self": [
    {
-    "title": "File:Tiziano - Venere di Urbino - Google Art Project.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "width": 3000,
-    "height": 2110,
+    "title": "File:Autoportrait-victorine-meurent.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Autoportrait-victorine-meurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/69/Autoportrait-victorine-meurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2244,
+    "height": 2810,
     "licence": "Public domain",
-    "artist": "Titian",
+    "artist": "Victorine Meurent",
     "credit": "",
-    "desc": "Toilet of Venus"
+    "desc": "Victorine Meurent (1844 - 1927) Autoportrait, vers 1876 Huile sur toile - 35 x 27 cm Boston, Museum of Fine Arts Photo : Edouard Ambroselli"
    }
   ],
   "victorine": [
@@ -36,7 +36,22 @@
     "artist": "\u00c9douard Manet",
     "credit": "",
     "desc": ""
-   },
+   }
+  ],
+  "titian": [
+   {
+    "title": "File:Tiziano - Venere di Urbino - Google Art Project.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3000,
+    "height": 2110,
+    "licence": "Public domain",
+    "artist": "Titian",
+    "credit": "",
+    "desc": "Toilet of Venus"
+   }
+  ],
+  "bertall": [
    {
     "title": "File:Olympia Bertall.JPG",
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Olympia_Bertall.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
