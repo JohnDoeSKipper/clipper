@@ -1,0 +1,64 @@
+{
+ "id": "potato-eaters",
+ "painting": {
+  "title": "File:Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg/3840px-Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 7698,
+  "height": 5428,
+  "licence": "Public domain",
+  "artist": "Vincent van Gogh",
+  "credit": "",
+  "desc": ""
+ },
+ "inserts": {
+  "print": [
+   {
+    "title": "File:The Potato Eaters - Lithography by Vincent van Gogh.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/The_Potato_Eaters_-_Lithography_by_Vincent_van_Gogh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/db/The_Potato_Eaters_-_Lithography_by_Vincent_van_Gogh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2514,
+    "height": 2038,
+    "licence": "Public domain",
+    "artist": "Vincent van Gogh",
+    "credit": "",
+    "desc": ""
+   },
+   {
+    "title": "File:Vincent van Gogh, Potato Eaters, 1885, NGA 39824.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Vincent_van_Gogh%2C_Potato_Eaters%2C_1885%2C_NGA_39824.jpg/3840px-Vincent_van_Gogh%2C_Potato_Eaters%2C_1885%2C_NGA_39824.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Vincent_van_Gogh%2C_Potato_Eaters%2C_1885%2C_NGA_39824.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4000,
+    "height": 3351,
+    "licence": "CC0",
+    "artist": "Vincent van Gogh",
+    "credit": "",
+    "desc": ""
+   }
+  ],
+  "scan": [
+   {
+    "title": "File:De aardappeleters - s0005V1962 - Van Gogh Museum.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/De_aardappeleters_-_s0005V1962_-_Van_Gogh_Museum.jpg/3840px-De_aardappeleters_-_s0005V1962_-_Van_Gogh_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/c/c6/De_aardappeleters_-_s0005V1962_-_Van_Gogh_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 7695,
+    "height": 5441,
+    "licence": "Public domain",
+    "artist": "Vincent van Gogh",
+    "credit": "",
+    "desc": "Painting by Vincent van Gogh, 1885"
+   },
+   {
+    "title": "File:The Potato Eaters - Vincent Van Gogh.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/The_Potato_Eaters_-_Vincent_Van_Gogh.jpg/3840px-The_Potato_Eaters_-_Vincent_Van_Gogh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/9/95/The_Potato_Eaters_-_Vincent_Van_Gogh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 8064,
+    "height": 6109,
+    "licence": "Public domain",
+    "artist": "GoldenArtists",
+    "credit": "",
+    "desc": "The Potato Eaters - Vincent Van Gogh"
+   }
+  ]
+ }
+}

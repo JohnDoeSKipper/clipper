@@ -1,0 +1,78 @@
+{
+ "id": "molyneux-cube",
+ "painting": null,
+ "inserts": {
+  "locke": [
+   {
+    "title": "File:Godfrey Kneller - Portrait of John Locke (Hermitage).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Godfrey_Kneller_-_Portrait_of_John_Locke_%28Hermitage%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/d/db/Godfrey_Kneller_-_Portrait_of_John_Locke_%28Hermitage%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2018,
+    "height": 2460,
+    "licence": "Public domain",
+    "artist": "Godfrey Kneller",
+    "credit": "",
+    "desc": "John Locke"
+   }
+  ],
+  "molyneux": [
+   {
+    "title": "File:William Molyneux. Line engraving by P. Simms, 1725. Wellcome V0004060.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/William_Molyneux._Line_engraving_by_P._Simms%2C_1725._Wellcome_V0004060.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/f/f8/William_Molyneux._Line_engraving_by_P._Simms%2C_1725._Wellcome_V0004060.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2080,
+    "height": 3463,
+    "licence": "CC BY 4.0",
+    "artist": "",
+    "credit": " / CC BY 4.0",
+    "desc": "William Molyneux. Line engraving by P. Simms, 1725. Iconographic Collections Keywords: portrait prints; engravings; William Molyneux"
+   },
+   {
+    "title": "File:William Molyneux by Sir Godfrey Kneller, Bt.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/William_Molyneux_by_Sir_Godfrey_Kneller%2C_Bt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/6/6c/William_Molyneux_by_Sir_Godfrey_Kneller%2C_Bt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2400,
+    "height": 2964,
+    "licence": "Public domain",
+    "artist": "Godfrey Kneller",
+    "credit": "",
+    "desc": "William Molyneux, by Sir Godfrey Kneller, Bt (died 1723). See source website for additional information. This set of images was gathered by User:Dcoetzee from t"
+   },
+   {
+    "title": "File:William Molyneux. Line engraving by P. Simms, 1725. Wellcome L0005650.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/William_Molyneux._Line_engraving_by_P._Simms%2C_1725._Wellcome_L0005650.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/0/05/William_Molyneux._Line_engraving_by_P._Simms%2C_1725._Wellcome_L0005650.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1106,
+    "height": 1868,
+    "licence": "CC BY 4.0",
+    "artist": "",
+    "credit": " / CC BY 4.0",
+    "desc": "William Molyneux. Line engraving by P. Simms, 1725. Iconographic Collections Keywords: William Molyneux"
+   }
+  ],
+  "cheselden": [
+   {
+    "title": "File:William Cheselden giving an anatomical demonstration to six Wellcome L0020563.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/William_Cheselden_giving_an_anatomical_demonstration_to_six_Wellcome_L0020563.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/2/25/William_Cheselden_giving_an_anatomical_demonstration_to_six_Wellcome_L0020563.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 3052,
+    "height": 3988,
+    "licence": "CC BY 4.0",
+    "artist": "",
+    "credit": " / CC BY 4.0",
+    "desc": "William Cheselden giving an anatomical demonstration to six spectators in the anatomy-theatre of the Barber-Surgeons' Company, London. Oil painting, ca. 1730/17"
+   },
+   {
+    "title": "File:William Cheselden giving an anatomical demonstration to six Wellcome V0048054.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/William_Cheselden_giving_an_anatomical_demonstration_to_six_Wellcome_V0048054.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "full": "https://upload.wikimedia.org/wikipedia/commons/1/11/William_Cheselden_giving_an_anatomical_demonstration_to_six_Wellcome_V0048054.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 2610,
+    "height": 3204,
+    "licence": "CC BY 4.0",
+    "artist": "",
+    "credit": " / CC BY 4.0",
+    "desc": "William Cheselden giving an anatomical demonstration to six spectators in the anatomy-theatre of the Barber-Surgeons' Company, London, ca. 1730/1740. Oil painti"
+   }
+  ]
+ }
+}
